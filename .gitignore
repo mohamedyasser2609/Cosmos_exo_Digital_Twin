@@ -1,0 +1,18 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Large archives & nested third-party git repos (re-clone via DATASET_ACCESS_GUIDE.md)
+*.zip
+data/raw/maint_bearing/cwru_dataset/
+data/raw/sci_scai_physionet/*
+!data/raw/sci_scai_physionet/.gitkeep
+data/raw/stroke_fullbody_figshare/*
+!data/raw/stroke_fullbody_figshare/.gitkeep
+
+# OS clutter
+.DS_Store
+__MACOSX/

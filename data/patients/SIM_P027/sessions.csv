@@ -1,0 +1,17 @@
+session_id,patient_id,session_number,session_date,duration_min,therapy_type,dosage_intensity,exo_mode,exo_assist_pct,step_count,mean_speed_ms,adverse_events,clinician_notes,source_dataset,provenance
+SIM_P027_S01,SIM_P027,1,2026-09-01,30,exo_plus_balance,moderate,high_assist_guided,80.1,371,0.243,none,Simulated session 1 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S02,SIM_P027,2,2026-09-04,25,exo_plus_balance,moderate,high_assist_guided,70.3,360,0.283,none,Simulated session 2 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S03,SIM_P027,3,2026-09-07,30,exo_plus_balance,moderate,high_assist_guided,66.6,411,0.269,none,Simulated session 3 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S04,SIM_P027,4,2026-09-10,25,exo_plus_balance,moderate,high_assist_guided,58.4,377,0.296,none,Simulated session 4 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S05,SIM_P027,5,2026-09-13,35,exo_plus_balance,moderate,adaptive_assist,58.1,517,0.29,none,Simulated session 5 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S06,SIM_P027,6,2026-09-16,25,exo_plus_balance,moderate,adaptive_assist,52.4,386,0.303,none,Simulated session 6 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S07,SIM_P027,7,2026-09-19,30,high_intensity_gait_plus_exo,moderate,adaptive_assist,52.1,488,0.319,none,Simulated session 7 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S08,SIM_P027,8,2026-09-22,35,high_intensity_gait_plus_exo,moderate,adaptive_assist,52.4,597,0.335,none,Simulated session 8 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S09,SIM_P027,9,2026-09-25,30,exo_plus_balance,moderate,adaptive_assist,56.8,481,0.315,mild_fatigue_cadence_drop,Simulated session 9 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S10,SIM_P027,10,2026-09-28,30,high_intensity_gait_plus_exo,moderate,adaptive_assist,52.5,520,0.34,none,Simulated session 10 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S11,SIM_P027,11,2026-10-01,30,exo_plus_balance,moderate,adaptive_assist,50.5,463,0.303,none,Simulated session 11 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S12,SIM_P027,12,2026-10-04,35,exo_overground_gait,moderate,adaptive_assist,51.7,551,0.309,mild_fatigue_cadence_drop,Simulated session 12 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S13,SIM_P027,13,2026-10-07,35,high_intensity_gait_plus_exo,moderate,adaptive_assist,54.1,549,0.308,none,Simulated session 13 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S14,SIM_P027,14,2026-10-10,25,exo_overground_gait,moderate,adaptive_assist,51.5,410,0.322,none,Simulated session 14 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S15,SIM_P027,15,2026-10-13,30,exo_plus_balance,moderate,adaptive_assist,49.7,471,0.308,none,Simulated session 15 (plateau_fatigue).,synthetic_longitudinal_v1,simulated
+SIM_P027_S16,SIM_P027,16,2026-10-16,35,high_intensity_gait_plus_exo,moderate,adaptive_assist,46.2,574,0.322,none,Simulated session 16 (plateau_fatigue).,synthetic_longitudinal_v1,simulated

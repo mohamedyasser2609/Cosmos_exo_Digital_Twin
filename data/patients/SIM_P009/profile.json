@@ -1,0 +1,17 @@
+{
+  "patient_id": "SIM_P009",
+  "condition": "stroke",
+  "age": 64,
+  "sex": "M",
+  "height_cm": 183.1,
+  "weight_kg": 80.8,
+  "stroke_type": "hemorrhagic",
+  "affected_side": "right",
+  "time_since_onset_days": 85,
+  "injury_level": "",
+  "ais_grade": "",
+  "source_dataset": "synthetic_longitudinal_v1",
+  "provenance": "simulated",
+  "license": "CC0-1.0 (synthetic)",
+  "notes": "Synthetic longitudinal patient (fast_responder); parameterized from Q1 literature MCIDs."
+}

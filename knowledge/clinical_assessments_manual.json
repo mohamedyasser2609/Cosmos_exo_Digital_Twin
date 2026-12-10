@@ -1,0 +1,178 @@
+{
+  "provenance": "published_aggregate",
+  "purpose": "Structured clinical outcome measure scoring manual and MCID/MDC reference for Stroke and SCI gait rehabilitation AI copilot.",
+  "primary_guideline_references": [
+    "Moore et al. (2018) A Core Set of Outcome Measures for Adults With Neurologic Conditions Undergoing Rehabilitation: A Clinical Practice Guideline (JNPT, Q1, DOI: 10.1097/npt.0000000000000229)",
+    "Hornby et al. (2020) Clinical Practice Guideline to Improve Locomotor Function Following Chronic Stroke, Incomplete Spinal Cord Injury, and Brain Injury (JNPT, Q1, DOI: 10.1097/npt.0000000000000303)"
+  ],
+  "assessments": [
+    {
+      "code": "10MWT",
+      "name": "10-Meter Walk Test",
+      "domain": "Walking speed (short-distance gait velocity)",
+      "target_conditions": ["stroke", "sci"],
+      "unit": "m/s",
+      "scale_range": "0.0 to ~2.5 m/s (higher is better)",
+      "protocol": "14 m walkway: 2 m acceleration, 10 m timed zone, 2 m deceleration. Record self-selected comfortable speed and fast speed (average of 2 trials). Document assistive device/orthosis.",
+      "clinical_cutoffs": {
+        "household_ambulator": "< 0.40 m/s",
+        "limited_community_ambulator": "0.40 - 0.80 m/s",
+        "full_community_ambulator": "> 0.80 m/s"
+      },
+      "mcid": {
+        "stroke_small_meaningful": "0.06 m/s",
+        "stroke_substantial": "0.14 - 0.16 m/s",
+        "sci_incomplete": "0.10 - 0.13 m/s (MDC ~0.13 m/s)"
+      }
+    },
+    {
+      "code": "6MWT",
+      "name": "6-Minute Walk Test",
+      "domain": "Walking endurance & aerobic walking capacity",
+      "target_conditions": ["stroke", "sci"],
+      "unit": "meters",
+      "scale_range": "0 to ~700 m (higher is better)",
+      "protocol": "Measure total distance walked in 6 minutes along a flat 30 m corridor; patient may rest standing/sitting while clock runs. Record heart rate, RPE, and assistive device.",
+      "clinical_cutoffs": {
+        "community_ambulation_threshold_stroke": ">= 288 - 300 m"
+      },
+      "mcid": {
+        "stroke_subacute_chronic": "34.4 - 50 m (MDC ~36.6 m)",
+        "sci_incomplete": "45.8 m (MDC ~45.8 m)"
+      }
+    },
+    {
+      "code": "BBS",
+      "name": "Berg Balance Scale",
+      "domain": "Static and dynamic functional balance",
+      "target_conditions": ["stroke", "sci"],
+      "unit": "points",
+      "scale_range": "0 to 56 (14 items scored 0-4; higher is better)",
+      "protocol": "14 functional balance tasks (sit-to-stand, standing unsupported, reaching, turning 360 deg, tandem stance, single-leg stance).",
+      "clinical_cutoffs": {
+        "high_fall_risk": "< 41 (or < 45 for community fall risk)",
+        "independent_safe_ambulation": ">= 45"
+      },
+      "mcid": {
+        "stroke_acute_subacute": "6 - 12.5 points (MDC ~4.7 - 6.7 points)",
+        "stroke_chronic": "4 - 5 points",
+        "sci_incomplete": "MDC ~4 - 6 points"
+      }
+    },
+    {
+      "code": "FMA-LE",
+      "name": "Fugl-Meyer Assessment — Lower Extremity",
+      "domain": "Post-stroke lower-limb motor impairment & reflex/synergy recovery",
+      "target_conditions": ["stroke"],
+      "unit": "points",
+      "scale_range": "0 to 34 (motor subscale; higher is better)",
+      "protocol": "17 motor items across hip, knee, and ankle assessing reflexes, flexor/extensor synergies, movement combining/out of synergy, and coordination/speed (0=cannot perform, 1=partial, 2=full).",
+      "clinical_cutoffs": {
+        "severe_impairment": "< 19",
+        "moderate_impairment": "19 - 27",
+        "mild_impairment": ">= 28"
+      },
+      "mcid": {
+        "stroke_chronic": "6 points (MDC ~3.6 - 4.0 points)"
+      }
+    },
+    {
+      "code": "TUG",
+      "name": "Timed Up and Go",
+      "domain": "Functional mobility, transfers, turning, and dynamic balance",
+      "target_conditions": ["stroke", "sci"],
+      "unit": "seconds",
+      "scale_range": "> 0 seconds (lower is better)",
+      "protocol": "Stand from standard armchair, walk 3 m, turn 180 deg, return, sit down. Time in seconds.",
+      "clinical_cutoffs": {
+        "normal_mobility": "< 10 s",
+        "fall_risk_stroke": "> 14 - 15 s",
+        "dependent_mobility": "> 30 s"
+      },
+      "mcid": {
+        "stroke": "MDC ~2.9 s (or ~23% change)",
+        "sci_incomplete": "MDC ~10.8 s (or ~30% change)"
+      }
+    },
+    {
+      "code": "MAS",
+      "name": "Modified Ashworth Scale",
+      "domain": "Muscle tone / spasticity resistance to passive stretch",
+      "target_conditions": ["stroke", "sci"],
+      "unit": "ordinal grade",
+      "scale_range": "0, 1, 1+ (1.5), 2, 3, 4 (lower is better; 4 = rigid)",
+      "protocol": "Passively move joint through full ROM in ~1 second; grade resistance catch/release across ankle plantarflexors, knee extensors/flexors, hip adductors.",
+      "clinical_cutoffs": {
+        "exoskeleton_precaution_threshold": ">= 3 (severe spasticity — clinician review required before exo use)"
+      },
+      "mcid": {
+        "stroke_sci": "1-grade reduction is clinically meaningful"
+      }
+    },
+    {
+      "code": "FAC",
+      "name": "Functional Ambulation Category",
+      "domain": "Level of physical assistance required for walking",
+      "target_conditions": ["stroke", "sci"],
+      "unit": "ordinal category",
+      "scale_range": "0 (non-functional) to 5 (independent on all surfaces)",
+      "protocol": "6-point clinician rating of human support needed regardless of assistive device.",
+      "clinical_cutoffs": {
+        "non_ambulatory": "0",
+        "dependent_physical_assist": "1 - 2",
+        "supervision_only": "3",
+        "independent_level_surfaces": "4",
+        "independent_all_surfaces": "5"
+      },
+      "mcid": {
+        "stroke": "1-level improvement"
+      }
+    },
+    {
+      "code": "LEMS",
+      "name": "Lower Extremity Motor Score (ISNCSCI / ASIA)",
+      "domain": "SCI lower-limb key muscle strength",
+      "target_conditions": ["sci"],
+      "unit": "points",
+      "scale_range": "0 to 50 (5 key muscles L2-S1 bilaterally, each 0-5; higher is better)",
+      "protocol": "Manual muscle testing of hip flexors (L2), knee extensors (L3), ankle dorsiflexors (L4), long toe extensors (L5), ankle plantarflexors (S1) bilaterally.",
+      "clinical_cutoffs": {
+        "strong_community_walking_predictor": ">= 20 (especially >= 30 for independent ambulation)"
+      },
+      "mcid": {
+        "sci": "3.66 - 5 points"
+      }
+    },
+    {
+      "code": "SCIM-III",
+      "name": "Spinal Cord Independence Measure III",
+      "domain": "Global functional independence in SCI (self-care, respiration/sphincter, mobility)",
+      "target_conditions": ["sci"],
+      "unit": "points",
+      "scale_range": "0 to 100 (Mobility subscale 0-40; higher is better)",
+      "protocol": "19-item clinical observation/interview across 3 subscales.",
+      "clinical_cutoffs": {
+        "mobility_subscale_max": "40 points"
+      },
+      "mcid": {
+        "sci_total_small": "4 points",
+        "sci_total_substantial": "10 points"
+      }
+    },
+    {
+      "code": "WISCI-II",
+      "name": "Walking Index for Spinal Cord Injury II",
+      "domain": "SCI walking independence with braces/devices/physical assistance",
+      "target_conditions": ["sci"],
+      "unit": "ordinal level",
+      "scale_range": "0 (unable to walk) to 20 (walks 10 m with no devices, braces, or assistance)",
+      "protocol": "21-level hierarchical scale scoring the least assistance required to walk 10 meters.",
+      "clinical_cutoffs": {
+        "community_ambulation_typical": ">= 13 (walker without physical assistance)"
+      },
+      "mcid": {
+        "sci": "1-level change is clinically meaningful"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "patient_id": "SIM_P029",
+  "condition": "sci",
+  "age": 50,
+  "sex": "F",
+  "height_cm": 180.2,
+  "weight_kg": 82.6,
+  "stroke_type": "",
+  "affected_side": "bilateral",
+  "time_since_onset_days": 582,
+  "injury_level": "T10",
+  "ais_grade": "C",
+  "source_dataset": "synthetic_longitudinal_v1",
+  "provenance": "simulated",
+  "license": "CC0-1.0 (synthetic)",
+  "notes": "Synthetic longitudinal patient (fast_responder); parameterized from Q1 literature MCIDs."
+}

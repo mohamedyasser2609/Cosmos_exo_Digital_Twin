@@ -1,0 +1,68 @@
+{
+  "provenance": "published_aggregate",
+  "purpose": "Clinical contraindications, precautions, and automated safety-flag rules for exoskeleton-assisted and conventional physiotherapy decision support. All flags require clinician sign-off.",
+  "absolute_contraindications": [
+    {
+      "id": "CONTRA_01",
+      "condition": "Severe osteoporosis / unhealed lower-limb or spinal fracture",
+      "rationale": "High risk of fragility fracture under weight-bearing and robotic joint torques (particularly chronic motor-complete SCI).",
+      "action": "Block exoskeleton recommendation; require physician/DXA bone density clearance."
+    },
+    {
+      "id": "CONTRA_02",
+      "condition": "Unstable cardiovascular or hemodynamic status (uncontrolled hypertension, acute DVT, severe orthostatic hypotension)",
+      "rationale": "Upright robotic ambulation increases cardiac demand and risks syncope or thromboembolism.",
+      "action": "Hold gait training; escalate to physician."
+    },
+    {
+      "id": "CONTRA_03",
+      "condition": "Unhealed pressure injury / skin breakdown at exoskeleton strap or cuff contact sites",
+      "rationale": "Shear and compression from cuffs/straps worsen tissue injury.",
+      "action": "Suspend exoskeleton sessions until skin integrity is restored."
+    },
+    {
+      "id": "CONTRA_04",
+      "condition": "Fixed hip/knee/ankle flexion contractures exceeding device mechanical ROM limits",
+      "rationale": "Forcing joint alignment risks soft-tissue tear or fracture.",
+      "action": "Exclude exoskeleton; recommend stretching/serial casting first."
+    },
+    {
+      "id": "CONTRA_05",
+      "condition": "Uncontrolled autonomic dysreflexia (SCI at or above T6)",
+      "rationale": "Life-threatening blood pressure spike triggered by noxious stimuli below lesion level.",
+      "action": "Immediate stop if systolic BP rises >= 20-40 mmHg above baseline; clinician emergency protocol."
+    }
+  ],
+  "precautions_and_session_flags": [
+    {
+      "id": "FLAG_SPASTICITY",
+      "trigger": "MAS >= 3 in hip/knee/ankle",
+      "severity": "warning",
+      "recommendation": "Flag high spasticity; review actuator torque limits, slow gait cadence, or consider tone management before high-assist stepping."
+    },
+    {
+      "id": "FLAG_ASYMMETRY",
+      "trigger": "Stance-time or step-length asymmetry > 15%",
+      "severity": "warning",
+      "recommendation": "Highlight gait asymmetry / compensation (e.g., circumduction, hip hiking); suggest targeted unilateral cueing or assistance adjustment."
+    },
+    {
+      "id": "FLAG_FATIGUE",
+      "trigger": "Cadence or walking speed drops > 15% within a single session OR RPE >= 17",
+      "severity": "warning",
+      "recommendation": "Flag intra-session fatigue; suggest shorter bouts with rest intervals rather than prolonged continuous walking."
+    },
+    {
+      "id": "FLAG_PLATEAU",
+      "trigger": "Actual walking speed falls below 80% forecast interval for >= 3 consecutive sessions",
+      "severity": "warning",
+      "recommendation": "Flag suboptimal response to current plan; prompt physiotherapist to reassess dosage (FITT), spasticity, or adjunctive balance/FES training."
+    },
+    {
+      "id": "FLAG_ACTUATOR_THERMAL_CURRENT",
+      "trigger": "Simulated/measured motor_temp_c > 65 C OR motor_current_a > rated peak OR device error_code != NONE",
+      "severity": "critical",
+      "recommendation": "Trigger hardware safety alert; pause session and log maintenance inspection."
+    }
+  ]
+}

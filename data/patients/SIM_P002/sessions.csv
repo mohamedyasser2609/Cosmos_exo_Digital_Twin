@@ -1,0 +1,17 @@
+session_id,patient_id,session_number,session_date,duration_min,therapy_type,dosage_intensity,exo_mode,exo_assist_pct,step_count,mean_speed_ms,adverse_events,clinician_notes,source_dataset,provenance
+SIM_P002_S01,SIM_P002,1,2026-09-01,45,exo_plus_balance,moderate,high_assist_guided,82.5,892,0.389,none,Simulated session 1 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S02,SIM_P002,2,2026-09-04,40,high_intensity_gait_plus_exo,moderate,high_assist_guided,72.0,913,0.448,none,Simulated session 2 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S03,SIM_P002,3,2026-09-07,30,exo_overground_gait,moderate,high_assist_guided,64.7,694,0.454,none,Simulated session 3 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S04,SIM_P002,4,2026-09-10,40,exo_overground_gait,moderate,high_assist_guided,58.9,995,0.488,none,Simulated session 4 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S05,SIM_P002,5,2026-09-13,45,exo_overground_gait,moderate,adaptive_assist,54.3,1140,0.497,none,Simulated session 5 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S06,SIM_P002,6,2026-09-16,45,exo_plus_balance,moderate,adaptive_assist,58.2,1122,0.489,none,Simulated session 6 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S07,SIM_P002,7,2026-09-19,45,high_intensity_gait_plus_exo,moderate,adaptive_assist,54.3,1138,0.496,none,Simulated session 7 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S08,SIM_P002,8,2026-09-22,40,high_intensity_gait_plus_exo,moderate,adaptive_assist,46.6,1060,0.52,none,Simulated session 8 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S09,SIM_P002,9,2026-09-25,45,high_intensity_gait_plus_exo,moderate,adaptive_assist,50.3,1184,0.516,none,Simulated session 9 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S10,SIM_P002,10,2026-09-28,45,exo_overground_gait,moderate,adaptive_assist,48.4,1237,0.539,none,Simulated session 10 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S11,SIM_P002,11,2026-10-01,40,exo_plus_balance,moderate,adaptive_assist,48.6,1115,0.547,none,Simulated session 11 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S12,SIM_P002,12,2026-10-04,30,exo_plus_balance,moderate,adaptive_assist,43.7,807,0.528,none,Simulated session 12 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S13,SIM_P002,13,2026-10-07,40,high_intensity_gait_plus_exo,moderate,adaptive_assist,45.3,1107,0.543,none,Simulated session 13 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S14,SIM_P002,14,2026-10-10,30,exo_overground_gait,moderate,adaptive_assist,46.6,824,0.539,none,Simulated session 14 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S15,SIM_P002,15,2026-10-13,30,exo_plus_balance,moderate,adaptive_assist,42.3,817,0.534,none,Simulated session 15 (moderate_responder).,synthetic_longitudinal_v1,simulated
+SIM_P002_S16,SIM_P002,16,2026-10-16,30,exo_overground_gait,moderate,adaptive_assist,41.2,853,0.558,none,Simulated session 16 (moderate_responder).,synthetic_longitudinal_v1,simulated

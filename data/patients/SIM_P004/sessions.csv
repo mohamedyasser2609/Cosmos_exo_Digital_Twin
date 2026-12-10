@@ -1,0 +1,17 @@
+session_id,patient_id,session_number,session_date,duration_min,therapy_type,dosage_intensity,exo_mode,exo_assist_pct,step_count,mean_speed_ms,adverse_events,clinician_notes,source_dataset,provenance
+SIM_P004_S01,SIM_P004,1,2026-09-01,30,exo_plus_balance,moderate,high_assist_guided,79.8,595,0.389,none,Simulated session 1 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S02,SIM_P004,2,2026-09-04,30,exo_plus_balance,moderate,high_assist_guided,68.9,579,0.379,none,Simulated session 2 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S03,SIM_P004,3,2026-09-07,40,exo_overground_gait,moderate,high_assist_guided,67.0,816,0.4,none,Simulated session 3 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S04,SIM_P004,4,2026-09-10,30,exo_overground_gait,moderate,high_assist_guided,59.8,605,0.396,none,Simulated session 4 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S05,SIM_P004,5,2026-09-13,45,high_intensity_gait_plus_exo,moderate,adaptive_assist,59.3,929,0.405,transient_ankle_spasticity_catch,Simulated session 5 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S06,SIM_P004,6,2026-09-16,30,exo_plus_balance,moderate,adaptive_assist,57.4,642,0.42,none,Simulated session 6 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S07,SIM_P004,7,2026-09-19,30,exo_overground_gait,moderate,adaptive_assist,53.8,619,0.405,none,Simulated session 7 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S08,SIM_P004,8,2026-09-22,45,high_intensity_gait_plus_exo,moderate,adaptive_assist,50.7,920,0.401,none,Simulated session 8 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S09,SIM_P004,9,2026-09-25,30,exo_plus_balance,moderate,adaptive_assist,50.2,607,0.397,none,Simulated session 9 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S10,SIM_P004,10,2026-09-28,40,exo_overground_gait,moderate,adaptive_assist,47.9,844,0.414,none,Simulated session 10 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S11,SIM_P004,11,2026-10-01,45,high_intensity_gait_plus_exo,moderate,adaptive_assist,48.5,1007,0.439,transient_ankle_spasticity_catch,Simulated session 11 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S12,SIM_P004,12,2026-10-04,45,high_intensity_gait_plus_exo,moderate,adaptive_assist,44.3,947,0.413,none,Simulated session 12 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S13,SIM_P004,13,2026-10-07,40,exo_overground_gait,moderate,adaptive_assist,50.4,856,0.42,none,Simulated session 13 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S14,SIM_P004,14,2026-10-10,30,high_intensity_gait_plus_exo,moderate,adaptive_assist,43.3,659,0.431,none,Simulated session 14 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S15,SIM_P004,15,2026-10-13,30,high_intensity_gait_plus_exo,moderate,adaptive_assist,47.7,673,0.44,none,Simulated session 15 (spasticity_limited).,synthetic_longitudinal_v1,simulated
+SIM_P004_S16,SIM_P004,16,2026-10-16,30,exo_plus_balance,moderate,adaptive_assist,40.4,653,0.427,none,Simulated session 16 (spasticity_limited).,synthetic_longitudinal_v1,simulated

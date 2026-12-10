@@ -1,0 +1,17 @@
+session_id,patient_id,session_number,session_date,duration_min,therapy_type,dosage_intensity,exo_mode,exo_assist_pct,step_count,mean_speed_ms,adverse_events,clinician_notes,source_dataset,provenance
+SIM_P009_S01,SIM_P009,1,2026-09-01,30,exo_plus_balance,moderate_to_vigorous,high_assist_guided,77.8,524,0.343,none,Simulated session 1 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S02,SIM_P009,2,2026-09-04,40,high_intensity_gait_plus_exo,moderate_to_vigorous,high_assist_guided,67.1,789,0.387,none,Simulated session 2 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S03,SIM_P009,3,2026-09-07,30,exo_plus_balance,moderate_to_vigorous,high_assist_guided,65.8,634,0.415,none,Simulated session 3 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S04,SIM_P009,4,2026-09-10,40,exo_overground_gait,moderate_to_vigorous,high_assist_guided,62.4,885,0.434,none,Simulated session 4 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S05,SIM_P009,5,2026-09-13,30,high_intensity_gait_plus_exo,moderate_to_vigorous,adaptive_assist,60.4,723,0.473,none,Simulated session 5 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S06,SIM_P009,6,2026-09-16,45,exo_overground_gait,moderate_to_vigorous,adaptive_assist,54.5,1085,0.473,none,Simulated session 6 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S07,SIM_P009,7,2026-09-19,45,exo_overground_gait,moderate_to_vigorous,adaptive_assist,51.5,1085,0.473,none,Simulated session 7 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S08,SIM_P009,8,2026-09-22,40,exo_plus_balance,moderate_to_vigorous,adaptive_assist,52.9,1040,0.51,none,Simulated session 8 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S09,SIM_P009,9,2026-09-25,30,high_intensity_gait_plus_exo,moderate_to_vigorous,adaptive_assist,50.4,771,0.504,none,Simulated session 9 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S10,SIM_P009,10,2026-09-28,45,exo_overground_gait,moderate_to_vigorous,adaptive_assist,48.7,1170,0.51,none,Simulated session 10 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S11,SIM_P009,11,2026-10-01,30,exo_plus_balance,moderate_to_vigorous,adaptive_assist,46.8,766,0.501,none,Simulated session 11 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S12,SIM_P009,12,2026-10-04,40,exo_plus_balance,moderate_to_vigorous,adaptive_assist,48.4,1022,0.501,none,Simulated session 12 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S13,SIM_P009,13,2026-10-07,30,high_intensity_gait_plus_exo,moderate_to_vigorous,adaptive_assist,42.4,812,0.531,none,Simulated session 13 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S14,SIM_P009,14,2026-10-10,30,high_intensity_gait_plus_exo,moderate_to_vigorous,adaptive_assist,45.2,833,0.545,none,Simulated session 14 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S15,SIM_P009,15,2026-10-13,30,exo_plus_balance,moderate_to_vigorous,adaptive_assist,42.1,823,0.538,none,Simulated session 15 (fast_responder).,synthetic_longitudinal_v1,simulated
+SIM_P009_S16,SIM_P009,16,2026-10-16,30,exo_overground_gait,moderate_to_vigorous,adaptive_assist,42.1,824,0.539,none,Simulated session 16 (fast_responder).,synthetic_longitudinal_v1,simulated

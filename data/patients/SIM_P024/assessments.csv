@@ -1,0 +1,4 @@
+assessment_id,patient_id,session_number,assessment_date,assessment_stage,fma_le,bbs,mas_score,fac,lems,scim_iii,wisci_ii,sensory_score,walk_10m_speed_ms,walk_6m_dist_m,tug_sec,assistance_level,source_dataset,provenance
+SIM_P024_A01,SIM_P024,1,2026-09-01,baseline,,34.8,2.0,,26.3,70.4,12,74.5,0.16,41.3,33.9,exo_80pct,synthetic_longitudinal_v1,simulated
+SIM_P024_A08,SIM_P024,8,2026-09-22,interim,,40.8,1.5,,30.4,77.2,14,45.3,0.187,52.0,29.8,exo_51pct,synthetic_longitudinal_v1,simulated
+SIM_P024_A16,SIM_P024,16,2026-10-16,followup,,42.8,1.5,,31.8,79.4,14,65.9,0.188,57.3,28.4,exo_41pct,synthetic_longitudinal_v1,simulated

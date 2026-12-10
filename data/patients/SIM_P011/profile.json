@@ -1,0 +1,17 @@
+{
+  "patient_id": "SIM_P011",
+  "condition": "stroke",
+  "age": 48,
+  "sex": "F",
+  "height_cm": 181.7,
+  "weight_kg": 90.1,
+  "stroke_type": "ischemic",
+  "affected_side": "right",
+  "time_since_onset_days": 317,
+  "injury_level": "",
+  "ais_grade": "",
+  "source_dataset": "synthetic_longitudinal_v1",
+  "provenance": "simulated",
+  "license": "CC0-1.0 (synthetic)",
+  "notes": "Synthetic longitudinal patient (plateau_fatigue); parameterized from Q1 literature MCIDs."
+}
