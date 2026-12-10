@@ -1,0 +1,487 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article article-type="research-article" xml:lang="en" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">NeuroRehabilitation</journal-id><journal-id journal-id-type="iso-abbrev">NeuroRehabilitation</journal-id><journal-id journal-id-type="pmc-domain-id">2983</journal-id><journal-id journal-id-type="pmc-domain">iospressopenlib</journal-id><journal-id journal-id-type="nlm-id">9113791</journal-id><journal-id journal-id-type="publisher-id">NRE</journal-id><journal-title-group><journal-title>Neurorehabilitation</journal-title></journal-title-group><issn pub-type="ppub">1053-8135</issn><issn pub-type="epub">1878-6448</issn><issn-l>1053-8135</issn-l><?publisher_abbrev iospress?><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>IOS Press Open Library</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC8293657</article-id><article-id pub-id-type="pmcid-ver">PMC8293657.1</article-id><article-id pub-id-type="pmcaid">8293657</article-id><article-id pub-id-type="pmcaiid">8293657</article-id><article-id pub-id-type="pmid">33814476</article-id><article-id pub-id-type="doi">10.3233/NRE-210010</article-id><article-id pub-id-type="publisher-id">NRE210010</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Research Article</subject></subj-group></article-categories><title-group><article-title>Effect of robotic exoskeleton gait training during acute stroke on functional ambulation</article-title><alt-title alt-title-type="left-running-head">K.K. Karunakaran et al.</alt-title><alt-title alt-title-type="right-running-head">Effect of robotic exoskeleton training on ambulation during acute stroke</alt-title></title-group><contrib-group><contrib contrib-type="author"><name name-style="western"><surname>Karunakaran</surname><given-names initials="KK">Kiran K.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff2">b</xref><xref ref-type="aff" rid="aff3">c</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Gute</surname><given-names initials="S">Sharon</given-names></name><xref ref-type="aff" rid="aff1">a</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Ames</surname><given-names initials="GR">Gregory R.</given-names></name><xref ref-type="aff" rid="aff1">a</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Chervin</surname><given-names initials="K">Kathleen</given-names></name><xref ref-type="aff" rid="aff1">a</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Dandola</surname><given-names initials="CM">Christina M.</given-names></name><xref ref-type="aff" rid="aff4">d</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Nolan</surname><given-names initials="KJ">Karen J.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff2">b</xref><xref ref-type="aff" rid="aff3">c</xref><xref ref-type="corresp" rid="cor1">*</xref></contrib><aff id="aff1">
+<label>a</label>
+<institution>Center for Mobility and Rehabilitation Engineering Research</institution>, Kessler Foundation, West Orange, New Jersey, <country>USA</country>
+</aff><aff id="aff2">
+<label>b</label>Department of Physical Medicine and Rehabilitation, <institution>Rutgers – New Jersey Medical School</institution>, Newark, New Jersey, <country>USA</country>
+</aff><aff id="aff3">
+<label>c</label>Research Staff, <institution>Children’s Specialized Hospital</institution>, <country>USA</country>
+</aff><aff id="aff4">
+<label>d</label>
+<institution>Kessler Institute for Rehabilitation</institution>, West Orange, New Jersey, <country>USA</country>
+</aff></contrib-group><author-notes><corresp id="cor1"><label>*</label>Address for correspondence: Karen J. Nolan, Ph.D., 1199 Pleasant Valley Way, West Orange, NJ 07052, USA. Tel.: +1 973 324 3544; E-mail: <email>knolan@kesslerfoundation.org</email>.
+</corresp></author-notes><pub-date date-type="preprint" publication-format="electronic"><day>29</day><month>3</month><year>2021</year></pub-date><pub-date date-type="pub" publication-format="electronic"><day>16</day><month>6</month><year>2021</year></pub-date><pub-date date-type="collection" publication-format="electronic"><year>2021</year></pub-date><volume>48</volume><issue>4</issue><issue-id pub-id-type="pmc-issue-id">386164</issue-id><fpage>493</fpage><lpage>503</lpage><history><date date-type="received"><day>11</day><month>1</month><year>2021</year></date><date date-type="accepted"><day>4</day><month>3</month><year>2021</year></date></history><pub-history><event event-type="pmc-release"><date><day>21</day><month>07</month><year>2021</year></date></event><event event-type="pmc-live"><date><day>05</day><month>08</month><year>2021</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-04-06 03:25:15.130"><day>06</day><month>04</month><year>2026</year></date></event></pub-history><permissions><copyright-statement>© 2021 – The authors. Published by IOS Press</copyright-statement><copyright-year>2021</copyright-year><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbynclicense">https://creativecommons.org/licenses/by-nc/4.0/</ali:license_ref><license-p>This is an open access article distributed under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution Non-Commercial (CC BY-NC 4.0) License</ext-link>, which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="nre-48-nre210010.pdf"><?pdf-name nre-48-nre210010.pdf?><?pdf-size 1173244?><?pdf-md5 8465c1c7c1f098caf43a86ea103caa98?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:8d10/8293657/8465c1c7c1f0/nre-48-nre210010.pdf?></self-uri><abstract><sec specific-use="heading-level-1"><title>BACKGROUND:</title><p>Stroke is a leading cause of disability resulting in long-term functional ambulation deficits. Conventional therapy can improve ambulation, but may not be able to provide consistent, high dose repetition of movement, resulting in variable recovery with residual gait deviations.</p></sec><sec specific-use="heading-level-1"><title>OBJECTIVE:</title><p>The objective of this preliminary prospective investigation is to evaluate the ability of a robotic exoskeleton (RE) to provide high dose gait training, and measure the resulting therapeutic effect on functional ambulation in adults with acute stroke.</p></sec><sec specific-use="heading-level-1"><title>METHODS:</title><p>Participants (<italic toggle="yes">n</italic> = 14) received standard of care (SOC) and RE overground gait training during their scheduled physical therapy (PT) sessions at the same inpatient rehabilitation facility. The outcome measures included distance walked during their PT training sessions (RE and SOC), and functional ambulation measures (10-meter walk test (10MWT), 6-minute walk test (6 MWT), and timed up and go (TUG)).</p></sec><sec specific-use="heading-level-1"><title>RESULTS:</title><p>The average total distance walked during RE and the average distance per RE session was significantly higher than SOC sessions. Total walking distance during PT (RE+SOC) showed a strong positive correlation to the total number of steps during RE sessions and number of RE sessions. All functional ambulation measures showed significant improvement at follow-up compared to baseline. The improvement in functional ambulation measures showed a positive correlation with the increase in number of RE gait training sessions.</p></sec><sec specific-use="heading-level-1"><title>CONCLUSION:</title><p>The RE can be utilized for inpatient rehabilitation in conjunction with SOC gait training sessions and may result in improved functional ambulation in adults with acute stroke. This preliminary research provides information on the ability of the robotic exoskeleton to provide high dose therapy and its therapeutic effect on functional ambulation in adults with acute stroke during inpatient rehabilitation.</p></sec></abstract><kwd-group><label>Keywords</label><kwd>Wearable robotics</kwd><kwd>stroke</kwd><kwd>gait</kwd><kwd>functional measures</kwd><kwd>rehabilitation robotics</kwd><kwd>rehabilitation</kwd></kwd-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY-NC</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec id="sec0005"><label>1</label><title>Introduction</title><p>Stroke affects approximately 800,000 people in the United States every year and is a leading cause of long term disability (<xref rid="ref005" ref-type="bibr">CDC Stroke Statistics, 2020</xref>). Sixty-five percent of individuals with acute stroke have mobility deficits and despite rehabilitation, over half of them present with residual functional ambulation deficits after one year, thus liming their community ambulation, independence and activities of daily living (ADL) (<xref rid="ref008" ref-type="bibr">Friedman, 1990</xref>; <xref rid="ref037" ref-type="bibr">Wade &amp; Hewer, 1987</xref>). Regaining community ambulation is a priority among individuals post stroke to improve their ADLs, participation, and quality of life (QOL).</p><p>Research in gait rehabilitation has shown that high dose quality gait training can promote recovery of walking function (<xref rid="ref006" ref-type="bibr">Cooke, Mares, Clark, Tallis, &amp; Pomeroy, 2010</xref>; <xref rid="ref025" ref-type="bibr">Lohse, Lang, &amp; Boyd, 2014</xref>). Recovery of functional ambulation is dependent on the interrelationship between dosing, intensity (<xref rid="ref014" ref-type="bibr">Hornby, Moore, Lovell, &amp; Roth, 2016</xref>), and task-specific practice (<xref rid="ref019" ref-type="bibr">Krishnan et al., 2019</xref>) applied during rehabilitation (<xref rid="ref031" ref-type="bibr">Partridge et al., 2000</xref>). Recent research has shown that the dosage in a specific task is more critical than the difficulty and variations of task practice when learning new gait patterns (<xref rid="ref019" ref-type="bibr">Krishnan et al., 2019</xref>). In particular, the same therapy with an increased number of repetitions (dosing) results in improved function (<xref rid="ref004" ref-type="bibr">Byl, Pitsch, &amp; Abrams, 2008</xref>; <xref rid="ref034" ref-type="bibr">Schneider, Lannin, Ada, &amp; Schmidt, 2016</xref>). Multiple research have demonstrated that there is a moderate relationship between dosing and improvements in gait (<xref rid="ref022" ref-type="bibr">Lang, Lohse, &amp; Birkenmeier, 2015</xref>; <xref rid="ref030" ref-type="bibr">Nugent, Schurr, &amp; Adams, 1994</xref>).</p><p>During the acute stages of recovery post-stroke, the brain is in the critical period of plasticity (a period of enhanced plasticity). During this period, providing repetitive, high dose, task-specific training has been found to enhance beneficial cortical re-organization that accelerates functional recovery by restoring healthy gait after stroke (<xref rid="ref011" ref-type="bibr">Gillen, 2015</xref>; <xref rid="ref020" ref-type="bibr">Kwakkel, Kollen, &amp; Lindeman, 2004</xref>; <xref rid="ref021" ref-type="bibr">Kwakkel, Van Peppen, et al., 2004</xref>; <xref rid="ref023" ref-type="bibr">Langhorne, Wagenaar, &amp; Partridge, 1996</xref>). Recovery post-stroke plateaus during chronic stages of stroke recovery with only marginal functional changes observed during this period. Research has shown that improvements during the critical window resulted in improved recovery with higher plateaus at six months compared to those that had delayed rehabilitation (<xref rid="ref020" ref-type="bibr">Kwakkel, Kollen, et al., 2004</xref>). This suggests that better outcomes may be expected during the chronic phase of recovery if recovery takes place early during the acute phase.</p><p>Currently, physical therapists provide gait therapy for individuals with stroke to relearn gait and balance required for independent ambulation. Individuals with moderate to severe gait and balance deficits may require moderate to maximum assistance from the therapist. It is critical in rehabilitation to reduce the physical effort/exertion of the therapist while increasing the number of repetitive steps administered during a session to individuals with stroke. Although conventional therapy produces improvements in ambulation and motor function, current practices result in variable recovery of functional ambulation with residual gait deviations. As a result, of these residual ambulatory deficits, individuals with stroke often develop compensation mechanisms such as hip hiking (<xref rid="ref018" ref-type="bibr">Kerrigan, Frates, Rogan, &amp; Riley, 2000</xref>), circumduction (<xref rid="ref018" ref-type="bibr">Kerrigan et al., 2000</xref>), and prolonged weight transfer in order to achieve ambulation.</p><p>Research focuses on using lower extremities exoskeletons for rehabilitation (<xref rid="ref028" ref-type="bibr">Molteni et al., 2017</xref>; <xref rid="ref035" ref-type="bibr">Swank, Sikka, Driver, Bennett, &amp; Callender, 2020</xref>). Lower extremities exoskeletons are electromechanical devices that can provide complete or partial assistance to the user to walk while providing stability and balance. It has the potential to provide consistent, high dose repetition of movement for individuals requiring maximum assistance post-stroke. This reduces the physical effort of the therapist while allowing them to focus on providing feedback to drive quality gait.</p><p>Robotic exoskeletons (REs) have been used for rehabilitation during the chronic and subacute stages of stroke, where they assist the user to perform gait (Høyer, Opheim, &amp; Jørgensen, 2020; <xref rid="ref026" ref-type="bibr">Louie &amp; Eng, 2016</xref>; <xref rid="ref029" ref-type="bibr">Molteni et al., 2021</xref>; <xref rid="ref036" ref-type="bibr">Tefertiller et al., 2018</xref>). But limited quantitative information is available regarding the feasibility of using RE to provide acute stroke rehabilitation, the ability of RE to provide high dose therapy and its effects on functional ambulation during acute stages of recovery. The ability to perform safe, independent gait in the community requires the restoration of function (i.e., endurance, balance, gait speed, and quality of gait) (<xref rid="ref009" ref-type="bibr">Fulk, He, Boyne, &amp; Dunning, 2017</xref>). Therefore, the objective of this preliminary investigation is to understand the utilization of RE for inpatient rehabilitation for acute stroke. The preliminary study further analyzes the ability of RE to provide high dose therapy and evaluates its therapeutic effect on functional ambulation in adults with acute stroke during inpatient rehabilitation.</p></sec><sec id="sec0010"><label>2</label><title>Methodology</title><sec id="sec0015"><label>2.1</label><title>Participants</title><p>Twenty-one participants diagnosed with moderate to severe hemiplegic stroke (&lt;3 months) were consented to participate from the same inpatient rehabilitation facility (IRF) in the prospective investigation and 14 participants completed the study. Seven participants did not complete the study due to early discharge from the IRF, transfer to another sub-acute facility or transfer out of the IRF for a medical procedure. No participants were withdrawn due to study procedures. All data were collected as a part of a larger ongoing investigation. All participants were current inpatients at the same IRF and received RE gait training during their scheduled physical therapy sessions. Demographic data (<xref rid="nre-48-nre210010-t001" ref-type="table">Table 1</xref>) including age, gender, length of stay at the IRF, time since stroke, and number of PT and RE sessions were collected and verified with medical records. The inclusion criteria were 1) be between the ages 18 and 82 years, 2) had to fit into the RE device physically (height 152.4–177.8 cm; weight &lt; 99.7 kg; hip width 35–46”), 3) no history of injury or pathology (unrelated to their stroke) within the last 90 days; 4) joint range of motion (ROM) within normal functional limits for ambulation; 5) be able to tolerate upright standing for up to 30 minutes with assistance. Exclusion criteria were 1) contracture of joints (hip, knee, and ankle) that would prohibit a healthy ROM without pain as well as fitting the RE, 2) cardiopulmonary or other medical conditions that prevent intensive gait training. All procedures were approved by the Institutional Review Board and all participants were consented prior to participation in the study.</p><table-wrap id="nre-48-nre210010-t001" orientation="portrait" position="float"><label>Table 1</label><caption><p>Participant Demographics</p></caption><table frame="hsides" rules="groups"><colgroup span="1"><col align="left" span="1"/><col align="center" span="1"/></colgroup><thead valign="top"><tr><td rowspan="1" colspan="1">Demographics (<italic toggle="yes">N</italic> = 14)</td><td rowspan="1" colspan="1">Mean±Standard Error</td></tr></thead><tbody><tr><td rowspan="1" colspan="1">Age (years)</td><td rowspan="1" colspan="1">61.24±1.98</td></tr><tr><td rowspan="1" colspan="1">Height (m)</td><td rowspan="1" colspan="1">168.18±1.99</td></tr><tr><td rowspan="1" colspan="1">Weight (kg)</td><td rowspan="1" colspan="1">69.78±2.28</td></tr><tr><td rowspan="1" colspan="1">LOS (days)</td><td rowspan="1" colspan="1">39.71±4.55</td></tr><tr><td rowspan="1" colspan="1">Gender(number)</td><td rowspan="1" colspan="1">10 Male, 4 Female</td></tr><tr><td rowspan="1" colspan="1">Affected side(number)</td><td rowspan="1" colspan="1">10 Left, 4 Right</td></tr><tr><td rowspan="1" colspan="1">Time Since Injury (days)</td><td rowspan="1" colspan="1">18.92±1.80</td></tr><tr><td rowspan="1" colspan="1">PT Sessions</td><td rowspan="1" colspan="1">21.29±3.33</td></tr><tr><td rowspan="1" colspan="1">RE Sessions</td><td rowspan="1" colspan="1">8.43±1.08</td></tr><tr><td rowspan="1" colspan="1">SOC Sessions</td><td rowspan="1" colspan="1">12.85±2.34</td></tr><tr><td rowspan="1" colspan="1">Number of Steps During RE sessions</td><td rowspan="1" colspan="1">4881.86±1114.04</td></tr><tr><td rowspan="1" colspan="1">Number of Steps/day During RE sessions</td><td rowspan="1" colspan="1">512.27±44.64</td></tr></tbody></table><table-wrap-foot><p>Length of Stay (LOS) –Calculated as the number of calendar days from the date of admission to the IRF to date of discharge. Time Since Injury –Calculated as the number of calendar days from the date of injury to the baseline assessment. Physical Therapy (PT) Sessions –The average number of physical therapy sessions are reported between baseline and follow-up. This includes the RE and SOC sessions. SOC sessions –The average number of SOC sessions are reported between baseline and follow-up. One session per day. RE sessions –The average number of RE sessions are reported between baseline and follow-up. One session per day.</p></table-wrap-foot></table-wrap></sec><sec id="sec0020"><label>2.2</label><title>Experimental procedures</title><sec id="sec0025"><label>2.2.1</label><title>Gait training</title><p>Gait training (RE or standard of care) was provided to participants for a duration of 45 minutes to 90 minutes per session. Each standard of care (SOC) session included pre-gait activities, upright activities, and gait training to promote sensory and motor recovery. Participants walked known distances during SOC training, and this information was recorded in the medical chart by the physical therapist during each session. The RE gait training was administered by a trained physical therapist using a commercially available, FDA class 2 approved exoskeleton (Ekso GT™, Ekso Bionics, Inc. Richmond, CA, USA). The device is programmed to bilaterally assist as needed to the user’s hip and knee joints in a repetitive predefined gait trajectory computed by the RE software in the sagittal plane based on the user’s anthropometrics (<xref ref-type="fig" rid="nre-48-nre210010-g001">Fig. 1</xref>). The start and stop of the walking activity were triggered by the physical therapist using a control pad. The user initialized each additional step during a walk by shifting their center of mass laterally and offloading the hind limb. RE sessions were exchanged with SOC time to avoid patients from receiving additional therapy time throughout their inpatient rehabilitation. All participants received the same amount of therapy time overall, and a licensed physical therapist individualized RE and SOC training based on patient recovery progression.</p><fig id="nre-48-nre210010-g001" orientation="portrait" position="float"><label>Fig. 1</label><caption><p>Participant gait training with Robotic Exoskeleton.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="nre-48-nre210010-g001.jpg"><?image-name nre-48-nre210010-g001.jpg?><?image-size 560978?><?image-md5 a1918193bdd7174e88825f65a7dfcfe8?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1375?><?image-original-width 984?><?image-scaled-height 917?><?image-scaled-width 656?><?image-cloudpmc-urn urn:cdn:blobs/8d10/8293657/a1918193bdd7/nre-48-nre210010-g001.jpg?><?thumb-name nre-48-nre210010-g001.gif?><?thumb-size 25308?><?thumb-md5 3509c234427336137f8302eb570a1352?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 140?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/8d10/8293657/3509c2344273/nre-48-nre210010-g001.gif?></graphic></fig></sec><sec id="sec0030"><label>2.2.2</label><title>Data collection</title><p>Total distance walked during physical therapy (distance walked during RE sessions and distance walked during SOC sessions) was collected during each session of IRF gait training between baseline and follow-up data collection sessions for all participants. The total number of steps during the RE sessions was also recorded. The dosing outcome measures are described in <xref rid="nre-48-nre210010-t002" ref-type="table">Table 2</xref>.</p><table-wrap id="nre-48-nre210010-t002" orientation="portrait" position="float"><label>Table 2</label><caption><p>Outcome Measures</p></caption><table frame="hsides" rules="groups"><colgroup span="1"><col align="left" span="1"/><col align="justify" span="1"/></colgroup><thead valign="top"><tr><td rowspan="1" colspan="1">Outcome Measure</td><td rowspan="1" colspan="1">Description</td></tr></thead><tbody><tr><td rowspan="1" colspan="1">Total distance walked RE</td><td rowspan="1" colspan="1">The total distance walked during physical therapy in the RE only (not including SOC training) between baseline to follow-up during inpatient rehabilitation were calculated from the RE software ([RE steps x step length from Ekso bionics settings]/12 [divided by twelve to convert from inches to feet]).</td></tr><tr><td rowspan="1" colspan="1">Total distance walked SOC</td><td rowspan="1" colspan="1">The total distance walked during physical therapy in the SOC only (not including RE training) between baseline to follow-up during inpatient rehabilitation was recorded by the physical therapist and extracted from the medical chart.</td></tr><tr><td rowspan="1" colspan="1">Total distance walked during PT (RE+SOC)</td><td rowspan="1" colspan="1">The total distance walked during physical therapy including SOC+RE training between baseline to follow-up during inpatient rehabilitation.</td></tr><tr><td rowspan="1" colspan="1">Distance per session RE</td><td rowspan="1" colspan="1">The distance walked during RE sessions divided by number of RE sessions (total distance walked RE/number of RE sessions) between baseline to follow-up during inpatient rehabilitation for each subject was computed as distance per session RE. Average distance per session RE was computed as sum of distance per session RE for all subjects/ number of subjects.</td></tr><tr><td rowspan="1" colspan="1">Distance per session SOC</td><td rowspan="1" colspan="1">The distance walked during SOC sessions divided by number of SOC sessions (total distance walked SOC/number of SOC sessions) between baseline to follow-up during inpatient rehabilitation for each subject was computed as distance per session SOC. Average distance per session SOC was computed as sum of distance per session PT for all subjects/ number of subjects.</td></tr><tr><td rowspan="1" colspan="1">Distance per PT session (RE+SOC)</td><td rowspan="1" colspan="1">The distance walked during physical therapy including RE+SOC (total distance walked PT Sessions/number of PT sessions sessions) during each PT session between baseline to follow-up during inpatient rehabilitation was computed as distance per session PT for each subject. Average distance per session PT was computed as sum of distance per session PT for all subjects/ number of subjects.</td></tr><tr><td rowspan="1" colspan="1">Total number of steps RE</td><td rowspan="1" colspan="1">The total number of steps taken during all over ground walking sessions in the RE between baseline and follow-up during inpatient rehabilitation was recorded for participants. Average number of steps RE was computed as sum of all the steps by all participants/ number of participants.</td></tr><tr><td rowspan="1" colspan="1">Steps per session RE</td><td rowspan="1" colspan="1">The number of steps taken during all over ground walking sessions in the RE/number of RE sessions between baseline and follow-up during inpatient rehabilitation was computed as steps per sessions RE for each participants. Average number of steps RE was computed as steps per sessions RE by all participants/ number of participants.</td></tr></tbody></table></table-wrap><p>All participants completed two data collection sessions while walking without the robotic exoskeleton: baseline (before training sessions) and follow-up (within one week after completing the last training session). During walking assessments, participants were allowed to stop and rest if necessary. The following functional ambulation metrics were collected during these sessions:</p><p><italic toggle="yes">Ten Meter Walk Test (10MWT):</italic> The participants performed two 10 meter walks at a fast, safe walking speed. The time to walk ten meters was recorded using a stopwatch. One meter was added at the beginning and at the end of the walk to provide sufficient ramp up and ramp down for speed (total 12 meters) and walk time during this period was not recorded (<xref rid="ref017" ref-type="bibr">Kay &amp; Huijbregts, 2003</xref>).</p><p><italic toggle="yes">Timed Up and Go (TUG):</italic> The participants walked a distance of 3 meters from a seated position, turned around, walked back to the chair, and sat back in the chair. The time (seconds) taken to perform the task was recorded using a stopwatch (<xref rid="ref017" ref-type="bibr">Kay &amp; Huijbregts, 2003</xref>).</p><p><italic toggle="yes">Six Minute Walk (6MWT):</italic> Participants walked as far as possible for 6 minutes. They walked back and forth around the cones along an unobstructed pathway of 15 meters. They were permitted to slow down or stop as necessary. The distance covered by the participant for the 6 minutes was recorded at an interval of every 30 seconds using a measuring wheel and stopwatch (<xref rid="ref017" ref-type="bibr">Kay &amp; Huijbregts, 2003</xref>). Speed during the 6-minute walk test was calculated as the distance walked during the 6-minute walk test for each subject divided by 6 minutes to compute the speed.</p></sec><sec id="sec0035"><label>2.2.3</label><title>Data analysis</title><sec id="sec1035"><label>2.2.3.1</label><title>Distance walked between RE and SOC sessions: Dosing differences</title><p>The total distance walked between RE and SOC and distance walked per session between RE and SOC was used to quantify dosing differences between RE and SOC gait training during PT sessions between baseline and follow-up (<xref rid="nre-48-nre210010-t002" ref-type="table">Table 2</xref>). The difference in dosing between the sessions was determined using Wilcoxson Signed Rank test on total distance walked SOC and total distance walked RE as the Shapiro-Wilk test showed that data was not normally distributed (<italic toggle="yes">p</italic> &lt; 0.05).</p><p>The difference in dosing per session between the RE and SOC sessions was determined using Paired sample <italic toggle="yes">t</italic>-test on distance per session RE and distance per session SOC as the Shapiro-Wilk test showed that data was normally distributed (<italic toggle="yes">p</italic> &gt; 0.05).</p></sec><sec id="sec1040"><label>2.2.3.2</label><title>Effect of number of steps during RE sessions on distance walked during PT (Dosing)</title><p>The effect of number of steps during RE sessions on the total distance walked during PT sessions was determined using spearman’s rank correlation as the Shapiro-Wilk test showed that total distance walked and number of steps during RE training sessions were not normally distributed (<italic toggle="yes">p</italic> &lt; 0.05). Total distance walked in PT is the sum of the total distance walked in RE+SOC sessions (i.e. all PT sessions between baseline and discharge).</p><p>Effect of steps per session RE on distance walked per PT session as determined using Pearson’s rank correlation as the Shapiro-Wilk test showed data were normally distributed (<italic toggle="yes">p</italic> &gt; 0.05).</p></sec><sec id="sec1045"><label>2.2.3.3</label><title>Effect of the number of RE training sessions on distance walked (Dosing)</title><p>Spearman’s rank correlation was used to determine the relationship between the number of RE training sessions and total distance walked during physical therapy as the Shapiro-Wilk test showed that total distance walked and number of RE training sessions were not normally distributed (<italic toggle="yes">p</italic> &lt; 0.05).</p><p>Spearman’s rank correlation was used to determine the relationship between the number of RE training sessions and distance per physical therapy session as the Shapiro-Wilk test showed that number of RE training sessions was not normally distributed (<italic toggle="yes">p</italic> &lt; 0.05).</p></sec><sec id="sec1050"><label>2.2.3.4</label><title>Effect of number of RE training sessions on functional measures</title><p>A paired samples <italic toggle="yes">t</italic>-test was used to determine the difference in the 10MWT, TUG, and 6MWT, between baseline to follow up as the Shapiro-Wilk test showed that data was normally distributed (<italic toggle="yes">p</italic> &gt; 0.05).</p><p>Spearman’s rank correlation was used to determine the relationship between the number of RE sessions and functional measures (10 MWT, TUG, and 6MWT) as the Shapiro-Wilk test showed that total number of RE sessions was not normally distributed (<italic toggle="yes">p</italic> &lt; 0.05).</p><p>Spearman’s rank correlation was used to determine the relationship between the number of RE sessions and speed during the 6MWT.</p></sec></sec></sec></sec><sec id="sec0040"><label>3</label><title>Results</title><sec id="sec0045"><label>3.1</label><title>Distance walked between RE and SOC sessions: Dosing differences</title><p>All data is presented as mean±standard error. Total distance walked RE (<xref ref-type="fig" rid="nre-48-nre210010-g002">Fig. 2</xref>b; 1549.69±354.43 m) was significantly higher (<italic toggle="yes">Z</italic> = –2.794, <italic toggle="yes">p</italic> &lt; 0.01) than total distance walked SOC (673.80±130.02 m). Distance per session RE (<xref ref-type="fig" rid="nre-48-nre210010-g002">Fig. 2</xref>a; 161.77±14.89 m) was also significantly higher (<italic toggle="yes">t</italic> = 6.67, <italic toggle="yes">p</italic> &lt; 0.01) than distance per session SOC (52.58±3.77 m).</p><fig id="nre-48-nre210010-g002" orientation="portrait" position="float"><label>Fig. 2</label><caption><p>a) Average distance per session walked during RE and SOC sessions; b) Average total distance walked during RE and SOC sessions; c) Total distance walked during PT sessions (RE + SOC) vs. number of steps during RE training sessions for all participants; d) Distance per session vs. number of steps per session during RE training for all participants; e) Total distance walked during PT sessions (RE + SOC) vs. total number of RE training sessions; f) Distance per session vs. number of RE training sessions.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="nre-48-nre210010-g002.jpg"><?image-name nre-48-nre210010-g002.jpg?><?image-size 185827?><?image-md5 20eb5a9fbcf2c0744df8ff2f18b369be?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 2667?><?image-original-width 2778?><?image-scaled-height 761?><?image-scaled-width 793?><?image-cloudpmc-urn urn:cdn:blobs/8d10/8293657/20eb5a9fbcf2/nre-48-nre210010-g002.jpg?><?thumb-name nre-48-nre210010-g002.gif?><?thumb-size 13210?><?thumb-md5 7972e8721d7ba18b6cb919a69681ce60?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 96?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/8d10/8293657/7972e8721d7b/nre-48-nre210010-g002.gif?></graphic></fig></sec><sec id="sec0050"><label>3.2</label><title>Effect of number of steps during RE training on distance walked (Dosing)</title><p>A strong positive correlation (<italic toggle="yes">ρ</italic> (rho) = 0.908, <italic toggle="yes">p</italic> &lt; 0.01) between the number of steps during RE sessions and total distance walked during PT (<xref ref-type="fig" rid="nre-48-nre210010-g002">Fig. 2</xref>c) was observed, which was also statistically significant. This suggests that increased number of steps during RE sessions may have resulted in increased distance walked during PT.</p><p>Pearson’s rank correlation showed a strong positive correlation (<italic toggle="yes">r</italic> = 0.82, <italic toggle="yes">p</italic> &lt; 0.01) between the number of steps per RE session and distance walked per PT session (<xref ref-type="fig" rid="nre-48-nre210010-g002">Fig. 2</xref>d), which was also statistically significant. This suggests that increased number of steps per RE sessions may have resulted in increased distance walked per session during a rehabilitation therapy session.</p></sec><sec id="sec0055"><label>3.3</label><title>Effect of the number of SOC and RE training on distance walked (Dosing)</title><p>A strong positive correlation (<italic toggle="yes">ρ</italic>= 0.903, <italic toggle="yes">p</italic> &lt; 0.01) between the number of RE training sessions and total distance walked during PT (<xref ref-type="fig" rid="nre-48-nre210010-g002">Fig. 2</xref>e) was observed, which was also statistically significant. This suggests that increased RE training sessions resulted in increased total distance walked during PT.</p><p>A moderate positive correlation (<italic toggle="yes">ρ</italic>= 0.64, <italic toggle="yes">p</italic> &lt; 0.05) between the number of RE sessions and distance walked per PT session (<xref ref-type="fig" rid="nre-48-nre210010-g002">Fig. 2</xref>f), which was also statistically significant. This suggests that increased RE sessions resulted in increased distance walked per session during their PT.</p></sec><sec id="sec0060"><label>3.4</label><title>Effect of number of RE training sessions on functional ambulation</title><p>Paired samples <italic toggle="yes">t</italic>-test showed a significant difference between baseline and follow-up in TUG (<italic toggle="yes">t</italic> = 4.42, <italic toggle="yes">p</italic> &lt; 0.01; <xref ref-type="fig" rid="nre-48-nre210010-g003">Fig. 3</xref>b), 10MWT (<italic toggle="yes">t</italic> = –3.794, <italic toggle="yes">p</italic> &lt; 0.01; <xref ref-type="fig" rid="nre-48-nre210010-g003">Fig. 3</xref>a), 6 MWT- Distance (<italic toggle="yes">t</italic> = –4.62, <italic toggle="yes">p</italic> &lt; 0.01; <xref ref-type="fig" rid="nre-48-nre210010-g003">Fig. 3</xref>c), and 6 MWT- Speed (<italic toggle="yes">t</italic> = –4.62, <italic toggle="yes">p</italic> &lt; 0.01; <xref ref-type="fig" rid="nre-48-nre210010-g003">Fig. 3</xref>d).</p><fig id="nre-48-nre210010-g003" orientation="portrait" position="float"><label>Fig. 3</label><caption><p>Functional ambulation data is presented as mean±standard error at baseline and follow-up sessions a) speed during 10MWT; b) Time to complete the TUG; c) Distance during the 6 MWT; and d) Speed during 6 MWT.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="nre-48-nre210010-g003.jpg"><?image-name nre-48-nre210010-g003.jpg?><?image-size 131217?><?image-md5 24ed0df922cba5f4feb3fbf0b7af15b6?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1626?><?image-original-width 1437?><?image-scaled-height 812?><?image-scaled-width 718?><?image-cloudpmc-urn urn:cdn:blobs/8d10/8293657/24ed0df922cb/nre-48-nre210010-g003.jpg?><?thumb-name nre-48-nre210010-g003.gif?><?thumb-size 12848?><?thumb-md5 0becfcc5665b598249efe18c2168f6b0?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 113?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/8d10/8293657/0becfcc5665b/nre-48-nre210010-g003.gif?></graphic></fig><p>At baseline functional ambulation assessments demonstrated that all subjects had speeds less than 0.4 m/s in the 10MWT, walked less than 150m in 6MWT, and took over 30s to complete the TUG. Follow-up assessments showed that all subjects improved in speed (10MWT;<xref ref-type="fig" rid="nre-48-nre210010-g004">Fig. 4</xref>a), distance (6 MWT; <xref ref-type="fig" rid="nre-48-nre210010-g004">Fig. 4</xref>b) and time (TUG; <xref ref-type="fig" rid="nre-48-nre210010-g004">Fig. 4</xref>c) at follow-up compared to baseline except 3 and 5 who did not show improvement in speed (10MWT) and TUG and subject 3 who did not show improvement in 6MWT.</p><fig id="nre-48-nre210010-g004" orientation="portrait" position="float"><label>Fig. 4</label><caption><p>Participant (<italic toggle="yes">n</italic> = 14) data is presented demonstrating the change from baseline to follow-up for functional ambulation a) Speed during 10MWT, b) Distance during 6 MWT and c) Time during TUG at baseline and follow- up sessions.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="nre-48-nre210010-g004.jpg"><?image-name nre-48-nre210010-g004.jpg?><?image-size 98094?><?image-md5 28a04da3049e4496d5c9a320f7d9fe82?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1687?><?image-original-width 2668?><?image-scaled-height 482?><?image-scaled-width 762?><?image-cloudpmc-urn urn:cdn:blobs/8d10/8293657/28a04da3049e/nre-48-nre210010-g004.jpg?><?thumb-name nre-48-nre210010-g004.gif?><?thumb-size 10094?><?thumb-md5 03a81dd7bdc7fb980d8cbed9abbd32dc?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 126?><?thumb-cloudpmc-urn urn:cdn:blobs/8d10/8293657/03a81dd7bdc7/nre-48-nre210010-g004.gif?></graphic></fig><p>Spearman’s rank correlation showed a moderate negative correlation (<italic toggle="yes">ρ</italic>= –0.63, <italic toggle="yes">p</italic> &lt; 0.05) between the number of RE training sessions and the change in TUG (<xref ref-type="fig" rid="nre-48-nre210010-g005">Fig. 5</xref>b) which was statistically significant. This suggests that time required to perform timed up and go may have reduced with increased number of RE training sessions. Spearman’s rank correlation showed a moderate positive correlation between increased number of RE training sessions and change in 6MWT distance (<italic toggle="yes">ρ</italic>= 0.35, <italic toggle="yes">p</italic> &gt; 0.05, <xref ref-type="fig" rid="nre-48-nre210010-g005">Fig. 5</xref>c) and speed (<italic toggle="yes">ρ</italic>= 0.35, <italic toggle="yes">p</italic> &gt; 0.05, <xref ref-type="fig" rid="nre-48-nre210010-g005">Fig. 5</xref>d) and change in speed (<xref ref-type="fig" rid="nre-48-nre210010-g005">Fig. 5</xref>a) during 10MWT (<italic toggle="yes">ρ</italic>= 0.38, <italic toggle="yes">p</italic> &gt; 0.05).</p><fig id="nre-48-nre210010-g005" orientation="portrait" position="float"><label>Fig. 5</label><caption><p>a) Number of RE training sessions vs. change in 10MWT speed, b) Number of RE training sessions vs. change in time to complete the TUG (seconds); c) Number of RE training sessions vs. change in 6MWT distance, d) Number of RE training sessions vs. change in 6MWT speed.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="nre-48-nre210010-g005.jpg"><?image-name nre-48-nre210010-g005.jpg?><?image-size 120194?><?image-md5 5d5f1cb2b247e24834e55dc510b7e743?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1547?><?image-original-width 2583?><?image-scaled-height 442?><?image-scaled-width 738?><?image-cloudpmc-urn urn:cdn:blobs/8d10/8293657/5d5f1cb2b247/nre-48-nre210010-g005.jpg?><?thumb-name nre-48-nre210010-g005.gif?><?thumb-size 11607?><?thumb-md5 7b95dc0fdf58e3df23c82ad7faca57d9?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 133?><?thumb-cloudpmc-urn urn:cdn:blobs/8d10/8293657/7b95dc0fdf58/nre-48-nre210010-g005.gif?></graphic></fig></sec></sec><sec id="sec0065"><label>4</label><title>Discussion</title><p>Stroke results in gait and balance deficits affecting functional ambulation and overall community ambulation and participation. Current research is focused on improving functional ambulation using REs to improve safe community ambulation (Høyer, Opheim, &amp; Jørgensen, 2020; <xref rid="ref026" ref-type="bibr">Louie &amp; Eng, 2016</xref>; <xref rid="ref029" ref-type="bibr">Molteni et al., 2021</xref>). This study focused on presenting utilization of an RE for inpatient gait rehabilitation and preliminary data demonstrating the effect of an RE on dosing and functional ambulation for acute stroke. Participants walked increased distances during their RE sessions compared to SOC sessions though the number of sessions were similar between RE and SOC. The number of steps walked during RE sessions showed a strong positive correlation to walking distance (dosing) during PT. Participants also increased their walking distance (dosing) during PT with increased use of RE.</p><p>Distance walked during physical therapy sessions was used as a measure of dosing during inpatient rehabilitation. The participants walked twice the distance during their RE sessions compared to their SOC sessions during inpatient rehabilitation as measured by the total distance walked as well as the distance per session metrics. The RE sessions were of the same duration of training (time spent during a session in inpatient rehabilitation) and were similar in number of sessions during their SOC session (<xref rid="nre-48-nre210010-t001" ref-type="table">Table 1</xref>). The results showed that dosing increased with increased RE gait training (distance per session, as well as total distance during physical therapy) for individuals requiring medium to maximum assistance to walk. This demonstrated that RE provided increased dosing during gait training without increasing the duration of training. In addition, the number of steps during RE session had a strong correlation to the distance walked during PT as well as the steps per RE session showed a strong correlation to distance per session during PT. Walking in the RE could increase dosing during gait rehabilitation, even in individuals with acute stroke who require maximum assistance. Research has shown that increasing the number steps (distance due to increased number of steps) is a critical variable of rehabilitation interventions that can facilitate plasticity of neuromuscular system and result in improved locomotor function (<xref rid="ref013" ref-type="bibr">Hornby et al., 2015</xref>; <xref rid="ref015" ref-type="bibr">Hornby et al., 2011</xref>)</p><p>Community ambulators are defined as people who can complete 10 m at a speed of 1 m/s and walk at least 205 m in 6 minutes (<xref rid="ref010" ref-type="bibr">Fulk, Reynolds, Mondal, &amp; Deutsch, 2010</xref>; <xref rid="ref032" ref-type="bibr">Perry, Garrett, Gronley, &amp; Mulroy, 1995</xref>). The TUG assessment classifies anyone taking over 30 s to complete the task as requiring assistance during gait (<xref rid="ref012" ref-type="bibr">Hafsteinsdóttir, Rensink, &amp; Schuurmans, 2014</xref>). This suggests that all participants at baseline in this study were non-community ambulators requiring medium to maximum assistance to walk. At follow-up, all functional measures (10MWT, 6MWT, and TUG) showed improvement from baseline. There was a moderate positive correlation between change in distance and speed during 6MWT and speed during 10MWT, and number of RE sessions during PT, and there was a moderate negative correlation between change in time taken for TUG from baseline to follow-up (i.e., reduced time in the TUG indicated improved functional ambulation), and number of RE sessions during PT.</p><p>Individuals with stroke have balance deficits and are at increased risk of falling, with the prevalence of falls as high as 73% (<xref rid="ref007" ref-type="bibr">Czernuszenko &amp; Czlonkowska, 2009</xref>). The important goal of rehabilitation is safe ambulation at home and in the community. TUG score correlates with balance, gait speed, and functional capacity and is a widely used reliable measure of physical mobility (Alghadir, Al-Eisa, Anwer, &amp; Sarkar, 2018; <xref rid="ref012" ref-type="bibr">Hafsteinsdóttir et al., 2014</xref>; <xref rid="ref033" ref-type="bibr">Richardson, 1991</xref>). Significantly improved TUG score and moderate negative correlation of change in TUG (i.e. time to perform the task reduced at follow-up) with the number of RE sessions suggests that RE gait training provided in conjunction with SOC could be contributing to improved independent, safe functional mobility among participants.</p><p>Walking endurance, balance, and motor function are the strongest predictors of community walking activity (<xref rid="ref009" ref-type="bibr">Fulk et al., 2017</xref>). Walking endurance, as measured by the 6MWT, was the strongest individual predictor of community walking activity (<xref rid="ref009" ref-type="bibr">Fulk et al., 2017</xref>; <xref rid="ref027" ref-type="bibr">Mahendran, Kuys, &amp; Brauer, 2020</xref>). Research shows that the 6MWT is a better predictor of community ambulation due to the distance requirements for community walking (<xref rid="ref003" ref-type="bibr">Andrews et al., 2010</xref>). Fulk et al. also found that although both the 6MWT and comfortable gait speed were strongly related to community walking, only the 6MWT was a significant predictor of community walking activity (<xref rid="ref010" ref-type="bibr">Fulk et al., 2010</xref>). In this study, the distance and the speed during 6 MWT and walking speed from 10MWT showed a moderate correlation with the number of RE sessions suggesting that they have improved endurance, balance, and motor function, and were progressing towards community ambulation.</p><p>Current lower extremity rehabilitation is based on cortical re-organization induced by repeated high dose task-specific practice that leads to the recovery of function (<xref rid="ref006" ref-type="bibr">Cooke et al., 2010</xref>; <xref rid="ref024" ref-type="bibr">Lennon, Baxter, &amp; Ashburn, 2001</xref>). Current research shows that the amount of practice in the specific task is critical for gait recovery (<xref rid="ref019" ref-type="bibr">Krishnan et al., 2019</xref>). Multiple studies demonstrate a moderate relationship between the frequency of repetitions and improvements in motor function(<xref rid="ref030" ref-type="bibr">Nugent et al., 1994</xref>). In particular, the same therapy with increased number of repetitions (dosing) results in improved function (<xref rid="ref004" ref-type="bibr">Byl et al., 2008</xref>; <xref rid="ref034" ref-type="bibr">Schneider et al., 2016</xref>). Our results are in accordance with these previous research, where increased walking distance (dose due to increased number of steps) due to RE training may have resulted in improved TUG, distance and speed during 6MWT, and speed in 10MWT. Improved functional ambulation is associated with increased community ambulation and participation, leading to improved quality of life (<xref rid="ref002" ref-type="bibr">An, Lee, Shin, &amp; Lee, 2015</xref>). The results indicate that increased dosing could improve the gait and balance recovery trajectory long term.</p><p>The results show the ability of RE utilization in acute stroke during inpatient rehabilitation with varying degrees of severity. Our sample of 14 participants did not have any secondary complications or falls due to the RE. A limitation of the study was not having a separate group for RE-only training and SOC-only training. Future studies should standardize the amount of training by having RE training matched to a control group.</p><p>Previous research showed that more significant improvements within the first weeks post-stroke resulted in higher plateaus at six months than improvements occurring to those that had delayed rehabilitation(<xref rid="ref020" ref-type="bibr">Kwakkel, Kollen, et al., 2004</xref>). This suggests that better outcomes may be expected during the chronic phase of recovery if recovery takes place early during the acute phase. Our results indicate that an RE can provide the crucial increased dose training during acute inpatient rehabilitation and maybe aiding in early recovery onset.</p></sec></body><back><ack><title>Acknowledgments</title><p>We would like to thank the Kessler Foundation and Kessler Institute for Rehabilitation.</p></ack><sec id="sec0070" sec-type="COI-statement"><title>Conflict of interest</title><p>The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.</p></sec><sec id="sec0075"><title>Funding</title><p>This work was supported by the Rehabilitation Engineering Research Center on Wearable Robots (NIDILRR grant 90RE5021).</p></sec><ref-list><title>References</title><ref id="ref001"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Alghadir,</surname>
+<given-names>A. H.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Al-Eisa,</surname>
+<given-names>E. S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Anwer,</surname>
+<given-names>S.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Sarkar,</surname>
+<given-names>B.</given-names>
+</string-name> (<year>2018</year>). <article-title>Reliability, validity, and responsiveness of three scales for measuring balance in patients with chronic stroke</article-title>. <source>BMC Neurology</source>, <volume>18</volume>(<issue>1</issue>). <pub-id pub-id-type="doi">10.1186/s12883-018-1146-9</pub-id><pub-id pub-id-type="pmcid">PMC6136166</pub-id><pub-id pub-id-type="pmid">30213258</pub-id></mixed-citation></ref><ref id="ref002"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>An,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lee,</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shin,</surname>
+<given-names>H.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Lee,</surname>
+<given-names>G.</given-names>
+</string-name> (<year>2015</year>). <article-title>Gait velocity and walking distance to predict community walking after stroke</article-title>. <source>Nursing and Health Sciences</source>, <volume>17</volume>(<issue>4</issue>), <fpage>533</fpage>–<lpage>538</lpage>. <pub-id pub-id-type="doi">10.1111/nhs.12234</pub-id><pub-id pub-id-type="pmid">26310714</pub-id></mixed-citation></ref><ref id="ref003"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Andrews,</surname>
+<given-names>A. W.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chinworth,</surname>
+<given-names>S. A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bourassa,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Garvin,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Benton,</surname>
+<given-names>D.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Tanner,</surname>
+<given-names>S.</given-names>
+</string-name> (<year>2010</year>). <article-title>Update on distance and velocity requirements for community ambulation</article-title>. <source>Journal of Geriatric Physical Therapy</source>, <volume>33</volume>(<issue>3</issue>), <fpage>128</fpage>–<lpage>134</lpage>. <pub-id pub-id-type="doi">10.1097/JPT.0b013e3181eda321</pub-id><pub-id pub-id-type="pmid">21155508</pub-id></mixed-citation></ref><ref id="ref004"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Byl,</surname>
+<given-names>N. N.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pitsch,</surname>
+<given-names>E. A.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Abrams,</surname>
+<given-names>G. M.</given-names>
+</string-name> (<year>2008</year>). <article-title>Functional outcomes can vary by dose: Learning-based sensorimotor training for patients stable poststroke</article-title>. <source>Neurorehabilitation and Neural Repair</source>, <volume>22</volume>(<issue>5</issue>), <fpage>494</fpage>–<lpage>504</lpage>. <pub-id pub-id-type="doi">10.1177/1545968308317431</pub-id><pub-id pub-id-type="pmid">18780884</pub-id></mixed-citation></ref><ref id="ref005"><mixed-citation publication-type="other">CDC Stroke Statistics. (n.d.). Retrieved March 7, 2020, from <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://www.cdc.gov/stroke/facts.htm">https://www.cdc.gov/stroke/facts.htm</ext-link>#:~:text=Stroke Statistics,minutes%2C someone dies of stroke.&amp;text=Every year%2C more than 795%2C000,United States have a stroke.</mixed-citation></ref><ref id="ref006"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Cooke,</surname>
+<given-names>E. V.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mares,</surname>
+<given-names>K.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clark,</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tallis,</surname>
+<given-names>R. C.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Pomeroy,</surname>
+<given-names>V. M.</given-names>
+</string-name> (<year>2010</year>). <article-title>The effects of increased dose of exercise-based therapies to enhance motor recovery after stroke: A systematic review and meta-analysis</article-title>. <source>BMC Medicine</source>, <volume>8</volume>, <fpage>1</fpage>–<lpage>13</lpage>. <pub-id pub-id-type="doi">10.1186/1741-7015-8-60</pub-id><pub-id pub-id-type="pmid">20942915</pub-id><pub-id pub-id-type="pmcid">PMC2966446</pub-id></mixed-citation></ref><ref id="ref007"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Czernuszenko,</surname>
+<given-names>A.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Czlonkowska,</surname>
+<given-names>A.</given-names>
+</string-name> (<year>2009</year>). <article-title>Risk factors for falls in stroke patients during inpatient rehabilitation</article-title>. <source>Clinical Rehabilitation</source>, <volume>23</volume>(<issue>2</issue>), <fpage>176</fpage>–<lpage>188</lpage>. <pub-id pub-id-type="doi">10.1177/0269215508098894</pub-id><pub-id pub-id-type="pmid">19164405</pub-id></mixed-citation></ref><ref id="ref008"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Friedman,</surname>
+<given-names>P. J.</given-names>
+</string-name> (<year>1990</year>). <article-title>Gait recovery after hemiplegic stroke</article-title>. <source>Disability and Rehabilitation</source>, <volume>12</volume>(<issue>3</issue>), <fpage>119</fpage>–<lpage>122</lpage>. <pub-id pub-id-type="doi">10.3109/03790799009166265</pub-id><pub-id pub-id-type="pmid">2096120</pub-id></mixed-citation></ref><ref id="ref009"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Fulk,</surname>
+<given-names>G. D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>He,</surname>
+<given-names>Y.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boyne,</surname>
+<given-names>P.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Dunning,</surname>
+<given-names>K.</given-names>
+</string-name> (<year>2017</year>). <article-title>Predicting Home and Community Walking Activity Poststroke</article-title>. <source>Stroke</source>, <volume>48</volume>(<issue>2</issue>), <fpage>406</fpage>–<lpage>411</lpage>. <pub-id pub-id-type="doi">10.1161/STROKEAHA.116.015309</pub-id><pub-id pub-id-type="pmid">28057807</pub-id></mixed-citation></ref><ref id="ref010"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Fulk,</surname>
+<given-names>G. D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reynolds,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mondal,</surname>
+<given-names>S.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Deutsch,</surname>
+<given-names>J. E.</given-names>
+</string-name> (<year>2010</year>). <article-title>Predicting home and community walking activity in people with stroke</article-title>. <source>Archives of Physical Medicine and Rehabilitation</source>, <volume>91</volume>(<issue>10</issue>), <fpage>1582</fpage>–<lpage>1586</lpage>. <pub-id pub-id-type="doi">10.1016/j.apmr.2010.07.005</pub-id><pub-id pub-id-type="pmid">20875518</pub-id></mixed-citation></ref><ref id="ref011"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Gillen,</surname>
+<given-names>G.</given-names>
+</string-name> (<year>2015</year>). <article-title>Stroke rehabilitation</article-title>. <source>Stroke Rehabilitation</source>, <volume>377</volume>(<issue>9778</issue>), <fpage>1</fpage>–<lpage>756</lpage>. <pub-id pub-id-type="doi">10.1016/C2012-0-02658-0</pub-id></mixed-citation></ref><ref id="ref012"><mixed-citation publication-type="other">
+<string-name name-style="western">
+<surname>Hafsteinsdóttir,</surname>
+<given-names>T. B.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rensink,</surname>
+<given-names>M.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Schuurmans,</surname>
+<given-names>M.</given-names>
+</string-name> (<year>2014</year>). Clinimetric properties of the timed up and go test for patients with stroke: A systematic review. <italic toggle="yes">Topics in Stroke Rehabilitation</italic>. <pub-id pub-id-type="doi">10.1310/tsr2103-197</pub-id><pub-id pub-id-type="pmid">24985387</pub-id></mixed-citation></ref><ref id="ref013"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Hornby,</surname>
+<given-names>T. G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Holleran,</surname>
+<given-names>C. L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Leddy,</surname>
+<given-names>A. L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hennessy,</surname>
+<given-names>P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Leech,</surname>
+<given-names>K. A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Connolly,</surname>
+<given-names>M.</given-names>
+</string-name>,... <string-name name-style="western">
+<surname>Roth,</surname> and E.
+</string-name> (<year>2015</year>). <article-title>Feasibility of Focused Stepping Practice During Inpatient Rehabilitation Poststroke and Potential Contributions to Mobility Outcomes</article-title>. <source>Neurorehabilitation and Neural Repair</source>, <volume>29</volume>(<issue>10</issue>), <fpage>923</fpage>–<lpage>932</lpage>.<pub-id pub-id-type="pmid">25721233</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/1545968315572390</pub-id></mixed-citation></ref><ref id="ref014"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Hornby,</surname>
+<given-names>T. G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moore,</surname>
+<given-names>J. L.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lovell,</surname>
+<given-names>L.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Roth,</surname>
+<given-names>E. J.</given-names>
+</string-name> (<year>2016</year>). <article-title>Influence of skill and exercise training parameters on locomotor recovery during stroke rehabilitation</article-title>. <source>Current Opinion in Neurology</source>, <volume>29</volume>(<issue>6</issue>), <fpage>677</fpage>–<lpage>683</lpage>. <pub-id pub-id-type="doi">10.1097/WCO.0000000000000397</pub-id><pub-id pub-id-type="pmid">27748688</pub-id><pub-id pub-id-type="pmcid">PMC7055501</pub-id></mixed-citation></ref><ref id="ref015"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Hornby,</surname>
+<given-names>T.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Straube,</surname>
+<given-names>D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kinnaird,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Holleran,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Echauz,</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rodriguez,</surname>
+<given-names>K.</given-names>
+</string-name>,... <string-name name-style="western">
+<surname>Narducci,</surname>
+<given-names>E.</given-names>
+</string-name> (<year>2011</year>). <article-title>Importance of specificity, amount, and intensity of locomotor training to improve ambulatory function in patients poststroke</article-title>. <source>Topics in Stroke Rehabilitation</source>, <volume>18</volume>(<issue>4</issue>), <fpage>293</fpage>–<lpage>307</lpage>. <pub-id pub-id-type="doi">10.1310/tsr1804-293</pub-id><pub-id pub-id-type="pmid">21914594</pub-id></mixed-citation></ref><ref id="ref016"><mixed-citation publication-type="other">
+<string-name name-style="western">
+<surname>Høyer,</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Opheim,</surname>
+<given-names>A.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Jørgensen,</surname>
+<given-names>V.</given-names>
+</string-name> (<year>2020</year>). Implementing the exoskeleton Ekso GTTM for gait rehabilitation in a stroke unit-feasibility, functional benefits and patient experiences. <italic toggle="yes">Disability and Rehabilitation: Assistive Technology</italic>. <pub-id pub-id-type="doi">10.1080/17483107.2020.1800110</pub-id><pub-id pub-id-type="pmid">32838594</pub-id></mixed-citation></ref><ref id="ref017"><mixed-citation publication-type="other">
+<string-name name-style="western">
+<surname>Kay,</surname>
+<given-names>T. M.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Huijbregts,</surname>
+<given-names>M.</given-names>
+</string-name> (<year>2003</year>). <italic toggle="yes">Physical Rehabilitation Outcome Measures: A Guide to Enhanced Clinical Decision Making, Second Edition. Physiotherapy Canada</italic> (2nd ed., Vol. 55). Lippincott Williams &amp; Wilkins. <pub-id pub-id-type="doi">10.2310/6640.2003.35271</pub-id></mixed-citation></ref><ref id="ref018"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Kerrigan,</surname>
+<given-names>D. C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Frates,</surname>
+<given-names>E. P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rogan,</surname>
+<given-names>S.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Riley,</surname>
+<given-names>P. O.</given-names>
+</string-name> (<year>2000</year>). <article-title>Hip hiking and circumduction: Quantitative definitions</article-title>. <source>American Journal of Physical Medicine and Rehabilitation</source>, <volume>79</volume>(<issue>3</issue>), <fpage>247</fpage>–<lpage>252</lpage>. <pub-id pub-id-type="doi">10.1097/00002060-200005000-00006</pub-id><pub-id pub-id-type="pmid">10821310</pub-id></mixed-citation></ref><ref id="ref019"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Krishnan,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dharia,</surname>
+<given-names>A. K.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Augenstein,</surname>
+<given-names>T. E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Washabaugh,</surname>
+<given-names>E. P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reid,</surname>
+<given-names>C. E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brown,</surname>
+<given-names>S. R.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Ranganathan,</surname>
+<given-names>R.</given-names>
+</string-name> (<year>2019</year>). <article-title>Learning new gait patterns is enhanced by specificity of training rather than progression of task difficulty</article-title>. <source>Journal of Biomechanics</source>, <volume>88</volume>, <fpage>33</fpage>–<lpage>37</lpage>. <pub-id pub-id-type="doi">10.1016/j.jbiomech.2019.03.014</pub-id><pub-id pub-id-type="pmid">30905405</pub-id><pub-id pub-id-type="pmcid">PMC6512968</pub-id></mixed-citation></ref><ref id="ref020"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Kwakkel,</surname>
+<given-names>G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kollen,</surname>
+<given-names>B.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Lindeman,</surname>
+<given-names>E.</given-names>
+</string-name> (<year>2004</year>). <article-title>Understanding the pattern of functional recovery after stroke: Facts and theories</article-title>. <source>Restorative Neurology and Neuroscience</source>, <volume>22</volume>(<issue>3-4</issue>), <fpage>281</fpage>–<lpage>299</lpage>.<pub-id pub-id-type="pmid">15502272</pub-id></mixed-citation></ref><ref id="ref021"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Kwakkel,</surname>
+<given-names>G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Van Peppen,</surname>
+<given-names>R.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wagenaar,</surname>
+<given-names>R. C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dauphinee,</surname>
+<given-names>S. W.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Richards,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ashburn,</surname>
+<given-names>A.</given-names>
+</string-name>,... <string-name name-style="western">
+<surname>Langhorne,</surname>
+<given-names>P.</given-names>
+</string-name> (<year>2004</year>). <article-title>Effects of augmented exercise therapy time after stroke: A meta-analysis</article-title>. <source>Stroke</source>, <volume>35</volume>(<issue>11</issue>), <fpage>2529</fpage>–<lpage>2536</lpage>. <pub-id pub-id-type="doi">10.1161/01.STR.0000143153.76460.7d</pub-id><pub-id pub-id-type="pmid">15472114</pub-id></mixed-citation></ref><ref id="ref022"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Lang,</surname>
+<given-names>C. E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lohse,</surname>
+<given-names>K. R.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Birkenmeier,</surname>
+<given-names>R. L.</given-names>
+</string-name> (<year>2015</year>). <article-title>Dose and timing in neurorehabilitation: Prescribing motor therapy after stroke</article-title>. <source>Current Opinion in Neurology</source>, <volume>28</volume>(<issue>6</issue>), <fpage>549</fpage>–<lpage>555</lpage>. <pub-id pub-id-type="doi">10.1097/WCO.0000000000000256</pub-id><pub-id pub-id-type="pmid">26402404</pub-id><pub-id pub-id-type="pmcid">PMC4643742</pub-id></mixed-citation></ref><ref id="ref023"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Langhorne,</surname>
+<given-names>P.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wagenaar,</surname>
+<given-names>R.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Partridge,</surname>
+<given-names>C.</given-names>
+</string-name> (<year>1996</year>). <article-title>Physiotherapy after stroke: more is better?</article-title>
+<source>Physiotherapy Research International: The Journal for Researchers and Clinicians in Physical Therapy</source>, <volume>1</volume>(<issue>2</issue>), <fpage>75</fpage>–<lpage>88</lpage>. <pub-id pub-id-type="doi">10.1002/pri.6120010204</pub-id><pub-id pub-id-type="pmid">9238725</pub-id></mixed-citation></ref><ref id="ref024"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Lennon,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Baxter,</surname>
+<given-names>D.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Ashburn,</surname>
+<given-names>A.</given-names>
+</string-name> (<year>2001</year>). <article-title>Physiotherapy based on the Bobath concept in stroke rehabilitation: A survey within the UK</article-title>. <source>Disability and Rehabilitation</source>, <volume>23</volume>(<issue>6</issue>), <fpage>254</fpage>–<lpage>262</lpage>. <pub-id pub-id-type="doi">10.1080/096382801750110892</pub-id><pub-id pub-id-type="pmid">11336098</pub-id></mixed-citation></ref><ref id="ref025"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Lohse,</surname>
+<given-names>K. R.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lang,</surname>
+<given-names>C. E.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Boyd,</surname>
+<given-names>L. A.</given-names>
+</string-name> (<year>2014</year>). <article-title>Is more better? Using metadata to explore dose-response relationships in stroke rehabilitation</article-title>. <source>Stroke</source>, <volume>45</volume>(<issue>7</issue>), <fpage>2053</fpage>–<lpage>2058</lpage>. <pub-id pub-id-type="doi">10.1161/STROKEAHA.114.004695</pub-id><pub-id pub-id-type="pmid">24867924</pub-id><pub-id pub-id-type="pmcid">PMC4071164</pub-id></mixed-citation></ref><ref id="ref026"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Louie,</surname>
+<given-names>D. R.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Eng,</surname>
+<given-names>J. J.</given-names>
+</string-name> (<year>2016</year>). <article-title>Powered robotic exoskeletons in post-stroke rehabilitation of gait: A scoping review</article-title>. <source>Journal of NeuroEngineering and Rehabilitation</source>, <volume>13</volume>(<issue>1</issue>), <fpage>1</fpage>–<lpage>10</lpage>. <pub-id pub-id-type="doi">10.1186/s12984-016-0162-5</pub-id><pub-id pub-id-type="pmid">27278136</pub-id><pub-id pub-id-type="pmcid">PMC4898381</pub-id></mixed-citation></ref><ref id="ref027"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Mahendran,</surname>
+<given-names>N.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kuys,</surname>
+<given-names>S. S.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Brauer,</surname>
+<given-names>S. G.</given-names>
+</string-name> (<year>2020</year>). <article-title>Which impairments, activity limitations and personal factors at hospital discharge predict walking activity across the first 6 months poststroke?</article-title>
+<source>Disability and Rehabilitation</source>, <volume>42</volume>(<issue>6</issue>), <fpage>763</fpage>–<lpage>769</lpage>. <pub-id pub-id-type="doi">10.1080/09638288.2018.1508513</pub-id><pub-id pub-id-type="pmid">30724628</pub-id></mixed-citation></ref><ref id="ref028"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Molteni,</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gasperini,</surname>
+<given-names>G.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gaffuri,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Colombo,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giovanzana,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lorenzon,</surname>
+<given-names>C.</given-names>
+</string-name>,... <string-name name-style="western">
+<surname>Guanziroli,</surname>
+<given-names>E.</given-names>
+</string-name> (<year>2017</year>). <article-title>Wearable robotic exoskeleton for overground gait training in sub-acute and chronic hemiparetic stroke patients: preliminary results</article-title>. <source>European Journal of Physical and Rehabilitation Medicine</source>, <volume>53</volume>(<issue>5</issue>), <fpage>676</fpage>–<lpage>684</lpage>. <pub-id pub-id-type="doi">10.23736/S1973-9087.17.04591-9</pub-id><pub-id pub-id-type="pmid">28118698</pub-id></mixed-citation></ref><ref id="ref029"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Molteni,</surname>
+<given-names>F.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guanziroli,</surname>
+<given-names>E.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Goffredo,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Calabrò,</surname>
+<given-names>R. S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pournajaf,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gaffuri,</surname>
+<given-names>M.</given-names>
+</string-name>,... <string-name name-style="western">
+<surname>Franceschini,</surname>
+<given-names>M.</given-names>
+</string-name> (<year>2021</year>). <article-title>Gait recovery with an overground powered exoskeleton: A randomized controlled trial on subacute stroke subjects</article-title>. <source>Brain Sciences</source>, <volume>11</volume>(<issue>1</issue>), <fpage>1</fpage>–<lpage>14</lpage>. <pub-id pub-id-type="doi">10.3390/brainsci11010104</pub-id><pub-id pub-id-type="pmcid">PMC7830339</pub-id><pub-id pub-id-type="pmid">33466749</pub-id></mixed-citation></ref><ref id="ref030"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Nugent,</surname>
+<given-names>J. A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schurr,</surname>
+<given-names>K. A.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Adams,</surname>
+<given-names>R. D.</given-names>
+</string-name> (<year>1994</year>). <article-title>A dose-response relationship between amount of weight-bearing exercise and walking outcome following cerebrovascular accident</article-title>. <source>Archives of Physical Medicine and Rehabilitation</source>, <volume>75</volume>(<issue>4</issue>), <fpage>399</fpage>–<lpage>402</lpage>. <pub-id pub-id-type="doi">10.1016/0003-9993(94)90162-7</pub-id><pub-id pub-id-type="pmid">8172498</pub-id></mixed-citation></ref><ref id="ref031"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Partridge,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mackenzie,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Edwards,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reid,</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jayawardena,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guck,</surname>
+<given-names>N.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Potter,</surname>
+<given-names>J.</given-names>
+</string-name> (<year>2000</year>). <article-title>Is dosage of physiotherapy a critical factor in deciding patterns of recovery from stroke: A pragmatic randomized controlled trial</article-title>. <source>Physiotherapy Research International: The Journal for Researchers and Clinicians in Physical Therapy</source>, <volume>5</volume>(<issue>4</issue>), <fpage>230</fpage>–<lpage>240</lpage>. <pub-id pub-id-type="doi">10.1002/pri.203</pub-id><pub-id pub-id-type="pmid">11129665</pub-id></mixed-citation></ref><ref id="ref032"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Perry,</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Garrett,</surname>
+<given-names>M.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gronley,</surname>
+<given-names>J. K.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Mulroy,</surname>
+<given-names>S. J.</given-names>
+</string-name> (<year>1995</year>). <article-title>Classification of walking handicap in the stroke population</article-title>. <source>Stroke</source>, <volume>26</volume>(<issue>6</issue>), <fpage>982</fpage>–<lpage>989</lpage>. <pub-id pub-id-type="doi">10.1161/01.STR.26.6.982</pub-id><pub-id pub-id-type="pmid">7762050</pub-id></mixed-citation></ref><ref id="ref033"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Richardson,</surname>
+<given-names>S.</given-names>
+</string-name> (<year>1991</year>). <article-title>The Timed “Up &amp; Go”: A Test of Basic Functional Mobility for Frail Elderly Persons</article-title>. <source>Journal of the American Geriatrics Society</source>, <volume>39</volume>(<issue>2</issue>), <fpage>142</fpage>–<lpage>148</lpage>. <pub-id pub-id-type="doi">10.1111/j.1532-5415.1991.tb01616.x</pub-id><pub-id pub-id-type="pmid">1991946</pub-id></mixed-citation></ref><ref id="ref034"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Schneider,</surname>
+<given-names>E. J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lannin,</surname>
+<given-names>N. A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ada,</surname>
+<given-names>L.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Schmidt,</surname>
+<given-names>J.</given-names>
+</string-name> (<year>2016</year>). <article-title>Increasing the amount of usual rehabilitation improves activity after stroke: a systematic review</article-title>. <source>Journal of Physiotherapy</source>, <volume>62</volume>(<issue>4</issue>), <fpage>182</fpage>–<lpage>187</lpage>. <pub-id pub-id-type="doi">10.1016/j.jphys.2016.08.006</pub-id><pub-id pub-id-type="pmid">27637769</pub-id></mixed-citation></ref><ref id="ref035"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Swank,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sikka,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Driver,</surname>
+<given-names>S.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bennett,</surname>
+<given-names>M.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Callender,</surname>
+<given-names>L.</given-names>
+</string-name> (<year>2020</year>). <article-title>Feasibility of integrating robotic exoskeleton gait training in inpatient rehabilitation</article-title>. <source>Disability and Rehabilitation: Assistive Technology</source>, <volume>15</volume>(<issue>4</issue>), <fpage>409</fpage>–<lpage>417</lpage>. <pub-id pub-id-type="doi">10.1080/17483107.2019.1587014</pub-id><pub-id pub-id-type="pmid">30887864</pub-id></mixed-citation></ref><ref id="ref036"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Tefertiller,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hays,</surname>
+<given-names>K.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jones,</surname>
+<given-names>J.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jayaraman,</surname>
+<given-names>A.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hartigan,</surname>
+<given-names>C.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bushnik,</surname>
+<given-names>T.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Forrest,</surname>
+<given-names>G. F.</given-names>
+</string-name> (<year>2018</year>). <article-title>Initial outcomes from a multicenter study utilizing the indego powered exoskeleton in spinal cord injury</article-title>. <source>Topics in Spinal Cord Injury Rehabilitation</source>, <volume>24</volume>(<issue>1</issue>), <fpage>78</fpage>–<lpage>85</lpage>. <pub-id pub-id-type="doi">10.1310/sci17-00014</pub-id><pub-id pub-id-type="pmid">29434463</pub-id><pub-id pub-id-type="pmcid">PMC5791927</pub-id></mixed-citation></ref><ref id="ref037"><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Wade,</surname>
+<given-names>D. T.</given-names>
+</string-name>, &amp; <string-name name-style="western">
+<surname>Hewer,</surname>
+<given-names>R. L.</given-names>
+</string-name> (<year>1987</year>). <article-title>Functional abilities after stroke: Measurement, natural history and prognosis</article-title>. <source>Journal of Neurology Neurosurgery and Psychiatry</source>, <volume>50</volume>(<issue>2</issue>), <fpage>177</fpage>–<lpage>182</lpage>. <pub-id pub-id-type="doi">10.1136/jnnp.50.2.177</pub-id><pub-id pub-id-type="pmcid">PMC1031489</pub-id><pub-id pub-id-type="pmid">3572432</pub-id></mixed-citation></ref></ref-list></back></article>

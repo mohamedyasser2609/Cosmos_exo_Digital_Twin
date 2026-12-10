@@ -1,0 +1,438 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="en" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Geriatr Orthop Surg Rehabil</journal-id><journal-id journal-id-type="iso-abbrev">Geriatr Orthop Surg Rehabil</journal-id><journal-id journal-id-type="pmc-domain-id">2012</journal-id><journal-id journal-id-type="pmc-domain">gos</journal-id><journal-id journal-id-type="nlm-id">101558150</journal-id><journal-id journal-id-type="publisher-id">GOS</journal-id><journal-title-group><journal-title>Geriatric Orthopaedic Surgery &amp; Rehabilitation</journal-title></journal-title-group><issn pub-type="ppub">2151-4585</issn><issn pub-type="epub">2151-4593</issn><?publisher_abbrev sage?><publisher><publisher-name>SAGE Publications</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC8511922</article-id><article-id pub-id-type="pmcid-ver">PMC8511922.1</article-id><article-id pub-id-type="pmcaid">8511922</article-id><article-id pub-id-type="pmcaiid">8511922</article-id><article-id pub-id-type="pmid">34659870</article-id><article-id pub-id-type="doi">10.1177/21514593211049075</article-id><article-id pub-id-type="publisher-id">10.1177_21514593211049075</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Original Manuscript</subject></subj-group></article-categories><title-group><article-title>Effect of Training With the Hybrid Assistive Limb on Gait Cycle
+Kinematics After Total Knee Arthroplasty</article-title></title-group><contrib-group><contrib contrib-type="author"><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-5123-4048</contrib-id><name name-style="western"><surname>Fukaya</surname><given-names initials="T">Takashi</given-names></name><degrees>RPT, PhD</degrees><xref rid="aff1-21514593211049075" ref-type="aff">1</xref><xref rid="corresp1-21514593211049075" ref-type="corresp"/></contrib><contrib contrib-type="author"><name name-style="western"><surname>Mutsuzaki</surname><given-names initials="H">Hirotaka</given-names></name><degrees>MD, PhD</degrees><xref rid="aff2-21514593211049075" ref-type="aff">2</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Yoshikawa</surname><given-names initials="K">Kenichi</given-names></name><degrees>RPT, PhD</degrees><xref rid="aff3-21514593211049075" ref-type="aff">3</xref></contrib><contrib contrib-type="author"><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0001-7864-8753</contrib-id><name name-style="western"><surname>Koseki</surname><given-names initials="K">Kazunori</given-names></name><degrees>RPT, MSc</degrees><xref rid="aff3-21514593211049075" ref-type="aff">3</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Iwai</surname><given-names initials="K">Koichi</given-names></name><degrees>PhD</degrees><xref rid="aff4-21514593211049075" ref-type="aff">4</xref></contrib><aff id="aff1-21514593211049075"><label>1</label>Department of Physical Therapy,
+Faculty of Health Sciences, <institution-wrap><institution-id institution-id-type="Ringgold">12846</institution-id><institution content-type="university">Tsukuba International
+University</institution></institution-wrap>, Tsuchiura, Ibaraki, Japan</aff><aff id="aff2-21514593211049075"><label>2</label>Centre for Medical Sciences, <institution-wrap><institution-id institution-id-type="Ringgold">26294</institution-id><institution content-type="university">Ibaraki Prefectural University of
+Health Sciences</institution></institution-wrap>, Ibaraki, Japan</aff><aff id="aff3-21514593211049075"><label>3</label>Department of Physical Therapy, <institution-wrap><institution content-type="university">Ibaraki Prefectural University of
+Health Sciences Hospital</institution></institution-wrap>, Ibaraki, Japan</aff><aff id="aff4-21514593211049075"><label>4</label>Centre for Humanities and Sciences, <institution-wrap><institution-id institution-id-type="Ringgold">26294</institution-id><institution content-type="university">Ibaraki Prefectural University of
+Health Sciences</institution></institution-wrap>, Ibaraki, Japan</aff></contrib-group><author-notes><corresp id="corresp1-21514593211049075">Takashi Fukaya, Department of Physical
+Therapy, Faculty of Health Sciences, Tsukuba International University, 6-8-33
+Manabe, Tsuchiura, Ibaraki 300-0051, Japan. Email:
+<email>t-fukaya@tius.ac.jp</email></corresp></author-notes><pub-date pub-type="collection"><year>2021</year></pub-date><pub-date pub-type="epub"><day>8</day><month>10</month><year>2021</year></pub-date><volume>12</volume><issue-id pub-id-type="pmc-issue-id">372885</issue-id><elocation-id>21514593211049075</elocation-id><history><date date-type="received"><day>13</day><month>7</month><year>2021</year></date><date date-type="rev-recd"><day>26</day><month>8</month><year>2021</year></date><date date-type="accepted"><day>7</day><month>9</month><year>2021</year></date></history><pub-history><event event-type="pmc-release"><date><day>08</day><month>10</month><year>2021</year></date></event><event event-type="pmc-live"><date><day>14</day><month>10</month><year>2021</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2021-10-19 16:16:32.790"><day>19</day><month>10</month><year>2021</year></date></event></pub-history><permissions><copyright-statement>© The Author(s) 2021</copyright-statement><copyright-year>2021</copyright-year><copyright-holder content-type="sage">SAGE Publications Inc unless otherwise noted.
+Manuscript content on this site is licensed under Creative Commons
+Licenses</copyright-holder><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbynclicense">https://creativecommons.org/licenses/by-nc/4.0/</ali:license_ref><license-p>This article is distributed under the terms of the Creative Commons
+Attribution-NonCommercial 4.0 License (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">https://creativecommons.org/licenses/by-nc/4.0/</ext-link>) which
+permits non-commercial use, reproduction and distribution of the work
+without further permission provided the original work is attributed as
+specified on the SAGE and Open Access pages (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://us.sagepub.com/en-us/nam/open-access-at-sage">https://us.sagepub.com/en-us/nam/open-access-at-sage</ext-link>).</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="10.1177_21514593211049075.pdf"><?pdf-name 10.1177_21514593211049075.pdf?><?pdf-size 546629?><?pdf-md5 0ecaea0fb621a5f34d969a2a0637009f?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:c496/8511922/0ecaea0fb621/10.1177_21514593211049075.pdf?></self-uri><abstract><sec><title>Introduction</title><p>Reportedly, wearable robots, such as the hybrid assistive limb (HAL), are
+effective in the functional recovery of various locomotor disabilities,
+including disrupted walking, restricted range of motion, and muscle
+weakness. However, the effect of walking exercises with a HAL on the
+kinematic and kinetic variables of lower limb joint function is not yet
+fully understood. Therefore, the purpose of this study was to elucidate the
+effect of HAL on the kinematic and kinetic variables of lower limb function
+in patients 5 weeks after total knee arthroplasty (TKA).</p></sec><sec><title>Materials and Methods</title><p>Nine patients (ten knees) in the HAL training group and nine patients (nine
+knees) in the control group underwent TKA. HAL training was initiated
+1–5 weeks after TKA, and general rehabilitation was performed in the control
+group. Gait analysis was performed on each patient using a motion analysis
+system at 5 weeks after TKA. We compared the effects of the joint angles of
+the walking cycle between groups, and investigated the effect of the walking
+cycle’s joint angles on step length.</p></sec><sec><title>Results</title><p>In the HAL group, the odds ratio of hip extension was as large as 1.741,
+while that of knee swing was as large as 1.501. These 2 variables were
+significant between the 2 groups. Knee swing and varus significantly
+affected step length.</p></sec><sec><title>Conclusions</title><p>Our results suggest that training by wearing HAL after TKA increased the
+mobility of the knee and hip joints during early postoperative walking, and
+that walking ability was improved by increasing the step length.</p></sec></abstract><kwd-group><kwd>hybrid assistive limb</kwd><kwd>rehabilitation</kwd><kwd>total knee arthroplasty</kwd><kwd>gait kinematics</kwd></kwd-group><funding-group specific-use="FundRef"><award-group id="award1-21514593211049075"><funding-source id="funding1-21514593211049075">This work was supported by
+Grant-in-Aid for Project Research (1655) from <institution-wrap><institution>Ibaraki Prefectural University</institution></institution-wrap> of Health Sciences.</funding-source></award-group></funding-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY-NC</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>January-December 2021</meta-value></custom-meta><custom-meta><meta-name>typesetter</meta-name><meta-value>ts10</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec sec-type="intro" id="sec1-21514593211049075"><title>Introduction</title><p>Total knee arthroplasty (TKA) is among the most common surgical procedures performed
+worldwide for knee osteoarthritis (KOA) and rheumatoid arthritis (RA). It is
+important to promote appropriate rehabilitation to regain walking and mobility at an
+early stage after TKA.<sup>
+<xref rid="bibr1-21514593211049075" ref-type="bibr">1</xref>
+</sup> Thus, general rehabilitation is often performed after TKA to improve the
+range of motion of joints, muscle strength, and balance.<sup><xref rid="bibr2-21514593211049075" ref-type="bibr">2</xref>,<xref rid="bibr3-21514593211049075" ref-type="bibr">3</xref></sup> The Western Ontario and
+McMaster Osteoarthritis Index is a tool used by patients to evaluate items related
+to pain and function after TKA, but the evaluation of walking ability is by no means sufficient.<sup>
+<xref rid="bibr4-21514593211049075" ref-type="bibr">4</xref>
+</sup></p><p>In recent years, robots have been for exercise therapy in the field of
+rehabilitation.<sup><xref rid="bibr5-21514593211049075" ref-type="bibr">5</xref>,<xref rid="bibr6-21514593211049075" ref-type="bibr">6</xref></sup>
+Wearable robots, such as the hybrid assistive limb (HAL, Cyberdyne Corporation,
+Tsukuba, Japan), are reportedly effective for the functional recovery of various
+locomotor disabilities, including disrupted walking, restricted range of motion
+(ROM), and muscle weakness.<sup><xref rid="bibr7-21514593211049075" ref-type="bibr">7</xref>,<xref rid="bibr8-21514593211049075" ref-type="bibr">8</xref></sup>
+The HAL is an assisted training device that provides exercise in response to the
+wearer’s ROM or voluntary muscle contraction, or to ground reaction force signals
+caused by shifts in the wearer’s weight.<sup>
+<xref rid="bibr9-21514593211049075" ref-type="bibr">9</xref>
+</sup> Yoshioka et al. conducted knee joint extension training using a single-joint
+HAL device to provide rehabilitation treatment targeted at improving knee joint
+function after TKA and reported immediate improvement of the extension lag without
+increasing knee pain.<sup>
+<xref rid="bibr10-21514593211049075" ref-type="bibr">10</xref>
+</sup></p><p>The authors previously reported the effects of walking exercises with single-leg HAL
+in post-TKA rehabilitation.<sup>
+<xref rid="bibr11-21514593211049075" ref-type="bibr">11</xref>
+</sup> It was shown that, compared to the control group, the group that practiced
+with HAL improved walking speed and step length at 2 and 4 weeks after surgery.
+However, that report did not mention changes in kinematic and kinetic variables,
+such as joint angle, joint moment, and ground reaction force during walking.
+Therefore, it is as yet unclear how walking exercises with HAL affect the kinematic
+and kinetic variables of lower limb joint function.</p><p>The purpose of this study was to verify the effect of HAL on the kinematic and
+kinetic variables of lower limb joint function at 5 weeks after TKA. In this study,
+we hypothesized that HAL intervention would increase the mobility of the lower limb
+joint movements and increase the exerted joint moment.</p></sec><sec sec-type="materials|methods" id="sec2-21514593211049075"><title>Materials and Methods</title><sec id="sec3-21514593211049075"><title>Participants</title><p>The participants were previously reported cases<sup>
+<xref rid="bibr11-21514593211049075" ref-type="bibr">11</xref>
+</sup> and included 19 cases and 21 knees (11 cases on the right knee, 10 cases
+on the left knee) who were diagnosed with medial KOA and RA at our hospital and
+underwent TKA. The HAL training group included the patients who agreed to
+single-leg HAL intervention and could wear a medium-sized device. The remaining
+patients comprised the control group. It was difficult to perform gait analysis
+5 weeks after TKA for one patient (two knees) in the control group, who was
+excluded from the subsequent analysis. Therefore, the final analysis was
+performed on 9 patients (10 knees) in the HAL training group and nine patients
+(nine knees) in the control group. The preoperative baseline characteristics of
+the patients are presented in <xref rid="table1-21514593211049075" ref-type="table">Table 1</xref>. Gait analysis was performed
+5 weeks after TKA in both the HAL intervention and control groups.<table-wrap position="float" id="table1-21514593211049075" orientation="portrait"><label>Table 1.</label><caption><p>Patients’ preoperative baseline characteristics.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" specific-use="table1-21514593211049075" position="float" orientation="portrait" xlink:href="10.1177_21514593211049075-table1.jpg"><?image-name 10.1177_21514593211049075-table1.jpg?><?image-size 47030?><?image-md5 1c75f5ee3ebc867aa012b7d73f999786?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 668?><?image-original-width 1968?><?image-scaled-height 267?><?image-scaled-width 787?><?image-cloudpmc-urn urn:cdn:blobs/c496/8511922/1c75f5ee3ebc/10.1177_21514593211049075-table1.jpg?><?thumb-name 10.1177_21514593211049075-table1.gif?><?thumb-size 5158?><?thumb-md5 c2d99e3c3ec3112be7a92747c9cf178f?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 68?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/c496/8511922/c2d99e3c3ec3/10.1177_21514593211049075-table1.gif?></graphic><table frame="hsides" rules="groups"><thead valign="top"><tr><th align="left" rowspan="1" colspan="1"/><th align="left" rowspan="1" colspan="1">HAL group</th><th align="left" rowspan="1" colspan="1">Control group</th><th align="left" rowspan="1" colspan="1"/></tr><tr><th align="left" rowspan="1" colspan="1">Characteristics</th><th align="left" rowspan="1" colspan="1">9 Patients (10 Knees)</th><th align="left" rowspan="1" colspan="1">9 Patients (9 Knees)</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th></tr></thead><tbody valign="top"><tr><td align="left" rowspan="1" colspan="1">Age</td><td align="left" rowspan="1" colspan="1">74.1 ± 5.7</td><td align="left" rowspan="1" colspan="1">76.4 ± 7.6</td><td align="left" rowspan="1" colspan="1">.454</td></tr><tr><td align="left" rowspan="1" colspan="1">Sex (Male/Female)</td><td align="left" rowspan="1" colspan="1">1/8</td><td align="left" rowspan="1" colspan="1">1/8</td><td align="left" rowspan="1" colspan="1">1</td></tr><tr><td align="left" rowspan="1" colspan="1">Weight (kg)</td><td align="left" rowspan="1" colspan="1">61.2 ± 8.9</td><td align="left" rowspan="1" colspan="1">59.3 ± 11.0</td><td align="left" rowspan="1" colspan="1">.685</td></tr><tr><td align="left" rowspan="1" colspan="1">Height (cm)</td><td align="left" rowspan="1" colspan="1">150.4 ± 6.5</td><td align="left" rowspan="1" colspan="1">147.5 ± 8.3</td><td align="left" rowspan="1" colspan="1">.399</td></tr><tr><td align="left" rowspan="1" colspan="1">BMI (kg/m<sup>2</sup>)</td><td align="left" rowspan="1" colspan="1">27.1 ± 3.9</td><td align="left" rowspan="1" colspan="1">27.4 ± 5.3</td><td align="left" rowspan="1" colspan="1">.887</td></tr><tr><td align="left" rowspan="1" colspan="1">Disease (OA/RA)</td><td align="left" rowspan="1" colspan="1">8/2</td><td align="left" rowspan="1" colspan="1">9/0</td><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">TKA operated side (R/L)</td><td align="left" rowspan="1" colspan="1">6/4</td><td align="left" rowspan="1" colspan="1">4/5</td><td align="left" rowspan="1" colspan="1">.656</td></tr></tbody></table></alternatives><table-wrap-foot><fn><p>Values are expressed as numbers or as mean ± SD. Student’s t-test
+was used for the statistical test. BMI: body mass index; OA:
+osteoarthritis; RA: rheumatoid arthritis; TKA: total knee
+arthroplasty; SD: standard deviation.</p></fn></table-wrap-foot></table-wrap></p><p>This study was approved by the ethics committee of our institution (no. e155). We
+explained the purpose of the study to the patients in verbal and written forms,
+and written consent was obtained from all patients.</p></sec><sec id="sec4-21514593211049075"><title>Surgical Procedure</title><p>The surgical procedure was similar to that described in our previous report.<sup>
+<xref rid="bibr10-21514593211049075" ref-type="bibr">10</xref>
+</sup> Under general anesthesia, a midline skin incision was made, and a medial
+parapatellar approach was used. The patella was not replaced, and the posterior
+cruciate ligament was retained. The implants used were the NexGen® or Persona®
+(Zimmer, Warsaw, IN, USA) for the femoral component, and the NexGen CR Stem
+Tibia or NexGen Trabecular Metal Monoblock Tibia (Zimmer, Warsaw, IN, USA) for
+the tibial component.</p></sec><sec id="sec5-21514593211049075"><title>Hybrid Assistive Limb Intervention</title><p>HAL training was conducted 1 to 5 weeks after TKA. The total number of HAL
+interventions ranged from 10 to 12 during the 4-week period.<sup>
+<xref rid="bibr11-21514593211049075" ref-type="bibr">11</xref>
+</sup> There was no significant difference in the total physical therapy time,
+including HAL training, between both groups during the HAL intervention period.
+Five weeks after TKA, patients in both groups underwent the same physical
+therapy. The single-leg version of the HAL (medium size) was placed on the
+operative side, and the Cybernic Voluntary Control mode was used. The gain in
+assistive torque at each joint in response to the bioelectrical signals was
+controlled by a therapist so that the patient could move the knee joint
+sufficiently and easily within the ROM without aggravating pain or the presence
+of pain and extension lag, and the walk pattern was as normal and symmetrical as
+possible. First, repetitive knee flexion/extension exercises within the range in
+which pain was not aggravated or was absent were performed for less than 20 min
+with the patient in the sitting position. Second, gait training with HAL was
+conducted on a level ground at a comfortable speed while maintaining good gait
+posture for less than 20 min. To prevent falls, a wheeled walker was used during
+gait training with HAL.</p></sec><sec id="sec6-21514593211049075"><title>Outcome Measurements</title><p>Gait analysis was performed on each participant in the HAL and control groups
+using a motion analysis system at 5 weeks after TKA. For the measurement, a
+3-dimensional motion analysis system equipped with eight infrared cameras and
+two ground reaction forces was used. Prior to the gait analysis, we recorded the
+following patient data: height, weight, leg length (anterior superior iliac
+spine to medial malleolus), anterior superior iliac spine width, knee joint
+width, and ankle joint width. The patients walked barefoot along a level walkway
+at their habitual speed, and an average of three gait trials was collected for
+each participant and used for analysis. According to a lower extremity model of
+the Plug-In-Gait marker set, which is a widely used standardized marker
+arrangement for three-dimensional motion analysis, 9.5-mm-diameter reflective
+markers were placed directly over the following bilateral anatomical landmarks:
+anterior and posterior superior iliac spines, lateral thighs, lateral femoral
+epicondyles, lateral shanks, lateral malleoli, calcanei, and the tops of the
+feet at the base of the second metatarsal. After the reflective markers were
+attached, each patient was instructed to stand barefoot for a single static
+calibration in the standing position before gait analysis, and then instructed
+to step on a floor-mounted force plate using the lower limb. Patients were
+allowed to perform several preparation trials.</p><p>From the results of the walking measurement, the step length, angle change, and
+joint moment of the lower limb joint in a walking cycle were calculated. The
+step length was measured as the distance between the left and right heel markers
+when the heel of the lower limbs on the HAL training side touched the ground
+floor. The position data of the markers and joint angles acquired from the
+Plug-In-Gait model and ground reaction force data were low-pass filtered using a
+Butterworth filter. The results of walking measurement were time normalized to
+the percentage of gait cycle (100%: heel-strike to heel-strike) using spline
+interpolation. For the joint angles, the hip joint, knee joint flexion and
+extension, ankle plantar flexion, and dorsiflexion were calculated for a walking
+cycle, and the change in the knee joint in the varus direction at the initial
+stance phase was calculated. For the joint moment, the joint moment on the
+sagittal plane of the lower limb joints during the stance phase was
+calculated.</p></sec><sec id="sec7-21514593211049075"><title>Statistical Analysis</title><p>Normality of the data was tested using the Shapiro-Wilk normality test.
+Differences in preoperative patient characteristics were analyzed using
+Student’s t-test for continuous variables and Fisher’s exact test for
+categorical variables. A <italic toggle="yes">t</italic>-test was performed on the joint
+angle of the walking cycle, the joint moment during the walking stance phase,
+and the step length and average values of the HAL and control groups were
+compared. When the normal distribution was not found as a result of the
+Shapiro-Wilk normality test, Mann-Whitney U-test was performed. The effect size
+(Cohen’s d) was also calculated.</p><p>Furthermore, using a generalized linear mixed model (GLMM), we compared the
+effect of the joint angle of the walking cycle on the HAL and control groups,
+and evaluated the effect of the joint angle of the walking cycle on the step
+length.</p><p>All analyses were performed using IBM SPSS Statistics version 25.0.
+(International Business Machines Corporation, Chicago, USA) The level of
+significance was set at <italic toggle="yes">P</italic> &lt; .05.</p></sec></sec><sec sec-type="results" id="sec8-21514593211049075"><title>Results</title><p>No statistical significant difference was observed in any of the joint angles of the
+walking cycle between groups (<xref rid="table2-21514593211049075" ref-type="table">Table 2</xref>).<table-wrap position="float" id="table2-21514593211049075" orientation="portrait"><label>Table 2.</label><caption><p>Average values of the joint angles in the walking cycle.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" specific-use="table2-21514593211049075" position="float" orientation="portrait" xlink:href="10.1177_21514593211049075-table2.jpg"><?image-name 10.1177_21514593211049075-table2.jpg?><?image-size 130652?><?image-md5 9c1b95f7d371635da96c404fcb6c0f7f?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1040?><?image-original-width 959?><?image-scaled-height 693?><?image-scaled-width 639?><?image-cloudpmc-urn urn:cdn:blobs/c496/8511922/9c1b95f7d371/10.1177_21514593211049075-table2.jpg?><?thumb-name 10.1177_21514593211049075-table2.gif?><?thumb-size 6981?><?thumb-md5 48be74963e00833c6b5df4efe8b2adbf?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 108?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/c496/8511922/48be74963e00/10.1177_21514593211049075-table2.gif?></graphic><table frame="hsides" rules="groups"><thead valign="top"><tr><th align="left" rowspan="2" colspan="1"/><th align="left" colspan="2" rowspan="1">HAL</th><th align="left" colspan="2" rowspan="1">Control</th><th align="left" rowspan="2" colspan="1"><italic toggle="yes">P</italic> value</th><th align="left" rowspan="2" colspan="1">d</th></tr><tr><th align="left" rowspan="1" colspan="1">Mean (°)</th><th align="left" rowspan="1" colspan="1">SD</th><th align="left" rowspan="1" colspan="1">Mean (°)</th><th align="left" rowspan="1" colspan="1">SD</th></tr></thead><tbody valign="top"><tr><td align="left" rowspan="1" colspan="1">Hip_ext</td><td align="char" char="." rowspan="1" colspan="1">13.65</td><td align="char" char="." rowspan="1" colspan="1">7.26</td><td align="char" char="." rowspan="1" colspan="1">8.63</td><td align="char" char="." rowspan="1" colspan="1">4.52</td><td align="char" char="." rowspan="1" colspan="1">.092†</td><td align="char" char="." rowspan="1" colspan="1">.87</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee IC</td><td align="char" char="." rowspan="1" colspan="1">10.73</td><td align="char" char="." rowspan="1" colspan="1">4.66</td><td align="char" char="." rowspan="1" colspan="1">7.54</td><td align="char" char="." rowspan="1" colspan="1">4.90</td><td align="char" char="." rowspan="1" colspan="1">.164†</td><td align="char" char="." rowspan="1" colspan="1">.71</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_LR</td><td align="char" char="." rowspan="1" colspan="1">6.24</td><td align="char" char="." rowspan="1" colspan="1">2.47</td><td align="char" char="." rowspan="1" colspan="1">6.09</td><td align="char" char="." rowspan="1" colspan="1">2.74</td><td align="char" char="." rowspan="1" colspan="1">.900†</td><td align="char" char="." rowspan="1" colspan="1">.06</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee-Mst</td><td align="char" char="." rowspan="1" colspan="1">−3.26</td><td align="char" char="." rowspan="1" colspan="1">2.93</td><td align="char" char="." rowspan="1" colspan="1">−2.56</td><td align="char" char="." rowspan="1" colspan="1">3.86</td><td align="char" char="." rowspan="1" colspan="1">.660†</td><td align="char" char="." rowspan="1" colspan="1">.22</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee-TS</td><td align="char" char="." rowspan="1" colspan="1">−.01</td><td align="char" char="." rowspan="1" colspan="1">2.16</td><td align="char" char="." rowspan="1" colspan="1">2.47</td><td align="char" char="." rowspan="1" colspan="1">4.40</td><td align="char" char="." rowspan="1" colspan="1">.123††</td><td align="char" char="." rowspan="1" colspan="1">.77</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee-PSw</td><td align="char" char="." rowspan="1" colspan="1">27.74</td><td align="char" char="." rowspan="1" colspan="1">6.26</td><td align="char" char="." rowspan="1" colspan="1">24.46</td><td align="char" char="." rowspan="1" colspan="1">7.51</td><td align="char" char="." rowspan="1" colspan="1">.314†</td><td align="char" char="." rowspan="1" colspan="1">.50</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee Sw</td><td align="char" char="." rowspan="1" colspan="1">60.57</td><td align="char" char="." rowspan="1" colspan="1">7.39</td><td align="char" char="." rowspan="1" colspan="1">54.01</td><td align="char" char="." rowspan="1" colspan="1">7.37</td><td align="char" char="." rowspan="1" colspan="1">.070†</td><td align="char" char="." rowspan="1" colspan="1">.94</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee varus</td><td align="char" char="." rowspan="1" colspan="1">.80</td><td align="char" char="." rowspan="1" colspan="1">1.37</td><td align="char" char="." rowspan="1" colspan="1">1.94</td><td align="char" char="." rowspan="1" colspan="1">1.41</td><td align="char" char="." rowspan="1" colspan="1">.092†</td><td align="char" char="." rowspan="1" colspan="1">.87</td></tr><tr><td align="left" rowspan="1" colspan="1">Ankle-DF</td><td align="char" char="." rowspan="1" colspan="1">14.17</td><td align="char" char="." rowspan="1" colspan="1">2.73</td><td align="char" char="." rowspan="1" colspan="1">14.53</td><td align="char" char="." rowspan="1" colspan="1">4.70</td><td align="char" char="." rowspan="1" colspan="1">.840†</td><td align="char" char="." rowspan="1" colspan="1">.10</td></tr><tr><td align="left" rowspan="1" colspan="1">Ankle-PF</td><td align="char" char="." rowspan="1" colspan="1">14.48</td><td align="char" char="." rowspan="1" colspan="1">5.22</td><td align="char" char="." rowspan="1" colspan="1">13.10</td><td align="char" char="." rowspan="1" colspan="1">4.26</td><td align="char" char="." rowspan="1" colspan="1">.583†</td><td align="char" char="." rowspan="1" colspan="1">.30</td></tr></tbody></table></alternatives><table-wrap-foot><fn><p>HAL: hybrid assistive limb; SD: standard deviation; Hip_ext: maximum
+hip extension during the stance phase; Knee joint angle: (+)
+flexion, (-) extension; IC: initial contact; LR: loading response;
+Mst: mid stance; TS: terminal stance; PSw: pre-swing; Sw: swing
+phase; Ankle-DF: Ankle Dorsal Flexion; Ankle-PF: Ankle Plantar
+Flexion.</p></fn><fn><p>†: <italic toggle="yes">P</italic> value are derivated from student’s t-test. ††:
+<italic toggle="yes">P</italic> value are derivated from Mann-Whitney
+U-test.</p></fn><fn><p>d: Cohen’s d.</p></fn></table-wrap-foot></table-wrap></p><p>However, the effect size was large at the 3 joint angles (maximum hip extension [Hip
+ext]: d = .87; Knee swing phase [Sw]: d = .94; Knee varus: d = .87). Similarly, when
+the average values of the HAL and control groups were compared for the joint moments
+during the walking stance phase, no statistical significant difference was observed
+in all joint moments (<xref rid="table3-21514593211049075" ref-type="table">Table
+3</xref>), but hip flexion had a large effect size (d = .86).<table-wrap position="float" id="table3-21514593211049075" orientation="portrait"><label>Table 3.</label><caption><p>Average values of the joint moment during the stance phase.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" specific-use="table3-21514593211049075" position="float" orientation="portrait" xlink:href="10.1177_21514593211049075-table3.jpg"><?image-name 10.1177_21514593211049075-table3.jpg?><?image-size 61020?><?image-md5 c6426a651e4c2b58934613878c744f71?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 731?><?image-original-width 1968?><?image-scaled-height 292?><?image-scaled-width 787?><?image-cloudpmc-urn urn:cdn:blobs/c496/8511922/c6426a651e4c/10.1177_21514593211049075-table3.jpg?><?thumb-name 10.1177_21514593211049075-table3.gif?><?thumb-size 6042?><?thumb-md5 8cb5f9be53f3443fb8cc4773538bce32?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 74?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/c496/8511922/8cb5f9be53f3/10.1177_21514593211049075-table3.gif?></graphic><table frame="hsides" rules="groups"><thead valign="top"><tr><th align="left" rowspan="1" colspan="1"/><th align="left" colspan="2" rowspan="1">HAL</th><th align="left" colspan="2" rowspan="1">Control</th><th align="left" rowspan="2" colspan="1"><italic toggle="yes">P</italic> value</th><th align="left" rowspan="2" colspan="1">d</th></tr><tr><th align="left" rowspan="1" colspan="1"/><th align="left" rowspan="1" colspan="1">Mean (Nm/kg)</th><th align="left" rowspan="1" colspan="1">SD</th><th align="left" rowspan="1" colspan="1">Mean (Nm/kg)</th><th align="left" rowspan="1" colspan="1">SD</th></tr></thead><tbody valign="top"><tr><td align="left" rowspan="1" colspan="1">Knee_ext</td><td align="char" char="." rowspan="1" colspan="1">.40</td><td align="char" char="." rowspan="1" colspan="1">.23</td><td align="char" char="." rowspan="1" colspan="1">.36</td><td align="char" char="." rowspan="1" colspan="1">.29</td><td align="char" char="." rowspan="1" colspan="1">.762†</td><td align="char" char="." rowspan="1" colspan="1">.16</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_1abd</td><td align="char" char="." rowspan="1" colspan="1">.80</td><td align="char" char="." rowspan="1" colspan="1">.48</td><td align="char" char="." rowspan="1" colspan="1">.82</td><td align="char" char="." rowspan="1" colspan="1">.43</td><td align="char" char="." rowspan="1" colspan="1">.529††</td><td align="char" char="." rowspan="1" colspan="1">.05</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_2abd</td><td align="char" char="." rowspan="1" colspan="1">.82</td><td align="char" char="." rowspan="1" colspan="1">.51</td><td align="char" char="." rowspan="1" colspan="1">.76</td><td align="char" char="." rowspan="1" colspan="1">.43</td><td align="char" char="." rowspan="1" colspan="1">.853††</td><td align="char" char="." rowspan="1" colspan="1">.13</td></tr><tr><td align="left" rowspan="1" colspan="1">Hip_ext</td><td align="char" char="." rowspan="1" colspan="1">.56</td><td align="char" char="." rowspan="1" colspan="1">.31</td><td align="char" char="." rowspan="1" colspan="1">.43</td><td align="char" char="." rowspan="1" colspan="1">.20</td><td align="char" char="." rowspan="1" colspan="1">.276†</td><td align="char" char="." rowspan="1" colspan="1">.52</td></tr><tr><td align="left" rowspan="1" colspan="1">Hip_flex</td><td align="char" char="." rowspan="1" colspan="1">.98</td><td align="char" char="." rowspan="1" colspan="1">.24</td><td align="char" char="." rowspan="1" colspan="1">.80</td><td align="char" char="." rowspan="1" colspan="1">.20</td><td align="char" char="." rowspan="1" colspan="1">.086†</td><td align="char" char="." rowspan="1" colspan="1">.86</td></tr><tr><td align="left" rowspan="1" colspan="1">Ankle_PF</td><td align="char" char="." rowspan="1" colspan="1">1.03</td><td align="char" char="." rowspan="1" colspan="1">.24</td><td align="char" char="." rowspan="1" colspan="1">.96</td><td align="char" char="." rowspan="1" colspan="1">.21</td><td align="char" char="." rowspan="1" colspan="1">.912††</td><td align="char" char="." rowspan="1" colspan="1">.33</td></tr></tbody></table></alternatives><table-wrap-foot><fn><p>HAL: hybrid assistive limb; SD: standard deviation; Knee_ext: Maximum
+knee extensor moment; Knee_1abd: Maximum knee abductor moment during
+early stance phase; Knee_2abd: Maximum knee abductor moment during
+late stance phase; Hip_ext: Maximum hip extensor moment; Hip_flex:
+Maximum hip flexor moment; Ankle_PF: Maximum ankle plantar flexor
+moment</p></fn><fn><p>†: <italic toggle="yes">P</italic> value are derivated from student’s t-test. ††:
+<italic toggle="yes">P</italic> value are derivated from Mann-Whitney
+U-test.</p></fn><fn><p>d: Cohen’s d</p></fn></table-wrap-foot></table-wrap></p><p>The <italic toggle="yes">t</italic>-test (Welch’s correction) revealed a significant difference in
+step length between the HAL and control groups (t = 5.06, <italic toggle="yes">P</italic> = .001,
+d = 2.74). In the HAL group, the average step length was .63 ± .03 m, which was a
+relatively large value, while in the control group, the step length was .46 ± .09 m,
+which was small.</p><p>Using a GLMM, we analyzed the difference in the effect of the joint angle of the
+walking cycle in the HAL group (<xref rid="table4-21514593211049075" ref-type="table">Table 4</xref>).<table-wrap position="float" id="table4-21514593211049075" orientation="portrait"><label>Table 4.</label><caption><p>Generalized linear Mixed Models showing differences in the effect of
+joint angles in the walking cycle using a hybrid assistive limb.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" specific-use="table4-21514593211049075" position="float" orientation="portrait" xlink:href="10.1177_21514593211049075-table4.jpg"><?image-name 10.1177_21514593211049075-table4.jpg?><?image-size 62431?><?image-md5 7ad22ce8d7ff465ccf28a34241bfd303?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 950?><?image-original-width 1968?><?image-scaled-height 380?><?image-scaled-width 787?><?image-cloudpmc-urn urn:cdn:blobs/c496/8511922/7ad22ce8d7ff/10.1177_21514593211049075-table4.jpg?><?thumb-name 10.1177_21514593211049075-table4.gif?><?thumb-size 4878?><?thumb-md5 f1f44d35dfff90130c746382cb62a142?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 165?><?thumb-cloudpmc-urn urn:cdn:blobs/c496/8511922/f1f44d35dfff/10.1177_21514593211049075-table4.gif?></graphic><table frame="hsides" rules="groups"><thead valign="top"><tr><th align="left" rowspan="2" colspan="1"/><th align="left" colspan="2" rowspan="1">Model 1</th><th align="left" colspan="2" rowspan="1">Model 2</th><th align="left" colspan="2" rowspan="1">Model 3</th></tr><tr><th align="left" rowspan="1" colspan="1">Odds ratio</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th><th align="left" rowspan="1" colspan="1">Odds ratio</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th><th align="left" rowspan="1" colspan="1">Odds ratio</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th></tr></thead><tbody valign="top"><tr><td align="left" rowspan="1" colspan="1">Intercept</td><td align="char" char="." rowspan="1" colspan="1">.000</td><td align="char" char="." rowspan="1" colspan="1">.035</td><td align="char" char="." rowspan="1" colspan="1">.000</td><td align="char" char="." rowspan="1" colspan="1">.045</td><td align="char" char="." rowspan="1" colspan="1">.000</td><td align="char" char="." rowspan="1" colspan="1">.019</td></tr><tr><td align="left" rowspan="1" colspan="1">Hip_ext</td><td align="char" char="." rowspan="1" colspan="1">1.451</td><td align="char" char="." rowspan="1" colspan="1">.067</td><td align="char" char="." rowspan="1" colspan="1">1.501</td><td align="char" char="." rowspan="1" colspan="1">.058</td><td align="char" char="." rowspan="1" colspan="1">1.741</td><td align="char" char="." rowspan="1" colspan="1">.033</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_Sw</td><td align="char" char="." rowspan="1" colspan="1">1.407</td><td align="char" char="." rowspan="1" colspan="1">.032</td><td align="char" char="." rowspan="1" colspan="1">1.365</td><td align="char" char="." rowspan="1" colspan="1">.051</td><td align="char" char="." rowspan="1" colspan="1">1.501</td><td align="char" char="." rowspan="1" colspan="1">.021</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_Varus</td><td align="char" char="." rowspan="1" colspan="1">.384</td><td align="char" char="." rowspan="1" colspan="1">.138</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Hip_ext*Knee_Varus</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="char" char="." rowspan="1" colspan="1">.896</td><td align="char" char="." rowspan="1" colspan="1">.117</td></tr><tr><td align="left" rowspan="1" colspan="1">Model goodness of fit</td><td align="left" colspan="2" rowspan="1"/><td align="left" colspan="2" rowspan="1"/><td align="left" colspan="2" rowspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1"> AICc</td><td align="char" char="." colspan="2" rowspan="1">23.144</td><td align="char" char="." colspan="2" rowspan="1">22.560</td><td align="char" char="." colspan="2" rowspan="1">21.801</td></tr><tr><td align="left" rowspan="1" colspan="1"> BIC</td><td align="char" char="." colspan="2" rowspan="1">24.064</td><td align="char" char="." colspan="2" rowspan="1">23.794</td><td align="char" char="." colspan="2" rowspan="1">22.722</td></tr><tr><td align="left" rowspan="1" colspan="1">Positive distinction rate</td><td align="left" colspan="2" rowspan="1"/><td align="left" colspan="2" rowspan="1"/><td align="left" colspan="2" rowspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1"> HAL Group</td><td align="char" char="." colspan="2" rowspan="1">90.0%</td><td align="char" char="." colspan="2" rowspan="1">80.0%</td><td align="char" char="." colspan="2" rowspan="1">90.0%</td></tr><tr><td align="left" rowspan="1" colspan="1"> Control Group</td><td align="char" char="." colspan="2" rowspan="1">77.8%</td><td align="char" char="." colspan="2" rowspan="1">88.9%</td><td align="char" char="." colspan="2" rowspan="1">77.8%</td></tr><tr><td align="left" rowspan="1" colspan="1"> Total</td><td align="char" char="." colspan="2" rowspan="1">84.2%</td><td align="char" char="." colspan="2" rowspan="1">84.2%</td><td align="char" char="." colspan="2" rowspan="1">84.2%</td></tr></tbody></table></alternatives><table-wrap-foot><fn><p>Knee_varus: amount of change of the knee joint in the varus direction
+during the initial stance phase; AICc: corrected Akaike’s
+Information Criterion corrected, BIC: Schwarz’s Bayesian Information
+Criterion.</p></fn></table-wrap-foot></table-wrap></p><p>In Model 1, the groups (HAL/control) were used as the dependent variable, and the 3
+variables (Hip ext, Knee Sw, and Knee varus) that showed a large effect on the joint
+angles of the walking cycle were used as explanatory variables. As a result of the
+analysis, the odds ratios of Hip ext, Knee Sw, and Knee Varus were 1.451, 1.407, and
+.384, respectively, among which only the Knee Sw was significant. The model goodness
+of fit was 23.144 for the corrected Akaike Information Criterion (AICc) and 24.064
+for the Bayesian Information Criterion (BIC).</p><p>Model 2 used the two variables (Hip ext and Knee Sw) with a small
+<italic toggle="yes">P</italic>-value in Model 1. The model goodness of fit was 22.560 for the
+AICc and 23.794 for the BIC, which were smaller than those of Model 1, and the
+goodness of fit was improved, but Knee Sw, which was significant in Model 1, was no
+longer significant.</p><p>In Model 3, the interaction of Hip ext and Knee varus was added to the two variables
+of Model 2. As a result, the odds ratio of Hip ext was as large as 1.741, and that
+of Knee Sw was as large as 1.501; both of these variables were significant. However,
+the interaction between Hip ext and Knee varus was not significant. The goodness of
+fit of this model was 21.801 for the AICc and 22.722 for the BIC, which were the
+smallest values among the three models.</p><p>Among the three models, the goodness of fit of Model 3 was the best for both the AICc
+and BIC. The positive discrimination rate between the HAL and control groups was
+identical, at 84.2%, in all models.</p><p>Furthermore, since the step length was significantly different in the HAL group, the
+effect of the joint angle of the walking cycle on the step length was examined
+(<xref rid="table5-21514593211049075" ref-type="table">Table
+5</xref>).<table-wrap position="float" id="table5-21514593211049075" orientation="portrait"><label>Table 5.</label><caption><p>Generalized linear mixed models showing the Effects of joint angles on
+step length in the walking cycle.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" specific-use="table5-21514593211049075" position="float" orientation="portrait" xlink:href="10.1177_21514593211049075-table5.jpg"><?image-name 10.1177_21514593211049075-table5.jpg?><?image-size 43869?><?image-md5 6c28c340fd0eb8eb3f13ae5d4c83e2da?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 676?><?image-original-width 1968?><?image-scaled-height 270?><?image-scaled-width 787?><?image-cloudpmc-urn urn:cdn:blobs/c496/8511922/6c28c340fd0e/10.1177_21514593211049075-table5.jpg?><?thumb-name 10.1177_21514593211049075-table5.gif?><?thumb-size 4629?><?thumb-md5 8383f17da344f09283eabee070ec7403?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 69?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/c496/8511922/8383f17da344/10.1177_21514593211049075-table5.gif?></graphic><table frame="hsides" rules="groups"><thead valign="top"><tr><th align="left" rowspan="2" colspan="1"/><th align="left" colspan="2" rowspan="1">Model 1</th><th align="left" colspan="2" rowspan="1">Model 2</th><th align="left" colspan="2" rowspan="1">Model 3</th></tr><tr><th align="left" rowspan="1" colspan="1">t</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th><th align="left" rowspan="1" colspan="1">t</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th><th align="left" rowspan="1" colspan="1">t</th><th align="left" rowspan="1" colspan="1"><italic toggle="yes">P</italic> value</th></tr></thead><tbody valign="top"><tr><td align="left" rowspan="1" colspan="1">Intercept</td><td align="char" char="." rowspan="1" colspan="1">1.721</td><td align="char" char="." rowspan="1" colspan="1">.106</td><td align="char" char="." rowspan="1" colspan="1">1.944</td><td align="char" char="." rowspan="1" colspan="1">.071</td><td align="char" char="." rowspan="1" colspan="1">1.584</td><td align="char" char="." rowspan="1" colspan="1">.133</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_IC</td><td align="char" char="." rowspan="1" colspan="1">1.135</td><td align="char" char="." rowspan="1" colspan="1">.274</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Knee_Sw</td><td align="char" char="." rowspan="1" colspan="1">1.57</td><td align="char" char="." rowspan="1" colspan="1">.137</td><td align="char" char="." rowspan="1" colspan="1">2.091</td><td align="char" char="." rowspan="1" colspan="1">.054</td><td align="char" char="." rowspan="1" colspan="1">2.153</td><td align="char" char="." rowspan="1" colspan="1">.047</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_Varus</td><td align="char" char="." rowspan="1" colspan="1">−2.157</td><td align="char" char="." rowspan="1" colspan="1">.048</td><td align="char" char="." rowspan="1" colspan="1">−3.197</td><td align="char" char="." rowspan="1" colspan="1">.006</td><td align="char" char="." rowspan="1" colspan="1">−2.323</td><td align="char" char="." rowspan="1" colspan="1">.034</td></tr><tr><td align="left" rowspan="1" colspan="1">Knee_IC*Knee_Varus</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="char" char="." rowspan="1" colspan="1">2</td><td align="char" char="." rowspan="1" colspan="1">.064</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Model goodness of fit</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1"> AICc</td><td align="char" char="." colspan="2" rowspan="1">−7.198</td><td align="char" char="." colspan="2" rowspan="1">−7.566</td><td align="char" char="." colspan="2" rowspan="1">−14.782</td></tr><tr><td align="left" rowspan="1" colspan="1"> BIC</td><td align="char" char="." colspan="2" rowspan="1">−6.797</td><td align="char" char="." colspan="2" rowspan="1">−7.166</td><td align="char" char="." colspan="2" rowspan="1">−14.295</td></tr></tbody></table></alternatives><table-wrap-foot><fn><p>AICc: Akaike’s Information Criterion corrected; BIC: Schwarz’s
+Bayesian Information Criterion.</p></fn></table-wrap-foot></table-wrap></p><p>In Model 1, the step length, which was significantly different between the two
+groups, was used as the dependent variable, and the three variables (Knee at initial
+contact [IC], Knee Sw, and Knee varus) of the joint angle of the walking cycle,
+which were highly correlated with the stride length, were used as explanatory
+variables. The t-values of Knee IC, Knee Sw, and Knee Varus were .274, .137, and
+.048, respectively; only the Knee Varus was significant. The model goodness of fit
+was −7.198 for the AICc and –6.797 for the BIC.</p><p>In Model 2, the interaction between Knee IC and Knee Varus was used for the 2
+variables (Knee Sw and Knee varus) whose <italic toggle="yes">P</italic>-values were small in
+Model 1. Similarly, only the Knee Varus was significant, and the model goodness of
+fit was −7.566 for the AICc and 7.166 for the BIC, which were smaller than in Model
+1, and the goodness of fit improved slightly.</p><p>In Model 3, the interaction between Knee IC and Knee Varus was deleted from Model 2.
+As a result, these two variables were significant. The goodness of fit of this model
+was −14.782 for the AICc and –14.295 for the BIC, which were the smallest values
+among the three models. Comparing the goodness of fit of these models, the goodness
+of fit of Model 3 was superior for both the AICc and BIC.</p></sec><sec sec-type="discussion" id="sec9-21514593211049075"><title>Discussion</title><p>In the present study, to verify the training effect using HAL, we performed gait
+analysis at 5 weeks after TKA. Compared to the control group, in the HAL group, hip
+extension increased by approximately 1.7 times, and knee flexion during the swing
+phase increased approximately 1.5 times. Furthermore, step length was larger in the
+HAL group.</p><p>We reported an improvement in postoperative walking ability in a previous case report
+using a single-leg version of HAL.<sup>
+<xref rid="bibr12-21514593211049075" ref-type="bibr">12</xref>
+</sup> Furthermore, in the HAL group, pain was significantly reduced 2 weeks after
+surgery, and both walking speed and step length improved 4 weeks after surgery.<sup>
+<xref rid="bibr11-21514593211049075" ref-type="bibr">11</xref>
+</sup> In the present study, the mobility of hip extension in the late stance phase
+of walking was increased in the HAL group as a result of the pain reduction by HAL
+training and the promotion of sufficient load by wearing HAL. Increased mobility of
+hip extension in the late stance phase of walking stretches the iliopsoas muscle
+that acts on hip flexion, and it is thought that it enables the patient to exert
+greater power for the hip flexion movement toward the swing phase.<sup>
+<xref rid="bibr13-21514593211049075" ref-type="bibr">13</xref>
+</sup> In the present study, there was no statistical significant difference in the
+hip moment between the HAL training group and the control group, but it was reported
+that hip extension in the late stance phase of walking exerts a hip flexion moment
+due to the passive structure of the ligaments around the hip joint.<sup>
+<xref rid="bibr14-21514593211049075" ref-type="bibr">14</xref>
+</sup> Therefore, it is considered that the increased mobility of hip joint
+extension has an advantageous effect on hip joint flexion movement during the swing
+phase.</p><p>In particular, in the present study, HAL training contributed not only to improving
+the mobility of the knee joint but also to increasing the mobility of the hip joint,
+and it was considered that the effects of the HAL training effect may impact the
+entire lower limb.</p><p>Furthermore, based on the results of the present study, the hip joint extension in
+the late stance phase was increased to prepare for the forward swing of the lower
+limbs, and the flexion angle of the knee joint was increased in the swing phase to
+promote the body forward. In KOA, it has been reported that the knee flexion angle
+decreases from the late stance to the early swing phase,<sup>
+<xref rid="bibr15-21514593211049075" ref-type="bibr">15</xref>
+</sup> and it is said that the decrease in flexion mobility after TKA needs to be
+improved at an early stage.<sup>
+<xref rid="bibr16-21514593211049075" ref-type="bibr">16</xref>
+</sup> The fact that HAL training improved the mobility of knee flexion suggests
+that HAL training performed after TKA may improve walking function.</p><p>As shown in <xref rid="table5-21514593211049075" ref-type="table">Table 5</xref>, the
+improvement in step length by HAL training was related to the improvement of knee
+varus thrust in the early stance phase and the increase in knee joint flexion angle
+in the swing phase. In addition to postoperative alignment improvement, training by
+wearing HAL was considered to have promoted pain improvement and increase the knee
+flexion angle during the swing phase due to increased hip extension mobility and
+step length.</p><p>In contrast, we found no statistical significant difference in the exertion moment of
+the lower limb joint between the HAL and control groups. Previous reports also
+showed improvement in quadriceps muscle strength at 8 weeks after surgery, but no
+significant improvement was observed at 4 weeks after surgery.<sup>
+<xref rid="bibr11-21514593211049075" ref-type="bibr">11</xref>
+</sup> The weakness of the quadriceps femoris is prominent in KOA.<sup>
+<xref rid="bibr17-21514593211049075" ref-type="bibr">17</xref>
+</sup> Therefore, after TKA, it takes a lot of time to improve muscle strength, and
+it is considered important to follow the long-term course in the future.</p><p>This study has some limitations. First, the number of patients was small, and the
+study was limited by its cross-sectional design; therefore, long-term functional
+improvement after surgery is not fully understood. Second, HAL is only available in
+a medium size, and the measurement target is limited to patients who can wear HAL.
+Despite some of the limitations mentioned above, this study suggests that training
+with HAL from the early postoperative period may contribute to increased mobility of
+the lower limb joints during walking in patients undergoing TKA.</p></sec><sec sec-type="conclusion" id="sec10-21514593211049075"><title>Conclusion</title><p>From the results of this study, it was found that training by wearing HAL after TKA
+increased the mobility of the knee and hip joints during early postoperative
+walking, and that walking ability was improved by increasing the step length. In the
+future, the longitudinal intervention effects of HAL training after TKA should be
+examined to verify the long-term effects. In addition, future studies need some
+standardized functional ambulation outcomes and pain scores and not just joint
+mechanics and stride length as a measure of ambulation outcome.</p></sec></body><back><ack><title>Acknowledgements</title><p>We would like to thank Editage (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://www.editage.com" ext-link-type="uri">www.editage.com</ext-link>) for English
+language editing.</p></ack><fn-group><fn fn-type="COI-statement"><p><bold>Declaration of Conflicting Interests:</bold> The author(s) declared no potential conflicts of interest with respect to the
+research, authorship, and/or publication of this article.</p></fn><fn fn-type="financial-disclosure"><p><bold>Funding:</bold> The author(s) received no financial support for the research, authorship, and/or
+publication of this article.</p></fn></fn-group><sec id="sec11-21514593211049075"><title>ORCID iDs</title><p>Takashi Fukaya <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://orcid.org/0000-0002-5123-4048" ext-link-type="uri">https://orcid.org/0000-0002-5123-4048</ext-link></p><p>Kazunori Koseki <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://orcid.org/0000-0001-7864-8753" ext-link-type="uri">https://orcid.org/0000-0001-7864-8753</ext-link></p></sec><ref-list><title>References</title><ref id="bibr1-21514593211049075"><label>1</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Dávila Castrodad</surname><given-names>IM</given-names></name>
+<name name-style="western"><surname>Recai</surname><given-names>TM</given-names></name>
+<name name-style="western"><surname>Abraham</surname><given-names>MM</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Rehabilitation protocols
+following total knee arthroplasty: a review of study designs and outcome
+measures</article-title>. <source>Ann Transl Med</source>.
+<year>2019</year>;<volume>7</volume>:<fpage>S255</fpage>. doi:<pub-id pub-id-type="doi">10.21037/atm.2019.08.15</pub-id>.<pub-id pub-id-type="pmid">31728379</pub-id><pub-id pub-id-type="pmcid">PMC6829007</pub-id></mixed-citation></ref><ref id="bibr2-21514593211049075"><label>2</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Pozzi</surname><given-names>F</given-names></name>
+<name name-style="western"><surname>Snyder-Mackler</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Zeni</surname><given-names>J</given-names></name>
+</person-group>. <article-title>Physical exercise after knee arthroplasty: a
+systematic review of controlled trials</article-title>. <source>Eur J Phys
+Rehabil Med</source>.
+<year>2013</year>;<volume>49</volume>(<issue>6</issue>):<fpage>877</fpage>-<lpage>892</lpage>.<pub-id pub-id-type="pmid">24172642</pub-id><pub-id pub-id-type="pmcid">PMC4131551</pub-id></mixed-citation></ref><ref id="bibr3-21514593211049075"><label>3</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Petterson</surname><given-names>SC</given-names></name>
+<name name-style="western"><surname>Mizner</surname><given-names>RL</given-names></name>
+<name name-style="western"><surname>Stevens</surname><given-names>JE</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Improved function from
+progressive strengthening interventions after total knee arthroplasty: a
+randomized clinical trial with an imbedded prospective
+cohort</article-title>. <source>Arthritis Rheum</source>.
+<year>2009</year>;<volume>61</volume>(<issue>2</issue>):<fpage>174</fpage>-<lpage>183</lpage>.
+doi:<pub-id pub-id-type="doi">10.1002/aret.24167</pub-id>.<pub-id pub-id-type="pmid">19177542</pub-id></mixed-citation></ref><ref id="bibr4-21514593211049075"><label>4</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Bączkowicz</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Skiba</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Czerner</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Majorczyk</surname><given-names>E</given-names></name>
+</person-group>. <article-title>Gait and functional status analysis before and
+after total knee arthroplasty</article-title>. <source>Knee</source>.
+<year>2018</year>;<volume>25</volume>:<fpage>888</fpage>-<lpage>896</lpage>.
+doi:<pub-id pub-id-type="doi">10.1016/j.knee.2018.06.004</pub-id>.<pub-id pub-id-type="pmid">29941283</pub-id></mixed-citation></ref><ref id="bibr5-21514593211049075"><label>5</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Babaiasl</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Mahdioun</surname><given-names>SH</given-names></name>
+<name name-style="western"><surname>Jaryani</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Yazdani</surname><given-names>M</given-names></name>
+</person-group>. <article-title>A review of technological and clinical aspects
+of robot-aided rehabilitation of upper-extremity after
+stroke</article-title>. <source>Disabil Rehabil Assist Technol</source>.
+<year>2016</year>;<volume>11</volume>:<fpage>263</fpage>-<lpage>280</lpage>.
+doi:<pub-id pub-id-type="doi">10.3109/17483107.2014.1002539</pub-id>.<pub-id pub-id-type="pmid">25600057</pub-id></mixed-citation></ref><ref id="bibr6-21514593211049075"><label>6</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Yoshioka</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Kubota</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Sugaya</surname><given-names>H</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Robotic device-assisted knee
+extension training during the early postoperative period after opening wedge
+high tibial osteotomy: a case report</article-title>. <source>J Med Case
+Rep</source>. <year>2017</year>;<volume>11</volume>:<fpage>213</fpage>.
+doi:<pub-id pub-id-type="doi">10.1186/s13256-017-1367-3</pub-id>.<pub-id pub-id-type="pmid">28778214</pub-id><pub-id pub-id-type="pmcid">PMC5544981</pub-id></mixed-citation></ref><ref id="bibr7-21514593211049075"><label>7</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kubota</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Nakata</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Eguchi</surname><given-names>K</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Feasibility of
+rehabilitation training with a newly developed wearable robot for patients
+with limited mobility</article-title>. <source>Arch Phys Med
+Rehabil</source>.
+<year>2013</year>;<volume>94</volume>(<issue>6</issue>):<fpage>1080</fpage>-<lpage>1087</lpage>.
+doi:<pub-id pub-id-type="doi">10.1016/j.apmr.2012.12.020</pub-id>.<pub-id pub-id-type="pmid">23313372</pub-id></mixed-citation></ref><ref id="bibr8-21514593211049075"><label>8</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Goto</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Morishita</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Kamada</surname><given-names>S</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Feasibility of
+rehabilitation using the single-joint hybrid assistive limb to facilitate
+early recovery following total knee arthroplasty: a pilot
+study</article-title>. <source>Assist Technol</source>.
+<year>2017</year>;<volume>29</volume>(<issue>4</issue>):<fpage>197</fpage>-<lpage>201</lpage>.
+doi:<pub-id pub-id-type="doi">10.1080/10400435.2016.1219883</pub-id>.<pub-id pub-id-type="pmid">27689789</pub-id></mixed-citation></ref><ref id="bibr9-21514593211049075"><label>9</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kawamoto</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Kamibayashi</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Nakata</surname><given-names>Y</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Pilot study of locomotion
+improvement using hybrid assistive limb in chronic stroke
+patients</article-title>. <source>BMC Neurol</source>.
+<year>2013</year>;<volume>13</volume>:<fpage>141</fpage>. doi:<pub-id pub-id-type="doi">10.1186/1471-2377-13-141</pub-id>.<pub-id pub-id-type="pmid">24099524</pub-id><pub-id pub-id-type="pmcid">PMC3851710</pub-id></mixed-citation></ref><ref id="bibr10-21514593211049075"><label>10</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Yoshioka</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Sugaya</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Kubota</surname><given-names>S</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Knee-extension training with
+a single-joint hybrid assistive limb during the early postoperative period
+after total knee arthroplasty in a patient with
+osteoarthritis</article-title>. <source>Case Rep Orthop</source>.
+<year>2016</year>;<volume>2016</volume>:<fpage>9610745</fpage>. doi:<pub-id pub-id-type="doi">10.1155/2016/9610745</pub-id>.<pub-id pub-id-type="pmid">27774330</pub-id><pub-id pub-id-type="pmcid">PMC5059619</pub-id></mixed-citation></ref><ref id="bibr11-21514593211049075"><label>11</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Yoshikawa</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Mutsuzaki</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Sano</surname><given-names>A</given-names></name>
+</person-group>, <etal>et al</etal>. <article-title>Training with hybrid
+assistive limb for walking function after total knee
+arthroplasty</article-title>. <source>J Orthop Surg Res</source>.
+<year>2018</year>;<volume>13</volume>:<fpage>163</fpage>. doi:<pub-id pub-id-type="doi">10.1186/s13018-018-0875-1</pub-id>.<pub-id pub-id-type="pmid">29970139</pub-id><pub-id pub-id-type="pmcid">PMC6029050</pub-id></mixed-citation></ref><ref id="bibr12-21514593211049075"><label>12</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Fukaya</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Mutsuzaki</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Yoshikawa</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Sano</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Mizukami</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Yamazaki</surname><given-names>M</given-names></name>
+</person-group>. <article-title>The training effect of early intervention with a
+hybrid assistive limb after total knee arthroplasty</article-title>.
+<source>Case Rep Orthop</source>.
+<year>2017</year>;<volume>2017</volume>:<fpage>6912706</fpage>. doi:<pub-id pub-id-type="doi">10.1155/2017/6912706</pub-id><pub-id pub-id-type="pmid">28875045</pub-id><pub-id pub-id-type="pmcid">PMC5569870</pub-id></mixed-citation></ref><ref id="bibr13-21514593211049075"><label>13</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Whittington</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Silder</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Heiderscheit</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Thelen</surname><given-names>DG</given-names></name>
+</person-group>. <article-title>The contribution of passive-elastic mechanisms
+to lower extremity joint kinetics during human walking</article-title>.
+<source>Gait Posture</source>.
+<year>2008</year>;<volume>27</volume>:<fpage>628</fpage>-<lpage>634</lpage>.
+doi:<pub-id pub-id-type="doi">10.1016/j.gaitpost.2007.08.005</pub-id>.<pub-id pub-id-type="pmid">17928228</pub-id><pub-id pub-id-type="pmcid">PMC2505349</pub-id></mixed-citation></ref><ref id="bibr14-21514593211049075"><label>14</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Simonsen</surname><given-names>EB</given-names></name>
+<name name-style="western"><surname>Cappelen</surname><given-names>KL</given-names></name>
+<name name-style="western"><surname>Skorini</surname><given-names>Rí</given-names></name>
+<name name-style="western"><surname>Larsen</surname><given-names>PK</given-names></name>
+<name name-style="western"><surname>Alkjær</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Dyhre-Poulsen</surname><given-names>P</given-names></name>
+</person-group>. <article-title>Explanations pertaining to the hip joint flexor
+moment during the stance phase of human walking</article-title>. <source>J
+Appl Biomech</source>.
+<year>2012</year>;<volume>28</volume>(<issue>5</issue>):<fpage>542</fpage>-<lpage>550</lpage>.
+doi:<pub-id pub-id-type="doi">10.1123/jab.28.5.542</pub-id>.<pub-id pub-id-type="pmid">22661059</pub-id></mixed-citation></ref><ref id="bibr15-21514593211049075"><label>15</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Bytyqi</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Shabani</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Lustig</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Cheze</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Karahoda Gjurgjeala</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Neyret</surname><given-names>P</given-names></name>
+</person-group>. <article-title>Gait knee kinematic alterations in medial
+osteoarthritis: three dimensional assessment</article-title>. <source>Int
+Orthop</source>.
+<year>2014</year>;<volume>38</volume>(<issue>6</issue>):<fpage>1191</fpage>-<lpage>1198</lpage>.
+doi:<pub-id pub-id-type="doi">10.1007/s00264-014-2312-3</pub-id>.<pub-id pub-id-type="pmid">24619388</pub-id><pub-id pub-id-type="pmcid">PMC4037512</pub-id></mixed-citation></ref><ref id="bibr16-21514593211049075"><label>16</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Pagoti</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>O’Brien</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Blaney</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Doran</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Beverland</surname><given-names>D</given-names></name>
+</person-group>. <article-title>Knee manipulation for reduced flexion after
+total knee arthroplasty. Is timing critical?</article-title>
+<source>J Clin Orthop Trauma</source>.
+<year>2018</year>;<volume>9</volume>(<issue>4</issue>):<fpage>295</fpage>-<lpage>299</lpage>.
+doi:<pub-id pub-id-type="doi">10.1016/j.jcot.2017.11.017</pub-id>.<pub-id pub-id-type="pmid">30449974</pub-id><pub-id pub-id-type="pmcid">PMC6224686</pub-id></mixed-citation></ref><ref id="bibr17-21514593211049075"><label>17</label><mixed-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Øiestad</surname><given-names>BE</given-names></name>
+<name name-style="western"><surname>Juhl</surname><given-names>CB</given-names></name>
+<name name-style="western"><surname>Eitzen</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>Thorlund</surname><given-names>JB</given-names></name>
+</person-group>. <article-title>Knee extensor muscle weakness is a risk factor
+for development of knee osteoarthritis. a systematic review and
+meta-analysis</article-title>. <source>Osteoarthritis Cartilage</source>.
+<year>2015</year>;<volume>23</volume>(<issue>2</issue>):<fpage>171</fpage>-<lpage>177</lpage>.
+doi:<pub-id pub-id-type="doi">10.1016/j.joca.2014.10.008</pub-id>.<pub-id pub-id-type="pmid">25450853</pub-id></mixed-citation></ref></ref-list></back></article>

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="research-article"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">2005</journal-id><journal-id journal-id-type="pmc-domain">f1000res</journal-id><journal-title-group><journal-title>F1000Research</journal-title><abbrev-journal-title>F1000Res</abbrev-journal-title></journal-title-group><publisher><publisher-name>Faculty of 1000 Ltd</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC8258705</article-id><article-id pub-id-type="pmcid-ver">PMC8258705.2</article-id><article-id pub-id-type="pmcaid">8258705</article-id><article-id pub-id-type="pmcaiid">8258708</article-id><article-id pub-id-type="pmid">34249338</article-id><article-id pub-id-type="doi">10.12688/f1000research.50951.2</article-id><article-version>2</article-version><title-group><article-title>Influence of hybrid assistive limb gait training on spatial muscle activation patterns in spinal muscular atrophy type III</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Nishikawa</surname><given-names initials="Y">Yuichi</given-names></name><role>Conceptualization, Data Curation, Formal Analysis, Investigation, Methodology, Project Administration, Resources, Software, Supervision, Validation, Visualization, Writing – Original Draft Preparation, Writing – Review &amp; Editing</role><xref ref-type="aff" rid="a1">1</xref><xref rid="c1" ref-type="author-notes">a</xref></contrib><contrib><name name-style="western"><surname>Watanabe</surname><given-names initials="K">Kohei</given-names></name><role>Methodology, Writing – Original Draft Preparation, Writing – Review &amp; Editing</role><xref ref-type="aff" rid="a2">2</xref></contrib><contrib><name name-style="western"><surname>Orita</surname><given-names initials="N">Naoya</given-names></name><role>Formal Analysis, Investigation, Methodology</role><xref ref-type="aff" rid="a3">3</xref></contrib><contrib><name name-style="western"><surname>Maeda</surname><given-names initials="N">Noriaki</given-names></name><role>Methodology, Writing – Original Draft Preparation, Writing – Review &amp; Editing</role><xref ref-type="aff" rid="a4">4</xref></contrib><contrib><name name-style="western"><surname>Kimura</surname><given-names initials="H">Hiroaki</given-names></name><role>Methodology, Project Administration, Writing – Original Draft Preparation, Writing – Review &amp; Editing</role><xref ref-type="aff" rid="a5">5</xref></contrib><contrib><name name-style="western"><surname>Tanaka</surname><given-names initials="S">Shinobu</given-names></name><role>Data Curation, Formal Analysis, Writing – Original Draft Preparation, Writing – Review &amp; Editing</role><xref ref-type="aff" rid="a1">1</xref></contrib><contrib><name name-style="western"><surname>Hyngstrom</surname><given-names initials="A">Allison</given-names></name><role>Supervision, Validation, Visualization, Writing – Original Draft Preparation, Writing – Review &amp; Editing</role><xref ref-type="aff" rid="a6">6</xref></contrib></contrib-group><aff id="a1">
+<label>1</label>Faculty of Frontier Engineering, Institute of Science and Engineering, Kanazawa University, Kanazawa, Ishikawa, 920-1192, Japan</aff><aff id="a2">
+<label>2</label>Laboratory of Neuromuscular Biomechanics, School of Health and Sports Sciences, Chukyo University, Nagoya, Aichi, 470-0393, Japan</aff><aff id="a3">
+<label>3</label>Division of Rehabilitation, Department of Clinical Practice and Support, Hiroshima University Hospital, Hiroshima, Hiroshima, 734-8551, Japan</aff><aff id="a4">
+<label>4</label>Division of Sports Rehabilitation, Graduate School of Biomedical and Health Sciences, Hiroshima University, Hiroshima, Hiroshima, 734-8551, Japan</aff><aff id="a5">
+<label>5</label>Department of Rehabilitation Medicine, Hiroshima University Hospital, Hiroshima, Hiroshima, 734-8551, Japan</aff><aff id="a6">
+<label>6</label>Department of Physical Therapy, Marquette University, Milwaukee, Wisconsin, 53233, USA</aff><author-notes><fn id="c1"><label>a</label><p>Email: <email>yuichi@se.kanazawa-u.ac.jp</email></p></fn><fn id="fn2"><p>No competing interests were disclosed.</p></fn></author-notes><pub-date><day>21</day><month>5</month><year>2021</year></pub-date><volume>10</volume><fpage>214</fpage><page-range>214</page-range><pub-history><event event-type="original-publication"><date><day>16</day><month>3</month><year>2021</year></date></event><event event-type="pmc-release"><date><day>9</day><month>7</month><year>2021</year></date></event><event event-type="pmc-published-version"><article-id pub-id-type="pmcid-ver">PMC8258705.1</article-id><date><day>16</day><month>3</month><year>2021</year></date></event><event event-type="pmc-published-version"><article-id pub-id-type="pmcid-ver">PMC8258705.2</article-id><date><day>21</day><month>5</month><year>2021</year></date></event></pub-history><permissions><copyright-statement>Copyright: © 2021 Nishikawa Y et al.</copyright-statement><license><license-p>This is an open access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="f1000research-10-56538.pdf" content-type="pmc-pdf"><?cloudpmc-path 3d69/8258708/d3739166f39b/f1000research-10-56538.pdf?><?cloudpmc-bucket app?><?size 1175025?></self-uri><abstract id="abstract1"><title>Abstract</title><p>
+<bold>Background: </bold>Despite the potential benefits, the effects of Hybrid Assistive Limb (HAL) gait training on changes in neuromuscular activation that accompany functional gains in individuals with spinal muscular atrophy (SMA) type III is not well known. In this article, we quantify the effects of HAL gait training on spatial muscle activity patterns in a patient with SMA type III using multi-channel surface electromyography (SEMG).
+</p><p>
+<bold>Methods: </bold>A 21-years old male (168 cm, 47.8 kg) with spinal muscular atrophy type III, when diagnosed at 18-years old by genetic screening, participated in this case study. Although he presented with forearm distal muscle weakness, atrophy of the intrinsic muscles of the hand, and neuromuscular fatigue, his activities of daily living is independent. The patient underwent a separate, single 33-minute session of both HAL and treadmill gait training. To evaluate the coefficient of variation (CoV) of force and alterations in the SEMG spatial distribution patterns, modified entropy and CoV of root mean square (RMS) were calculated from the vastus lateralis (VL) muscle before and after the intervention of HAL and treadmill gait training. Each training session was separated by a period of one month to avoid cross-over effects.</p><p>
+<bold>Results: </bold>There was a greater decrease in the ΔCoV of force and an increase in the magnitude of whole VL muscle activation from pre-intervention to post-intervention with the HAL gait training as compared to the treadmill gait training. In response to only HAL gait training, the CoV of RMS was higher, and the modified entropy was lower post-intervention than pre-intervention.
+</p><p>
+<bold>Conclusions:</bold> Our results support the notion that HAL gait training has a positive benefit on motor output not only in the magnitude of SEMG generated but also the patterns of neural activation.</p><sec id="kwd-group1" sec-type="kwd-group" disp-level="2"><p><bold>Keywords:</bold> Gait training, Rehabilitation, Spinal muscular atrophy type III, Electromyography, Hybrid assistive limb</p></sec></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Accepted 2021 May 7; Collection date 2021.</p></sec></notes><notes notes-type="front-sections"><sec id="notes1" disp-level="2"><title>Version Changes</title><sec id="sec1_pmc" disp-level="3"><label>Revised.</label><title>Amendments from Version 1</title><p>In the section on methods, we revised the section on ethics.</p></sec></sec></notes></front><body><sec id="sec1" disp-level="1"><title>Introduction</title><p>Several clinical trials of robot-assisted gait training have been reported in neurology patients.
+<sup>
+<xref rid="ref1" ref-type="bibr">1</xref>–
+<xref rid="ref4" ref-type="bibr">4</xref>
+</sup> In particular, the Hybrid Assistive Limb (HAL) gait training has resulted in improved gait and balance performance.
+<sup>
+<xref rid="ref1" ref-type="bibr">1</xref>,
+<xref rid="ref3" ref-type="bibr">3</xref>,
+<xref rid="ref5" ref-type="bibr">5</xref>
+</sup> The HAL exoskeleton is completely driven by the patient’s own muscle activation, which is detected by surface electrodes on key lower extremity muscle groups. Thus, this self-initiated robotic-assisted movement has the potential to induce a somatosensory feedback-loop that enhances neural plasticity and locomotor function.
+<sup>
+<xref rid="ref6" ref-type="bibr">6</xref>
+</sup> Although many previous studies have reported functional gains due to the HAL intervention (e.g., gait and balance),
+<sup>
+<xref rid="ref1" ref-type="bibr">1</xref>,
+<xref rid="ref3" ref-type="bibr">3</xref>,
+<xref rid="ref5" ref-type="bibr">5</xref>,
+<xref rid="ref7" ref-type="bibr">7</xref>
+</sup> there are no studies that report its effects on neuromuscular activation likely to accompany functional gains. Understanding how HAL training changes neuromuscular activation patterns, will help in the evaluation and use of HAL training across various populations.</p><p>Multi-channel surface electromyography (SEMG) is a recently developed techniques used to evaluate single motor unit firing behavior and whole muscle EMG patterns of activity by using multiple electrodes arranged in a two-dimensional plane.
+<sup>
+<xref rid="ref8" ref-type="bibr">8</xref>–
+<xref rid="ref10" ref-type="bibr">10</xref>
+</sup> This technique provides data on the spatial distribution of SEMG within a muscle. Previous studies have demonstrated that the spatial distribution of SEMG is altered by contraction levels or fatigue during isometric contraction.
+<sup>
+<xref rid="ref11" ref-type="bibr">11</xref>,
+<xref rid="ref12" ref-type="bibr">12</xref>
+</sup> This phenomenon has been explained by a spatial inhomogeneity in the location of different types of muscle fibers
+<sup>
+<xref rid="ref13" ref-type="bibr">13</xref>
+</sup> and a clustering of muscle fibers innervated by one motor unit in a limited territory.
+<sup>
+<xref rid="ref14" ref-type="bibr">14</xref>–
+<xref rid="ref16" ref-type="bibr">16</xref>
+</sup> Previous studies have demonstrated that alterations in the multi-channel SEMG spatial distribution pattern can be explained by the physiological phenomenon of motor unit recruitment and suggested that the multi-channel SEMG spatial distribution pattern could be used to study changes in motor unit recruitment patterns.
+<sup>
+<xref rid="ref15" ref-type="bibr">15</xref>,
+<xref rid="ref17" ref-type="bibr">17</xref>
+</sup> In addition, previous studies have used metrices such as the inhomogeneity of the spatial distribution pattern of SEMG (EMG variables; modified entropy and coefficient of variation (CoV) of root mean square (RMS)
+<sup>
+<xref rid="ref11" ref-type="bibr">11</xref>,
+<xref rid="ref18" ref-type="bibr">18</xref>
+</sup> to quantify neuromuscular fatigue and the influence of force generation. The assessment of motor unit recruitment is very important for determining the effect of neurorehabilitation on neuroplasticity in patients with several types of neurological conditions. Thus, we considered that this technique (i.e., multi-channel SEMG) could be employed as a new assessment tool to evaluate changes in muscle activation as a metric of neuroplasticity in response to HAL training.</p><p>Individuals with spinal muscular atrophy (SMA) type III present with progressive proximal weakness of the legs more than arms, and the leg weakness is so profound that it can necessitate the long term need of a wheelchair for mobility.
+<sup>
+<xref rid="ref19" ref-type="bibr">19</xref>
+</sup> Rehabilitation is one treatment for SMA type III. The main objectives for rehabilitation of individuals with SMA type III who are still able to walk are to maintain, restore or promote function, mobility, and adequate joint range, and improve balance and endurance.
+<sup>
+<xref rid="ref20" ref-type="bibr">20</xref>
+</sup> HAL gait training has been an insurance supported therapy since January 2016, and SMA, amyotrophic lateral sclerosis, spinal bulbar atrophy, Charcot-Marie-Tooth disease, inclusion body myositis, distal myopathy, and congenital myopathy are targeted disease populations. Although approved by insurance, there is limited information on how the effectiveness of HAL training compares to other forms of therapy. Specifically, there is no report which compares HAL and conventional treadmill gait training on neuromuscular activation in SMA patients that likely accompany improvements in walking function. Therefore, the aim of this case report to quantify the effects of a single session of HAL gait training on SEMG spatial distribution patterns in a person with spinal muscular atrophy type III. We hypothesized that HAL gait training would induce more heterogenous muscle activation reflecting more varied motor unit recruitment than treadmill gait training.</p></sec><sec id="sec2" disp-level="1"><title>Methods</title><sec id="sec3" disp-level="2"><title>Participant background and examination</title><p>A 21-year-old male (168 cm, 47.8 kg) with spinal muscular atrophy type III when diagnosed at 18-years old by genetic screening participated in this study. Written informed consent was obtained from the patient to perform the two types of gait training and to publish the obtained his anonymized data to be published in this article. All procedures were performed in accordance with the Declaration of Helsinki and were approved by the Hiroshima University’s Committee on Ethics in Research (approval Number No. E-53). He presented with forearm distal muscle weakness, atrophy of the intrinsic muscles of the hand, and neuromuscular fatigue. The patient’s baseline physical performance data are shown in
+<xref rid="T1" ref-type="table">Table 1</xref>. The age-matched normative values for knee extension strength and six minutes walking test (6MWT) are 2.82±0.38 Nm/kg and 637 m.
+<sup>
+<xref rid="ref21" ref-type="bibr">21</xref>,
+<xref rid="ref22" ref-type="bibr">22</xref>
+</sup> The participants’ knee extension strength (Right: 1.59 Nm/kg, Left; 1.32 Nm/kg) and 6MWT (567 m) were lower than the above value, and we have chosen the weaker leg to measure EMS recording.
+
+</p><table-wrap id="T1" position="float"><?disp-level 3?><label>Table 1. </label><caption><title>Participant’s physical function.</title></caption><table frame="hsides" rules="groups" content-type="article-table"><thead><tr><th align="left" valign="top" rowspan="1" colspan="1">Variables</th><th align="left" valign="top" rowspan="1" colspan="1"/></tr></thead><tbody><tr><td align="left" valign="top" rowspan="1" colspan="1">Muscle strength
+<break/>Knee extension torque, Nm/kg</td><td align="left" valign="top" rowspan="1" colspan="1">Rt: 1.59, Lt: 1.32</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">10m walk speed, sec</td><td align="left" valign="top" rowspan="1" colspan="1">5’28, 15 steps</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Timed up and Go test, sec</td><td align="left" valign="top" rowspan="1" colspan="1">5’53</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Single leg standing, sec</td><td align="left" valign="top" rowspan="1" colspan="1">Rt: 60&lt;, Lt: 20’46</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">6 minutes walking test, m</td><td align="left" valign="top" rowspan="1" colspan="1">567</td></tr></tbody></table></table-wrap><p>The participant performed maximal isometric voluntary contractions (MVC) of the knee extensors bilaterally at the pre- and post-intervention. Isometric knee extension was performed using a Biodex system (Biodex System 4; Biodex Medical Systems, Shirley, NY, USA). During contractions, both the hip and knee extension angles were positioned at 90 degrees. The MVC involved a gradual increase in knee extension torque from 0 Nm to his maximum torque over three seconds, with the maximum torque being held for two seconds. The participant performed at least two MVC trials with &gt; 120 s of rest between trials and a warm-up for 10 min, including indoor walking and lower limb stretching before the MVC measurement.
+<sup>
+<xref rid="ref23" ref-type="bibr">23</xref>
+</sup> The peak MVC torque was used as the maximal effort and to calculate the target torque for the isometric sub-maximal ramp-up contractions. After MVC measurements, the participant performed an isometric submaximal ramp-up contraction of the knee extensors in the weaker leg one time from 0% to 80% of the MVC force with an increase rate of approximately 10% of the MVC per sec.
+<sup>
+<xref rid="ref24" ref-type="bibr">24</xref>,
+<xref rid="ref25" ref-type="bibr">25</xref>
+</sup> The participant-generated torque and target torque were displayed on a computer monitor. Prior to motor testing, the participant practiced the MVC and sub-maximal ramp-up contraction at least 10 min before the motor testing session began. The CoV of force (standard deviation (SD)/mean x 100, CV force) was calculated from the ramp up contraction task.</p></sec><sec id="sec4" disp-level="2"><title>EMG recording</title><p>During the sub-maximal contraction, multi-channel SEMG signals were detected from the weaker side of vastus lateralis (VL) muscle using a semi-disposable grid of 64 electrodes (ELSCH064NM2; OTBioelettronica, Torino, Italy) according to the same procedures used in previous studies.
+<sup>
+<xref rid="ref23" ref-type="bibr">23</xref>,
+<xref rid="ref24" ref-type="bibr">24</xref>,
+<xref rid="ref26" ref-type="bibr">26</xref>,
+<xref rid="ref27" ref-type="bibr">27</xref>
+</sup> The grid consisted of 13 columns and five rows of electrodes (diameter, 1mm; inter-electrode distance, 8mm in each direction), with one missing electrode in the upper left corner. The participant’s thigh hair was removed, and the skin was cleaned with alcohol. The electrode was attached to the skin with a bi-adhesive sheet (KITAD064NM2; OTBioelettronica) after a conductive paste (Elefix Z-181BE; NIHON KOHDEN, Tokyo, Japan) was applied. The center of the electrode grid was positioned at the center of the line between the superior lateral edge of the patella and the greater trochanter protuberance. The columns of the electrode grid were placed parallel to the longitudinal axis of the VL muscle. A reference electrode was attached at the anterior superior iliac spine.
+<sup>
+<xref rid="ref23" ref-type="bibr">23</xref>,
+<xref rid="ref24" ref-type="bibr">24</xref>,
+<xref rid="ref26" ref-type="bibr">26</xref>,
+<xref rid="ref27" ref-type="bibr">27</xref>
+</sup> All procedures were performed by the same investigator.</p><p>Monopolar multi-channel surface EMG signals (64 channels) were amplified by a factor of 1000, sampled at 2048 Hz, and digitized by a 12-bit analog-to-digital converter (EMG-USB2+, OTBioelettronica). The recorded monopolar signals were off-line bandpass filtered (10-500 Hz) and transferred to analysis software (MTALAB 2019a, MathWorks GK, MA, USA). Bipolar multi-channel SEMG signals (n = 59) along the columns were obtained from the 64 electrodes. The EMG signals were divided in epochs of one second centered at each 10% of MVC force increment from 10% to 80% of the MVC ramp-contraction to calculate the root mean square (RMS).
+<sup>
+<xref rid="ref24" ref-type="bibr">24</xref>
+</sup> Since the selected ramp rate was 10% of the MVC force per second, one epoch of the sampled signal was overlapped by 0.5 seconds between neighboring torque levels. We normalized the RMS estimates to the values obtained pre-intervention for each torque level.</p><p>To characterize the heterogeneity in the multi-channel SEMG spatial distribution pattern at each epoch, we determined the modified entropy and correlation coefficients. The modified entropy of the spatial distribution of the ΔSEMG amplitude was calculated over a 1-s epoch taken at 10% to 80% of the MVC during the ramp-up contraction. According to methods published by Farina et al., modified entropy was defined as the entropy of the signal power as follows:
+<sup>
+<xref rid="ref11" ref-type="bibr">11</xref>
+</sup>
+</p><disp-formula id="e1"><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="M1" display="block" overflow="scroll"><mml:mi>E</mml:mi><mml:mo>=</mml:mo><mml:mo>−</mml:mo><mml:msubsup><mml:mo>∑</mml:mo><mml:mrow><mml:mi>i</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn></mml:mrow><mml:mn>59</mml:mn></mml:msubsup><mml:mi>p</mml:mi><mml:msup><mml:mfenced close=")" open="("><mml:mi>i</mml:mi></mml:mfenced><mml:mn>2</mml:mn></mml:msup><mml:msub><mml:mo mathvariant="italic">log</mml:mo><mml:mn>2</mml:mn></mml:msub><mml:mi>p</mml:mi><mml:msup><mml:mfenced close=")" open="("><mml:mi>i</mml:mi></mml:mfenced><mml:mn>2</mml:mn></mml:msup><mml:mo>,</mml:mo></mml:math></disp-formula><p>where
+<italic>p</italic>(
+<italic>i</italic>) is the square of the RMS value of channel
+<italic>i</italic> divided by the sum of the squares of all 59 RMS values at the given contraction level. Therefore,
+<italic>p</italic>(
+<italic>i</italic>)
+<sup>2</sup> represents the normalized power of each channel. Modified entropy is the normalized power of the EMG signal across the array and reflects the heterogeneity in the muscle activity. The CoV of the RMS was defined as the quotient of the SD of the Δ59 RMS measurements and the average of Δ59 RMS measurements at each given torque level.
+<sup>
+<xref rid="ref24" ref-type="bibr">24</xref>
+</sup> Both a decrease in modified entropy and an increase in CoV of RMS indicate increased heterogeneity in the multi-channel SEMG spatial distribution pattern within the electrode grid.
+<sup>
+<xref rid="ref12" ref-type="bibr">12</xref>,
+<xref rid="ref18" ref-type="bibr">18</xref>
+</sup> Measures of the CoV of the RMS and modified entropy provide insight into how the nervous system regulates muscle activation across the muscle irrespective of the magnitude.
+<sup>
+<xref rid="ref28" ref-type="bibr">28</xref>
+</sup>
+</p></sec><sec id="sec5" disp-level="2"><title>Intervention</title><p>The patient performed two types of gait training separated by a period of one month between training to avoid training effect.</p><p>
+<bold>
+<italic>HAL gait training</italic>
+</bold>
+</p><p>The patient performed gait training using the HAL for 33 minutes (gait distance about 2200 m). The double leg type HAL was used for gait training, which was performed with two physical therapists for the operation of the HAL commands and support of the patient. During HAL gait training, a walking hoist (ALL IN ONE walking hoist, ROPOX, Denmark) was used to prevent falls and adjust the patient’s posture.</p><p>
+<bold>
+<italic>Treadmill gait training</italic>
+</bold>
+</p><p>The patient performed gait training using the treadmill for 33 minutes (gait speed 4.0 km/h, gait distance about 2200 m). During gait training, Alter-G (Alter-G, Inc., Fremont, CA, USA) was used to prevent falls and adjust the patient’s posture without providing weight bearing and clinician’s support to leg movements.</p></sec></sec><sec id="sec6" disp-level="1"><title>Results</title><p>As a neuromuscular activation assessment, multi-channel SEMG was performed on the patient before and after both gait training.
+<xref rid="f1" ref-type="fig">Figure 1</xref> illustrates the representative multi-channel SEMG amplitude color maps for treadmill and HAL gait training. We normalized the CoV of force and RMS estimates to the values obtained pre-intervention for each torque level. Differences were observed in the multi-channel SEMG spatial distribution pattern at each contraction torque between HAL and treadmill gait training. There was a greater decrease ΔCoV force with the HAL gait training than for treadmill gait training (
+<xref rid="f2" ref-type="fig">Figure 2A</xref>). The increase in the magnitude of muscle activation from pre-intervention to post-intervention was greater for HAL gait training than for treadmill gait training (
+<xref rid="f2" ref-type="fig">Figure 2B</xref>). The CoV of the RMS and modified entropy at each torque in both gait trainings are shown in Figure 3. For HAL training, both the CoV of the RMS were higher and the modified entropy was lower as compared to treadmill gait training (
+<xref rid="f2" ref-type="fig">Figure 2C</xref> and
+<xref rid="f2" ref-type="fig">D</xref>). No adverse events were observed with either intervention. He did not experience worsening of the symptoms during each gait training.
+
+
+</p><fig id="f1" position="float"><?disp-level 2?><label>Figure 1. </label><caption><title>The representative color map during isometric knee extension task.</title><p>(upper panel) treadmill gait training, (lower panel) HAL gait training. Differences in the multi-channel surface electromyography spatial distribution patterns at each torque level were observed between the treadmill and HAL gait training in these representative data.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="f1000research-10-56538-g0000.jpg"><?cloudpmc-path blobs/3d69/8258708/79d7f96454d3/f1000research-10-56538-g0000.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 712?><?original-width 1128?><?scaled-height 475?><?scaled-width 752?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="f1000research-10-56538-g0000.gif"><?cloudpmc-path blobs/3d69/8258708/cf1f7ddb0d1b/f1000research-10-56538-g0000.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><fig id="f2" position="float"><?disp-level 2?><label>Figure 2. </label><caption><title>The force and electromyography variables.</title><p>The Δ coefficient of variation (CoV) of force (A), Δ root mean square (B), CoV of RMS (C), and modified entropy (D) of the treadmill gait training and HAL gait training.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="f1000research-10-56538-g0001.jpg"><?cloudpmc-path blobs/3d69/8258708/b5f64ae959dc/f1000research-10-56538-g0001.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1436?><?original-width 1752?><?scaled-height 574?><?scaled-width 700?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="f1000research-10-56538-g0001.gif"><?cloudpmc-path blobs/3d69/8258708/2b479c67f97a/f1000research-10-56538-g0001.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec7" disp-level="1"><title>Discussion</title><p>We applied multichannel SEMG as a neuromuscular activation assessment of HAL training. In addition to the overall increase in EMG activity, the HAL gait training resulted in decrease force fluctuation, and greater heterogeneity in spatial muscle distribution pattern from pre-intervention to post-intervention than for the treadmill gait training.</p><p>We used two parameters to quantify the multi-channel SEMG spatial distribution pattern: modified entropy and the CoV of the RMS. A decrease in the modified entropy and an increase in the CoV of the RMS are consistent with increased heterogeneity in the multi-channel SEMG spatial distribution pattern within the electrode grid.
+<sup>
+<xref rid="ref25" ref-type="bibr">25</xref>
+</sup> The SEMG spatial distribution pattern can be altered by contraction levels or fatigue during isometric contraction.
+<sup>
+<xref rid="ref11" ref-type="bibr">11</xref>,
+<xref rid="ref12" ref-type="bibr">12</xref>
+</sup> Measures of the CoV of the RMS and modified entropy provide insight into how the nervous system regulates muscle activation across the muscle irrespective of the magnitude.
+<sup>
+<xref rid="ref28" ref-type="bibr">28</xref>
+</sup> This phenomenon has been explained by spatial heterogeneity in the location of different types of muscle fibers
+<sup>
+<xref rid="ref13" ref-type="bibr">13</xref>
+</sup> and a clustering of muscle fibers innervated by one motor unit in a limited territory,
+<sup>
+<xref rid="ref14" ref-type="bibr">14</xref>,
+<xref rid="ref15" ref-type="bibr">15</xref>
+</sup> and a previous study reported that alterations in the multi-channel SEMG spatial distribution pattern can be explained by the physiological phenomenon of motor unit recruitment patterns.
+<sup>
+<xref rid="ref17" ref-type="bibr">17</xref>
+</sup> The results of the present report for the HAL training intervention showed that the CoV of the RMS was higher, and the modified entropy was lower than for treadmill gait training. These findings suggest that spatial motor unit activity patterns were enhanced by HAL training. Changes in the heterogeneity of SEMG were accompanied by a greater decreased in the Δ CoV force for the HAL gait training as compared to the treadmill gait training. This finding suggests that the participant was able to perform the submaximal ramp up task smoothly by altered spatial motor unit activity patterns.</p><p>The HAL gait training offers the possibility to monitor muscle contractions via SEMG at the extensor and flexor muscle region of the lower extremities.
+<sup>
+<xref rid="ref5" ref-type="bibr">5</xref>,
+<xref rid="ref29" ref-type="bibr">29</xref>
+</sup> The voluntary drive and normalized motion assistance provided by the external device likely form the foundation for a proprioceptive feedback loop for patients with lesions involving the sensory pathway and not facilitated as well with treadmill training. The neural activity and repeated execution of specific tasks promote learning and lead to the reinstatement or restructuring of appropriate proprioceptive feedback.
+<sup>
+<xref rid="ref30" ref-type="bibr">30</xref>,
+<xref rid="ref31" ref-type="bibr">31</xref>
+</sup> Here, we are the first to show that HAL gait training induced an alteration muscle activation patterns due to a single session of HAL training. Moreover, based on our findings, HAL gait training may be more effective in evoking changes in neuromuscular activation than conventional gait training. Future studies will examine the relationship between changes in gait and muscle activation using the HAL intervention across multiple sessions.</p><p>This report has several limitations. First, report included only one patient with spinal muscular atrophy type III. Future large-sample studies and studies of patients with various neurological conditions (e.g., amyotrophic lateral sclerosis, Parkinson’s disease, and stroke) are needed to clearly understand how generalizable the effects of HAL gait training on neuroplasticity. Second, this report only included data following a single session. Future studies will examine how factors such as dose, frequency, and intensity of HAL training affect changes in function and neuromuscular activation.</p></sec><sec id="sec8" disp-level="1"><title>Conclusions</title><p>The present case report showed that HAL gait training was more effective in changing metrics of neuromuscular activation of the knee extensors than treadmill gait training despite similar training durations. These data suggest that the modes of gait training which incorporate both voluntary activation and guided movement of the legs may facilitate recovery of function.</p></sec><sec id="sec9" disp-level="1"><title>Consent</title><p>Written informed consent for publication of their clinical details and/or clinical images was obtained from the patient/parent/guardian/relative of the patient.</p></sec><sec id="sec10" disp-level="1"><title>Data availability</title><sec id="sec11" disp-level="2"><title>Underlying data</title><p>Figshare: EMG data of VL muscle,
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://doi.org/10.6084/m9.figshare.14113178.v1" ext-link-type="uri">https://doi.org/10.6084/m9.figshare.14113178.v1</ext-link>.
+<sup>
+<xref rid="ref32" ref-type="bibr">32</xref>
+</sup>
+</p><p>Data are available under the terms of the
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/legalcode" ext-link-type="uri">Creative Commons Attribution 4.0 International license</ext-link> (CC-BY 4.0).</p></sec></sec><sec id="funding-statement1" xml:lang="en" disp-level="1"><title>Funding Statement</title><p>The author(s) declared that no grants were involved in supporting this work.</p></sec><sec id="fn-group1" sec-type="fn-group" disp-level="1"><fn-group><fn id="fn1"><p>[version 2; peer review: 2 approved]</p></fn></fn-group></sec><sec id="ref-list1" sec-type="ref-list" disp-level="1"><title>References</title><sec id="ref-list1_sec2" disp-level="2"><ref-list><ref id="ref1"><label>1.</label><mixed-citation><named-content content-type="citation-string">
+Mizui D, Nakai Y, Okada H, et al. :
+[A case of spinal and bulbar muscular atrophy with improved walking ability following gait training using the hybrid assistive limb (HAL)].
+
+<italic>Rinsho Shinkeigaku.</italic>
+
+Mar 28 2019;59(3):157–159.
+10.5692/clinicalneurol.cn-001223
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.5692/clinicalneurol.cn-001223"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30814446"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rinsho Shinkeigaku.&amp;title=[A case of spinal and bulbar muscular atrophy with improved walking ability following gait training using the hybrid assistive limb (HAL)].&amp;author=D Mizui&amp;author=Y Nakai&amp;author=H Okada&amp;volume=59&amp;issue=3&amp;publication_year=Mar 28 2019&amp;pages=157-159&amp;pmid=30814446&amp;doi=10.5692/clinicalneurol.cn-001223&amp;"/></mixed-citation></ref><ref id="ref2"><label>2.</label><mixed-citation><named-content content-type="citation-string">
+Tanaka H, Nankaku M, Nishikawa T, et al. :
+A follow-up study of the effect of training using the Hybrid Assistive Limb on Gait ability in chronic stroke patients.
+
+<italic>Top Stroke Rehabil.</italic>
+
+Jul 18 2019:1–6.
+10.1080/10749357.2019.1640001
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/10749357.2019.1640001"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31318323"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Top Stroke Rehabil.&amp;title=A follow-up study of the effect of training using the Hybrid Assistive Limb on Gait ability in chronic stroke patients.&amp;author=H Tanaka&amp;author=M Nankaku&amp;author=T Nishikawa&amp;publication_year=Jul 18 2019&amp;pages=1-6&amp;pmid=31318323&amp;doi=10.1080/10749357.2019.1640001&amp;"/></mixed-citation></ref><ref id="ref3"><label>3.</label><mixed-citation><named-content content-type="citation-string">
+Tanaka H, Nankaku M, Nishikawa T, et al. :
+Spatiotemporal gait characteristic changes with gait training using the hybrid assistive limb for chronic stroke patients.
+
+<italic>Gait Posture.</italic>
+
+Jun 2019;71:205–210.
+10.1016/j.gaitpost.2019.05.003
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.gaitpost.2019.05.003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31078010"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Gait Posture.&amp;title=Spatiotemporal gait characteristic changes with gait training using the hybrid assistive limb for chronic stroke patients.&amp;author=H Tanaka&amp;author=M Nankaku&amp;author=T Nishikawa&amp;volume=71&amp;publication_year=Jun 2019&amp;pages=205-210&amp;pmid=31078010&amp;doi=10.1016/j.gaitpost.2019.05.003&amp;"/></mixed-citation></ref><ref id="ref4"><label>4.</label><mixed-citation><named-content content-type="citation-string">
+Oshima O, Kawakami M, Okuyama K, et al. :
+Effects of hybrid assistive neuromuscular dynamic stimulation therapy for hemiparesis after pediatric stroke: a feasibility trial.
+
+<italic>Disabil Rehabil.</italic>
+
+Jul 23 2019:1–5.
+10.1080/09638288.2019.1643415
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/09638288.2019.1643415"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31335219"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Disabil Rehabil.&amp;title=Effects of hybrid assistive neuromuscular dynamic stimulation therapy for hemiparesis after pediatric stroke: a feasibility trial.&amp;author=O Oshima&amp;author=M Kawakami&amp;author=K Okuyama&amp;publication_year=Jul 23 2019&amp;pages=1-5&amp;pmid=31335219&amp;doi=10.1080/09638288.2019.1643415&amp;"/></mixed-citation></ref><ref id="ref5"><label>5.</label><mixed-citation><named-content content-type="citation-string">
+Kubota S, Nakata Y, Eguchi K, et al. :
+Feasibility of rehabilitation training with a newly developed wearable robot for patients with limited mobility.
+
+<italic>Arch Phys Med Rehabil.</italic>
+
+Jun 2013;94(6):1080–1087.
+10.1016/j.apmr.2012.12.020
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.apmr.2012.12.020"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23313372"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Arch Phys Med Rehabil.&amp;title=Feasibility of rehabilitation training with a newly developed wearable robot for patients with limited mobility.&amp;author=S Kubota&amp;author=Y Nakata&amp;author=K Eguchi&amp;volume=94&amp;issue=6&amp;publication_year=Jun 2013&amp;pages=1080-1087&amp;pmid=23313372&amp;doi=10.1016/j.apmr.2012.12.020&amp;"/></mixed-citation></ref><ref id="ref6"><label>6.</label><mixed-citation><named-content content-type="citation-string">
+Sczesny-Kaiser M, Hoffken O, Aach M, et al. :
+HAL(R) exoskeleton training improves walking parameters and normalizes cortical excitability in primary somatosensory cortex in spinal cord injury patients.
+
+<italic>J Neuroeng Rehabil.</italic>
+
+Aug 20 2015;12:68.
+10.1186/s12984-015-0058-9
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1186/s12984-015-0058-9"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4545929"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26289818"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Neuroeng Rehabil.&amp;title=HAL(R) exoskeleton training improves walking parameters and normalizes cortical excitability in primary somatosensory cortex in spinal cord injury patients.&amp;author=M Sczesny-Kaiser&amp;author=O Hoffken&amp;author=M Aach&amp;volume=12&amp;publication_year=Aug 20 2015&amp;pages=68&amp;pmid=26289818&amp;doi=10.1186/s12984-015-0058-9&amp;"/></mixed-citation></ref><ref id="ref7"><label>7.</label><mixed-citation><named-content content-type="citation-string">
+Sczesny-Kaiser M, Trost R, Aach M, et al. :
+A Randomized and Controlled Crossover Study Investigating the Improvement of Walking and Posture Functions in Chronic Stroke Patients Using HAL Exoskeleton - The HALESTRO Study (HAL-Exoskeleton STROke Study).
+
+<italic>Front Neurosci.</italic>
+
+2019;13:259.
+10.3389/fnins.2019.00259
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3389/fnins.2019.00259"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6450263"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30983953"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Front Neurosci.&amp;title=A Randomized and Controlled Crossover Study Investigating the Improvement of Walking and Posture Functions in Chronic Stroke Patients Using HAL Exoskeleton - The HALESTRO Study (HAL-Exoskeleton STROke Study).&amp;author=M Sczesny-Kaiser&amp;author=R Trost&amp;author=M Aach&amp;volume=13&amp;publication_year=2019&amp;pages=259&amp;pmid=30983953&amp;doi=10.3389/fnins.2019.00259&amp;"/></mixed-citation></ref><ref id="ref8"><label>8.</label><mixed-citation><named-content content-type="citation-string">
+Farina D, Holobar A, Merletti R, et al. :
+Decoding the neural drive to muscles from the surface electromyogram.
+
+<italic>Clin Neurophysiol.</italic>
+
+Oct 2010;121(10):1616–1623.
+10.1016/j.clinph.2009.10.040
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.clinph.2009.10.040"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="20444646"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Clin Neurophysiol.&amp;title=Decoding the neural drive to muscles from the surface electromyogram.&amp;author=D Farina&amp;author=A Holobar&amp;author=R Merletti&amp;volume=121&amp;issue=10&amp;publication_year=Oct 2010&amp;pages=1616-1623&amp;pmid=20444646&amp;doi=10.1016/j.clinph.2009.10.040&amp;"/></mixed-citation></ref><ref id="ref9"><label>9.</label><mixed-citation><named-content content-type="citation-string">
+Negro F, Muceli S, Castronovo AM, et al. :
+Multi-channel intramuscular and surface EMG decomposition by convolutive blind source separation.
+
+<italic>J Neural Eng.</italic>
+
+Apr 2016;13(2):026027.
+10.1088/1741-2560/13/2/026027
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1088/1741-2560/13/2/026027"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26924829"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Neural Eng.&amp;title=Multi-channel intramuscular and surface EMG decomposition by convolutive blind source separation.&amp;author=F Negro&amp;author=S Muceli&amp;author=AM Castronovo&amp;volume=13&amp;issue=2&amp;publication_year=Apr 2016&amp;pages=026027&amp;pmid=26924829&amp;doi=10.1088/1741-2560/13/2/026027&amp;"/></mixed-citation></ref><ref id="ref10"><label>10.</label><mixed-citation><named-content content-type="citation-string">
+Murphy SA, Negro F, Farina D, et al. :
+Stroke Increases Ischemia-related Decreases in Motor Unit Discharge Rates.
+
+<italic>J Neurophysiol.</italic>
+
+Oct 31 2018;
+10.1152/jn.00923.2017
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1152/jn.00923.2017"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6337044"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30379629"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Neurophysiol.&amp;title=Stroke Increases Ischemia-related Decreases in Motor Unit Discharge Rates.&amp;author=SA Murphy&amp;author=F Negro&amp;author=D Farina&amp;publication_year=Oct 31 2018&amp;pmid=30379629&amp;doi=10.1152/jn.00923.2017&amp;"/></mixed-citation></ref><ref id="ref11"><label>11.</label><mixed-citation><named-content content-type="citation-string">
+Farina D, Leclerc F, Arendt-Nielsen L, et al. :
+The change in spatial distribution of upper trapezius muscle activity is correlated to contraction duration.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Feb 2008;18(1):16–25.
+10.1016/j.jelekin.2006.08.005
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2006.08.005"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="17049273"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=The change in spatial distribution of upper trapezius muscle activity is correlated to contraction duration.&amp;author=D Farina&amp;author=F Leclerc&amp;author=L Arendt-Nielsen&amp;volume=18&amp;issue=1&amp;publication_year=Feb 2008&amp;pages=16-25&amp;pmid=17049273&amp;doi=10.1016/j.jelekin.2006.08.005&amp;"/></mixed-citation></ref><ref id="ref12"><label>12.</label><mixed-citation><named-content content-type="citation-string">
+Holtermann A, Grönlund C, Stefan Karlsson J, et al. :
+Spatial distribution of active muscle fibre characteristics in the upper trapezius muscle and its dependency on contraction level and duration.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Jun 2008;18(3):372–381.
+10.1016/j.jelekin.2006.12.003
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2006.12.003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="17276698"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=Spatial distribution of active muscle fibre characteristics in the upper trapezius muscle and its dependency on contraction level and duration.&amp;author=A Holtermann&amp;author=C Grönlund&amp;author=J Stefan Karlsson&amp;volume=18&amp;issue=3&amp;publication_year=Jun 2008&amp;pages=372-381&amp;pmid=17276698&amp;doi=10.1016/j.jelekin.2006.12.003&amp;"/></mixed-citation></ref><ref id="ref13"><label>13.</label><mixed-citation><named-content content-type="citation-string">
+Chanaud CM, Macpherson JM:
+Functionally complex muscles of the cat hindlimb. III. Differential activation within biceps femoris during postural perturbations.
+
+<italic>Exp Brain Res.</italic>
+
+1991;85(2):271–280.
+10.1007/BF00229406
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/BF00229406"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="1893980"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Exp Brain Res.&amp;title=Functionally complex muscles of the cat hindlimb. III. Differential activation within biceps femoris during postural perturbations.&amp;author=CM Chanaud&amp;author=JM Macpherson&amp;volume=85&amp;issue=2&amp;publication_year=1991&amp;pages=271-280&amp;pmid=1893980&amp;doi=10.1007/BF00229406&amp;"/></mixed-citation></ref><ref id="ref14"><label>14.</label><mixed-citation><named-content content-type="citation-string">
+Lexell J, Downham DY:
+The occurrence of fibre-type grouping in healthy human muscle: a quantitative study of cross-sections of whole vastus lateralis from men between 15 and 83 years.
+
+<italic>Acta Neuropathol.</italic>
+
+1991;81(4):377–381.
+10.1007/BF00293457
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/BF00293457"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="2028741"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Acta Neuropathol.&amp;title=The occurrence of fibre-type grouping in healthy human muscle: a quantitative study of cross-sections of whole vastus lateralis from men between 15 and 83 years.&amp;author=J Lexell&amp;author=DY Downham&amp;volume=81&amp;issue=4&amp;publication_year=1991&amp;pages=377-381&amp;pmid=2028741&amp;doi=10.1007/BF00293457&amp;"/></mixed-citation></ref><ref id="ref15"><label>15.</label><mixed-citation><named-content content-type="citation-string">
+Holtermann A, Roeleveld K, Karlsson JS:
+Inhomogeneities in muscle activation reveal motor unit recruitment.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Apr 2005;15(2):131–137.
+10.1016/j.jelekin.2004.09.003
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2004.09.003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15664143"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=Inhomogeneities in muscle activation reveal motor unit recruitment.&amp;author=A Holtermann&amp;author=K Roeleveld&amp;author=JS Karlsson&amp;volume=15&amp;issue=2&amp;publication_year=Apr 2005&amp;pages=131-137&amp;pmid=15664143&amp;doi=10.1016/j.jelekin.2004.09.003&amp;"/></mixed-citation></ref><ref id="ref16"><label>16.</label><mixed-citation><named-content content-type="citation-string">
+Holtermann A, Roeleveld K, Mork PJ, et al. :
+Selective activation of neuromuscular compartments within the human trapezius muscle.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Oct 2009;19(5):896–902.
+10.1016/j.jelekin.2008.04.016
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2008.04.016"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="18585928"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=Selective activation of neuromuscular compartments within the human trapezius muscle.&amp;author=A Holtermann&amp;author=K Roeleveld&amp;author=PJ Mork&amp;volume=19&amp;issue=5&amp;publication_year=Oct 2009&amp;pages=896-902&amp;pmid=18585928&amp;doi=10.1016/j.jelekin.2008.04.016&amp;"/></mixed-citation></ref><ref id="ref17"><label>17.</label><mixed-citation><named-content content-type="citation-string">
+Holtermann A, Roeleveld K:
+EMG amplitude distribution changes over the upper trapezius muscle are similar in sustained and ramp contractions.
+
+<italic>Acta Physiol.</italic>
+
+Feb 2006;186(2):159–168.
+10.1111/j.1748-1716.2005.01520.x
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1111/j.1748-1716.2005.01520.x"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16497193"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Acta Physiol.&amp;title=EMG amplitude distribution changes over the upper trapezius muscle are similar in sustained and ramp contractions.&amp;author=A Holtermann&amp;author=K Roeleveld&amp;volume=186&amp;issue=2&amp;publication_year=Feb 2006&amp;pages=159-168&amp;pmid=16497193&amp;doi=10.1111/j.1748-1716.2005.01520.x&amp;"/></mixed-citation></ref><ref id="ref18"><label>18.</label><mixed-citation><named-content content-type="citation-string">
+Watanabe K, Kouzaki M, Moritani T:
+Spatial EMG potential distribution of biceps brachii muscle during resistance training and detraining.
+
+<italic>Eur J Appl Physiol.</italic>
+
+Dec 2015;115(12):2661–2670.
+10.1007/s00421-015-3237-2
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s00421-015-3237-2"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26255291"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Eur J Appl Physiol.&amp;title=Spatial EMG potential distribution of biceps brachii muscle during resistance training and detraining.&amp;author=K Watanabe&amp;author=M Kouzaki&amp;author=T Moritani&amp;volume=115&amp;issue=12&amp;publication_year=Dec 2015&amp;pages=2661-2670&amp;pmid=26255291&amp;doi=10.1007/s00421-015-3237-2&amp;"/></mixed-citation></ref><ref id="ref19"><label>19.</label><mixed-citation><named-content content-type="citation-string">
+Kolb SJ, Kissel JT:
+Spinal Muscular Atrophy.
+
+<italic>Neurol Clin.</italic>
+
+Nov 2015;33(4):831–846.
+10.1016/j.ncl.2015.07.004
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.ncl.2015.07.004"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4628728"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26515624"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Neurol Clin.&amp;title=Spinal Muscular Atrophy.&amp;author=SJ Kolb&amp;author=JT Kissel&amp;volume=33&amp;issue=4&amp;publication_year=Nov 2015&amp;pages=831-846&amp;pmid=26515624&amp;doi=10.1016/j.ncl.2015.07.004&amp;"/></mixed-citation></ref><ref id="ref20"><label>20.</label><mixed-citation><named-content content-type="citation-string">
+Mercuri E, Finkel RS, Muntoni F, et al. :
+Diagnosis and management of spinal muscular atrophy: Part 1: Recommendations for diagnosis, rehabilitation, orthopedic and nutritional care.
+
+<italic>Neuromuscul Disord.</italic>
+
+Feb 2018;28(2):103–115.
+10.1016/j.nmd.2017.11.005
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.nmd.2017.11.005"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29290580"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Neuromuscul Disord.&amp;title=Diagnosis and management of spinal muscular atrophy: Part 1: Recommendations for diagnosis, rehabilitation, orthopedic and nutritional care.&amp;author=E Mercuri&amp;author=RS Finkel&amp;author=F Muntoni&amp;volume=28&amp;issue=2&amp;publication_year=Feb 2018&amp;pages=103-115&amp;pmid=29290580&amp;doi=10.1016/j.nmd.2017.11.005&amp;"/></mixed-citation></ref><ref id="ref21"><label>21.</label><mixed-citation><named-content content-type="citation-string">
+Hirasawa Y, Hasegawa T, Matsushita K, et al. :
+Isometric knee extension torque in healthy subjects.
+
+<italic>Rigaku ryoho Janaru.</italic>
+
+2004;38(4):330–333in Japansese.
+10.3109/17453677208991252
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3109/17453677208991252"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Rigaku ryoho Janaru.&amp;title=Isometric knee extension torque in healthy subjects.&amp;author=Y Hirasawa&amp;author=T Hasegawa&amp;author=K Matsushita&amp;volume=38&amp;issue=4&amp;publication_year=2004&amp;pages=330-333&amp;doi=10.3109/17453677208991252&amp;"/></mixed-citation></ref><ref id="ref22"><label>22.</label><mixed-citation><named-content content-type="citation-string">
+Halliday SJ, Wang L, Yu C, et al. :
+Six-minute walk distance in healthy young adults.
+
+<italic>Respir Med.</italic>
+
+Apr-May 2020;165:105933.
+10.1016/j.rmed.2020.105933
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.rmed.2020.105933"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7174378"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32308201"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Respir Med.&amp;title=Six-minute walk distance in healthy young adults.&amp;author=SJ Halliday&amp;author=L Wang&amp;author=C Yu&amp;volume=165&amp;publication_year=Apr-May 2020&amp;pages=105933&amp;pmid=32308201&amp;doi=10.1016/j.rmed.2020.105933&amp;"/></mixed-citation></ref><ref id="ref23"><label>23.</label><mixed-citation><named-content content-type="citation-string">
+Nishikawa Y, Watanabe K, Kawade S, et al. :
+The effect of a portable electrical muscle stimulation device at home on muscle strength and activation patterns in locomotive syndrome patients: A randomized control trial.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Apr 2019;45:46–52.
+10.1016/j.jelekin.2019.02.007
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2019.02.007"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30802718"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=The effect of a portable electrical muscle stimulation device at home on muscle strength and activation patterns in locomotive syndrome patients: A randomized control trial.&amp;author=Y Nishikawa&amp;author=K Watanabe&amp;author=S Kawade&amp;volume=45&amp;publication_year=Apr 2019&amp;pages=46-52&amp;pmid=30802718&amp;doi=10.1016/j.jelekin.2019.02.007&amp;"/></mixed-citation></ref><ref id="ref24"><label>24.</label><mixed-citation><named-content content-type="citation-string">
+Nishikawa Y, Watanabe K, Takahashi T, et al. :
+Spatial electromyography distribution pattern of the vastus lateralis muscle during ramp up contractions in Parkinson's disease patients.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Oct 19 2017;37:125–131.
+10.1016/j.jelekin.2017.10.003
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2017.10.003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29101910"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=Spatial electromyography distribution pattern of the vastus lateralis muscle during ramp up contractions in Parkinson's disease patients.&amp;author=Y Nishikawa&amp;author=K Watanabe&amp;author=T Takahashi&amp;volume=37&amp;publication_year=Oct 19 2017&amp;pages=125-131&amp;pmid=29101910&amp;doi=10.1016/j.jelekin.2017.10.003&amp;"/></mixed-citation></ref><ref id="ref25"><label>25.</label><mixed-citation><named-content content-type="citation-string">
+Watanabe K, Kouzaki M, Merletti R, et al. :
+Spatial EMG potential distribution pattern of vastus lateralis muscle during isometric knee extension in young and elderly men.
+
+<italic>J Electromyogr Kinesiol.</italic>
+
+Feb 2012;22(1):74–79.
+10.1016/j.jelekin.2011.09.010
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jelekin.2011.09.010"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="21996320"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Electromyogr Kinesiol.&amp;title=Spatial EMG potential distribution pattern of vastus lateralis muscle during isometric knee extension in young and elderly men.&amp;author=K Watanabe&amp;author=M Kouzaki&amp;author=R Merletti&amp;volume=22&amp;issue=1&amp;publication_year=Feb 2012&amp;pages=74-79&amp;pmid=21996320&amp;doi=10.1016/j.jelekin.2011.09.010&amp;"/></mixed-citation></ref><ref id="ref26"><label>26.</label><mixed-citation><named-content content-type="citation-string">
+Nishikawa Y, Watanabe K, Takahashi T, et al. :
+Sex differences in variances of multi-channel surface electromyography distribution of the vastus lateralis muscle during isometric knee extension in young adults.
+
+<italic>Eur J Appl Physiol.</italic>
+
+Mar 2017;117(3):583–589.
+10.1007/s00421-017-3559-3
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s00421-017-3559-3"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28220239"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Eur J Appl Physiol.&amp;title=Sex differences in variances of multi-channel surface electromyography distribution of the vastus lateralis muscle during isometric knee extension in young adults.&amp;author=Y Nishikawa&amp;author=K Watanabe&amp;author=T Takahashi&amp;volume=117&amp;issue=3&amp;publication_year=Mar 2017&amp;pages=583-589&amp;pmid=28220239&amp;doi=10.1007/s00421-017-3559-3&amp;"/></mixed-citation></ref><ref id="ref27"><label>27.</label><mixed-citation><named-content content-type="citation-string">
+Watanabe K, Miyamoto T, Tanaka Y, et al. :
+Type 2 diabetes mellitus patients manifest characteristic spatial EMG potential distribution pattern during sustained isometric contraction.
+
+<italic>Diabetes Res Clin Pract.</italic>
+
+Sep 2012;97(3):468–473.
+10.1016/j.diabres.2012.03.004
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.diabres.2012.03.004"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="22483576"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Diabetes Res Clin Pract.&amp;title=Type 2 diabetes mellitus patients manifest characteristic spatial EMG potential distribution pattern during sustained isometric contraction.&amp;author=K Watanabe&amp;author=T Miyamoto&amp;author=Y Tanaka&amp;volume=97&amp;issue=3&amp;publication_year=Sep 2012&amp;pages=468-473&amp;pmid=22483576&amp;doi=10.1016/j.diabres.2012.03.004&amp;"/></mixed-citation></ref><ref id="ref28"><label>28.</label><mixed-citation><named-content content-type="citation-string">
+Hyngstrom AS, Murphy SA, Nguyen J, et al. :
+Ischemic conditioning increases strength and volitional activation of paretic muscle in chronic stroke: a pilot study.
+
+<italic>J Appl Physiol (1985).</italic>
+
+May 1 2018;124(5):1140–1147.
+10.1152/japplphysiol.01072.2017
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1152/japplphysiol.01072.2017"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6050199"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29420152"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Appl Physiol (1985).&amp;title=Ischemic conditioning increases strength and volitional activation of paretic muscle in chronic stroke: a pilot study.&amp;author=AS Hyngstrom&amp;author=SA Murphy&amp;author=J Nguyen&amp;volume=124&amp;issue=5&amp;publication_year=May 1 2018&amp;pages=1140-1147&amp;pmid=29420152&amp;doi=10.1152/japplphysiol.01072.2017&amp;"/></mixed-citation></ref><ref id="ref29"><label>29.</label><mixed-citation><named-content content-type="citation-string">
+Aach M, Cruciger O, Sczesny-Kaiser M, et al. :
+Voluntary driven exoskeleton as a new tool for rehabilitation in chronic spinal cord injury: a pilot study.
+
+<italic>Spine J.</italic>
+
+Dec 1 2014;14(12):2847–2853.
+10.1016/j.spinee.2014.03.042
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.spinee.2014.03.042"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24704677"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Spine J.&amp;title=Voluntary driven exoskeleton as a new tool for rehabilitation in chronic spinal cord injury: a pilot study.&amp;author=M Aach&amp;author=O Cruciger&amp;author=M Sczesny-Kaiser&amp;volume=14&amp;issue=12&amp;publication_year=Dec 1 2014&amp;pages=2847-2853&amp;pmid=24704677&amp;doi=10.1016/j.spinee.2014.03.042&amp;"/></mixed-citation></ref><ref id="ref30"><label>30.</label><mixed-citation><named-content content-type="citation-string">
+Krakauer JW:
+Motor learning: its relevance to stroke recovery and neurorehabilitation.
+
+<italic>Curr Opin Neurol.</italic>
+
+Feb 2006;19(1):84–90.
+10.1097/01.wco.0000200544.29915.cc
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/01.wco.0000200544.29915.cc"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16415682"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Curr Opin Neurol.&amp;title=Motor learning: its relevance to stroke recovery and neurorehabilitation.&amp;author=JW Krakauer&amp;volume=19&amp;issue=1&amp;publication_year=Feb 2006&amp;pages=84-90&amp;pmid=16415682&amp;doi=10.1097/01.wco.0000200544.29915.cc&amp;"/></mixed-citation></ref><ref id="ref31"><label>31.</label><mixed-citation><named-content content-type="citation-string">
+Nielsen JB:
+How we walk: central control of muscle activity during human walking.
+
+<italic>Neuroscientist.</italic>
+
+Jun 2003;9(3):195–204.
+10.1177/1073858403009003012
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1177/1073858403009003012"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15065815"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Neuroscientist.&amp;title=How we walk: central control of muscle activity during human walking.&amp;author=JB Nielsen&amp;volume=9&amp;issue=3&amp;publication_year=Jun 2003&amp;pages=195-204&amp;pmid=15065815&amp;doi=10.1177/1073858403009003012&amp;"/></mixed-citation></ref><ref id="ref32"><label>32.</label><mixed-citation><named-content content-type="citation-string">
+Nishikawa Y:
+EMG data of VL muscle.
+
+<italic>figshare. Dataset.</italic>
+
+2021.
+10.6084/m9.figshare.14113178.v1
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.6084/m9.figshare.14113178.v1"/></mixed-citation></ref></ref-list></sec></sec></body><sub-article article-type="peer-review" id="report88730"><front><journal-meta><journal-title-group><journal-title>F1000Research</journal-title><abbrev-journal-title>F1000Res</abbrev-journal-title></journal-title-group></journal-meta><article-meta><article-id pub-id-type="doi">10.5256/f1000research.56538.r88730</article-id><title-group><article-title>Reviewer response for version 2</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Cescon</surname><given-names initials="C">Corrado</given-names></name><role>Referee</role><xref ref-type="aff" rid="r88730a1">1</xref></contrib></contrib-group><aff id="r88730a1">
+<label>1</label>Rehabilitation Research Laboratory 2rLab, Department of Business Economics, Health and Social Care, University of Applied Sciences and Arts of Southern Switzerland, Manno, Switzerland</aff><author-notes><fn id="fn3"><p>
+<bold>Competing interests: </bold>No competing interests were disclosed.</p></fn></author-notes><pub-date><day>5</day><month>7</month><year>2021</year></pub-date><permissions><copyright-statement>Copyright: © 2021 Cescon C</copyright-statement><license><license-p>This is an open access peer review report distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions></article-meta><notes notes-type="peer-review"><sec id="front-stub1_pr" disp-level="2"><p>Recommendation: Approved.</p></sec></notes></front><body><p>The manuscript describes the multichannel EMG analysis of the limb muscle of a patient with muscle atrophy. The patient performed ramp contractions and EMG maps were analyzed computing entropy. The methods are described accurately and the technology used is solid as well as the equipment used. The results are interesting, well commented and well described. The present reviewer has no additional request for changes.</p><p>Is the work clearly and accurately presented and does it cite the current literature?</p><p>Yes</p><p>If applicable, is the statistical analysis and its interpretation appropriate?</p><p>Yes</p><p>Are all the source data underlying the results available to ensure full reproducibility?</p><p>Yes</p><p>Is the study design appropriate and is the work technically sound?</p><p>Yes</p><p>Are the conclusions drawn adequately supported by the results?</p><p>Yes</p><p>Are sufficient details of methods and analysis provided to allow replication by others?</p><p>Yes</p><p>Reviewer Expertise:</p><p>Electromyography, biomechanics, rehabilitation</p><p>I confirm that I have read this submission and believe that I have an appropriate level of expertise to confirm that it is of an acceptable scientific standard.</p></body></sub-article><sub-article article-type="peer-review" id="report83012"><front><journal-meta><journal-title-group><journal-title>F1000Research</journal-title><abbrev-journal-title>F1000Res</abbrev-journal-title></journal-title-group></journal-meta><article-meta><article-id pub-id-type="doi">10.5256/f1000research.54046.r83012</article-id><title-group><article-title>Reviewer response for version 1</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Taiar</surname><given-names initials="R">Redha</given-names></name><role>Referee</role><xref ref-type="aff" rid="r83012a1">1</xref></contrib></contrib-group><aff id="r83012a1">
+<label>1</label>Physical and Rehabilitation Medicine Department, Sebastopol Hospital, University of Reims Champagne-Ardenne, Reims, France</aff><author-notes><fn id="fn4"><p>
+<bold>Competing interests: </bold>No competing interests were disclosed.</p></fn></author-notes><pub-date><day>27</day><month>4</month><year>2021</year></pub-date><permissions><copyright-statement>Copyright: © 2021 Taiar R</copyright-statement><license><license-p>This is an open access peer review report distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions></article-meta><notes notes-type="peer-review"><sec id="front-stub2_pr" disp-level="2"><p>Recommendation: Approved.</p></sec></notes></front><body><p>The objective of this study was to quantify the effects of HAL gait training on spatial muscle activity patterns in a patient with SMA type III using multi-channel surface electromyography (SEMG). The authors support in conclusion the notion that HAL gait training has a positive benefit on motor output not only in the magnitude of SEMG generated but also the patterns of neural activation.</p><p> The approach of the study appears very original and the contents of the manuscript are quite interesting by his methodology and through the tools of quantification used.</p><p> The manuscript reads smoothly and is easy to understand. The aims, scope, and results of the study are clearly stated. I have very much enjoyed reading this paper. I find it interesting and clearly written, and satisfying also all the other publication criteria of the “F1000Research”. The study provides a very valuable addition to this line of research, and adds relevantly to the subject with additional original findings. I thus find that this paper definitively delivers results that will surely be of interest to the readership of the “F1000Research”. I recommend the publication of this interesting paper after more details concerning the Ethical Committee “
+<italic>All procedures were performed in accordance with the Declaration of Helsinki and were approved by the Hiroshima University’s Committee on Ethics in Research (approval Number No. E-53). Our institution does not require ethical approval for reporting individual cases or case series</italic>”. The details are not clear and must be re writting. For instance "
+<italic>Our institution does not require ethical approval for reporting individual cases or case series</italic>” what I recommend to the authors to delete.</p><p>Is the work clearly and accurately presented and does it cite the current literature?</p><p>Yes</p><p>If applicable, is the statistical analysis and its interpretation appropriate?</p><p>Yes</p><p>Are all the source data underlying the results available to ensure full reproducibility?</p><p>Yes</p><p>Is the study design appropriate and is the work technically sound?</p><p>Yes</p><p>Are the conclusions drawn adequately supported by the results?</p><p>Yes</p><p>Are sufficient details of methods and analysis provided to allow replication by others?</p><p>Yes</p><p>Reviewer Expertise:</p><p>biomechanics, health disease and rehabilitation</p><p>I confirm that I have read this submission and believe that I have an appropriate level of expertise to confirm that it is of an acceptable scientific standard.</p></body></sub-article><sub-article article-type="response" id="comment6627-83012"><front><journal-meta><journal-title-group><journal-title>F1000Research</journal-title><abbrev-journal-title>F1000Res</abbrev-journal-title></journal-title-group></journal-meta><article-meta><contrib-group content-type="author"><contrib><name name-style="western"><surname>Nishikawa</surname><given-names initials="Y">Yuichi</given-names></name><xref ref-type="aff" rid="aff9">1</xref></contrib></contrib-group><aff id="aff9"><label>1</label>Kanazawa University, Japan</aff><author-notes><fn id="fn5"><p>
+<bold>Competing interests: </bold>No competing interests were disclosed.</p></fn></author-notes><pub-date><day>28</day><month>4</month><year>2021</year></pub-date></article-meta></front><body><p>Dear Prof. Redha Taiar,</p><p> Thank you for reviewing this paper and helpful comments.</p><p> We have removed the bellow sentence.
+</p><p> "
+<italic>Our institution does not require ethical approval for reporting individual cases or case series</italic>”</p></body></sub-article><sub-article article-type="associated-data" id="_ad93_"><front><article-meta><title-group><article-title>Associated Data</article-title></title-group></article-meta></front><body><sec id="_adda93_" xml:lang="en" sec-type="data-availability-statement" disp-level="1"><title>Data Availability Statement</title><sec id="db_da_sec12_reqid_" disp-level="1"><title>Underlying data</title><p>Figshare: EMG data of VL muscle,
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://doi.org/10.6084/m9.figshare.14113178.v1" ext-link-type="uri">https://doi.org/10.6084/m9.figshare.14113178.v1</ext-link>.
+<sup>
+<xref rid="ref32" ref-type="bibr">32</xref>
+</sup>
+</p><p>Data are available under the terms of the
+<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/legalcode" ext-link-type="uri">Creative Commons Attribution 4.0 International license</ext-link> (CC-BY 4.0).</p></sec></sec></body></sub-article></article>
