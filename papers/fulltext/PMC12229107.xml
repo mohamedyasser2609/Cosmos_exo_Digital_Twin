@@ -1,0 +1,906 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="research-article"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">1888</journal-id><journal-id journal-id-type="pmc-domain">jaha</journal-id><journal-title-group><journal-title>Journal of the American Heart Association: Cardiovascular and Cerebrovascular Disease</journal-title><abbrev-journal-title>J Am Heart Assoc</abbrev-journal-title></journal-title-group><publisher><publisher-name>Wiley</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC12229107</article-id><article-id pub-id-type="pmcaid">12229107</article-id><article-id pub-id-type="pmcaiid">12229107</article-id><article-id pub-id-type="pmid">40407062</article-id><article-id pub-id-type="doi">10.1161/JAHA.124.040663</article-id><title-group><article-title>Impact of Vestibular Rehabilitation and Dual‐Task Training on Balance and Gait in Survivors of Stroke: A Systematic Review and Meta‐Analysis</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Nairn</surname><given-names initials="B">Brooke</given-names></name><degrees>MSc</degrees><xref ref-type="aff" rid="jah310976-aff-0001">1</xref><xref ref-type="aff" rid="jah310976-aff-0002">2</xref><xref ref-type="author-notes" rid="_fncrsp93pmc__">✉</xref></contrib><contrib><name name-style="western"><surname>Koohi</surname><given-names initials="N">Nehzat</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="jah310976-aff-0003">3</xref></contrib><contrib><name name-style="western"><surname>Kaski</surname><given-names initials="D">Diego</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="jah310976-aff-0002">2</xref><xref ref-type="aff" rid="jah310976-aff-0003">3</xref><xref ref-type="aff" rid="jah310976-aff-0004">4</xref></contrib><contrib><name name-style="western"><surname>Bamiou</surname><given-names initials="DE">Doris‐Eva</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="jah310976-aff-0001">1</xref><xref ref-type="aff" rid="jah310976-aff-0002">2</xref><xref ref-type="aff" rid="jah310976-aff-0003">3</xref></contrib><contrib><name name-style="western"><surname>Pavlou</surname><given-names initials="M">Marousa</given-names></name><degrees>PhD</degrees><xref ref-type="aff" rid="jah310976-aff-0001">1</xref><xref ref-type="aff" rid="jah310976-aff-0002">2</xref></contrib></contrib-group><aff id="jah310976-aff-0001"><label>
+<sup>1</sup>
+</label>UCL Ear Institute, University College London, London, UK</aff><aff id="jah310976-aff-0002"><label>
+<sup>2</sup>
+</label>Department of Neuro‐Otology, University College London Hospitals, London, UK</aff><aff id="jah310976-aff-0003"><label>
+<sup>3</sup>
+</label>UCL Institute of Neurology, University College London, London, UK</aff><aff id="jah310976-aff-0004"><label>
+<sup>4</sup>
+</label>National Hospital for Neurology and Neurosurgery, University College London Hospitals, London, UK</aff><author-notes><fn id="correspondenceTo"><label>*</label><p>
+
+Correspondence to: Brooke Nairn, MSc. The Ear Institute, University College London WC1X 8EE, London, UK. Email: <email>b.nairn@ucl.ac.uk</email>
+
+</p></fn><fn id="_fncrsp93pmc__"><label>✉</label><p>Corresponding author.</p></fn></author-notes><pub-date><day>23</day><month>5</month><year>2025</year></pub-date><volume>14</volume><issue>11</issue><fpage>e040663</fpage><page-range>e040663</page-range><pub-history><event event-type="pmc-release"><date><day>7</day><month>7</month><year>2025</year></date></event></pub-history><permissions><copyright-statement>© 2025 The Author(s). Published on behalf of the American Heart Association, Inc., by Wiley.</copyright-statement><license><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by-nc-nd/4.0/" ext-link-type="uri">http://creativecommons.org/licenses/by-nc-nd/4.0/</ext-link> License, which permits use and distribution in any medium, provided the original work is properly cited, the use is non‐commercial and no modifications or adaptations are made.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="JAH3-14-e040663.pdf" content-type="pmc-pdf"><?cloudpmc-path 6aa7/12229107/c4af0e2e3d5e/JAH3-14-e040663.pdf?><?cloudpmc-bucket app?><?size 1618903?></self-uri><abstract id="abstract1"><title>Abstract</title><sec id="jah310976-sec-0001" disp-level="2"><title>Background</title><p>Evidence supports that vestibular rehabilitation therapy (VRT) improves the static and dynamic balance of survivors of stroke, yet VRT is rarely included in stroke rehabilitation guidelines. We aim to answer the question: What are the effects of VRT or dual‐task training (DTT) on balance and gait for reducing the risk of falls among survivors of late subacute and chronic stroke?</p></sec><sec id="jah310976-sec-0002" disp-level="2"><title>Methods</title><p>Following the Preferred Reporting Items for Systematic Reviews and Meta‐Analysis Statement guidelines, electronic databases PubMed, EMBASE, MEDLINE, Web of Science, and Scopus for English were searched to identify randomized controlled trials published within the past 10 years in the English language, investigating VRT for patients with late subacute and chronic stroke.</p></sec><sec id="jah310976-sec-0003" disp-level="2"><title>Results</title><p>Eleven studies (n=509 participants) were included in the systematic review, and 10 studies (n=413 participants) were included in a meta‐analysis. The average participant age was 60.9 years, with 62.11% male. On average, 36 months had passed since stroke onset. The pooled effect standardized mean difference suggests that VRT has a significantly large effect for improving balance (standardized mean difference, 0.64 [95% CI, 0.44–0.85], <italic>P</italic>&lt;0.00001), particularly from balance‐specific training (standardized mean difference, 1.07 [95% CI, 0.70–1.45], <italic>P</italic>=0.002). Dual‐task training (DTT) moderately improved gait (standardized mean difference, 0.46 [95% CI, 0.18–0.74], <italic>P</italic>=0.001), with greater benefits from DTT compared with single‐task training.</p></sec><sec id="jah310976-sec-0004" disp-level="2"><title>Conclusions</title><p>Despite substantial heterogeneity across studies, the evidence supports that VRT, can probably improve balance, and DTT may improve gait outcomes among survivors of late subacute and chronic stroke. An optimal program for this population should focus on balance and DTT with subcomponents of gait and strength training. Further research is required to determine the optimal number of weeks, sessions/week, and duration (minutes) of VRT sessions.</p></sec><sec id="jah310976-sec-0005" disp-level="2"><title>Registration</title><p>URL:  <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.crd.york.ac.uk/PROSPERO/" ext-link-type="uri">https://www.crd.york.ac.uk/PROSPERO/</ext-link>; Unique identifier: CRD42023450254.</p></sec><sec id="kwd-group1" sec-type="kwd-group" disp-level="2"><p><bold>Keywords:</bold> balance, dual task, gait, rehabilitation, stroke, vestibular</p></sec><sec id="kwd-group2" sec-type="kwd-group" disp-level="2"><p><bold>Subject Categories:</bold> Cerebrovascular Disease/Stroke, Cognitive Impairment, Exercise</p></sec></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Received 2024 Dec 16; Accepted 2025 Apr 21; Collection date 2025 Jun 3.</p></sec></notes></front><body><def-list id="jah310976-dl-0001"><title>Nonstandard Abbreviations and Acronyms</title><def-item><term id="jah310976-li-0001">BBS</term><def id="jah310976-li-0002"><p>Berg Balance Scale</p></def></def-item><def-item><term id="jah310976-li-0003">CMI</term><def id="jah310976-li-0004"><p>cognitive–motor interference</p></def></def-item><def-item><term id="jah310976-li-0005">DT</term><def id="jah310976-li-0006"><p>dual‐task</p></def></def-item><def-item><term id="jah310976-li-0007">DTT</term><def id="jah310976-li-0008"><p>Dual‐task training</p></def></def-item><def-item><term id="jah310976-li-0009">MCID</term><def id="jah310976-li-0010"><p>minimal clinically important difference</p></def></def-item><def-item><term id="jah310976-li-0011">SMD</term><def id="jah310976-li-0012"><p>standardized mean difference</p></def></def-item><def-item><term id="jah310976-li-0013">TUG</term><def id="jah310976-li-0014"><p>Timed Up and Go test</p></def></def-item></def-list>
+<boxed-text id="jah310976-blkfxd-0001" position="anchor"><?disp-level 1?><caption><title>Research Perspective</title></caption><sec id="jah310976-sec-1007" disp-level="2"><title>What Is New?</title>
+<list list-type="bullet" id="jah310976-list-0001"><list-item id="jah310976-li-0015"><p>This systematic review and meta‐analysis evaluates the effectiveness of vestibular rehabilitation therapy and dual‐task training in improving balance and gait outcomes in survivors of stroke, providing the first pooled estimate specifically targeting populations with late subacute and chronic stroke.</p></list-item><list-item id="jah310976-li-0016"><p>The findings support the integration of vestibular rehabilitation therapy and dual‐task training into poststroke rehabilitation programs, emphasizing their potential to enhance dynamic balance and reduce fall risk in patients with stroke, thereby informing future clinical guidelines.</p></list-item></list>
+</sec><sec id="jah310976-sec-1008" disp-level="2"><title>What Question Should be Addressed Next?</title>
+<list list-type="bullet" id="jah310976-list-2001"><list-item id="jah310976-li-0017"><p>Future research should explore the optimal dosing, duration, and delivery mode (in person versus telerehabilitation) of vestibular rehabilitation therapy and dual‐task training interventions to maximize their impact on functional recovery in stroke rehabilitation.</p></list-item></list>
+</sec></boxed-text>
+<p>Stroke is the most common cause of adult disability in the developed world, with two thirds of survivors experiencing residual degrees of disability,<xref rid="jah310976-bib-0001" ref-type="bibr">
+<sup>1</sup>
+</xref>, <xref rid="jah310976-bib-0002" ref-type="bibr">
+<sup>2</sup>
+</xref>, <xref rid="jah310976-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref> costing the UK health care system £25.6 billion per year.<xref rid="jah310976-bib-0004" ref-type="bibr">
+<sup>4</sup>
+</xref> As a global burden of disease, stroke prevalence is projected to increase 27% by 2047 across the European Union.<xref rid="jah310976-bib-0005" ref-type="bibr">
+<sup>5</sup>
+</xref>
+</p><p>Balance and gait are essential components of functional movement, yet balance and mobility problems are among the most frequent and disabling effects of stroke, with 85% of survivors of stroke suffering from balance impairments.<xref rid="jah310976-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref>, <xref rid="jah310976-bib-0007" ref-type="bibr">
+<sup>7</sup>
+</xref> Impaired balance and dizziness have consistently been identified as risks factors for falls, which has a negative influence on quality of life and wide‐ranging physical, psychosocial, and health care‐related consequence.<xref rid="jah310976-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref> Balance problems among survivors of chronic stroke are multifactorial, especially during performance of complex tasks, when falls are most likely.<xref rid="jah310976-bib-0009" ref-type="bibr">
+<sup>9</sup>
+</xref> Balance is the ability to maintain the line of gravity within the base of support, which is complex, relying on integration of vestibular, visual, and somatosensory inputs to the central nervous system.<xref rid="jah310976-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref>, <xref rid="jah310976-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref>
+</p><p>Previous studies have indicated that vestibular rehabilitation therapy (VRT) including balance physiotherapy, improves dynamic balance of survivors of stroke.<xref rid="jah310976-bib-0010" ref-type="bibr">
+<sup>10</sup>
+</xref>, <xref rid="jah310976-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref>, <xref rid="jah310976-bib-0012" ref-type="bibr">
+<sup>12</sup>
+</xref>, <xref rid="jah310976-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="jah310976-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref> VRT consists of exercises that aim to improve balance, gait, somatosensory integration, and gaze stability through compensation, adaptation, habituation, or substitution of the vestibular ocular reflex or vestibulospinal reflex.<xref rid="jah310976-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="jah310976-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="jah310976-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref> Multisensory exercises, consisting of activities simultaneously stimulating at least 2 sensory modalities, including visual, auditory, tactile, vestibular, and somatosensory systems, are effective for improving balance in people with balance disorders, including stroke.<xref rid="jah310976-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref> However, studies concerning the effect of multisensory VRT on balance among survivors of stroke is limited<xref rid="jah310976-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref> and further research is needed to investigate the optimal strategy of multisensory VRT for stroke rehabilitation.<xref rid="jah310976-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref>
+</p><p>Recent evidence from comprehensive systematic reviews and meta‐analyses have demonstrated a beneficial effect of VRT on gait and balance performance among survivors of stroke.<xref rid="jah310976-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="jah310976-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref> Despite this evidence, VRT is rarely included in stroke rehabilitation guidelines.<xref rid="jah310976-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="jah310976-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>
+</p><p>Cognitive–motor interference (CMI) is measured by dual‐tasking, which refers to the phenomenon in which performance deterioration of a cognitive or motor task occurs when both are performed simultaneously.<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> Studies investigating dual‐task training (DTT) among survivors of stroke have shown promising results for improving gait performance and reducing CMI during functional mobility.<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0023" ref-type="bibr">
+<sup>23</sup>
+</xref>, <xref rid="jah310976-bib-0024" ref-type="bibr">
+<sup>24</sup>
+</xref>, <xref rid="jah310976-bib-0025" ref-type="bibr">
+<sup>25</sup>
+</xref>, <xref rid="jah310976-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref> DTT involves the simultaneous execution of cognitive and motor tasks, which can be further categorized into dual‐motor task training and cognitive–motor DTT. Dual‐motor task training focuses on performing 2 motor tasks concurrently, whereas cognitive–motor DTT involves combining cognitive tasks with motor tasks.<xref rid="jah310976-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="jah310976-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref>, <xref rid="jah310976-bib-0029" ref-type="bibr">
+<sup>29</sup>
+</xref> The distinction between these 2 types of training is essential as they target different aspects of cognitive–motor interactions and can have varying effects on gait performance and balance in survivors of stroke.<xref rid="jah310976-bib-0030" ref-type="bibr">
+<sup>30</sup>
+</xref>, <xref rid="jah310976-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>
+</p><p>Although some studies have demonstrated the positive effects of DTT on gait performance and balance abilities in patients with stroke,<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0023" ref-type="bibr">
+<sup>23</sup>
+</xref>, <xref rid="jah310976-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref>, <xref rid="jah310976-bib-0032" ref-type="bibr">
+<sup>32</sup>
+</xref>, <xref rid="jah310976-bib-0033" ref-type="bibr">
+<sup>33</sup>
+</xref> there is still limited research on the effects of DTT on balance control and fall risk reduction in this population.<xref rid="jah310976-bib-0025" ref-type="bibr">
+<sup>25</sup>
+</xref> Improving gait ability in DT conditions among survivors of stroke is crucial, and more research is needed to better understand both the motor and cognitive effects of various DTT methods on balance and gait among patients with stroke.<xref rid="jah310976-bib-0034" ref-type="bibr">
+<sup>34</sup>
+</xref>
+</p><p>To our knowledge, this is the first systematic review to investigate VRT, including DTT effects on balance and gait in survivors of late subacute and chronic stroke. A recent systematic review and meta‐analysis investigated the effects of VRT on balance and gait in survivors of stroke<xref rid="jah310976-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref> but included participants at any time post onset (ie, acute, subacute, chronic), did not consider DTT, and had no language or publication date restrictions. Through a comprehensive systematic review and meta‐analysis of randomized control trials (RCT), the aim is to address the lack of knowledge surrounding multisensory VRT and DTT for survivors of late subacute and chronic stroke with balance problems.</p><sec id="jah310976-sec-0008" disp-level="1"><title>METHODS</title><p>The systematic review and meta‐analysis was conducted according to the Preferred Reporting Items for Systematic Reviews and Meta‐Analysis statement<xref rid="jah310976-bib-0035" ref-type="bibr">
+<sup>35</sup>
+</xref> and was registered in the International Prospective Register of Systematic Reviews. The methods are briefly described here with more details provided in the Data <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S1</xref> (Supplementary Material). Data not published within the article are available from the corresponding author on reasonable request. No ethical approval was required as per the Health Research Authority of England.<xref rid="jah310976-bib-0036" ref-type="bibr">
+<sup>36</sup>
+</xref>
+</p><sec id="jah310976-sec-0009" disp-level="2"><title>Search Strategy</title><p>Electronic databases including PubMed, EMBASE (Ovid), MEDLINE (Ovid), Web of Science, and Scopus for English were searched to identify published RCTs of VRT for survivors of late subacute and chronic stroke. We limited our search to patients with late subacute and chronic stroke to reduce confounding factors commonly seen in earlier time points of acute and early subacute when more rapid and significant changes in brain function and physical abilities occur. By focusing on late subacute and chronic stages, we aimed to achieve a more stable and homogeneous patient population, enhancing the reliability of our findings. The Medline search was adapted to the syntax for EMBASE, Web of Science, and Scopus for English and is presented in Data <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S1</xref> (Supplementary Material.) PubMed was used for exploratory searching only. English and German original language RCTs not older than 10 years (2013–2023) were searched, to ensure inclusion of the most recent and relevant studies. The searches were rerun on December 1, 2023 just before the final analyses with no further studies retrieved for inclusion.</p></sec><sec id="jah310976-sec-0010" disp-level="2"><title>Eligibility Criteria</title><sec id="jah310976-sec-0011" disp-level="3"><title>Participants</title><p>Participant inclusion criteria were (1) adults &gt;18 years of age, (2) diagnosis of stroke with onset &gt;3 months (late subacute or chronic stroke) before study, (3) community dwelling, and (4) able to ambulate independently with or without a stick.</p><p>Exclusion criteria included participants with acute stroke (&lt;3 months since onset) or an inpatient. Studies were excluded if time since stroke onset was not stated or could not be provided by authors.</p></sec><sec id="jah310976-sec-0012" disp-level="3"><title>Intervention</title><p>RCTs evaluating VRT or balance exercises with a primary aim of improving balance or gait or reducing fall risk were included. For this review, VRT studies aiming to improve balance or gait as the primary intervention, with or without other components including DTT were included.</p></sec><sec id="jah310976-sec-0013" disp-level="3"><title>Comparator</title><p>Control groups receiving usual care or conventional physical therapy or no intervention.</p></sec><sec id="jah310976-sec-0014" disp-level="3"><title>Outcome Measures</title><p>Studies with a primary outcome measure assessing static balance or gait or dynamic balance were included.</p></sec></sec><sec id="jah310976-sec-0015" disp-level="2"><title>Screening Process and Data Extraction</title><p>Three reviewers (B.N., D.E.B., N.K.) independently reviewed studies using Rayyan. After removing duplicates, the initial screening process involved evaluating the article's title and abstract summary against the eligibility criteria. Articles that passed initial screening were examined in their entirety to determine their eligibility for inclusion in the final review. When a decision could not be reached between the 3 reviewers, a fourth reviewer (M.P.) was consulted to resolve any discrepancies.</p><p>One reviewer (B.N.) independently extracted data into predesigned Microsoft Excel data collection sheets. Any disagreement in the data extracted from studies was resolved through discussion between reviewers.</p></sec><sec id="jah310976-sec-0016" disp-level="2"><title>Critical Appraisal and Quality Assessment</title><p>The methodological quality of RCTs was evaluated using the Risk of Bias 2 tools as recommended in the <italic>Cochrane Handbook for Systematic Reviews of Interventions</italic>
+<xref rid="jah310976-bib-0037" ref-type="bibr">
+<sup>37</sup>
+</xref> and has been suggested as the optimal approach for assessing risk of bias in physical therapy trials.<xref rid="jah310976-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>
+</p><p>The Grading of Recommendations, Assessment, Development, and Evaluation approach was used for rating the certainty of evidence (Table <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S1</xref>).<xref rid="jah310976-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>
+</p></sec><sec id="jah310976-sec-0017" disp-level="2"><title>Statistical Analysis</title><p>Statistical analysis was performed using Review Manager (RevMan), version 5.4. Data synthesis was conducted when at least 2 comparable trials were available. Postintervention means±SD were used to estimate the pooled effect. The baseline to postintervention change score was used to estimate the pooled effect for Berg Balance Scale (BBS) subgroup analysis; there were insufficient data to analyze change scores for the other outcome measures.</p><p>Continuous outcomes were analyzed using the inverse‐variance method under a fixed‐effects model, which assumes no between‐study variance and provides valid inference of the precision‐weighted average effect.<xref rid="jah310976-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>, <xref rid="jah310976-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref> For outcomes measured on different scales, results were pooled using standardized mean differences (SMD) with 95% CIs. For outcomes measured on the same scale, MDs were used.<xref rid="jah310976-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref>, <xref rid="jah310976-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref> SMDs were interpreted using Cohen's criteria: values &lt;0.4, 0.4 to 0.7, or &gt;0.7 representing a small, moderate, or large effect size, respectively.<xref rid="jah310976-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref> A <italic>P</italic> value &lt;0.05 was considered statistically significant if the 95% CI did not cross 0.</p><p>For missing data,<xref rid="jah310976-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref> means±SD were estimated using<xref rid="jah310976-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref> the skewness and mean variance methods<xref rid="jah310976-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref> proposed by Shi et al. (2023)<xref rid="jah310976-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref>, Wan et al. (2014),<xref rid="jah310976-bib-0045" ref-type="bibr">
+<sup>45</sup>
+</xref> and Luo et al. (2018).<xref rid="jah310976-bib-0046" ref-type="bibr">
+<sup>46</sup>
+</xref> Studies with incomplete statistical reporting or significantly skewed data<xref rid="jah310976-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref> where the mean±SD was either not available, could not be extracted, or could not be reliably estimated were excluded from the meta‐analysis<xref rid="jah310976-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref>. Studies with &gt;1 intervention group were represented as individual studies in the meta‐analysis.</p><p>Heterogeneity was assessed using the <italic>I</italic>
+<sup>2</sup> statistic of the chi‐square (<italic>X</italic>
+<sup>
+<italic>2</italic>
+</sup>) test, which quantifies the proportion of total variation due to between‐study differences but does not affect study weighting in a fixed‐effects model. To complement this, we report the range of SMDs across studies to assess variability in effect size. An <italic>I</italic>
+<sup>
+<italic>2</italic>
+</sup> value of &lt;40% is considered as low (“might not be important”) heterogeneity, whereas values of 40% to 60%, 60 to 80%, or &gt;80% represent moderate, substantial, or considerable heterogeneity, respectively. If heterogeneity was considered as moderate to substantial, subgroup analysis was applied.</p></sec></sec><sec id="jah310976-sec-0018" disp-level="1"><title>RESULTS</title><sec id="jah310976-sec-0019" disp-level="2"><title>Results of Search/Study Selection</title><p>The initial search yielded 11 819 potentially relevant studies, with retrieval of 207 full‐text articles of which 11 met the criteria for inclusion in the qualitative systematic review and 10 studies met the criteria for the quantitative meta‐analysis as outlined in Figure <xref rid="jah310976-fig-0001" ref-type="fig">1</xref>.</p><fig id="jah310976-fig-0001" position="float"><?disp-level 3?><label>Figure 1</label><caption><title>Preferred Reporting Items for Systematic Reviews and Meta‐Analyses<xref rid="jah310976-bib-0035" ref-type="bibr">
+<sup>35</sup>
+</xref> flow chart of identification and selection of studies; University College London.</title></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-1" xlink:href="JAH3-14-e040663-g015.jpg"><?cloudpmc-path blobs/6aa7/12229107/8f431908eaef/JAH3-14-e040663-g015.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1246?><?original-width 1064?><?scaled-height 830?><?scaled-width 709?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="JAH3-14-e040663-g015.gif"><?cloudpmc-path blobs/6aa7/12229107/2815bb35847f/JAH3-14-e040663-g015.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="jah310976-sec-0020" disp-level="2"><title>Study Characteristics</title><p>All included studies were RCTs investigating the effects of VRT or balance rehabilitation on balance outcomes and fall risk within survivors of late subacute (&gt;3 months) and chronic (&gt;6 months) stroke. For additional details please see Table <xref rid="jah310976-tbl-0001" ref-type="table">1</xref>, which describes the included study characteristics and Data <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S2</xref> (Supplementary Material).</p><table-wrap id="jah310976-tbl-0001" position="float"><?disp-level 3?><label>Table 1</label><caption><p>Study Characteristics of Included Studies</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><thead><tr style="border-bottom:solid 1px #000000"><th align="left" rowspan="1" colspan="1">Author (y)</th><th align="left" rowspan="1" colspan="1">Country</th><th align="left" rowspan="1" colspan="1">Study objectives</th><th align="left" rowspan="1" colspan="1">Participant inclusion criteria</th><th align="left" rowspan="1" colspan="1">Control arm</th><th align="left" rowspan="1" colspan="1">Intervention arm</th><th align="left" rowspan="1" colspan="1">Outcomes used</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Correia et al. (2021)</td><td align="left" rowspan="1" colspan="1">Portugal</td><td align="left" rowspan="1" colspan="1">To assess the effect of a domiciliary program of oculomotor and gaze stability exercises on the incidence of falls and risk of fall in survivors of stroke.</td><td align="left" rowspan="1" colspan="1">68 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Current institutional rehabilitation program for stroke<sup>84,85</sup>
+</td><td align="left" rowspan="1" colspan="1">Current program + supplementary domiciliary intervention program</td><td align="left" rowspan="1" colspan="1">BBS, Rhomberg Test, TUG, no. falls</td></tr><tr><td align="left" rowspan="1" colspan="1">Kim et al. (2013)</td><td align="left" rowspan="1" colspan="1">South Korea</td><td align="left" rowspan="1" colspan="1">Examine the effects of consecutive training in dual motor tasks on the gait ability <sup>51,86</sup>of patients with chronic stroke.</td><td align="left" rowspan="1" colspan="1">29 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Single motor task training</td><td align="left" rowspan="1" colspan="1">Dual motor task training</td><td align="left" rowspan="1" colspan="1">GAITRight, CM‐DT</td></tr><tr><td align="left" rowspan="1" colspan="1">Liu et al. (2017)</td><td align="left" rowspan="1" colspan="1">Taiwan</td><td align="left" rowspan="1" colspan="1">Assess the effects of cognitive and motor dual task gait training on dual task gait performance in patients with stroke.</td><td align="left" rowspan="1" colspan="1">28 patients with subacute or chronic stroke</td><td align="left" rowspan="1" colspan="1">Conventional physical therapy</td><td align="left" rowspan="1" colspan="1">Cognitive DT gait training, motor DT gait training</td><td align="left" rowspan="1" colspan="1">GAITRight, CM‐DT</td></tr><tr><td align="left" rowspan="1" colspan="1">Mansfield et al. (2018)</td><td align="left" rowspan="1" colspan="1">Canada</td><td align="left" rowspan="1" colspan="1">Determine if perturbation‐based balance training can reduce falls in daily life among individuals with chronic stroke.</td><td align="left" rowspan="1" colspan="1">88 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Traditional balance training</td><td align="left" rowspan="1" colspan="1">Perturbation‐based balance training</td><td align="left" rowspan="1" colspan="1">BBS, Mini‐Balance Evaluation System Test, TUG, no. falls, ABC</td></tr><tr><td align="left" rowspan="1" colspan="1">Pang et al. (2018)</td><td align="left" rowspan="1" colspan="1">Hong Kong</td><td align="left" rowspan="1" colspan="1">Evaluate the effects of dual‐task balance/mobility exercise program on dual‐task interference during walking, fall incidence, balance self‐efficacy, participation in daily activities, and quality of life in individuals with chronic stroke.</td><td align="left" rowspan="1" colspan="1">84 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Upper‐limb exercises</td><td align="left" rowspan="1" colspan="1">DT balance/mobility training group</td><td align="left" rowspan="1" colspan="1">TUG, CM‐DT, ABC, SS‐QOL, Frenchay Activities Index</td></tr><tr><td align="left" rowspan="1" colspan="1">Park et al. (2016)</td><td align="left" rowspan="1" colspan="1">Republic of South Korea</td><td align="left" rowspan="1" colspan="1">Determine whether multidirectional stepping training improves balance, gait ability, and falls efficacy in patients with stroke.</td><td align="left" rowspan="1" colspan="1">50 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">General physical therapy</td><td align="left" rowspan="1" colspan="1">Combined stepping exercise</td><td align="left" rowspan="1" colspan="1">BBS, TUG, 10MWT, activities‐specific balance confidence scale</td></tr><tr><td align="left" rowspan="1" colspan="1">Vahlberg et al. (2017)</td><td align="left" rowspan="1" colspan="1">Sweden</td><td align="left" rowspan="1" colspan="1">Evaluate the effects of progressive resistance and balance exercises on physical and psychological functions of individuals post stroke.</td><td align="left" rowspan="1" colspan="1">67 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Regular activities as usual</td><td align="left" rowspan="1" colspan="1">Progressive resistance and balance exercises + motivational group discussions</td><td align="left" rowspan="1" colspan="1">BBS, 10MWT, 6MWT, MAS/modified MAS, Short Physical Performance Battery, EuroQol‐5D, FESf, Physical Activities Scale for Eldery, Geriatric Depression Scale‐20, Charlson Comorbidity Index</td></tr><tr><td align="left" rowspan="1" colspan="1">Qurat‐ul‐Ain et al. (2018)</td><td align="left" rowspan="1" colspan="1">Pakistan</td><td align="left" rowspan="1" colspan="1">Determine the effect of circuit gait training versus traditional gait training on mobility performance and quality of life in patients with subacute and chronic stroke</td><td align="left" rowspan="1" colspan="1">32 patients with subacute and chronic stroke</td><td align="left" rowspan="1" colspan="1">Standard treatment</td><td align="left" rowspan="1" colspan="1">Circuit training</td><td align="left" rowspan="1" colspan="1">BBS, FESf, SS‐QOL</td></tr><tr><td align="left" rowspan="1" colspan="1">Choi et al. (2015)</td><td align="left" rowspan="1" colspan="1">Republic of Korea</td><td align="left" rowspan="1" colspan="1">Determine whether a participant selected task‐oriented training program improved balance, activities of daily living performance, and self‐efficacy in patients with stroke.</td><td align="left" rowspan="1" colspan="1">20 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Traditional rehabilitation therapy.</td><td align="left" rowspan="1" colspan="1">Task‐oriented training program</td><td align="left" rowspan="1" colspan="1">BBS, SES, Modified Barthel Index</td></tr><tr><td align="left" rowspan="1" colspan="1">Park &amp; Lee (2019)</td><td align="left" rowspan="1" colspan="1">Republic of South Korea</td><td align="left" rowspan="1" colspan="1">Investigate the effectiveness of DT training using various cognitive tasks for the assessment of attention, executive function, and motor function in patients with stroke.</td><td align="left" rowspan="1" colspan="1">30 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Conventional occupational therapy</td><td align="left" rowspan="1" colspan="1">DT training with different cognitive tests</td><td align="left" rowspan="1" colspan="1">BBS, Fugl‐Meyer Lower Extremity Motor Assessment Scale, modified functional reach, CM‐DT</td></tr><tr><td align="left" rowspan="1" colspan="1">Jarbandhan et al. (2021)</td><td align="left" rowspan="1" colspan="1">Belgium</td><td align="left" rowspan="1" colspan="1">To assess the feasibility and preliminary effectiveness of a home‐based semisupervised physiotherapy intervention to promote poststroke mobility in a low resource setting.</td><td align="left" rowspan="1" colspan="1">30 patients with chronic stroke</td><td align="left" rowspan="1" colspan="1">Usual care</td><td align="left" rowspan="1" colspan="1">Home‐based physiotherapy program (walking, functional and mobilization exercises) supervised in first 4 weeks and telesupervised in the past 4 weeks</td><td align="left" rowspan="1" colspan="1">BBS, 6MWT, SES</td></tr></tbody></table><table-wrap-foot><fn id="jah310976-note-0004"><p>6MWT indicates 6‐minute walk test; 10MWT, 10‐meter walk test; ABC, Activities‐Specific Balance Confidence Scale; BBS, Berg Balance Scale; CM‐DT, cognitive–motor dual task; DT, dual task; FESf, Falls Efficacy Scale ‐ full version; MAS, Motor Assessment Scale; SES, Self‐Efficacy Scale; SS‐QOL, Stroke‐Specific Quality of Life Scale; and TUG, Timed Up and Go test.</p></fn></table-wrap-foot></table-wrap><p>Three (27%) of these studies<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref> investigated the effect of VRT on dynamic balance and gait outcomes, 3 (27%) studies<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> looked at dynamic balance outcomes alone, 1 (9%) study<xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref> looked at dynamic balance and falls outcomes, 2 (18%) studies<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> investigated gait parameters during DT training, and 1 (9%) study investigated functional gait and gait parameters during DT training.<xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref>
+</p></sec><sec id="jah310976-sec-0021" disp-level="2"><title>Participant Characteristics</title><p>This systematic review included 509 participants across the 11 studies included in. Participants had a mean age of 60.9 (range 50–87), with an average 62.11% male. Mean time since stroke across the 7/11 studies that reported it was 36 months (SD 34.5 months). Please see Table <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S2</xref> (Supplementary Materials) for additional details.</p></sec><sec id="jah310976-sec-0022" disp-level="2"><title>Intervention Characteristics</title><p>A range of interventions were examined, with all studies including 2 or more forms of VRT (Table <xref rid="jah310976-tbl-0002" ref-type="table">2</xref>). Studies were classified according to the type of VRT: (1) gaze stabilization exercises or oculomotor or eye‐head movements, (2) balance specific exercises, (3) strength or functional exercises, (4) gait‐specific exercises, and (5) DTT.</p><table-wrap id="jah310976-tbl-0002" position="float"><?disp-level 3?><label>Table 2</label><caption><p>Intervention Summary of Included Studies</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><thead><tr style="border-bottom:solid 1px #000000"><th align="left" rowspan="1" colspan="1">Study reference</th><th align="left" rowspan="1" colspan="1">Gaze stabilization +/− oculomotor</th><th align="left" rowspan="1" colspan="1">Strength/functional exercises</th><th align="left" rowspan="1" colspan="1">Balance training</th><th align="left" rowspan="1" colspan="1">Gait training</th><th align="left" rowspan="1" colspan="1">Cognitive‐motor/gait dual‐tasking</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Correia et al. (2021)</td><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Kim et al. (2013)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td></tr><tr><td align="left" rowspan="1" colspan="1">Liu et al. (2017)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td></tr><tr><td align="left" rowspan="1" colspan="1">Mansfield et al. (2018)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Pang et al. (2018)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td></tr><tr><td align="left" rowspan="1" colspan="1">Park et al. (2016)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Vahlberg et al. (2017)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Qurat‐ul‐Ain et al. (2018)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Choi et al. (2015)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/></tr><tr><td align="left" rowspan="1" colspan="1">Park &amp; Lee (2019)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td></tr><tr><td align="left" rowspan="1" colspan="1">Jarbandhan et al. (2021)</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/><td align="left" rowspan="1" colspan="1">X</td><td align="left" rowspan="1" colspan="1"/></tr></tbody></table></table-wrap><p>Balance‐specific training (n=4/11) ,strength (n=4/11), and DTT training (n=4/11) exercises were the most frequently assessed interventions, followed by gait training (n=3/11) and DTT (n=5), with 1 study including gaze stabilization or eye‐head movement exercises. A summary of intervention characteristics, exercise descriptions, and outcome measures is presented in Tables <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S3‐S5</xref> (Supplementary Materials).</p><p>Interventions were delivered across an average of 6.08 weeks (SD=2.95, range=3–12), with an average of 4.18 visits per week (SD=2.94, range=2–14), for an average of 20.79 sessions (SD=5.78, range=12–34), with an average session duration session, of 46.67 minutes (SD=20.85, range 30–95 minutes). Except for 2 studies which adopted a semisupervised telerehabilitation<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref> and home program<xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref> format, and 1 study<xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> that did not report mode of delivery, majority (n=8) of the interventions were delivered in person, under supervision of a physical therapist.<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref>
+</p><p>All studies included a control group in the form of conventional physical therapy or usual care (6/11 studies),<xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> the current institutional stroke rehabilitation program,<xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref> single‐task training,<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> conventional occupational therapy,<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref> upper‐limb exercises,<xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> and 1 study where participants continued their usual activities.<xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>
+</p></sec><sec id="jah310976-sec-0023" disp-level="2"><title>Outcome Measures</title><p>All studies included an assessment at baseline and post intervention. A range of outcome measures were used to evaluate the effects of VRT on balance in survivors of stroke, with details provided in the Tables <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S4</xref> and <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S5</xref> (Supplementary Material). Objective outcomes measures including were those that assessed dynamic and static balance, physical function, gait, CMI, number of falls, and general health.</p><sec id="jah310976-sec-0024" disp-level="3"><title>Balance Outcomes</title><p>Eight studies evaluated balance using various outcome measures,<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> with the BBS as the most frequently used (8/11 studies) static balance outcome measure.<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref>
+</p></sec><sec id="jah310976-sec-0025" disp-level="3"><title>Cognitive–Motor Interference Outcomes</title><p>CMI was assessed in 4/11 studies,<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> with varying outcome measure tools of DT used including (1) walking while performing a cognitive task (serial subtraction), (2) Timed Up and Go (TUG) with verbal fluency or serial subtraction, (3) walking obstacle crossing with verbal fluency or serial subtraction, and (3) walking with auditory Stroop and clock tasks.</p></sec><sec id="jah310976-sec-0026" disp-level="3"><title>Gait Outcomes</title><p>The most commonly included gait/dynamic balance, outcome measures was the TUG test, followed by spatial and temporal gait parameters via the GAITRight analysis system.<xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref>, <xref rid="jah310976-bib-0055" ref-type="bibr">
+<sup>55</sup>
+</xref>, <xref rid="jah310976-bib-0056" ref-type="bibr">
+<sup>56</sup>
+</xref>
+</p></sec><sec id="jah310976-sec-0027" disp-level="3"><title>Falls</title><p>Number of falls was analyzed in 3 studies<xref rid="jah310976-bib-0050" ref-type="bibr">50</xref>, <xref rid="jah310976-bib-0052" ref-type="bibr">52</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">53</xref> with all studies finding a reduced rate of falls in the VRT group compared with the control group. Mansfield et al. found that VRT decreases the risk of falls by 15.2%,<xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref> and Correia et al. reported a 37% estimated reduced risk of falling (risk ratio [RR], 0.37 [95% CI, 0.22–0.62]; <italic>P</italic>&lt;0.001).<xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref> Pang et al. showed that a DT program reduced the risk of falls and injurious falls by 25.0% (95% CI, 3.1%–46.9%, <italic>P</italic>=0.037) and 22.2% (95% CI, 4.0%–38.4%, <italic>P</italic>=0.023), respectively, which was maintained during the 6‐month follow‐up, compared with controls.<xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref>
+</p></sec></sec><sec id="jah310976-sec-0028" disp-level="2"><title>Risk of Bias and Quality of Evidence</title><p>The risk of bias, assessed using the Risk of Bias‐2 tool, can be found in Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S1</xref> (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://liveuclac-my.sharepoint.com/personal/sjjgbnn_ucl_ac_uk/Documents/Funding/MenieresSociety/Application2/SupplementaryMaterial.docx?web=1" ext-link-type="uri">Supplementary Material</ext-link>). Four studies (n=4/11, 28.6%) had low risk of bias, 4/11(28.6%)<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> had high risk of bias, and 3/11 (21.4%)<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> had “some concerns” for risk of bias. High risk of bias arising from the randomization process was the most frequent reason (4/11 studies),<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> with 1 study<xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> not reporting any information regarding randomization. All studies possessed some imprecision due to small sample sizes of &lt;400 which contributed to downgrading the quality of evidence, as per Cochrane's recommendations.<xref rid="jah310976-bib-0057" ref-type="bibr">
+<sup>57</sup>
+</xref> Please see Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> for additional details.</p><table-wrap id="jah310976-tbl-0003" position="float"><?disp-level 3?><label>Table 3</label><caption><p>Summary of Findings for Quality of Evidence Using the Grading of Recommendations, Assessment, Development, and Evaluation System</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><thead><tr style="border-bottom:solid 1px #000000"><th align="left" rowspan="1" colspan="1">Outcomes</th><th align="left" rowspan="1" colspan="1">No. of studies (participants)</th><th align="left" rowspan="1" colspan="1">Risk of bias</th><th align="left" rowspan="1" colspan="1">Relative effect (95% CI)</th><th align="left" rowspan="1" colspan="1">Quality of evidence (GRADE)†</th><th align="left" rowspan="1" colspan="1">Comments</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Overall balance – pooled scores</td><td align="left" rowspan="1" colspan="1">10 (413)</td><td align="left" rowspan="1" colspan="1">Low</td><td align="left" rowspan="1" colspan="1">0.64 SMD (0.44–0.85)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g001.jpg"><?cloudpmc-path blobs/6aa7/12229107/c3cc2c2c1b7f/JAH3-14-e040663-g001.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Moderate<xref rid="jah310976-note-0008" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</p>
+<p>Due to inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">VRT probably improves static balance and gait with a large effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">Balance – BBS (post intervention)</td><td align="left" rowspan="1" colspan="1">7 (235)</td><td align="left" rowspan="1" colspan="1">High</td><td align="left" rowspan="1" colspan="1">3.98 mean difference (3.16–4.81)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g014.jpg"><?cloudpmc-path blobs/6aa7/12229107/a90804e0334d/JAH3-14-e040663-g014.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Very low<xref rid="jah310976-note-0009" ref-type="table-fn">
+<sup>b</sup>
+</xref>
+</p>
+<p>Due to risk of bias, inconsistency, and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">It is uncertain whether VRT as measured by the BBS, improves static balance.</td></tr><tr><td align="left" rowspan="1" colspan="1">Balance specific training</td><td align="left" rowspan="1" colspan="1">3 (137)</td><td align="left" rowspan="1" colspan="1">High</td><td align="left" rowspan="1" colspan="1">1.07 SMD (0.70–1.45)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g003.jpg"><?cloudpmc-path blobs/6aa7/12229107/4c499f3163e9/JAH3-14-e040663-g003.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Very low<xref rid="jah310976-note-0010" ref-type="table-fn">
+<sup>c</sup>
+</xref>
+</p>
+<p>Due to risk of bias, inconsistency, and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">It is uncertain whether balance specific training improves static balance.</td></tr><tr><td align="left" rowspan="1" colspan="1">Strength/functional training</td><td align="left" rowspan="1" colspan="1">4 (151)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.81 SMD (0.46–1.15)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g008.jpg"><?cloudpmc-path blobs/6aa7/12229107/213ece53feb3/JAH3-14-e040663-g008.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Low<xref rid="jah310976-note-0011" ref-type="table-fn">
+<sup>d</sup>
+</xref>
+</p>
+<p>Due to inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">Strength/functional training may improve static balance with a large effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">Gait‐specific training</td><td align="left" rowspan="1" colspan="1">3 (74)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.68 SMD (0.20–1.16)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g010.jpg"><?cloudpmc-path blobs/6aa7/12229107/605d8b9d4982/JAH3-14-e040663-g010.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Moderate<xref rid="jah310976-note-0012" ref-type="table-fn">
+<sup>e</sup>
+</xref>
+</p>
+<p>Due to imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">Gait‐specific training probably improves static balance with a moderate effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">Dual‐task training</td><td align="left" rowspan="1" colspan="1">4 (207)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.46 SMD (0.18–0.74)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g007.jpg"><?cloudpmc-path blobs/6aa7/12229107/7c1a7024df41/JAH3-14-e040663-g007.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Low<sup>f</sup>
+</p>
+<p>Due to inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">DTT may improve gait, with moderate effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">≤6 weeks of VRT</td><td align="left" rowspan="1" colspan="1">5 (149)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.89 SMD (0.54–1.24)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g006.jpg"><?cloudpmc-path blobs/6aa7/12229107/a7ea120ce5df/JAH3-14-e040663-g006.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Very Low<xref rid="jah310976-note-0014" ref-type="table-fn">
+<sup>g</sup>
+</xref>
+</p>
+<p>Due to risk of bias, inconsistency, and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">It is uncertain whether ≤6 weeks of VRT improves balance and gait.</td></tr><tr><td align="left" rowspan="1" colspan="1">&gt;6 weeks of VRT</td><td align="left" rowspan="1" colspan="1">5 (264)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.52 SMD (0.27–0.77)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g002.jpg"><?cloudpmc-path blobs/6aa7/12229107/41cc377ad349/JAH3-14-e040663-g002.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Low<xref rid="jah310976-note-0015" ref-type="table-fn">
+<sup>h</sup>
+</xref>
+</p>
+<p>Due to inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">&gt;6 weeks of VRT may improve balance and gait with a moderate effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">≤3 sessions/week</td><td align="left" rowspan="1" colspan="1">5 (270)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.43 SMD (0.19–0.67)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g012.jpg"><?cloudpmc-path blobs/6aa7/12229107/57f2e72b7f4a/JAH3-14-e040663-g012.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Moderate</p>
+<p>Due to imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">≤3 sessions/week of VRT probably improves balance and gait with a small effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">&gt;3 sessions/week</td><td align="left" rowspan="1" colspan="1">5 (143)</td><td align="left" rowspan="1" colspan="1">High</td><td align="left" rowspan="1" colspan="1">1.14 SMD (0.77–1.51)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g011.jpg"><?cloudpmc-path blobs/6aa7/12229107/82cd5ced2489/JAH3-14-e040663-g011.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Very low<xref rid="jah310976-note-0016" ref-type="table-fn">
+<sup>i</sup>
+</xref>
+</p>
+<p>Due risk of bias, inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">It is uncertain whether &gt; 3 sessions/week of VRT improves balance and gait.</td></tr><tr><td align="left" rowspan="1" colspan="1">≤30 minutes/session</td><td align="left" rowspan="1" colspan="1">5 (155)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.92 SMD (0.57–1.26)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g009.jpg"><?cloudpmc-path blobs/6aa7/12229107/f70e2f1751b9/JAH3-14-e040663-g009.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Low<xref rid="jah310976-note-0017" ref-type="table-fn">
+<sup>j</sup>
+</xref>
+</p>
+<p>Due to inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">&lt;30 minutes/session of VRT may improve balance and gait with a large effect.</td></tr><tr><td align="left" rowspan="1" colspan="1">&gt;30 minutes/session</td><td align="left" rowspan="1" colspan="1">5 (234)</td><td align="left" rowspan="1" colspan="1">Some concerns</td><td align="left" rowspan="1" colspan="1">0.50 SMD (0.22–0.74)</td><td align="left" rowspan="1" colspan="1">
+<p>
+<graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="JAH3-14-e040663-g005.jpg"><?cloudpmc-path blobs/6aa7/12229107/9e034bd24aa7/JAH3-14-e040663-g005.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?></graphic>
+</p>
+<p>Low<xref rid="jah310976-note-0018" ref-type="table-fn">
+<sup>k</sup>
+</xref>
+</p>
+<p>Due to inconsistency and imprecision.</p>
+</td><td align="left" rowspan="1" colspan="1">&gt;30 minutes/session of VRT may improve balance and gait with a moderate effect.</td></tr></tbody></table><table-wrap-foot><fn id="jah310976-note-0005"><p>High=This research provides a very good indication of the likely effect. The likelihood that the effect will be substantially different<xref rid="jah310976-note-0006" ref-type="table-fn">
+<sup>‡</sup>
+</xref> is low. Moderate=This research provides a good indication of the likely effect. The likelihood that the effect will be substantially different<xref rid="jah310976-note-0006" ref-type="table-fn">
+<sup>‡</sup>
+</xref> is moderate. Low=This research provides some indication of the likely effect. However, the likelihood that it will be substantially different<xref rid="jah310976-note-0006" ref-type="table-fn">
+<sup>‡</sup>
+</xref> is high. Very low=This research does not provide a reliable indication of the likely effect. The likelihood that the effect will be substantially different<xref rid="jah310976-note-0006" ref-type="table-fn">
+<sup>‡</sup>
+</xref> is very high. BBS indicates Berg Balance Scale; DTT, dual‐task training; GRADE, Grading of Recommendations, Assessment, Development, and Evaluation; SMD, standardized mean difference; and VRT, vestibular rehabilitation training.</p></fn><fn id="jah310976-note-0006"><label>
+<sup>‡</sup>
+</label><p>Substantially different=a large enough difference that it might affect a decision.</p></fn><fn id="jah310976-note-0007"><label>
+<sup>†</sup>
+</label><p>GRADE Working Group grades of evidence.<xref rid="jah310976-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>
+</p></fn><fn id="jah310976-note-0008"><label>
+<sup>a</sup>
+</label><p>Variability of outcome measures used to analyze overall balance.</p></fn><fn id="jah310976-note-0009"><label>
+<sup>b</sup>
+</label><p>Evidence of substantial heterogeneity (<italic>I</italic>
+<sup>2</sup>=72%, <italic>P</italic>=0.002) and does not meet minimal clinically mportant difference.</p></fn><fn id="jah310976-note-0010"><label>
+<sup>c</sup>
+</label><p>Evidence of considerable heterogeneity (<italic>I</italic>
+<sup>2</sup>=94%, <italic>P</italic>&lt;0.0002).</p></fn><fn id="jah310976-note-0011"><label>
+<sup>d</sup>
+</label><p>Evidence of considerable heterogeneity (<italic>I</italic>
+<sup>2</sup>=85%, <italic>P</italic>=0.0002) and CI crosses the line of no effect.</p></fn><fn id="jah310976-note-0012"><label>
+<sup>e</sup>
+</label><p>Evidence of low heterogeneity (<italic>I</italic>
+<sup>2</sup>=37%, <italic>P</italic>&lt;0.20) and small sample size.</p></fn><fn id="jah310976-note-0013"><p>
+<sup>f</sup>Variability in outcome measures used to analyze gait and DTT.</p></fn><fn id="jah310976-note-0014"><label>
+<sup>g</sup>
+</label><p>Evidence of substantial heterogeneity (I<sup>2</sup>=73%, <italic>P</italic>&lt;0.002) and wide CI.</p></fn><fn id="jah310976-note-0015"><label>
+<sup>h</sup>
+</label><p>Evidence of low heterogeneity (I<sup>2</sup>=35%, <italic>P</italic>&lt;0.0007).</p></fn><fn id="jah310976-note-0016"><label>
+<sup>i</sup>
+</label><p>Evidence of substantial heterogeneity (I<sup>2</sup>=73%, <italic>P</italic>=0.002).</p></fn><fn id="jah310976-note-0017"><label>
+<sup>j</sup>
+</label><p>Evidence of substantial heterogeneity (I<sup>2</sup>=73%, <italic>P</italic>=0.002) and a large CI.</p></fn><fn id="jah310976-note-0018"><label>
+<sup>k</sup>
+</label><p>Evidence of moderate heterogeneity (I<sup>2</sup>=41%, <italic>P</italic>=0.15).</p></fn></table-wrap-foot></table-wrap></sec><sec id="jah310976-sec-0029" disp-level="2"><title>Effects of VRT on Balance</title><p>All studies investigated the effect of various forms of VRT (excluding DTT), on static balance outcomes via BBS. One study<xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref> found statistically significant between‐group differences with improved BBS and TUG scores with gaze stabilization exercises or eye‐head movements. Two studies<xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0058" ref-type="bibr">
+<sup>58</sup>
+</xref> (14.3%) included strength/functional exercises with balance training in the VRT intervention,<xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref> and 2 other studies<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> (14.3%) included gait training with strength/functional exercises in the VRT intervention.<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> All 4 studies reported improved BBS scores, although these were not clinically significant as they did not meet the minimal clinically important difference (MCID) (Table <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S6</xref> of Supplementary Materials). A single study<xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> investigated gait with balance‐specific training in a circuit fashion, which found clinically significant improvements in BBS (<italic>P</italic>=0.002) after 6 weeks. One study<xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref> (7.14%) investigated the effects of perturbation‐based balance training on balance and falls outcomes, reporting reduced falls compared with the control group (rate ratio, 0.62 [95% CI, 0.29–1.30]; <italic>P</italic>=0.20), with greater improvement in reactive balance control (Mini Balance Evaluation Systems Test) sustained 12 months post training, with improved BBS scores, although again, these were not clinically significant.</p></sec><sec id="jah310976-sec-0030" disp-level="2"><title>Effects of Cognitive–Motor Dual Task Training on Gait</title><p>Four studies<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> investigated DTT effects on gait/dynamic balance.<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> Two studies<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> found statistically significant improvements in spatial gait parameters of step length,<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> stride length,<xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> and temporal gait parameters of gait speed,<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> cadence<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> step time,<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> and cycle time,<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> as assessed via the GAITRight system, following DT training. The MCID for change in gait speed among survivors of late subacute stroke was 0.175m/s<xref rid="jah310976-bib-0059" ref-type="bibr">
+<sup>59</sup>
+</xref>; change in gait speed was not clinically significant for any of the included studies that reported these data (Table <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S6</xref> of Supplementary Materials).<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> One study<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref> found significantly stronger effects in the DT group for cognitive (trail making test, digital span test, Stroop test), and motor (Fugl‐Meyer Assessment, BBS, modified functional reaching test) tasks, compared with an occupational therapy program. Pang et al.<xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> found reduced DT interference in walking time (forward walking combined with verbal fluency, forward walking with serial‐3‐subtractions, and the TUG with verbal fluency) in the DT group, with these effects maintained 8 weeks post intervention.<xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> All 4<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> studies support DT training compared with single‐task training for improved gait parameters, with less noticeable changes in cognitive task performance compared with motor task performance.<xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> Further details on individual study results can be found in the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://liveuclac-my.sharepoint.com/personal/sjjgbnn_ucl_ac_uk/Documents/Publications/StrokeJournal/Supplementarymaterial1.docx?web=1" ext-link-type="uri">Supplementary Materials</ext-link>.</p></sec><sec id="jah310976-sec-0031" disp-level="2"><title>Meta‐Analysis</title><p>Ten studies, with 413 participants, were included in the meta‐analysis. Various outcome measures were used to assess balance, including BBS, Mini Balance Evaluation Systems Test, functional gait assessment, and Activities‐Specific Balance Confidence Scale, and gait, including a TUG, GAITRight analysis system, 10‐meter walk test, and 6‐minute walk test. The primary static balance outcome measure used in the analysis was the BBS, which was the most reported outcome measure (8/10 studies). When a study did not report BBS, TUG scores,<xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> or cadence (steps/min)<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> was used depending on which outcome the study reported. When investigating DTT effects on gait, TUG data were the primary outcome measure when reported, but if unavailable, cadence (steps/min) was used. One study<xref rid="jah310976-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref> was excluded from the meta‐analysis due to statistical testing suggesting the data are significantly skewed away from normality as per the methods proposed by Shi et al.<xref rid="jah310976-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref> Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> provides a summary of findings.</p></sec><sec id="jah310976-sec-0032" disp-level="2"><title>Overall Balance and Gait</title><p>The pooled effect SMD (Figure <xref rid="jah310976-fig-0002" ref-type="fig">2</xref>) suggests that VRT has a large effect for improving static and dynamic balance/gait (SMD, 0.64 [95% CI, 0.44–0.85], <italic>P</italic>&lt;0.00001), with evidence of substantial heterogeneity (<italic>I</italic>
+<sup>2</sup>=62%, <italic>P</italic>=0.002) and moderate certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref>). The MCID for the BBS was met, although pooled MD scores for TUG data could not be calculated due to insufficient data for meta‐analysis from the included studies.</p><fig id="jah310976-fig-0002" position="float"><?disp-level 3?><label>Figure 2</label><caption><title>Meta‐analysis of overall effect of VRT on balance and gait of included studies.</title><p>CDTT indicates cognitive dual‐task training; DTGT, dual‐task gait training; IV, information value; MDTT, motor dual‐task training; STGT, single‐task gait training; and VRT, vestibular rehabilitation therapy.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-3" xlink:href="JAH3-14-e040663-g013.jpg"><?cloudpmc-path blobs/6aa7/12229107/50e3526272de/JAH3-14-e040663-g013.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 364?><?original-width 1064?><?scaled-height 243?><?scaled-width 709?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="JAH3-14-e040663-g013.gif"><?cloudpmc-path blobs/6aa7/12229107/182d567544a0/JAH3-14-e040663-g013.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="jah310976-sec-0033" disp-level="2"><title>Berg Balance Scale</title><p>Seven RCTs<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> were included in a subgroup analysis of postintervention BBS outcomes. The between‐group MD post intervention is 3.98 [95% CI, 3.16–4.8] (<italic>P</italic>&lt;0.00001) with low heterogeneity (<italic>I</italic>
+<sup>2</sup>=26%, <italic>P</italic>=0.23) (Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S2</xref> of Supplementary Materials), meeting the MCID for patients with late subacute stroke and MID for patients with chronic stroke. Whereas the pooled MD change score from baseline to post intervention within‐groups was 1.70 [95% CI, 1.39–2.02] (<italic>P</italic>&lt;0.00001) with considerable heterogeneity (<italic>I</italic>
+<sup>2</sup>=85%, <italic>P</italic>&lt;0.00001) (Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S3</xref> of Supplementary Materials), not meeting MCID for patients with either late subacute or chronic stroke (Table <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S6</xref> of Supplementary Materials).</p></sec><sec id="jah310976-sec-0034" disp-level="2"><title>
+VRT Type</title><p>Subgroup analysis was performed to analyze the effects of different types of VRT on static balance and dynamic balance/gait outcomes (Figure <xref rid="jah310976-fig-0003" ref-type="fig">3</xref>). Only 1 study investigated the effects of gaze stabilization exercises on balance, and therefore a meta‐analysis could not be performed.</p><fig id="jah310976-fig-0003" position="float"><?disp-level 3?><label>Figure 3</label><caption><title>Meta‐analysis of VRT type on balance and gait of included studies.</title><p>CDTT indicates cognitive dual‐task training; DTGT, dual‐task gait training; IV, information value; MDTT, motor dual‐task training; STGT, single‐task gait training; and VRT, vestibular rehabilitation therapy.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="jats-graphic-5" xlink:href="JAH3-14-e040663-g004.jpg"><?cloudpmc-path blobs/6aa7/12229107/7b7aa5829c69/JAH3-14-e040663-g004.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 806?><?original-width 1064?><?scaled-height 537?><?scaled-width 709?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="JAH3-14-e040663-g004.gif"><?cloudpmc-path blobs/6aa7/12229107/af1bf9867916/JAH3-14-e040663-g004.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="jah310976-sec-0035" disp-level="2"><title>Balance‐Specific Training Effects on Static Balance</title><p>Three RCTss<xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> investigated the effects of balance‐specific training that demonstrated a significantly large effect for improving balance (SMD, 1.07 [95% CI, 0.70–1.45], <italic>P</italic>&lt;0.00001), although very low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> and Figure <xref rid="jah310976-fig-0003" ref-type="fig">3</xref>).</p></sec><sec id="jah310976-sec-0036" disp-level="2"><title>Strength/Functional Training Effects on Static Balance</title><p>Four RCTs<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> investigated the effects of strength/functional training, suggesting a large effect (SMD, 0.81 [95% CI, 0.46–1.15], <italic>P</italic>&lt;0.00001) and low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> and Figure <xref rid="jah310976-fig-0003" ref-type="fig">3</xref>).</p></sec><sec id="jah310976-sec-0037" disp-level="2"><title>Gait‐Specific Training Effects on Static Balance</title><p>Three RCTs<xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> investigated the effects of gait‐specific training, which suggests a moderate effect size exists for improving balance (SMD, 0.68 [95% CI, 0.20–1.16], <italic>P</italic>=0.005), with moderate certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> and Figure <xref rid="jah310976-fig-0003" ref-type="fig">3</xref>).</p></sec><sec id="jah310976-sec-0038" disp-level="2"><title>Dual‐Task Training Effects on Gait</title><p>Four RCTs<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> investigated the effects of DTT on gait. Data were collected from 2 studies that reported TUG scores and 2 studies that reported cadence (steps/min) using the GAITRite gait analysis system. Two studies included 2 intervention groups, which were represented as individual studies in the meta‐analysis (ie, Liu et al. – cognitive DTT, Liu et al. – motor DTT). The findings suggest that DTT has a small to moderate effect on gait (SMD, 0.46 [95% CI, 0.18–0.74], <italic>P</italic>=0.001), with low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> and Figure <xref rid="jah310976-fig-0003" ref-type="fig">3</xref>).</p></sec><sec id="jah310976-sec-0039" disp-level="2"><title>
+VRT Duration, Frequency, and Session Length</title><sec id="jah310976-sec-0040" disp-level="3"><title>
+VRT Duration in Weeks</title><p>Five RCTs<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> investigated the effects of VRT interventions ≤6 weeks, which suggests a large effect exists for improving balance and gait outcomes (SMD, 0.89 [95% CI, 0.54–1.24], <italic>P</italic>&lt;0.00001), although with substantial heterogeneity (<italic>I</italic>
+<sup>2</sup>=73%, <italic>P</italic>&lt;0.002) and very low certainty of evidence and. Five RCTs<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> investigated the effects of VRT interventions &gt;6 weeks, which found a moderate effect size for improving balance and gait (SMD, 0.52 [95% CI, 0.27–0.77], <italic>P</italic>&lt;0.00001), with evidence of low heterogeneity (<italic>I</italic>
+<sup>2</sup>=35%, <italic>P</italic>=0.18) and low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref>). See Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S4</xref> (Supplementary Materials) for additional details. On the contrary, a sensitivity analysis of VRT duration based on BBS scores alone, showed a stronger effect for &gt;6 weeks (SMD, 4.56 [95% CI, [2.32–6.80]) compared with ≤6 weeks (SMD, 3.89 [95% CI, 3.00–4.78] (Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S5</xref> of Supplementary Materials).</p></sec><sec id="jah310976-sec-0041" disp-level="3"><title>
+VRT Frequency (Sessions/Week)</title><p>Five RCTs<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> investigated the effects of ≤3 sessions/week of VRT, suggesting a moderate effect exists for improving balance and gait (SMD, 0.43 [95% CI, 0.19–0.67], <italic>P</italic>=0.0005) with moderate certainty of evidence. Five studies<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref>, <xref rid="jah310976-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref> investigated the effects of &gt;3 sessions/week of VRT, suggesting a strong effect exists for improving balance and gait (SMD, 1.14 [95% CI, 0.77–1.51], <italic>P</italic>&lt;0.00001), although with very low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref> and Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S6</xref> of Supplementary Materials). A sensitivity analysis of VRT sessions/week based on BBS scores alone, confirmed the finding with &gt;3 sessions/week having a stronger effect compared with ≤3 sessions/week (Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S7</xref> of Supplementary Materials).</p></sec><sec id="jah310976-sec-0042" disp-level="3"><title>
+VRT Session Length</title><p>Five RCTs<xref rid="jah310976-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>, <xref rid="jah310976-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> investigated the effects of &lt;30 minutes/session of VRT, suggesting a large effect for improving balance and gait outcomes (SMD, 0.92 [95% CI, 0.57–1.26], <italic>P</italic>&lt;0.00001), with low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref>). Five RCTs analyzed the effects of &gt;30 minutes/session, which suggests a moderate effect for improving balance gait outcomes exists (SMD, 0.48 [95% CI, 0.22–0.74], <italic>P</italic>=0.0003), with low certainty of evidence (Table <xref rid="jah310976-tbl-0003" ref-type="table">3</xref>). See Figure <xref rid="jah310976-supitem-0001" ref-type="supplementary-material">S8</xref> (Supplementary Materials) for additional details.</p></sec></sec></sec><sec id="jah310976-sec-0043" disp-level="1"><title>DISCUSSION</title><p>This systematic review and meta‐analysis evaluated the effectiveness of VRT and DTT for improving balance and gait outcomes among people with stroke, providing the first pooled estimate specifically targeting populations with late subacute and chronic stroke. The results suggest that in these populations, VRT likely improves balance, and DTT may enhance gait outcomes, both of which may contribute to fall risk reduction among individuals with stroke.<xref rid="jah310976-bib-0012" ref-type="bibr">
+<sup>12</sup>
+</xref>, <xref rid="jah310976-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>, <xref rid="jah310976-bib-0060" ref-type="bibr">
+<sup>60</sup>
+</xref>, <xref rid="jah310976-bib-0061" ref-type="bibr">
+<sup>61</sup>
+</xref> As people fall mostly when in motion, improvements in dynamic balance and gait, as measured by TUG and cadence are likely more relevant to fall prevention than static balance measures such as BBS.<xref rid="jah310976-bib-0012" ref-type="bibr">
+<sup>12</sup>
+</xref>, <xref rid="jah310976-bib-0061" ref-type="bibr">
+<sup>61</sup>
+</xref>, <xref rid="jah310976-bib-0062" ref-type="bibr">
+<sup>62</sup>
+</xref>, <xref rid="jah310976-bib-0063" ref-type="bibr">
+<sup>63</sup>
+</xref>
+</p><p>To our knowledge this is the first systematic review to assess the combined effect of VRT and DTT in participants with late subacute and chronic stroke including subcategorization of VRT and DTT for a more granular analysis of their effects. Additionally, this study is among the few to examine the impacts of VRT intervention length, timing and frequency. These findings support the integration of VRT and DTT into poststroke rehabilitation programs, highlighted their potential to enhance dynamic balance, reduce fall risk, and inform future clinical guidelines.</p><p>The large effect sizes for postintervention pooled BBS scores in 8/10 studies included in the meta‐analysis revealed a meaningful and statistically significant difference between groups, favoring the experimental VRT group. Alternatively, despite being statistically significant, within‐group change scores from baseline to post intervention did not meet the MCID for patients with either late subacute or chronic stroke, suggesting that although there was a measurable improvement, it may not be perceived as clinically meaningful by the patients.</p><p>However, due to substantial heterogeneity (<italic>I</italic>
+<sup>2</sup>=62%), results should be interpreted with caution, as the substantial differences between studies could be due to variations in study populations, interventions, or methodologies. Furthermore, although heterogeneity was present, a fixed‐effects model was chosen to estimate the precision‐weighted mean effect across included studies to provide the most precise estimate for the available data, regardless of whether true effect sizes differ across studies.<xref rid="jah310976-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>, <xref rid="jah310976-bib-0064" ref-type="bibr">
+<sup>64</sup>
+</xref>, <xref rid="jah310976-bib-0065" ref-type="bibr">
+<sup>65</sup>
+</xref> These findings highlight the need for further research to identify the factors contributing to this heterogeneity and to explore interventions that can achieve clinically meaningful improvements for patients with stroke.</p><p>Results also support that DTT probably improves gait parameters greater than single‐task training, although changes in gait speed were not clinically significant.<xref rid="jah310976-bib-0059" ref-type="bibr">
+<sup>59</sup>
+</xref> However, it is important to note that due to heterogeneity between the studies, there is considerable variability in the effect sizes, which is due to true differences between studies rather than random chance.</p><p>Furthermore, it must be recognized that the outcome measure used will impact findings. Although the BBS is a commonly used assessment tool to evaluate static balance in survivors of stroke, it is more suitable for individuals with lower functional ambulation scores, potentially affecting the ability to detect meaningful changes and reach the MCID.<xref rid="jah310976-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref> Moreover, the Mini Balance Evaluation Systems Test has demonstrated superior discriminative ability in categorizing patients with stroke into slow and fast walkers but was not included in this review.<xref rid="jah310976-bib-0066" ref-type="bibr">
+<sup>66</sup>
+</xref> This highlights the importance of considering the choice of outcome measures in research and clinical practice, as different assessments may yield varying results and interpretations.<xref rid="jah310976-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref>
+</p><p>VRT of all types (balance‐specific training, strength/functional training, and gait‐specific training) included in the meta‐analysis improved static balance, and DTT was effective for improving gait, although with variable effect sizes and certainty of evidence as this was investigated in only 36% (4/11) studies. Balance‐specific training showed the strongest effect, followed by strength/functional training, although with very low certainty of evidence, and low certainty of evidence, respectively. Given the heterogeneity and small sample sizes, these results should be interpreted with caution and it cannot be assumed that these results are generalizable. Studies of larger sample sizes are required to improve precision and confirm these findings.</p><p>The results of this systematic review and meta‐analysis found that DTT, compared with single‐task training demonstrated a significantly larger effect on gait performance, as per TUG outcomes, whereas motor DTT training showed minimal difference in effect compared with cognitive DTT for cadence. There is no consensus on the best DT tests for gait among survivors of stroke, and the specific DTs that are most effective for assessing gait remain unclear. Further research is needed to determine the optimal dual‐task assessments that can effectively evaluate CMI and enhance gait performance in survivors of stroke.</p><p>Findings suggest that VRT interventions of both ≤6 weeks and &gt;6 weeks produced improvements in balance and gait, with high and moderate effect sizes, respectively, although with very low and low certainty of evidence, respectively. Therefore, these findings are inconclusive, and further work is needed to identify optimal duration. There are many variables that contribute to a rehabilitation intervention's efficacy, and these findings do not consider training intensity, patient adherence, fatigue, and individual variability, which may each contribute to the current findings. Evidence also suggests that VRT interventions with &gt;3 sessions/week produces stronger effects on static balance and gait, compared with ≤3 sessions/week, although with very low and moderate certainty, respectively. This is in agreement with the World Guidelines for Older Adults, which strongly recommend that exercise programs for fall prevention in community‐dwelling older adults include individualized and progressive balance challenging and functional exercises with 3 or more sessions taking place weekly for a minimum of 12 weeks for better outcome.<xref rid="jah310976-bib-0067" ref-type="bibr">
+<sup>67</sup>
+</xref>
+</p><p>However, the review findings should be interpreted with caution given the small number of included studies with relatively small sample sizes and half of the studies reflecting high to moderate risk of bias.</p><sec id="jah310976-sec-0044" disp-level="2"><title>Interpretation of Results in the Context of Other Evidence</title><p>These findings align with the existing literature, with moderate certainty of evidence that VRT improves static balance, as per the BBS, and that DTT improves gait parameters (spatial and temporal), as per TUG and cadence scores, among survivors of stroke.<xref rid="jah310976-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref> Previous systematic reviews' also support VRT programs as safe and easily implementable in patients with neurological disorders,<xref rid="jah310976-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref> with beneficial effects on balance and gait performance in survivors of stroke, although with low certainty of evidence.<xref rid="jah310976-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="jah310976-bib-0068" ref-type="bibr">
+<sup>68</sup>
+</xref> VRT has consistently been recognized as a valuable intervention for survivors of stroke facing challenges such as dizziness, imbalance, and falls.<xref rid="jah310976-bib-0060" ref-type="bibr">
+<sup>60</sup>
+</xref> Studies have shown that integrating VRT into poststroke rehabilitation protocols can enhance balance and gait performance.<xref rid="jah310976-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="jah310976-bib-0069" ref-type="bibr">
+<sup>69</sup>
+</xref>
+</p><p>The existing literature also consistently demonstrates that DTT leads to improved gait performance and balance abilities in survivors of stroke.<xref rid="jah310976-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="jah310976-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="jah310976-bib-0023" ref-type="bibr">
+<sup>23</sup>
+</xref>, <xref rid="jah310976-bib-0024" ref-type="bibr">
+<sup>24</sup>
+</xref>, <xref rid="jah310976-bib-0025" ref-type="bibr">
+<sup>25</sup>
+</xref>, <xref rid="jah310976-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref>, <xref rid="jah310976-bib-0034" ref-type="bibr">
+<sup>34</sup>
+</xref>, <xref rid="jah310976-bib-0070" ref-type="bibr">
+<sup>70</sup>
+</xref> These studies collectively highlight the importance of integrating cognitive and motor tasks into stroke rehabilitation programs. However, these studies also have several limitations that warrant further research and have highlighted the need for more exploration into the influence of task nature on DT interference magnitude and pattern in survivors of stroke.<xref rid="jah310976-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>
+</p><p>Despite supporting evidence, there are limited high‐quality studies and more robust research, focusing on exercise type, intensity, frequency, duration, and DTT, is warranted to investigate an optimal VRT protocol for survivors of stroke.</p></sec><sec id="jah310976-sec-0045" disp-level="2"><title>Strengths and Limitations of Evidence</title><p>This review is the first to explore the effects of VRT, including DTT, on balance and gait among survivors of late subacute and chronic stroke. A recent review<xref rid="jah310976-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref> explored VRT but excluded DTT training and included survivors of stroke of any onset.</p><p>Several limitations were addressed in this study, including the omission of DTT as a predefined search term, as our initial focus centered on VRT. Although this broader search strategy allowed DTT to be captured as an intervention in 4 of the included studies, explicitly incorporating DTT in the search terms could have enhanced the comprehensiveness of the review and identified additional relevant studies. Furthermore, the studies included a wide age range with varied stroke locations and types that were not stratified for. Future research should address these variables to allow for more individualized rehabilitation approaches according to stroke‐specific characteristics. Additionally, the variability in participant eligibility criteria and the poor reporting on ethnicity highlight issues of representation. Lastly, calculations for mean±SD of change scores were made when not reported, potentially introducing inaccuracies.</p><p>The small sample sizes across studies may limit the ability to detect true differences in the effects of VRT on balance and gait outcomes, and as such, findings should be interpreted with caution.<xref rid="jah310976-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>
+</p></sec></sec><sec id="jah310976-sec-0046" disp-level="1"><title>CONCLUSIONS</title><p>Despite the substantial heterogeneity across studies, our review suggests that VRT is probably effective for improving static and dynamic balance/gait, with the novel finding that DTT may improve gait parameters among survivors of late subacute and chronic stroke.</p><p>In conclusion, DTT, whether focused on dual‐motor or cognitive‐motor DTs, plays a crucial role in addressing CMI and may improve balance and gait performance in survivors of late subacute and chronic stroke. By incorporating DT exercises tailored to the specific needs of individuals, rehabilitation programs may improve functional, motor, and cognitive abilities in this population.</p><p>Based on our comprehensive review and meta‐analysis, VRT programs for survivors of late subacute and chronic stroke should emphasize balance‐specific training and DTT, with components of gait and strength training included. However, the optimal duration and frequency of VRT interventions remain unclear and require further investigation.</p><p>To address current limitations and develop a more robust VRT protocol for survivors of stroke, high‐quality RCTs with larger sample sizes are needed. These studies should aim to standardize intervention protocols, reduce bias, and ensure findings are clinically meaningful and generalizable.</p></sec><sec id="jah310976-sec-0048" disp-level="1"><title>Sources of Funding</title><p>Supported by the European Union Horizon 2021 Research and Innovation Grant, The Chartered Society of Physiotherapists and the British Research Council.</p></sec><sec id="jah310976-sec-0049" disp-level="1"><title>Disclosures</title><p>The authors declare that there are no conflicts of interest relevant to this work. Author BN, DEB and MP are partially funded by the European Union’s Horizon 2021 research and innovation program (grant agreement no. 101057747).</p></sec><sec id="sec49" disp-level="1"><title>Supporting information</title><supplementary-material id="jah310976-supitem-0001" position="float"><caption><p>Data S1–S2</p><p>Tables S1–S6</p><p>Figures S1–S8</p><p>PRISMA Checklist</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="JAH3-14-e040663-s001.pdf" mimetype="application" mime-subtype="pdf"><?cloudpmc-path 6aa7/12229107/89cb8ae46784/JAH3-14-e040663-s001.pdf?><?cloudpmc-bucket app?><?size 445281?></media></supplementary-material></sec><sec id="jah310976-sec-0047" sec-type="ack" disp-level="1"><title>Acknowledgments</title><p>We would like to thank Dr Deborah Marletta from University College London, for her shared expertise in systematic reviews and assistance with the search strategy, and Dr Graziella Favarato from University College London, for her statistical support.</p></sec><sec id="notes1" disp-level="1"><sec id="jah310976-ntgp-0001" sec-type="fn-group" disp-level="2"><fn-group><fn id="jah310976-note-0001"><p>This article was sent to Fadar Oliver Otite, MD, SM, Associate Editor, for review by expert referees, editorial decision, and final disposition.</p></fn><fn id="jah310976-note-0002"><p>Supplemental Material is available at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ahajournals.org/doi/suppl/10.1161/JAHA.124.040663" ext-link-type="uri">https://www.ahajournals.org/doi/suppl/10.1161/JAHA.124.040663</ext-link>
+</p></fn><fn id="jah310976-note-0003"><p>For Sources of Funding and Disclosures, see page 13.</p></fn></fn-group></sec></sec><sec id="jah310976-bibl-0001" sec-type="ref-list" disp-level="1"><title>References</title><sec id="jah310976-bibl-0001_sec2" disp-level="2"><ref-list><ref id="jah310976-bib-0001"><label>1.</label><mixed-citation id="jah310976-cit-0001"><named-content content-type="citation-string">
+POLICY BRIEFING 20: Falls among older adults in the EU‐28. Accessed January 21, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.eurosafe.eu.com/uploads/inline-files/POLICY%20BRIEFING%2020_Facts%20on%20falls%20in%20older%20adults%20in%20EU.pdf" ext-link-type="uri">https://www.eurosafe.eu.com/uploads/inline‐files/POLICY%20BRIEFING%2020_Facts%20on%20falls%20in%20older%20adults%20in%20EU.pdf</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0002"><label>2.</label><mixed-citation id="jah310976-cit-0002"><named-content content-type="citation-string">
+Feigin VL, Stark BA, Johnson CO. Global, regional, and national burden of stroke and its risk factors, 1990‐2019: a systematic analysis for the Global Burden of Disease study 2019. Lancet Neurol. 2021;20:1–26. doi: 10.1016/S1474-4422(21)00252-0
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/S1474-4422(21)00252-0"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC8443449"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="34487721"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Lancet Neurol&amp;title=Global, regional, and national burden of stroke and its risk factors, 1990‐2019: a systematic analysis for the Global Burden of Disease study 2019&amp;author=VL Feigin&amp;author=BA Stark&amp;author=CO Johnson&amp;volume=20&amp;publication_year=2021&amp;pages=1-26&amp;pmid=34487721&amp;doi=10.1016/S1474-4422(21)00252-0&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0003"><label>3.</label><mixed-citation id="jah310976-cit-0003"><named-content content-type="citation-string">
+Rebuilding lives after stroke: Claiming disability benefits Background. Accessed May 6, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.stroke.org.uk/sites/default/files/policy_position_disability_benefits.pdf" ext-link-type="uri">https://www.stroke.org.uk/sites/default/files/policy_position_disability_benefits.pdf</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0004"><label>4.</label><mixed-citation id="jah310976-cit-0004"><named-content content-type="citation-string">
+Patel A, Berdunov V, Quayyum Z, King D, Knapp M, Wittenberg R. Estimated societal costs of stroke in the UK based on a discrete event simulation. Age Ageing. 2020;49:270–276. doi: 10.1093/AGEING/AFZ162
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/AGEING/AFZ162"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7047817"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31846500"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Age Ageing&amp;title=Estimated societal costs of stroke in the UK based on a discrete event simulation&amp;author=A Patel&amp;author=V Berdunov&amp;author=Z Quayyum&amp;author=D King&amp;author=M Knapp&amp;volume=49&amp;publication_year=2020&amp;pages=270-276&amp;pmid=31846500&amp;doi=10.1093/AGEING/AFZ162&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0005"><label>5.</label><mixed-citation id="jah310976-cit-0005"><named-content content-type="citation-string">
+Wafa HA, Wolfe CDA, Emmett E, Roth GA, Johnson CO, Wang Y. Burden of stroke in Europe. Stroke. 2020;51:2418–2427. doi: 10.1161/STROKEAHA.120.029606
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1161/STROKEAHA.120.029606"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7382540"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32646325"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Stroke&amp;title=Burden of stroke in Europe&amp;author=HA Wafa&amp;author=CDA Wolfe&amp;author=E Emmett&amp;author=GA Roth&amp;author=CO Johnson&amp;volume=51&amp;publication_year=2020&amp;pages=2418-2427&amp;pmid=32646325&amp;doi=10.1161/STROKEAHA.120.029606&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0006"><label>6.</label><mixed-citation id="jah310976-cit-0006"><named-content content-type="citation-string">
+Li J, Zhong D, Ye J, He M, Liu X, Zheng H, Jin R, Zhang SL. Rehabilitation for balance impairment in patients after stroke: a protocol of a systematic review and network meta‐analysis. BMJ Open. 2019;9:26844. doi: 10.1136/BMJOPEN-2018-026844
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1136/BMJOPEN-2018-026844"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6661695"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31326927"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMJ Open&amp;title=Rehabilitation for balance impairment in patients after stroke: a protocol of a systematic review and network meta‐analysis&amp;author=J Li&amp;author=D Zhong&amp;author=J Ye&amp;author=M He&amp;author=X Liu&amp;volume=9&amp;publication_year=2019&amp;pages=26844&amp;pmid=31326927&amp;doi=10.1136/BMJOPEN-2018-026844&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0007"><label>7.</label><mixed-citation id="jah310976-cit-0007"><named-content content-type="citation-string">
+Van Duijnhoven HJR, Heeren A, Peters MAM, et al. Effects of exercise therapy on balance capacity in chronic stroke: systematic review and meta‐analysis. Stroke. 2016;47:2603–2610. doi: 10.1161/STROKEAHA.116.013839
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1161/STROKEAHA.116.013839"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="27633021"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Stroke&amp;title=Effects of exercise therapy on balance capacity in chronic stroke: systematic review and meta‐analysis&amp;author=HJR Van Duijnhoven&amp;author=A Heeren&amp;author=MAM Peters&amp;volume=47&amp;publication_year=2016&amp;pages=2603-2610&amp;pmid=27633021&amp;doi=10.1161/STROKEAHA.116.013839&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0008"><label>8.</label><mixed-citation id="jah310976-cit-0008"><named-content content-type="citation-string">
+Liston M, Genna G, Maurer C, Kikidis D, Gatsios D, Fotiadis D, Bamiou DE, Pavlou M. Investigating the feasibility and acceptability of the HOLOBalance system compared with standard care in older adults at risk for falls: study protocol for an assessor blinded pilot randomised controlled study. BMJ Open. 2021;11:39254. doi: 10.1136/bmjopen-2020-039254
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1136/bmjopen-2020-039254"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7883859"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33579762"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMJ Open&amp;title=Investigating the feasibility and acceptability of the HOLOBalance system compared with standard care in older adults at risk for falls: study protocol for an assessor blinded pilot randomised controlled study&amp;author=M Liston&amp;author=G Genna&amp;author=C Maurer&amp;author=D Kikidis&amp;author=D Gatsios&amp;volume=11&amp;publication_year=2021&amp;pages=39254&amp;pmid=33579762&amp;doi=10.1136/bmjopen-2020-039254&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0009"><label>9.</label><mixed-citation id="jah310976-cit-0009"><named-content content-type="citation-string">
+Lubetzky‐Vilnai A, Kartin D. The effect of balance training on balance performance in individuals poststroke: a systematic review. J Neurol Phys Ther. 2010;34:127–137. doi: 10.1097/NPT.0B013E3181EF764D
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/NPT.0B013E3181EF764D"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="20716987"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Neurol Phys Ther&amp;title=The effect of balance training on balance performance in individuals poststroke: a systematic review&amp;author=A Lubetzky‐Vilnai&amp;author=D Kartin&amp;volume=34&amp;publication_year=2010&amp;pages=127-137&amp;pmid=20716987&amp;doi=10.1097/NPT.0B013E3181EF764D&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0010"><label>10.</label><mixed-citation id="jah310976-cit-0010"><named-content content-type="citation-string">
+Hu MH, Woollacott MH. Multisensory training of standing balance in older adults: I. Postural stability and one‐leg stance balance. J Gerontol. 1994;49:52–61. doi: 10.1093/GERONJ/49.2.M52
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/GERONJ/49.2.M52"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="8126353"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Gerontol&amp;title=Multisensory training of standing balance in older adults: I. Postural stability and one‐leg stance balance&amp;author=MH Hu&amp;author=MH Woollacott&amp;volume=49&amp;publication_year=1994&amp;pages=52-61&amp;pmid=8126353&amp;doi=10.1093/GERONJ/49.2.M52&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0011"><label>11.</label><mixed-citation id="jah310976-cit-0011"><named-content content-type="citation-string">
+Zhang S l, Liu D, Yu D z, Zhu YT, Xu WC, Tian E, Guo ZQ, Shi HB, Yin SK, Kong WJ. Multisensory exercise improves balance in people with balance disorders: a systematic review. Curr Med Sci. 2021;41:635–648. doi: 10.1007/S11596-021-2417-Z
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/S11596-021-2417-Z"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="34403086"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Curr Med Sci&amp;title=Multisensory exercise improves balance in people with balance disorders: a systematic review&amp;author=S l Zhang&amp;author=D Liu&amp;author=D z Yu&amp;author=YT Zhu&amp;author=WC Xu&amp;volume=41&amp;publication_year=2021&amp;pages=635-648&amp;pmid=34403086&amp;doi=10.1007/S11596-021-2417-Z&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0012"><label>12.</label><mixed-citation id="jah310976-cit-0012"><named-content content-type="citation-string">
+Sana V, Ghous M, Kashif M, Albalwi A, Muneer R, Zia M. Effects of vestibular rehabilitation therapy versus virtual reality on balance, dizziness, and gait in patients with subacute stroke a randomized controlled trial. Medicine. 2023;102:e33203. doi: 10.1097/MD.0000000000033203
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/MD.0000000000033203"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10270552"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37327306"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Medicine&amp;title=Effects of vestibular rehabilitation therapy versus virtual reality on balance, dizziness, and gait in patients with subacute stroke a randomized controlled trial&amp;author=V Sana&amp;author=M Ghous&amp;author=M Kashif&amp;author=A Albalwi&amp;author=R Muneer&amp;volume=102&amp;publication_year=2023&amp;pages=e33203&amp;pmid=37327306&amp;doi=10.1097/MD.0000000000033203&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0013"><label>13.</label><mixed-citation id="jah310976-cit-0013"><named-content content-type="citation-string">
+Mitsutake T, Imura T, Tanaka R. The effects of vestibular rehabilitation on gait performance in patients with stroke: a systematic review of randomized controlled trials. J Stroke Cerebrovasc Dis. 2020;29. doi: 10.1016/j.jstrokecerebrovasdis.2020.105214
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jstrokecerebrovasdis.2020.105214"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33066892"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Stroke Cerebrovasc Dis&amp;title=The effects of vestibular rehabilitation on gait performance in patients with stroke: a systematic review of randomized controlled trials&amp;author=T Mitsutake&amp;author=T Imura&amp;author=R Tanaka&amp;volume=29&amp;publication_year=2020&amp;pmid=33066892&amp;doi=10.1016/j.jstrokecerebrovasdis.2020.105214&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0014"><label>14.</label><mixed-citation id="jah310976-cit-0014"><named-content content-type="citation-string">
+Ekvall Hansson E, Pessah‐Rasmussen H, Bring A, Vahlberg B, Persson L. Vestibular rehabilitation for persons with stroke and concomitant dizziness ‐ a pilot study. Pilot Feasibility Stud. 2020;6. doi: 10.1186/s40814-020-00690-2
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1186/s40814-020-00690-2"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC7526152"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33005434"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Pilot Feasibility Stud&amp;title=Vestibular rehabilitation for persons with stroke and concomitant dizziness ‐ a pilot study&amp;author=E Ekvall Hansson&amp;author=H Pessah‐Rasmussen&amp;author=A Bring&amp;author=B Vahlberg&amp;author=L Persson&amp;volume=6&amp;publication_year=2020&amp;pmid=33005434&amp;doi=10.1186/s40814-020-00690-2&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0015"><label>15.</label><mixed-citation id="jah310976-cit-0015"><named-content content-type="citation-string">
+Herdman SJ. Exercise strategies for vestibular disorders. Ear Nose Throat J. 1989;68:961–964.
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="2620646"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Ear Nose Throat J&amp;title=Exercise strategies for vestibular disorders&amp;author=SJ Herdman&amp;volume=68&amp;publication_year=1989&amp;pages=961-964&amp;pmid=2620646&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0016"><label>16.</label><mixed-citation id="jah310976-cit-0016"><named-content content-type="citation-string">
+Herdman SJ, Schubert MC, Das VE, Tusa RJ. Recovery of dynamic visual acuity in unilateral vestibular hypofunction. Arch Otolaryngol Head Neck Surg. 2003;129:819–824. doi: 10.1001/ARCHOTOL.129.8.819
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1001/ARCHOTOL.129.8.819"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="12925338"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Arch Otolaryngol Head Neck Surg&amp;title=Recovery of dynamic visual acuity in unilateral vestibular hypofunction&amp;author=SJ Herdman&amp;author=MC Schubert&amp;author=VE Das&amp;author=RJ Tusa&amp;volume=129&amp;publication_year=2003&amp;pages=819-824&amp;pmid=12925338&amp;doi=10.1001/ARCHOTOL.129.8.819&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0017"><label>17.</label><mixed-citation id="jah310976-cit-0017"><named-content content-type="citation-string">
+Tramontano M, Russo V, Spitoni GF, Ciancarelli I, Paolucci S, Manzari L, Morone G. Efficacy of vestibular rehabilitation in patients with neurologic disorders: a systematic review. Arch Phys Med Rehabil. 2021;102:1379–1389. doi: 10.1016/j.apmr.2020.11.017
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.apmr.2020.11.017"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33383031"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Arch Phys Med Rehabil&amp;title=Efficacy of vestibular rehabilitation in patients with neurologic disorders: a systematic review&amp;author=M Tramontano&amp;author=V Russo&amp;author=GF Spitoni&amp;author=I Ciancarelli&amp;author=S Paolucci&amp;volume=102&amp;publication_year=2021&amp;pages=1379-1389&amp;pmid=33383031&amp;doi=10.1016/j.apmr.2020.11.017&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0018"><label>18.</label><mixed-citation id="jah310976-cit-0018"><named-content content-type="citation-string">
+Meng L, Liang Q, Yuan J, et al. Vestibular rehabilitation therapy on balance and gait in patients after stroke: a systematic review and meta‐analysis. BMC Med. 2023;21:1–17. doi: 10.1186/S12916-023-03029-9/TABLES/4
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1186/S12916-023-03029-9/TABLES/4"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10464347"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37626339"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMC Med&amp;title=Vestibular rehabilitation therapy on balance and gait in patients after stroke: a systematic review and meta‐analysis&amp;author=L Meng&amp;author=Q Liang&amp;author=J Yuan&amp;volume=21&amp;publication_year=2023&amp;pages=1-17&amp;pmid=37626339&amp;doi=10.1186/S12916-023-03029-9/TABLES/4&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0019"><label>19.</label><mixed-citation id="jah310976-cit-0019"><named-content content-type="citation-string">
+SIGN, Royal College of Physicians, Royal College of Physicians of Ireland, National Institute for Health and Care Excellence (NICE)
+. National Clinical Guideline for Stroke for the United Kingdom and Ireland. 2023.  Accessed November 21, 2023. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://www.strokeguideline.org" ext-link-type="uri">www.strokeguideline.org</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0020"><label>20.</label><mixed-citation id="jah310976-cit-0020"><named-content content-type="citation-string">
+Park MO, Lee SH. Effect of a dual‐task program with different cognitive tasks applied to stroke patients: a pilot randomized controlled trial. NeuroRehabilitation. 2019;44:239–249. doi: 10.3233/NRE-182563
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3233/NRE-182563"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31006694"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=NeuroRehabilitation&amp;title=Effect of a dual‐task program with different cognitive tasks applied to stroke patients: a pilot randomized controlled trial&amp;author=MO Park&amp;author=SH Lee&amp;volume=44&amp;publication_year=2019&amp;pages=239-249&amp;pmid=31006694&amp;doi=10.3233/NRE-182563&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0021"><label>21.</label><mixed-citation id="jah310976-cit-0021"><named-content content-type="citation-string">
+Kim H, Lee H, Seo K. The effects of dual‐motor task training on the gait ability of chronic stroke patients. 2013.</named-content></mixed-citation></ref><ref id="jah310976-bib-0022"><label>22.</label><mixed-citation id="jah310976-cit-0022"><named-content content-type="citation-string">
+Liu YC, Yang YR, Tsai YA, Wang RY. Cognitive and motor dual task gait training improve dual task gait performance after stroke ‐ a randomized controlled pilot trial. Sci Rep. 2017;7. doi: 10.1038/S41598-017-04165-Y
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/S41598-017-04165-Y"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5481328"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28642466"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Sci Rep&amp;title=Cognitive and motor dual task gait training improve dual task gait performance after stroke ‐ a randomized controlled pilot trial&amp;author=YC Liu&amp;author=YR Yang&amp;author=YA Tsai&amp;author=RY Wang&amp;volume=7&amp;publication_year=2017&amp;pmid=28642466&amp;doi=10.1038/S41598-017-04165-Y&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0023"><label>23.</label><mixed-citation id="jah310976-cit-0023"><named-content content-type="citation-string">
+Plummer P, Zukowski LA, Feld JA, Najafi B. Cognitive‐motor dual‐task gait training within 3 years after stroke: a randomized controlled trial. Physiother Theory Pract. 2022;38:1329–1344. doi: 10.1080/09593985.2021.1872129
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/09593985.2021.1872129"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33459115"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Physiother Theory Pract&amp;title=Cognitive‐motor dual‐task gait training within 3 years after stroke: a randomized controlled trial&amp;author=P Plummer&amp;author=LA Zukowski&amp;author=JA Feld&amp;author=B Najafi&amp;volume=38&amp;publication_year=2022&amp;pages=1329-1344&amp;pmid=33459115&amp;doi=10.1080/09593985.2021.1872129&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0024"><label>24.</label><mixed-citation id="jah310976-cit-0024"><named-content content-type="citation-string">
+Lee IW, Kim YN, Lee DK. Effect of a virtual reality exercise program accompanied by cognitive tasks on the balance and gait of stroke patients. J Phys Ther Sci. 2015;27:2175–2177. doi: 10.1589/JPTS.27.2175
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1589/JPTS.27.2175"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4540844"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26311949"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Phys Ther Sci&amp;title=Effect of a virtual reality exercise program accompanied by cognitive tasks on the balance and gait of stroke patients&amp;author=IW Lee&amp;author=YN Kim&amp;author=DK Lee&amp;volume=27&amp;publication_year=2015&amp;pages=2175-2177&amp;pmid=26311949&amp;doi=10.1589/JPTS.27.2175&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0025"><label>25.</label><mixed-citation id="jah310976-cit-0025"><named-content content-type="citation-string">
+Subramaniam S, Hui‐Chan CWY, Bhatt T. A cognitive‐balance control training paradigm using Wii Fit to reduce fall risk in chronic stroke survivors. J Neurol Phys Ther. 2014;38:216–225. doi: 10.1097/NPT.0000000000000056
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/NPT.0000000000000056"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25198867"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Neurol Phys Ther&amp;title=A cognitive‐balance control training paradigm using Wii Fit to reduce fall risk in chronic stroke survivors&amp;author=S Subramaniam&amp;author=CWY Hui‐Chan&amp;author=T Bhatt&amp;volume=38&amp;publication_year=2014&amp;pages=216-225&amp;pmid=25198867&amp;doi=10.1097/NPT.0000000000000056&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0026"><label>26.</label><mixed-citation id="jah310976-cit-0026"><named-content content-type="citation-string">
+Plummer P, Eskes G, Wallace S, Giuffrida C, Fraas M, Campbell G, Clifton KL, Skidmore ER; American Congress of Rehabilitation Medicine Stroke Networking Group Cognition Task Force
+. Cognitive‐motor interference during functional mobility after stroke: state of the science and implications for future research. Arch Phys Med Rehabil. 2013;94:2565–2574.e6. doi: 10.1016/J.APMR.2013.08.002
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/J.APMR.2013.08.002"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC3842379"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="23973751"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Arch Phys Med Rehabil&amp;title=Cognitive‐motor interference during functional mobility after stroke: state of the science and implications for future research&amp;author=P Plummer&amp;author=G Eskes&amp;author=S Wallace&amp;author=C Giuffrida&amp;author=M Fraas&amp;volume=94&amp;publication_year=2013&amp;pages=2565-2574.e6&amp;pmid=23973751&amp;doi=10.1016/J.APMR.2013.08.002&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0027"><label>27.</label><mixed-citation id="jah310976-cit-0027"><named-content content-type="citation-string">
+McPhee AM, Cheung TCK, Schmuckler MA. Dual‐task interference as a function of varying motor and cognitive demands. Front Psychol. 2022;13:952245. doi: 10.3389/FPSYG.2022.952245
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3389/FPSYG.2022.952245"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC9558828"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="36248521"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Front Psychol&amp;title=Dual‐task interference as a function of varying motor and cognitive demands&amp;author=AM McPhee&amp;author=TCK Cheung&amp;author=MA Schmuckler&amp;volume=13&amp;publication_year=2022&amp;pages=952245&amp;pmid=36248521&amp;doi=10.3389/FPSYG.2022.952245&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0028"><label>28.</label><mixed-citation id="jah310976-cit-0028"><named-content content-type="citation-string">
+Lyu T, Yan K, Lyu J, Zhao X, Wang R, Zhang C, Liu M, Xiong C, Liu C, Wei Y. Comparative efficacy of gait training for balance outcomes in patients with stroke: a systematic review and network meta‐analysis. Front Neurol. 2023;14:1093779. doi: 10.3389/FNEUR.2023.1093779
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3389/FNEUR.2023.1093779"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10106590"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37077566"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Front Neurol&amp;title=Comparative efficacy of gait training for balance outcomes in patients with stroke: a systematic review and network meta‐analysis&amp;author=T Lyu&amp;author=K Yan&amp;author=J Lyu&amp;author=X Zhao&amp;author=R Wang&amp;volume=14&amp;publication_year=2023&amp;pages=1093779&amp;pmid=37077566&amp;doi=10.3389/FNEUR.2023.1093779&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0029"><label>29.</label><mixed-citation id="jah310976-cit-0029"><named-content content-type="citation-string">
+Lee A, Park SH, Kim SS, Kim JH, Koo YR, Kwon H, Ho SH, Bae YH. A conceptual exploration of cognition‐motor dual task training for effective application in community‐dwelling older adults. Geron. 2022;21:1. doi: 10.4017/GT.2022.21.S.692.PP3
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.4017/GT.2022.21.S.692.PP3"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Geron&amp;title=A conceptual exploration of cognition‐motor dual task training for effective application in community‐dwelling older adults&amp;author=A Lee&amp;author=SH Park&amp;author=SS Kim&amp;author=JH Kim&amp;author=YR Koo&amp;volume=21&amp;publication_year=2022&amp;pages=1&amp;doi=10.4017/GT.2022.21.S.692.PP3&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0030"><label>30.</label><mixed-citation id="jah310976-cit-0030"><named-content content-type="citation-string">
+Yang YR, Cheng SJ, Lee YJ, Liu YC, Wang RY. Cognitive and motor dual task gait training exerted specific training effects on dual task gait performance in individuals with Parkinson's disease: a randomized controlled pilot study. PLoS One. 2019;14:e0218180. doi: 10.1371/JOURNAL.PONE.0218180
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/JOURNAL.PONE.0218180"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6586283"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31220121"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLoS One&amp;title=Cognitive and motor dual task gait training exerted specific training effects on dual task gait performance in individuals with Parkinson's disease: a randomized controlled pilot study&amp;author=YR Yang&amp;author=SJ Cheng&amp;author=YJ Lee&amp;author=YC Liu&amp;author=RY Wang&amp;volume=14&amp;publication_year=2019&amp;pages=e0218180&amp;pmid=31220121&amp;doi=10.1371/JOURNAL.PONE.0218180&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0031"><label>31.</label><mixed-citation id="jah310976-cit-0031"><named-content content-type="citation-string">
+Shu Y, Bi MM, Zhou TT, Liu L, Zhang C. Effect of dual‐task training on gait and balance in stroke patients: An updated meta‐analysis. Am J Phys Med Rehabil. 2022;101:1148–1155. doi: 10.1097/PHM.0000000000002016
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/PHM.0000000000002016"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35363622"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Am J Phys Med Rehabil&amp;title=Effect of dual‐task training on gait and balance in stroke patients: An updated meta‐analysis&amp;author=Y Shu&amp;author=MM Bi&amp;author=TT Zhou&amp;author=L Liu&amp;author=C Zhang&amp;volume=101&amp;publication_year=2022&amp;pages=1148-1155&amp;pmid=35363622&amp;doi=10.1097/PHM.0000000000002016&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0032"><label>32.</label><mixed-citation id="jah310976-cit-0032"><named-content content-type="citation-string">
+Silsupadol P, Shumway‐Cook A, Lugade V, van Donkelaar P, Chou LS, Mayr U, Woollacott MH. Effects of single‐task versus dual‐task training on balance performance in older adults: a double‐blind, randomized controlled trial. Arch Phys Med Rehabil. 2009;90:381–387. doi: 10.1016/J.APMR.2008.09.559
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/J.APMR.2008.09.559"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC2768031"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="19254600"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Arch Phys Med Rehabil&amp;title=Effects of single‐task versus dual‐task training on balance performance in older adults: a double‐blind, randomized controlled trial&amp;author=P Silsupadol&amp;author=A Shumway‐Cook&amp;author=V Lugade&amp;author=P van Donkelaar&amp;author=LS Chou&amp;volume=90&amp;publication_year=2009&amp;pages=381-387&amp;pmid=19254600&amp;doi=10.1016/J.APMR.2008.09.559&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0033"><label>33.</label><mixed-citation id="jah310976-cit-0033"><named-content content-type="citation-string">
+Yang YR, Chen YC, Lee CS, Cheng SJ, Wang RY. Dual‐task‐related gait changes in individuals with stroke. Gait Posture. 2007;25:185–190. doi: 10.1016/J.GAITPOST.2006.03.007
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/J.GAITPOST.2006.03.007"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16650766"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Gait Posture&amp;title=Dual‐task‐related gait changes in individuals with stroke&amp;author=YR Yang&amp;author=YC Chen&amp;author=CS Lee&amp;author=SJ Cheng&amp;author=RY Wang&amp;volume=25&amp;publication_year=2007&amp;pages=185-190&amp;pmid=16650766&amp;doi=10.1016/J.GAITPOST.2006.03.007&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0034"><label>34.</label><mixed-citation id="jah310976-cit-0034"><named-content content-type="citation-string">
+An HJ, Kim JI, Kim YR, Lee KB, Kim DJ, Yoo KT, Choi JH. The effect of various dual task training methods with gait on the balance and gait of patients with chronic stroke. J Phys Ther Sci. 2014;26:1287–1291. doi: 10.1589/JPTS.26.1287
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1589/JPTS.26.1287"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4155238"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25202199"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Phys Ther Sci&amp;title=The effect of various dual task training methods with gait on the balance and gait of patients with chronic stroke&amp;author=HJ An&amp;author=JI Kim&amp;author=YR Kim&amp;author=KB Lee&amp;author=DJ Kim&amp;volume=26&amp;publication_year=2014&amp;pages=1287-1291&amp;pmid=25202199&amp;doi=10.1589/JPTS.26.1287&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0035"><label>35.</label><mixed-citation id="jah310976-cit-0035"><named-content content-type="citation-string">
+Liberati A, Altman DG, Tetzlaff J, Mulrow C, Gotzsche PC, Ioannidis JPA, Clarke M, Devereaux PJ, Kleijnen J, Moher D. The PRISMA statement for reporting systematic reviews and meta‐analyses of studies that evaluate healthcare interventions: explanation and elaboration. Br Med J. 2009;339. doi: 10.1136/BMJ.B2700
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1136/BMJ.B2700"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC2714672"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="19622552"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Br Med J&amp;title=The PRISMA statement for reporting systematic reviews and meta‐analyses of studies that evaluate healthcare interventions: explanation and elaboration&amp;author=A Liberati&amp;author=DG Altman&amp;author=J Tetzlaff&amp;author=C Mulrow&amp;author=PC Gotzsche&amp;volume=339&amp;publication_year=2009&amp;pmid=19622552&amp;doi=10.1136/BMJ.B2700&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0036"><label>36.</label><mixed-citation id="jah310976-cit-0036"><named-content content-type="citation-string">
+Research Ethics Service and Research Ethics Committees ‐ Health Research Authority. Accessed September 5, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hra.nhs.uk/about-us/committees-and-services/res-and-recs/" ext-link-type="uri">https://www.hra.nhs.uk/about‐us/committees‐and‐services/res‐and‐recs/</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0037"><label>37.</label><mixed-citation id="jah310976-cit-0037"><named-content content-type="citation-string">
+Risk of Bias 2 (RoB 2) tool|Cochrane Methods. Accessed October 24, 2023. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://methods.cochrane.org/risk-bias-2" ext-link-type="uri">https://methods.cochrane.org/risk‐bias‐2</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0038"><label>38.</label><mixed-citation id="jah310976-cit-0038"><named-content content-type="citation-string">
+Arienti C, Lazzarini SG, Pollock A, Negrini S. Rehabilitation interventions for improving balance following stroke: An overview of systematic reviews. PLoS One. 2019;14:e0219781. doi: 10.1371/JOURNAL.PONE.0219781
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/JOURNAL.PONE.0219781"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6641159"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31323068"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLoS One&amp;title=Rehabilitation interventions for improving balance following stroke: An overview of systematic reviews&amp;author=C Arienti&amp;author=SG Lazzarini&amp;author=A Pollock&amp;author=S Negrini&amp;volume=14&amp;publication_year=2019&amp;pages=e0219781&amp;pmid=31323068&amp;doi=10.1371/JOURNAL.PONE.0219781&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0039"><label>39.</label><mixed-citation id="jah310976-cit-0039"><named-content content-type="citation-string">
+GRADE handbook. Accessed February 2, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://gdt.gradepro.org/app/handbook/handbook.html" ext-link-type="uri">https://gdt.gradepro.org/app/handbook/handbook.html</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0040"><label>40.</label><mixed-citation id="jah310976-cit-0040"><named-content content-type="citation-string">
+Chapter 10: Analysing data and undertaking meta‐analyses|Cochrane Training. Accessed February 6, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://training.cochrane.org/handbook/current/chapter-10" ext-link-type="uri">https://training.cochrane.org/handbook/current/chapter‐10</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0041"><label>41.</label><mixed-citation id="jah310976-cit-0041"><named-content content-type="citation-string">
+Tufanaru C, Munn Z, Stephenson M, Aromataris E. Fixed or random effects meta‐analysis? Common methodological issues in systematic reviews of effectiveness. Int J Evid Based Healthc. 2015;13:196–207. doi: 10.1097/XEB.0000000000000065
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/XEB.0000000000000065"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26355603"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Int J Evid Based Healthc&amp;title=Fixed or random effects meta‐analysis? Common methodological issues in systematic reviews of effectiveness&amp;author=C Tufanaru&amp;author=Z Munn&amp;author=M Stephenson&amp;author=E Aromataris&amp;volume=13&amp;publication_year=2015&amp;pages=196-207&amp;pmid=26355603&amp;doi=10.1097/XEB.0000000000000065&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0042"><label>42.</label><mixed-citation id="jah310976-cit-0042"><named-content content-type="citation-string">
+Chapter 6: Choosing effect measures and computing estimates of effect|Cochrane Training. Accessed January 21, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://training.cochrane.org/handbook/current/chapter-06#section-6-4" ext-link-type="uri">https://training.cochrane.org/handbook/current/chapter‐06#section‐6‐4</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0043"><label>43.</label><mixed-citation id="jah310976-cit-0043"><named-content content-type="citation-string">
+Mean Variance Estimation. Accessed May 5, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.math.hkbu.edu.hk/~tongt/papers/median2mean.html" ext-link-type="uri">https://www.math.hkbu.edu.hk/~tongt/papers/median2mean.html</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0044"><label>44.</label><mixed-citation id="jah310976-cit-0044"><named-content content-type="citation-string">
+Shi J, Luo D, Wan X, Liu Y, Liu J, Bian Z, Tong T. Detecting the skewness of data from the five‐number summary and its application in meta‐analysis. Stat Methods Med Res. 2023;32:1338–1360. doi: 10.1177/09622802231172043
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1177/09622802231172043"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37161735"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Stat Methods Med Res&amp;title=Detecting the skewness of data from the five‐number summary and its application in meta‐analysis&amp;author=J Shi&amp;author=D Luo&amp;author=X Wan&amp;author=Y Liu&amp;author=J Liu&amp;volume=32&amp;publication_year=2023&amp;pages=1338-1360&amp;pmid=37161735&amp;doi=10.1177/09622802231172043&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0045"><label>45.</label><mixed-citation id="jah310976-cit-0045"><named-content content-type="citation-string">
+Wan X, Wang W, Liu J, Tong T. Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range. BMC Med Res Methodol. 2014;14:135. doi: 10.1186/1471-2288-14-135
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1186/1471-2288-14-135"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4383202"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25524443"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMC Med Res Methodol&amp;title=Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range&amp;author=X Wan&amp;author=W Wang&amp;author=J Liu&amp;author=T Tong&amp;volume=14&amp;publication_year=2014&amp;pages=135&amp;pmid=25524443&amp;doi=10.1186/1471-2288-14-135&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0046"><label>46.</label><mixed-citation id="jah310976-cit-0046"><named-content content-type="citation-string">
+Luo D, Wan X, Liu J, Tong T. Optimally estimating the sample mean from the sample size, median, mid‐range, and/or mid‐quartile range. 27. doi: 10.1177/0962280216669183
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1177/0962280216669183"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="27683581"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="Luo D, Wan X, Liu J, Tong T. Optimally estimating the sample mean from the sample size, median, mid‐range, and/or mid‐quartile range. 27. doi: 10.1177/0962280216669183"/></mixed-citation></ref><ref id="jah310976-bib-0047"><label>47.</label><mixed-citation id="jah310976-cit-0047"><named-content content-type="citation-string">
+Jarbandhan A, Toelsie J, Veeger DJ, Bipat R, Vanhees L, Buys R. Feasibility of a home‐based physiotherapy intervention to promote post‐stroke mobility: a randomized controlled pilot study. PLoS One. 2022;17. doi: 10.1371/JOURNAL.PONE.0256455
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1371/JOURNAL.PONE.0256455"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC8901054"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35255091"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=PLoS One&amp;title=Feasibility of a home‐based physiotherapy intervention to promote post‐stroke mobility: a randomized controlled pilot study&amp;author=A Jarbandhan&amp;author=J Toelsie&amp;author=DJ Veeger&amp;author=R Bipat&amp;author=L Vanhees&amp;volume=17&amp;publication_year=2022&amp;pmid=35255091&amp;doi=10.1371/JOURNAL.PONE.0256455&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0048"><label>48.</label><mixed-citation id="jah310976-cit-0048"><named-content content-type="citation-string">
+Vahlberg B, Cederholm T, Lindmark B, Zetterberg L, Hellström K. Short‐term and long‐term effects of a progressive resistance and balance exercise program in individuals with chronic stroke: a randomized controlled trial. Disabil Rehabil. 2017;39:1615–1622. doi: 10.1080/09638288.2016.1206631
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/09638288.2016.1206631"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="27415645"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Disabil Rehabil&amp;title=Short‐term and long‐term effects of a progressive resistance and balance exercise program in individuals with chronic stroke: a randomized controlled trial&amp;author=B Vahlberg&amp;author=T Cederholm&amp;author=B Lindmark&amp;author=L Zetterberg&amp;author=K Hellström&amp;volume=39&amp;publication_year=2017&amp;pages=1615-1622&amp;pmid=27415645&amp;doi=10.1080/09638288.2016.1206631&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0049"><label>49.</label><mixed-citation id="jah310976-cit-0049"><named-content content-type="citation-string">
+Park GD, Choi JU, Kim YM. The effects of multidirectional stepping training on balance, gait ability, and falls efficacy following stroke. J Phys Ther Sci. 2016;28:82–86. doi: 10.1589/JPTS.28.82
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1589/JPTS.28.82"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4755979"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26957733"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Phys Ther Sci&amp;title=The effects of multidirectional stepping training on balance, gait ability, and falls efficacy following stroke&amp;author=GD Park&amp;author=JU Choi&amp;author=YM Kim&amp;volume=28&amp;publication_year=2016&amp;pages=82-86&amp;pmid=26957733&amp;doi=10.1589/JPTS.28.82&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0050"><label>50.</label><mixed-citation id="jah310976-cit-0050"><named-content content-type="citation-string">
+Correia A, Pimenta C, Alves M, Virella D. Better balance: a randomised controlled trial of oculomotor and gaze stability exercises to reduce risk of falling after stroke. Clin Rehabil. 2021;35:213–221. doi: 10.1177/0269215520956338
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1177/0269215520956338"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32907392"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Clin Rehabil&amp;title=Better balance: a randomised controlled trial of oculomotor and gaze stability exercises to reduce risk of falling after stroke&amp;author=A Correia&amp;author=C Pimenta&amp;author=M Alves&amp;author=D Virella&amp;volume=35&amp;publication_year=2021&amp;pages=213-221&amp;pmid=32907392&amp;doi=10.1177/0269215520956338&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0051"><label>51.</label><mixed-citation id="jah310976-cit-0051"><named-content content-type="citation-string">
+Choi JU, Kang SH. The effects of patient‐centered task‐oriented training on balance activities of daily living and self‐efficacy following stroke. J Phys Ther Sci. 2015;27:2985–2988. doi: 10.1589/JPTS.27.2985
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1589/JPTS.27.2985"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC4616141"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26504340"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Phys Ther Sci&amp;title=The effects of patient‐centered task‐oriented training on balance activities of daily living and self‐efficacy following stroke&amp;author=JU Choi&amp;author=SH Kang&amp;volume=27&amp;publication_year=2015&amp;pages=2985-2988&amp;pmid=26504340&amp;doi=10.1589/JPTS.27.2985&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0052"><label>52.</label><mixed-citation id="jah310976-cit-0052"><named-content content-type="citation-string">
+Mansfield A, Aqui A, Danells CJ, Knorr S, Centen A, DePaul VG, Schinkel‐Ivy A, Brooks D, Inness EL, Mochizuki G. Does perturbation‐based balance training prevent falls among individuals with chronic stroke? A randomised controlled trial. BMJ Open. 2018;8:e021510. doi: 10.1136/BMJOPEN-2018-021510
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1136/BMJOPEN-2018-021510"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6104758"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30121600"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=BMJ Open&amp;title=Does perturbation‐based balance training prevent falls among individuals with chronic stroke? A randomised controlled trial&amp;author=A Mansfield&amp;author=A Aqui&amp;author=CJ Danells&amp;author=S Knorr&amp;author=A Centen&amp;volume=8&amp;publication_year=2018&amp;pages=e021510&amp;pmid=30121600&amp;doi=10.1136/BMJOPEN-2018-021510&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0053"><label>53.</label><mixed-citation id="jah310976-cit-0053"><named-content content-type="citation-string">
+Pang MYC, Yang L, Ouyang H, Lam FMH, Huang M, Jehu DA. Dual‐task exercise reduces cognitive‐motor interference in walking and falls after stroke. Stroke. 2018;49:2990–2998. doi: 10.1161/STROKEAHA.118.022157
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1161/STROKEAHA.118.022157"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30571419"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Stroke&amp;title=Dual‐task exercise reduces cognitive‐motor interference in walking and falls after stroke&amp;author=MYC Pang&amp;author=L Yang&amp;author=H Ouyang&amp;author=FMH Lam&amp;author=M Huang&amp;volume=49&amp;publication_year=2018&amp;pages=2990-2998&amp;pmid=30571419&amp;doi=10.1161/STROKEAHA.118.022157&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0054"><label>54.</label><mixed-citation id="jah310976-cit-0054"><named-content content-type="citation-string">
+Qurat‐ul‐Ain A, Malik AN, Amjad I. Effect of circuit gait training vs traditional gait training on mobility performance in stroke. J Pak Med Assoc. 2018;63:455–458.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="29540885"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Pak Med Assoc&amp;title=Effect of circuit gait training vs traditional gait training on mobility performance in stroke&amp;author=A Qurat‐ul‐Ain&amp;author=AN Malik&amp;author=I Amjad&amp;volume=63&amp;publication_year=2018&amp;pages=455-458&amp;pmid=29540885&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0055"><label>55.</label><mixed-citation id="jah310976-cit-0055"><named-content content-type="citation-string">
+Wong JS, Jasani H, Poon V, Inness EL, McIlroy WE, Mansfield A. Inter‐ and intra‐rater reliability of the GAITRite system among individuals with sub‐acute stroke. Gait Posture. 2014;40:259–261. doi: 10.1016/J.GAITPOST.2014.02.007
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/J.GAITPOST.2014.02.007"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24630463"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Gait Posture&amp;title=Inter‐ and intra‐rater reliability of the GAITRite system among individuals with sub‐acute stroke&amp;author=JS Wong&amp;author=H Jasani&amp;author=V Poon&amp;author=EL Inness&amp;author=WE McIlroy&amp;volume=40&amp;publication_year=2014&amp;pages=259-261&amp;pmid=24630463&amp;doi=10.1016/J.GAITPOST.2014.02.007&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0056"><label>56.</label><mixed-citation id="jah310976-cit-0056"><named-content content-type="citation-string">
+Menz HB, Latt MD, Tiedemann A, Kwan MMS, Lord SR. Reliability of the GAITRite® walkway system for the quantification of temporo‐spatial parameters of gait in young and older people. Gait Posture. 2004;20:20–25. doi: 10.1016/S0966-6362(03)00068-7
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/S0966-6362(03)00068-7"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15196515"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Gait Posture&amp;title=Reliability of the GAITRite® walkway system for the quantification of temporo‐spatial parameters of gait in young and older people&amp;author=HB Menz&amp;author=MD Latt&amp;author=A Tiedemann&amp;author=MMS Kwan&amp;author=SR Lord&amp;volume=20&amp;publication_year=2004&amp;pages=20-25&amp;pmid=15196515&amp;doi=10.1016/S0966-6362(03)00068-7&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0057"><label>57.</label><mixed-citation id="jah310976-cit-0057"><named-content content-type="citation-string">
+Pollock A, Baer G, Campbell P, Choo PL, Forster A, Morris J, Pomeroy VM, Langhorne P. Physical rehabilitation approaches for the recovery of function and mobility following stroke. Cochrane Database Syst Rev. 2014;4:1–324. doi: 10.1002/14651858.CD001920.PUB3
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/14651858.CD001920.PUB3"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC6465059"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="24756870"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Cochrane Database Syst Rev&amp;title=Physical rehabilitation approaches for the recovery of function and mobility following stroke&amp;author=A Pollock&amp;author=G Baer&amp;author=P Campbell&amp;author=PL Choo&amp;author=A Forster&amp;volume=4&amp;publication_year=2014&amp;pages=1-324&amp;pmid=24756870&amp;doi=10.1002/14651858.CD001920.PUB3&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0058"><label>58.</label><mixed-citation id="jah310976-cit-0058"><named-content content-type="citation-string">
+Lennon S. The theoretical basis of neurological physiotherapy. Physical Management in Neurological Rehabilitation. 2004:367–378. doi: 10.1016/B978-0-7234-3285-2.50025-5
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/B978-0-7234-3285-2.50025-5"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Physical Management in Neurological Rehabilitation&amp;author=S Lennon&amp;publication_year=2004&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0059"><label>59.</label><mixed-citation id="jah310976-cit-0059"><named-content content-type="citation-string">
+Zhao R, Lu J, Xiao Y, Liu X, Wang Y, Xu G. Effects of gaze stabilization exercises on gait, plantar pressure, and balance function in post‐stroke patients: a randomized controlled trial. Brain Sci. 2022;12. doi: 10.3390/BRAINSCI12121694
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.3390/BRAINSCI12121694"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC9775540"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="36552154"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Brain Sci&amp;title=Effects of gaze stabilization exercises on gait, plantar pressure, and balance function in post‐stroke patients: a randomized controlled trial&amp;author=R Zhao&amp;author=J Lu&amp;author=Y Xiao&amp;author=X Liu&amp;author=Y Wang&amp;volume=12&amp;publication_year=2022&amp;pmid=36552154&amp;doi=10.3390/BRAINSCI12121694&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0060"><label>60.</label><mixed-citation id="jah310976-cit-0060"><named-content content-type="citation-string">
+Chapter 14: Completing ‘Summary of findings’ tables and grading the certainty of the evidence |Cochrane Training. Accessed May 10, 2024. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://training.cochrane.org/handbook/current/chapter-14" ext-link-type="uri">https://training.cochrane.org/handbook/current/chapter‐14</ext-link>.</named-content></mixed-citation></ref><ref id="jah310976-bib-0061"><label>61.</label><mixed-citation id="jah310976-cit-0061"><named-content content-type="citation-string">
+Fulk GD, Ludwig M, Dunning K, Golden S, Boyne P, West T. Estimating clinically important change in gait speed in people with stroke undergoing outpatient rehabilitation. J Neurol Phys Ther. 2011;35:82–89. doi: 10.1097/NPT.0B013E318218E2F2
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1097/NPT.0B013E318218E2F2"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="21934363"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Neurol Phys Ther&amp;title=Estimating clinically important change in gait speed in people with stroke undergoing outpatient rehabilitation&amp;author=GD Fulk&amp;author=M Ludwig&amp;author=K Dunning&amp;author=S Golden&amp;author=P Boyne&amp;volume=35&amp;publication_year=2011&amp;pages=82-89&amp;pmid=21934363&amp;doi=10.1097/NPT.0B013E318218E2F2&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0062"><label>62.</label><mixed-citation id="jah310976-cit-0062"><named-content content-type="citation-string">
+Callisaya ML, Blizzard L, Schmidt MD, Martin KL, McGinley JL, Sanders LM, Srikanth VK. Gait, gait variability and the risk of multiple incident falls in older people: a population‐based study. Age Ageing. 2011;40:481–487. doi: 10.1093/AGEING/AFR055
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/AGEING/AFR055"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="21628390"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Age Ageing&amp;title=Gait, gait variability and the risk of multiple incident falls in older people: a population‐based study&amp;author=ML Callisaya&amp;author=L Blizzard&amp;author=MD Schmidt&amp;author=KL Martin&amp;author=JL McGinley&amp;volume=40&amp;publication_year=2011&amp;pages=481-487&amp;pmid=21628390&amp;doi=10.1093/AGEING/AFR055&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0063"><label>63.</label><mixed-citation id="jah310976-cit-0063"><named-content content-type="citation-string">
+Horak FB. Postural orientation and equilibrium: what do we need to know about neural control of balance to prevent falls?
+Age Ageing. 2006;35:ii7–ii11. doi: 10.1093/AGEING/AFL077
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/AGEING/AFL077"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="16926210"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Age Ageing&amp;title=Postural orientation and equilibrium: what do we need to know about neural control of balance to prevent falls?&amp;author=FB Horak&amp;volume=35&amp;publication_year=2006&amp;pages=ii7-ii11&amp;pmid=16926210&amp;doi=10.1093/AGEING/AFL077&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0064"><label>64.</label><mixed-citation id="jah310976-cit-0064"><named-content content-type="citation-string">
+Tinetti ME. Preventing falls in elderly persons. N Engl J Med. 2003;348:42–49. doi: 10.1056/NEJMCP020719
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1056/NEJMCP020719"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="12510042"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=N Engl J Med&amp;title=Preventing falls in elderly persons&amp;author=ME Tinetti&amp;volume=348&amp;publication_year=2003&amp;pages=42-49&amp;pmid=12510042&amp;doi=10.1056/NEJMCP020719&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0065"><label>65.</label><mixed-citation id="jah310976-cit-0065"><named-content content-type="citation-string">
+Agrawal Y, Carey JP, Della Santina CC, Schubert MC, Minor LB. Disorders of balance and vestibular function in US adults: data from the National Health and Nutrition Examination Survey, 2001‐2004. Arch Intern Med. 2009;169:938–944. doi: 10.1001/ARCHINTERNMED.2009.66
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1001/ARCHINTERNMED.2009.66"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="19468085"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Arch Intern Med&amp;title=Disorders of balance and vestibular function in US adults: data from the National Health and Nutrition Examination Survey, 2001‐2004&amp;author=Y Agrawal&amp;author=JP Carey&amp;author=CC Della Santina&amp;author=MC Schubert&amp;author=LB Minor&amp;volume=169&amp;publication_year=2009&amp;pages=938-944&amp;pmid=19468085&amp;doi=10.1001/ARCHINTERNMED.2009.66&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0066"><label>66.</label><mixed-citation id="jah310976-cit-0066"><named-content content-type="citation-string">
+McKenzie JE, Veroniki AA. A brief note on the random‐effects meta‐analysis model and its relationship to other models. J Clin Epidemiol. 2024;174:111492. doi: 10.1016/J.JCLINEPI.2024.111492
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/J.JCLINEPI.2024.111492"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="39098563"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Clin Epidemiol&amp;title=A brief note on the random‐effects meta‐analysis model and its relationship to other models&amp;author=JE McKenzie&amp;author=AA Veroniki&amp;volume=174&amp;publication_year=2024&amp;pages=111492&amp;pmid=39098563&amp;doi=10.1016/J.JCLINEPI.2024.111492&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0067"><label>67.</label><mixed-citation id="jah310976-cit-0067"><named-content content-type="citation-string">
+Higgins JPT, Thompson SG, Spiegelhalter DJ. A Re‐evaluation of random‐effects meta‐analysis. J R Stat Soc Ser A Stat Soc. 2009;172:137–159. doi: 10.1111/J.1467-985X.2008.00552.X
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1111/J.1467-985X.2008.00552.X"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC2667312"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="19381330"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J R Stat Soc Ser A Stat Soc&amp;title=A Re‐evaluation of random‐effects meta‐analysis&amp;author=JPT Higgins&amp;author=SG Thompson&amp;author=DJ Spiegelhalter&amp;volume=172&amp;publication_year=2009&amp;pages=137-159&amp;pmid=19381330&amp;doi=10.1111/J.1467-985X.2008.00552.X&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0068"><label>68.</label><mixed-citation id="jah310976-cit-0068"><named-content content-type="citation-string">
+Madhavan S, Bishnoi A. Comparison of the mini‐balance evaluations systems test with the Berg Balance Scale in relationship to walking speed and motor recovery post stroke*. Top Stroke Rehabil. 2017;24:579–584. doi: 10.1080/10749357.2017.1366097
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1080/10749357.2017.1366097"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC5839481"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28826325"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Top Stroke Rehabil&amp;title=Comparison of the mini‐balance evaluations systems test with the Berg Balance Scale in relationship to walking speed and motor recovery post stroke*&amp;author=S Madhavan&amp;author=A Bishnoi&amp;volume=24&amp;publication_year=2017&amp;pages=579-584&amp;pmid=28826325&amp;doi=10.1080/10749357.2017.1366097&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0069"><label>69.</label><mixed-citation id="jah310976-cit-0069"><named-content content-type="citation-string">
+Podsiadlo JD, Bscpt S, Richardson MDJ. The Timed “Up &amp; Go”: a test of basic functional mobility for frail elderly persons. J Am Geriatr Soc. 1991;39:142–148. doi: 10.1111/J.1532-5415.1991.TB01616.X
+
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1111/J.1532-5415.1991.TB01616.X"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="1991946"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J Am Geriatr Soc&amp;title=The Timed “Up &amp; Go”: a test of basic functional mobility for frail elderly persons&amp;author=JD Podsiadlo&amp;author=S Bscpt&amp;author=MDJ Richardson&amp;volume=39&amp;publication_year=1991&amp;pages=142-148&amp;pmid=1991946&amp;doi=10.1111/J.1532-5415.1991.TB01616.X&amp;"/></mixed-citation></ref><ref id="jah310976-bib-0070"><label>70.</label><mixed-citation id="jah310976-cit-0070"><named-content content-type="citation-string">
+Montero‐Odasso M, Van Der Velde N, Martin FC, et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing. 2022;51:1–36. doi: 10.1093/AGEING/AFAC205
+</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1093/AGEING/AFAC205"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC9523684"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="36178003"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Age Ageing&amp;title=World guidelines for falls prevention and management for older adults: a global initiative&amp;author=M Montero‐Odasso&amp;author=N Van Der Velde&amp;author=FC Martin&amp;volume=51&amp;publication_year=2022&amp;pages=1-36&amp;pmid=36178003&amp;doi=10.1093/AGEING/AFAC205&amp;"/></mixed-citation></ref></ref-list></sec></sec><sec id="_ad93_" xml:lang="en" sec-type="associated-data" disp-level="1"><title>Associated Data</title><sec id="_adsm93_" xml:lang="en" sec-type="supplementary-materials" disp-level="2"><title>Supplementary Materials</title><supplementary-material id="db_ds_supplementary-material1_reqid_" position="float"><caption><p>Data S1–S2</p><p>Tables S1–S6</p><p>Figures S1–S8</p><p>PRISMA Checklist</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="JAH3-14-e040663-s001.pdf" mimetype="application" mime-subtype="pdf"><?cloudpmc-path 6aa7/12229107/89cb8ae46784/JAH3-14-e040663-s001.pdf?><?cloudpmc-bucket app?><?size 445281?></media></supplementary-material></sec></sec></body></article>

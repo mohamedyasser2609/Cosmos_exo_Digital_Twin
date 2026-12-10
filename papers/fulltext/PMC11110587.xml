@@ -1,0 +1,955 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="en" article-type="research-article" dtd-version="1.4"><?da-xref-anchor-style superscripted?><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">BMJ Open Sport Exerc Med</journal-id><journal-id journal-id-type="iso-abbrev">BMJ Open Sport Exerc Med</journal-id><journal-id journal-id-type="pmc-domain-id">3055</journal-id><journal-id journal-id-type="pmc-domain">bmjopensem</journal-id><journal-id journal-id-type="nlm-id">101681007</journal-id><journal-id journal-id-type="publisher-id">bmjosem</journal-id><journal-title-group><journal-title>BMJ Open Sport &amp; Exercise Medicine</journal-title></journal-title-group><issn pub-type="epub">2055-7647</issn><?publisher_abbrev bmjpg?><publisher><publisher-name>BMJ Publishing Group</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC11110587</article-id><article-id pub-id-type="pmcid-ver">PMC11110587.1</article-id><article-id pub-id-type="pmcaid">11110587</article-id><article-id pub-id-type="pmcaiid">11110587</article-id><article-id pub-id-type="pmid">38779575</article-id><article-id pub-id-type="doi">10.1136/bmjsem-2024-002039</article-id><article-id pub-id-type="publisher-id">bmjsem-2024-002039</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Protocol</subject></subj-group><subj-group subj-group-type="hwp-journal-coll"><subject>1506</subject></subj-group></article-categories><title-group><article-title>Traditional versus progressive robot-assisted gait training in people with multiple sclerosis and severe gait disability: study protocol for the PROGR-EX randomised controlled trial</article-title></title-group><contrib-group><contrib id="author-119155713" contrib-type="author"><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0002-8681-3090</contrib-id><name name-style="western"><surname>Baroni</surname><given-names initials="A">Andrea</given-names></name><xref rid="aff1" ref-type="aff">1</xref><xref rid="aff2" ref-type="aff">2</xref></contrib><contrib id="author-119156704" contrib-type="author"><name name-style="western"><surname>Lamberti</surname><given-names initials="N">Nicola</given-names></name><xref rid="aff1" ref-type="aff">1</xref><xref rid="aff2" ref-type="aff">2</xref></contrib><contrib id="author-119156851" contrib-type="author"><name name-style="western"><surname>Gandolfi</surname><given-names initials="M">Marialuisa</given-names></name><xref rid="aff3" ref-type="aff">3</xref></contrib><contrib id="author-119156889" contrib-type="author"><name name-style="western"><surname>Rimondini</surname><given-names initials="M">Michela</given-names></name><xref rid="aff3" ref-type="aff">3</xref></contrib><contrib id="author-119156951" contrib-type="author"><name name-style="western"><surname>Bertagnolo</surname><given-names initials="V">Valeria</given-names></name><xref rid="aff4" ref-type="aff">4</xref></contrib><contrib id="author-119156987" contrib-type="author"><name name-style="western"><surname>Grassilli</surname><given-names initials="S">Silvia</given-names></name><xref rid="aff5" ref-type="aff">5</xref></contrib><contrib id="author-119157027" contrib-type="author"><name name-style="western"><surname>Zerbinati</surname><given-names initials="L">Luigi</given-names></name><xref rid="aff1" ref-type="aff">1</xref><xref rid="aff2" ref-type="aff">2</xref></contrib><contrib id="author-69721594" contrib-type="author" corresp="yes"><name name-style="western"><surname>Manfredini</surname><given-names initials="F">Fabio</given-names></name><xref rid="aff1" ref-type="aff">1</xref><xref rid="aff2" ref-type="aff">2</xref></contrib><contrib id="author-119157064" contrib-type="author"><name name-style="western"><surname>Straudi</surname><given-names initials="S">Sofia</given-names></name><xref rid="aff1" ref-type="aff">1</xref><xref rid="aff2" ref-type="aff">2</xref></contrib></contrib-group><aff id="aff1">
+<label>1</label>
+<institution content-type="department">Department of Neuroscience and Rehabilitation</institution>, <institution>Ferrara University</institution>, <addr-line content-type="city">Ferrara</addr-line>, <country>Italy</country>
+</aff><aff id="aff2">
+<label>2</label>
+<institution content-type="department">Department of Neuroscience</institution>, <institution>Ferrara University Hospital</institution>, <addr-line content-type="city">Ferrara</addr-line>, <country>Italy</country>
+</aff><aff id="aff3">
+<label>3</label>
+<institution content-type="department">Department of Neurosciences, Biomedicine and Movement Sciences</institution>, <institution>Verona University</institution>, <addr-line content-type="city">Verona</addr-line>, <country>Italy</country>
+</aff><aff id="aff4">
+<label>4</label>
+<institution content-type="department">Department of Translational Medicine</institution>, <institution>Ferrara University</institution>, <addr-line content-type="city">Ferrara</addr-line>, <country>Italy</country>
+</aff><aff id="aff5">
+<label>5</label>
+<institution content-type="department">Department of Environment and Prevention Sciences</institution>, <institution>Ferrara University</institution>, <addr-line content-type="city">Ferrara</addr-line>, <country>Italy</country>
+</aff><author-notes><corresp>
+<label>Correspondence to</label> Professor Fabio Manfredini; <email>fabio.manfredini@unife.it</email>
+</corresp></author-notes><pub-date pub-type="collection"><year>2024</year></pub-date><pub-date pub-type="epub"><day>21</day><month>5</month><year>2024</year></pub-date><volume>10</volume><issue>2</issue><issue-id pub-id-type="pmc-issue-id">459656</issue-id><elocation-id>e002039</elocation-id><history><date date-type="accepted"><day>03</day><month>5</month><year>2024</year></date></history><pub-history><event event-type="pmc-release"><date><day>21</day><month>05</month><year>2024</year></date></event><event event-type="pmc-live"><date><day>22</day><month>05</month><year>2024</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-09-07 23:34:28.147"><day>07</day><month>09</month><year>2026</year></date></event></pub-history><permissions><copyright-statement>© Author(s) (or their employer(s)) 2024. Re-use permitted under CC BY. Published by BMJ.</copyright-statement><copyright-year>2024</copyright-year><ali:free_to_read xmlns:ali="http://www.niso.org/schemas/ali/1.0/"/><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense" start_date="2024-05-21">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article distributed in accordance with the Creative Commons Attribution 4.0 Unported (CC BY 4.0) license, which permits others to copy, redistribute, remix, transform and build upon this work for any purpose, provided the original work is properly cited, a link to the licence is given, and indication of whether changes were made. See: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</ext-link>.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="bmjsem-2024-002039.pdf"><?pdf-name bmjsem-2024-002039.pdf?><?pdf-size 683395?><?pdf-md5 dd08d1892b984f53cdd15e9c0dd2a50b?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:7cf7/11110587/dd08d1892b98/bmjsem-2024-002039.pdf?></self-uri><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:title="pdf" xlink:href="bmjsem-2024-002039.pdf"/><abstract><p>Gait disorders are the most frequent symptoms associated to multiple sclerosis (MS). Robot-assisted gait training (RAGT) in people with MS (PwMS) has been proposed as a possible effective treatment option for severe motor disability without significant superiority when compared to intensive overground gait training (OGT). Furthermore, RAGT at high intensity may enhance fatigue and spasticity. This study aims to evaluate the effects of a low-intensity RAGT at progressively increasing intensity compared to conventional RAGT and OGT in PwMS and moderate to severe walking impairment. 24 PwMS will be recruited and assigned to one of the three treatment groups: low-intensity RAGT at progressively increasing intensity, conventional RAGT and OGT. All participants will receive 3-weekly treatment sessions of 3 hours each for 4 weeks. In the first 2 hours of treatment, all participants will receive a rehabilitation programme based on stretching exercises, muscle strengthening and educational interventions. During the last hour, subjects will undergo specific gait training according to the assignment group. Outcomes will be assessed before and after treatment and at 3-month follow-up. The primary outcome is walking speed. Secondary outcomes include mobility and balance, psychological measures, muscle oxygen consumption, electrical and haemodynamic brain activity, urinary biomarkers, usability, and acceptability of robotic devices for motor rehabilitation. The results of this study will provide a safe, affordable and non-operator-dependent, intervention for PwMS. Results in terms of functional, psychological, neurophysiological and biological outcomes will confirm our hypothesis. The study’s trial registration number: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="NCT06381440" ext-link-type="ClinicalTrials.gov">NCT06381440</ext-link>.</p></abstract><kwd-group><kwd>Rehabilitation</kwd><kwd>Exercise</kwd><kwd>Walking</kwd><kwd>Neurological rehabilitation</kwd><kwd>Training</kwd></kwd-group><funding-group specific-use="FundRef"><award-group id="funding-1"><funding-source>
+<institution-wrap><institution>Ministry of University and Research (MUR), National Recovery and Resilience Plan (NRRP), project MNESYS</institution></institution-wrap>
+</funding-source><award-id>PE0000006</award-id></award-group></funding-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>special-feature</meta-name><meta-value>unlocked</meta-value></custom-meta></custom-meta-group></article-meta></front><body><boxed-text id="BX1" position="float" orientation="portrait"><sec><title>WHAT IS ALREADY KNOWN ON THIS TOPIC</title><list list-type="bullet"><list-item><p>Gait disorders are frequent in people with multiple sclerosis (PwMS) frequently associated with a progressive decline in cardiorespiratory fitness. Robot-assisted gait training (RAGT) represents an effective treatment option, allowing the reproduction of physiological gait patterns. Different combinations of gait parameters within the rehabilitative intervention may result in various degrees of metabolic engagement and disability reduction.</p></list-item></list></sec><sec><title>WHAT THIS STUDY ADDS</title><list list-type="bullet"><list-item><p>The PROGR-EX study aims to investigate whether the variability of response to RAGT in PwMS might be related to the imposed load factors and the consequent metabolic response. It explores the response to low-intensity RAGT at progressively increasing intensity regarding functional, psychological, neurophysiological and biological outcomes.</p></list-item></list></sec><sec><title>HOW THIS STUDY MIGHT AFFECT RESEARCH, PRACTICE OR POLICY</title><list list-type="bullet"><list-item><p>The PROGR-EX study would optimise using RAGT in future research studies and clinical practice, identifying a non-operator-dependent intervention model. Identifying the optimal dose response could help treat PwMS, where fatigue management must be considered in the definition of the rehabilitation intervention.</p></list-item></list></sec></boxed-text><sec sec-type="intro" id="s1"><title>Introduction</title><p>Multiple sclerosis (MS) is a demyelinating neurodegenerative disease involving the central nervous system through a chronic autoimmune inflammatory process,<xref rid="R1" ref-type="bibr">1</xref> affecting 2.9 million people worldwide in 2023.<xref rid="R2" ref-type="bibr">2</xref> Gait disorders are the most frequent symptoms, and it is estimated that approximately 50% of patients require walking assistance within 15 years from symptom onset.<xref rid="R3" ref-type="bibr">3</xref> The high prevalence of motor dysfunction and gait disability in people with MS (PwMS) is often associated with a progressive decline in cardiorespiratory fitness, placing them at increased risk of cardiovascular events.<xref rid="R4" ref-type="bibr">4 5</xref>
+</p><p>The approaches focusing on gait rehabilitation help reduce the patient’s disability and improve activity and independence.<xref rid="R6" ref-type="bibr">6</xref> The use of robotic devices for gait rehabilitation has been widely documented in neurological disorders,<xref rid="R7" ref-type="bibr">7–10</xref> and robot-assisted gait training (RAGT) in PwMS has been proposed as a possible effective treatment option for severe motor disability to address the specific impairments of gait and balance disorders in MS.<xref rid="R11" ref-type="bibr">11 12</xref> Robotic devices such as walking exoskeletons make it possible to support movements involved in walking, reproducing physiological gait patterns, prolonging the reproduction of task-specific motor skills and reducing the therapist’s physical exertion. Different combinations of gait parameters within the rehabilitative intervention could bring different degrees of metabolic engagement and result in disability reduction. These aspects could be relevant where RAGT continues to prove effective in increasing patient mobility,<xref rid="R12" ref-type="bibr">12 13</xref> but without showing significant superiority compared with intensive overground gait rehabilitation,<xref rid="R14" ref-type="bibr">14</xref> associated with a wide interindividual response variability.</p><p>Straudi <italic toggle="yes">et al</italic> analysed the individual determinants of the imposed load in a sample of PwMS.<xref rid="R14" ref-type="bibr">14</xref> The exercise intensity was calculated considering the average training speed of the patients’ basal speed, which was measured with a walking test to obtain an objective parameter for the internal load imposed on the patients. The results showed a great variability for the RAGT group, with a range of relative exercise intensity between 11% and 114%. The comparison between the relative intensity of training and functional outcomes showed that in the RAGT group, there was a significant inverse relationship between the relative intensity of exercise and the increase in walking speed at the end of rehabilitation. Furthermore, considering a minimal clinically important difference for walking speed set at 20%, Straudi <italic toggle="yes">et al</italic> observed that most of the responders were PwMS that walked slower at the pretreatment assessment.<xref rid="R14" ref-type="bibr">14</xref> Benefits of low-intensity training at progressively increasing intensity have also been observed in PwMS when empowered by blood flow restriction,<xref rid="R15" ref-type="bibr">15</xref> muscular and haemodynamic responses in diseases such as peripheral arterial disease,<xref rid="R16" ref-type="bibr">16–18</xref> stroke<xref rid="R19" ref-type="bibr">19 20</xref> and dialysis patients.<xref rid="R21" ref-type="bibr">21–23</xref>
+</p><p>From a neurological point of view, there is limited information regarding the mechanisms of cerebral reorganisation after gait rehabilitation using RAGT. Several non-invasive methods can be used to assess the impact of rehabilitation on neuroplasticity, including functional near-infrared spectroscopy (fNIRS) and electroencephalography (EEG). The fNIRS investigation evaluates the degree of cortical activation by measuring cerebral oxygenation<xref rid="R24" ref-type="bibr">24</xref>; the EEG evaluates brain activation by detecting cortical electrical activity.<xref rid="R25" ref-type="bibr">25</xref> Both techniques present some limitations, but integrating fNIRS and EEG could help overcome the weakness of the single method.</p><p>From a biomolecular point of view, identifying a biomarker of MS progression and response to rehabilitation treatment represents a critical point in managing the disease.<xref rid="R26" ref-type="bibr">26</xref> microRNAs (miRNAs) have been found in various body fluids, including plasma, cerebrospinal fluid, urine and saliva. It is a small non-coding RNAs that regulate mRNA stability, controlling gene expression.<xref rid="R27" ref-type="bibr">27</xref> Changes in their expression have been associated with the development and progression of numerous diseases, suggesting potential clinical applications in MS.<xref rid="R27" ref-type="bibr">27</xref> As urine is an extracellular human body fluid obtained in large volumes using simple, non-invasive methods, urinary miRNAs may represent reliable biomarkers of MS progression and response to rehabilitation treatment.</p><p>Finally, the patient’s perception of different rehabilitative approaches represents a strong motivational drive in the successful treatment outcome. Therefore, the usability and acceptability of robotic devices for motor rehabilitation must be evaluated.</p><sec id="s1-1"><title>Aims of the study</title><p>The study’s primary aim is to test whether the variability of response to RAGT in PwMS might be related to the imposed load factors and the consequent metabolic response.</p><p>The secondary aims are to investigate MS progression and response to rehabilitation treatment through the study of urinary miRNA and to collect information about the usability, acceptability and perceived pleasantness of new rehabilitative technologies in gait training from the patient’s perspective.</p></sec></sec><sec sec-type="methods" id="s2"><title>Methods</title><sec id="s2-1"><title>Study design and setting</title><p>This is a three-group parallel-assignment pilot, double-blinded, randomised control trial. PwMS who meet the inclusion criteria and provide written informed consent will be assigned to one of the three treatment groups: the low-intensity RAGT at progressively increasing intensity group, the conventional RAGT group or the overground training (OGT) group.</p><p>The protocol of this clinical trial is reported following the Standard Protocol Items: Recommendations for Interventional Trials (SPIRIT) guidelines.<xref rid="R28" ref-type="bibr">28</xref> A SPIRIT checklist is available as <xref rid="SP1" ref-type="supplementary-material">online supplemental material</xref>. Subjects will be recruited from the patients afferent to the Outpatient Rehabilitation Clinic at the University Hospital of Ferrara. Enrolment began on 15 November 2023 and is expected to continue until December 2024. Final data are expected to be collected in March 2025, and the study results will be published in about 6 months.</p><supplementary-material id="SP1" position="float" content-type="local-data" orientation="portrait"><object-id pub-id-type="doi">10.1136/bmjsem-2024-002039.supp1</object-id><label>Supplementary data</label><p>
+<inline-supplementary-material xmlns:xlink="http://www.w3.org/1999/xlink" id="SS1" xlink:href="bmjsem-2024-002039supp001.pdf" content-type="local-data"><?suppdata-name bmjsem-2024-002039supp001.pdf?><?suppdata-size 1312547?><?suppdata-md5 f8007fbe9bc4442bbb3e379a8ac86d62?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type application?><?suppdata-mime-sub-type pdf?><?suppdata-cloudpmc-urn urn:app:7cf7/11110587/f8007fbe9bc4/bmjsem-2024-002039supp001.pdf?></inline-supplementary-material>
+</p></supplementary-material></sec><sec id="s2-2"><title>Selection criteria and recruitment of participants</title><p>PwMS will be included if they meet the following inclusion criteria: (a) men and women between 18 and 65 years; (b) diagnosis of MS (primary or secondary progressive) without relapses in the preceding 3 months; (c) disability rate defined by Expanded Disability Status Scale score from 6 to 7<xref rid="R29" ref-type="bibr">29</xref>; (d) ability to perform the Timed 25-Foot Walk (T25-FW) test<xref rid="R30" ref-type="bibr">30</xref> and (e) Mini-Mental Status Examination score ≥24/30.<xref rid="R31" ref-type="bibr">31</xref>
+</p><p>PwMS will be excluded if they have (a) other (neurological) conditions that may affect motor function; (b) medical conditions might interfere with the ability to complete the study protocol safely; (c) the presence of spasticity with a modified Ashworth Scale (MAS) score &gt;3 or retractions limiting the range of motion of the hip, knee or ankle; (d) MS relapses or medication changes, or any other confounding factors during the study period and (e) rehabilitation treatment or botulinum toxin injection in the 3 months preceding the start of the study.</p><p>During the first appointment, potential participants will be informed about all the study procedures and screened following the inclusion criteria. If the inclusion criteria are met, potential participants will be given a study information leaflet detailing the study’s objectives, procedures, time frame, risks and potential benefits, as well as the telephone contact details of the staff involved and the Consent Form. A copy of the Consent Form is available as <xref rid="SP1" ref-type="supplementary-material">online supplemental material</xref>. In the following 3 days, candidates will be contacted by telephone and asked about their decision. For those who decide to participate, an appointment will be scheduled at which signed informed consent will be requested, and a physiotherapist will perform baseline assessments. The total number of subjects screened will be recorded according to the Consolidated Standards of Reporting Trials guidelines (<xref rid="F1" ref-type="fig">figure 1</xref>).</p><fig position="float" id="F1" orientation="portrait"><label>Figure 1</label><caption><p>Consolidated Standards of Reporting Trials flow diagram of the study. OGT, overground training; RAGT, robot-assisted gait training.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bmjsem-2024-002039f01.jpg"><?image-name bmjsem-2024-002039f01.jpg?><?image-size 70317?><?image-md5 870181a7f5df1c1d00a265fb6a616bb8?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1584?><?image-original-width 1424?><?image-scaled-height 792?><?image-scaled-width 712?><?image-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/870181a7f5df/bmjsem-2024-002039f01.jpg?><?thumb-name bmjsem-2024-002039f01.gif?><?thumb-size 2856?><?thumb-md5 e12d38c26fdb9a7764b1c3cc3cffeb57?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 111?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/e12d38c26fdb/bmjsem-2024-002039f01.gif?></graphic></fig></sec><sec id="s2-3"><title>Randomisation and blinding</title><p>An external administrator will generate and manage the randomisation list, created with the online application available at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="www.randomization.com" ext-link-type="uri">www.randomization.com</ext-link>. Subjects enrolled will be assigned to one of the three treatment groups through a block randomisation approach. The outcome assessor will be blinded to the subject’s group assignment. All outcome data and group assignments will be organised in separate datasets to maintain blindness during data analysis.</p></sec><sec id="s2-4"><title>Intervention</title><p>All participants will receive 3-weekly treatment sessions of 3 hours each for 4 weeks and 12 sessions. Patients who miss more than three rehabilitation sessions will be excluded from the study.</p><p>In the first 2 hours of treatment, an experienced physiotherapist will propose a programme based on stretching exercises, muscle strengthening and educational interventions. According to the assignment group, subjects will undergo specific gait training during the last hour. The different kinds of walking treatment are graphically represented in <xref rid="F2" ref-type="fig">figure 2</xref>. All interventions will be delivered at the Rehabilitation Clinic of the University Hospital of Ferrara.</p><fig position="float" id="F2" orientation="portrait"><label>Figure 2</label><caption><p>Graphical representation of the different kinds of walking treatment. OGT, overground training; RAGT, robot-assisted gait training; t, time; v, velocity.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bmjsem-2024-002039f02.jpg"><?image-name bmjsem-2024-002039f02.jpg?><?image-size 24362?><?image-md5 a9515f38997325178a03eb73cf4d87a2?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 991?><?image-original-width 1636?><?image-scaled-height 396?><?image-scaled-width 654?><?image-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/a9515f389973/bmjsem-2024-002039f02.jpg?><?thumb-name bmjsem-2024-002039f02.gif?><?thumb-size 2285?><?thumb-md5 6992ea186e38a9a7d0df4930c9544017?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 132?><?thumb-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/6992ea186e38/bmjsem-2024-002039f02.gif?></graphic></fig><sec id="s2-4-1"><title>Low-intensity RAGT at progressively increasing intensity</title><p>Subjects allocated to this group will receive gait rehabilitation on the Lokomat device (Hocoma AG, Volketswil, Switzerland). During the session, subjects will wear a harness connected to a body weight support system and walk on a treadmill guided by an exoskeleton according to a physiological movement pattern. The device will be set at 60% robotic assistance, 50% load suspension and a speed initially set at 1.0 km/hour, with progressive increments of 0.1 km/hour at each training session. The working time consists of bouts of 3 min of work alternated by 1 min of recovery, to be repeated eight times.</p></sec><sec id="s2-4-2"><title>Conventional RAGT</title><p>Subjects allocated to this group will receive gait rehabilitation on the Lokomat device (Hocoma AG, Volketswil, Switzerland) as the previous treatment group. In this case, the parameters for setting up the machine will be determined by the physiotherapist administering the patient’s specific characteristics. The effective treatment duration will be 30 min, considering a preparation time for the patient on the machine of approximately 30 min.</p></sec><sec id="s2-4-3"><title>Overground training</title><p>Subjects allocated to this group will receive a 1-hour walking training session supervised by a physiotherapist. During this time, the subject will perform a 40 min walk on a flat surface, preceded by a warm-up phase and a 10 min warm-down phase each. Subjects will walk back and forth approximately 30 m using their walking aid. If necessary, patients will benefit from recovery breaks, followed by resumption of exercise.</p><p>At the end of the treatment, the total distance walked, as well as the effective walking time, will be recorded on a special form.</p></sec></sec><sec id="s2-5"><title>Concomitant care and recommendations</title><p>All patients receiving treatment will be asked to avoid other simultaneous physiotherapy treatments for the duration of the study until follow-up.</p></sec><sec id="s2-6"><title>Fidelity to treatment and adverse events monitoring</title><p>To guarantee that an experienced research group member will train in the most accurate intervention, the physiotherapists involved in using the Lokomat and conventional gait will be tested, and their abilities will be tested.</p><p>At the beginning of the study, each physiotherapist will be provided with a form for recording the intervention specifications. Any unpredictable adverse event will be recorded in each patient’s registry and the study’s electronic database and managed according to the hospital’s policies, with referral for appropriate medical follow-up.</p></sec><sec id="s2-7"><title>Outcome assessment and data collection</title><p>The same physiotherapist will record all outcome measures at the Operative Unit of Physical and Rehabilitation Medicine of Ferrara University Hospital, blinded to the randomisation list. Clinical and instrumental evaluation will be performed before (T0) and after (T1) the twelve sessions of treatment and at 3-month follow-up (T2).</p><p>A clinical psychologist with expertise in MS from the Department of Neuroscience, Biomedicine and Movement Sciences at the University of Verona will remotely assess the robot technology’s usability, acceptability and perceived pleasantness. The assessor will be blinded to the patient allocation group, and the evaluation will be performed only at T1.</p><p>A team member will record each participant’s general demographic information, including age and gender, as well as their comorbidities and medical history (<xref rid="T1" ref-type="table">table 1</xref>).</p><table-wrap position="float" id="T1" orientation="portrait"><label>Table 1</label><caption><p>Schedule of enrolment, interventions and assessment</p></caption><table frame="hsides" rules="groups"><thead><tr><td align="left" valign="bottom" rowspan="3" colspan="1">Time point</td><td align="left" valign="bottom" rowspan="1" colspan="5">Study period</td></tr><tr><td align="left" valign="bottom" rowspan="1" colspan="1">Enrolment</td><td align="left" valign="bottom" rowspan="1" colspan="1">Allocation</td><td align="left" valign="bottom" rowspan="1" colspan="2">Postallocation</td><td align="left" valign="bottom" rowspan="1" colspan="1">Close-out</td></tr><tr><td align="left" valign="bottom" rowspan="1" colspan="1">T-1</td><td align="left" valign="bottom" rowspan="1" colspan="1"/><td align="left" valign="bottom" rowspan="1" colspan="1">T0</td><td align="left" valign="bottom" rowspan="1" colspan="1">T1</td><td align="left" valign="bottom" rowspan="1" colspan="1">T2</td></tr></thead><tbody><tr><td align="left" valign="top" rowspan="1" colspan="1">Enrolment</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Eligibility screen</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Informed consent</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Allocation</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Interventions</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Low-intensity RAGT at progressively increasing intensity</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="2">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="img1" xlink:href="bmjsem-2024-002039ilf01.jpg"><?image-name bmjsem-2024-002039ilf01.jpg?><?image-size 1041?><?image-md5 1d628c1f11cd94665fe788139e097f0e?><?image-image-server-status NEVER_LOAD?><?image-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/1d628c1f11cd/bmjsem-2024-002039ilf01.jpg?></inline-graphic>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Conventional RAGT assessments</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="2">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="img2" xlink:href="bmjsem-2024-002039ilf02.jpg"><?image-name bmjsem-2024-002039ilf02.jpg?><?image-size 1041?><?image-md5 1d628c1f11cd94665fe788139e097f0e?><?image-image-server-status NEVER_LOAD?><?image-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/1d628c1f11cd/bmjsem-2024-002039ilf02.jpg?></inline-graphic>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> OGT</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="2">
+<inline-graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="img3" xlink:href="bmjsem-2024-002039ilf03.jpg"><?image-name bmjsem-2024-002039ilf03.jpg?><?image-size 1041?><?image-md5 1d628c1f11cd94665fe788139e097f0e?><?image-image-server-status NEVER_LOAD?><?image-cloudpmc-urn urn:cdn:blobs/7cf7/11110587/1d628c1f11cd/bmjsem-2024-002039ilf03.jpg?></inline-graphic>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Primary outcome</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> T25-FW</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Secondary outcome</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Clinical measures and questionnaires</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Psychological assessment</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Haemodynamic and metabolic evaluations</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Electrical brain activity</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Laboratory-based measures</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1"> Acceptability of robot intervention</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">X</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr></tbody></table><table-wrap-foot><fn id="T1_FN1"><p>OGT, overground training; RAGT, robot-assisted gait training; T0, before treatment; T-1, enrolment time; T1, post-treatment; T2, 3 months follow-up; T25-FW, Timed 25-Foot Walk test.</p></fn></table-wrap-foot></table-wrap></sec><sec id="s2-8"><title>Primary outcome: walking function</title><p>The T25-FW test will be the primary outcome as a relevant indicator of current and future disability,<xref rid="R30" ref-type="bibr">30</xref> a component of the MS functional composite.<xref rid="R32" ref-type="bibr">32</xref> The patient will be instructed to walk 25 ft as fast as possible but safely, and the time will be recorded.</p></sec><sec id="s2-9"><title>Secondary outcome measures</title><p>Secondary outcomes will include clinical measures and questionnaires, psychological assessment, haemodynamic and metabolic evaluations, brain activity, laboratory-based measures and patient feedback on the robot-assisted intervention’s usability, acceptability and perceived pleasantness.</p><sec id="s2-9-1"><title>Clinical measures and questionnaires</title><list list-type="bullet"><list-item><p>Timed Up and Go test: A reliable measure of functional mobility.<xref rid="R33" ref-type="bibr">33</xref> The task requires the patient to stand up from a chair, walk 3 m, cross a marked line on the floor, turn around, walk back to the chair and sit down. The time taken to complete the task is recorded using a stopwatch.</p></list-item><list-item><p>6 min Walk Test: A reliable measure of walking endurance.<xref rid="R34" ref-type="bibr">34</xref> Subjects will be instructed to walk as quickly and safely as possible for 6 min, with the option to slow down and rest if necessary. The total distance walked will be recorded.</p></list-item><list-item><p>Berg Balance Scale: A 5-point ordinal scale used to assess the ability to maintain balance statically and during functional movements,<xref rid="R35" ref-type="bibr">35</xref> widely used in PwMS.<xref rid="R36" ref-type="bibr">36</xref>
+</p></list-item><list-item><p>Modified Ashworth Scale: A 6-point measure of spasticity performed at the flexor and extensor muscles of the hip, knee and ankle.<xref rid="R37" ref-type="bibr">37</xref>
+</p></list-item><list-item><p>Multiple Sclerosis Impact Scale-29: A questionnaire that evaluates the impact of MS on physical and psychological functioning. It comprises 29 items, with 20 items assessing physical activity and 9 assessing psychological state.<xref rid="R38" ref-type="bibr">38</xref>
+</p></list-item><list-item><p>Multiple Sclerosis Walking Scale-12: A questionnaire used to evaluate the impact of MS on walking ability. It comprises 12 items that inquire about the patient’s perception of gait speed, running, confidence in ascending/descending stairs, balance and fatigue.<xref rid="R39" ref-type="bibr">39</xref>
+</p></list-item><list-item><p>Fatigue Severity Scale: A short questionnaire that requires the subject to rate their level of fatigue from 1 to 7.<xref rid="R40" ref-type="bibr">40</xref>
+</p></list-item></list></sec><sec id="s2-9-2"><title>Psychological assessment</title><list list-type="bullet"><list-item><p>Beck Anxiety Inventory: A questionnaire used to measure anxiety levels, consisting of 21 items.<xref rid="R41" ref-type="bibr">41</xref>
+</p></list-item><list-item><p>Beck Depression Inventory II: A questionnaire comprised 21 multiple-choice questions which serve as a self-assessment tool designed to gauge the intensity of depression.<xref rid="R42" ref-type="bibr">42</xref>
+</p></list-item><list-item><p>Tampa Scale for Kinesiophobia: A 17-item self-evaluation checklist on a 4-point Likert scale to assess the fear of movement or potential reinjury.<xref rid="R43" ref-type="bibr">43</xref>
+</p></list-item><list-item><p>Psychosocial Adjustment to Illness Scale-Self Report consists of a 46-item self-report tool with multiple domains designed to evaluate a patient’s adaptation to a current medical condition or the aftermath of a past illness.<xref rid="R44" ref-type="bibr">44</xref>
+</p></list-item><list-item><p>Brief Coping Orientation to Problems Experienced: A self-report questionnaire used to evaluate coping strategies in facing stressful, unpredictable and damaging events.<xref rid="R45" ref-type="bibr">45</xref>
+</p></list-item></list></sec><sec id="s2-9-3"><title>Haemodynamic and metabolic evaluations</title><list list-type="bullet"><list-item><p>The NIRS technology will evaluate muscle oxygen consumption. The patient, lying supine, will be fitted with a pair of NIRS sensors (transmitter and receiver) at the medial belly of the gastrocnemius to monitor changes in oxygenated and deoxygenated haemoglobin. Subsequently, a slight compression (60 mm Hg) is applied using a sleeve to the thigh. The rate of increase in deoxygenated haemoglobin during the 30 s of compression will be used to calculate the local muscle oxygen consumption value for both lower limbs.<xref rid="R46" ref-type="bibr">46 47</xref>
+</p></list-item><list-item><p>Haemodynamic cortical activation: Recorded during reaching and grasping activities performed with the most impaired (or not dominant) upper limb. An analysis model was developed to quantify the variations in oxygenation that occurred during the motor task of reaching and grasping for the hemiparetic arm, as proposed by Kato <italic toggle="yes">et al</italic>.<xref rid="R48" ref-type="bibr">48</xref> Each patient will be equipped with an NIRS system (NIRScout, NIRx Medical Technologies, Glen Head, New York, USA) composed of 16 sources and 16 detectors emitting two wavelengths of near-infrared light (760 and 850 nm). Haemodynamic signals will be recorded at a sampling rate of 3.81 Hz. A standard cap will be placed over each participant’s scalp, and sources and detectors will be positioned on the measuring cap according to the 10–20 international system with standard interoptode distances of approximately 3 cm. Optodes were placed over both hemispheres, resulting in 48 channels covering the regions of the primary motor and sensorimotor cortices. After collection, data will be analysed using NIRSlab software (V.2017.6, NIRx Medical Technologies, Glen Head, New York, USA), assessing the variations in oxygenated and deoxygenated haemoglobin.<xref rid="R49" ref-type="bibr">49</xref>
+</p></list-item></list></sec><sec id="s2-9-4"><title>Electrical brain activity</title><list list-type="bullet"><list-item><p>EEG recording during action observation task: Subjects will be seated at 90 cm from a PC monitor. The stimulus presentation will be performed using E-Prime V.2.0 software.<xref rid="R50" ref-type="bibr">50</xref> Stimuli will consist of videos filmed in the first person, in which a hand will show reaching for and grasping a can. The choice to show the right or left limb performing movement will be tailored for each participant depending on the more impaired (or not dominant) upper limb. The EEG will be recorded during the 20 min of the session: 3 min with open eyes, 3 min with closed eyes and 14 min of video observation. Further details about EEG recording procedures are described by Antonioni <italic toggle="yes">et al</italic>.<xref rid="R51" ref-type="bibr">51</xref>
+</p></list-item></list><p>During a common motor task, haemodynamic cortical activation and electrical brain activity will be recorded to pair fNIRS and EEG signals. While sitting on a standard chair with both arms on a fixed table, each patient will be instructed to perform the motor task of reaching and grasping with the more impaired arm, which will be repeated thrice. The task will last approximately 10 s and be spaced out by 10 s of rest and repeated 20 times. E-Prime software will send triggers of the video’s start and end so the signal can be correctly epoch later.</p></sec><sec id="s2-9-5"><title>Laboratory-based measures</title><list list-type="bullet"><list-item><p>Exosomes purification from urine. Urine (20–50 mL) of patients at T0 and T1 will be collected in the morning and stored at 4°C until purification of urinary exosomes (uEVs) after the addition of protease inhibitors. Urine samples from each patient will be centrifuged at 2000×g for 30 min at 4°C to remove cells, cellular debris, bacteria and apoptotic bodies, then at 17 000×g at 4°C for 60 min to remove remaining macropolymers and large extracellular vesicles. The supernatant will then be subjected to ultracentrifugation at 200 000×g for 60 min at 4°C. The resulting pellet, corresponding to the exosomal fraction, will be resuspended in 250 µL of PBS and stored at −80°C.<xref rid="R52" ref-type="bibr">52</xref>
+</p></list-item><list-item><p>Analysis of miRNA expression in urinary exosomes: Total RNA will be extracted from uEVs using the miRNeasy Micro Kit (Qiagen, Hilden, Germany) following procedures previously described in the literature.<xref rid="R53" ref-type="bibr">53 54</xref> Reverse transcription to cDNA will be performed using the miRCURY LNA RT Kit (Qiagen). According to the manufacturer’s instructions, the ‘Urine Exosome Focus miRNA’ PCR panel (Qiagen) will be used for miRNA profiling. The panel allows the analysis of the expression of 87 urinary miRNAs, variably correlated with neurogenesis, activity of nerve cells and/or cardiovascular system. The panel also includes five miRNAs to be used as normalisers for calculating the expression levels of exosomal miRNAs using the 2<sup>−∆∆Ct</sup> method.</p></list-item></list></sec><sec id="s2-9-6"><title>Acceptability of robot intervention</title><p>At T1, we will administer an ad hoc questionnaire with closed 1–10 Likert scale and open-ended questions to assess patients’ experience with the robot intervention. The questionnaire will specifically explore the robotic intervention’s usability, acceptability, perceived pleasantness and safety.</p></sec></sec><sec id="s2-10"><title>Data management</title><p>Clinical and instrumental data will be analysed by a blinded statistician using the following software packages: Medcalc Software (MedCalc Software bvba, Ostend, Belgium), IBM-SPSS Statistics (IBM, Armonk, USA) and Stata Statistical Software (Release V.13., StataCorp).</p></sec><sec id="s2-11"><title>Sample size calculation</title><p>As this is a pilot study, the sample size does not need to be calculated.<xref rid="R55" ref-type="bibr">55</xref> The sample planned for this preliminary study comprises 24 subjects, 8 in each intervention group.</p></sec><sec id="s2-12"><title>Statistical analysis</title><p>Descriptive statistics (mean and 95% CI) will be reported at T0, T1 and T2 for all the variables. The distribution of data at baseline will be tested using the Shapiro-Francia tests. The baseline comparison between the three groups will be performed using the χ<sup>2</sup> test for categorical variables and one-way analysis of variance (ANOVA) or the Kruskal-Wallis test for continuous variables, as appropriate. The outcome comparison between the three groups will be performed using a one-way ANOVA or Kruskal-Wallis test according to sample distribution. The intragroup comparison between T0, T1 and T2 will be performed using a t-test for paired data or a Wilcoxon test, depending on the distribution. In case of imbalances at baseline between the groups, appropriate statistical correction analyses (eg, analysis of covariance) will be adopted. Patient perspectives on the acceptability and usability of the robot intervention will be analysed using descriptive analysis for quantitative and inductive content analysis for qualitative data.<xref rid="R56" ref-type="bibr">56</xref>
+</p></sec><sec id="s2-13"><title>Intention to treat</title><p>The data will be analysed according to intention to treat, although a subsequent per-protocol analysis will be carried out to check the stability of the conclusions. The multiple imputation procedure will be carried out in case of missing data.</p></sec><sec id="s2-14"><title>Data monitoring and interim analysis</title><p>The study does not have a data monitoring committee. The research coordinator will conduct an interim analysis every 6 months to determine whether the study should be stopped, modified or continued. Any subsequent changes will be discussed by the research team and communicated to the funding agency and the ethics committee.</p></sec></sec><sec sec-type="discussion" id="s3"><title>Discussion</title><p>This pilot randomised controlled trial aimed to investigate the efficacy of robot-assisted gait rehabilitation in PwMS by identifying the robotic intervention’s loading factors, related metabolic response and the patient’s perspective. Identifying these non-operator-dependent intervention models would optimise the use of RAGT in future research studies and clinical practice.</p><p>We expect this study to observe an improvement in gait, mobility and balance in all patients, both those who received robot-assisted gait rehabilitation and those who received OGT. However, considering the results of increasing training intensity in other populations,<xref rid="R16" ref-type="bibr">16 19 23</xref> we expect significantly greater changes in subjects assigned to the low-intensity RAGT at progressively increasing intensity group than in the other treatment groups.</p><p>Identifying the optimal dose response could be useful in PwMS, where fatigue management must be considered when defining the rehabilitation intervention and its parameters. The novelty of the intervention we will apply lies in proposing a low-intensity intervention and gradually increasing its intensity throughout the treatment sessions. This approach seems in contrast to literature recommendations regarding exercise characteristics that must be intense and high doses to promote learning mechanisms and neuroplasticity.<xref rid="R57" ref-type="bibr">57 58</xref> The idea that more is better may not be suitable for a patient in whom symptoms like fatigue and spasticity caused by high-intensity training may compromise the effectiveness and applicability of the intervention, particularly in patients with a high disability level. Furthermore, implementing a low-intensity protocol would broaden the range of PwMS who can benefit from robotic gait therapy.</p><p>Concerning exosomal urinary miRNAs, we expect to identify one or more miRNA correlated with MS to confirm that urine is a useful body fluid for detecting molecules related to this pathology. We also expect to be able to establish one or more miRNA panels to be used as diagnostic/prognostic biomarkers of the effects of treatments, regardless of the intervention.</p><p>Psychiatric comorbidities represent a challenge when treating patients with PwMS due to the high prevalence of these disorders and the limited evidence for the efficacy of pharmacological treatments.<xref rid="R59" ref-type="bibr">59</xref> On the other hand, there is emerging evidence about the effectiveness of rehabilitation programmes on mood symptoms in MS patients.<xref rid="R60" ref-type="bibr">60</xref> Consequently, we anticipate that participation in rehabilitation treatments will yield positive outcomes for all patients, irrespective of their group allocation. However, variations in the exercises’ content across the three groups, particularly in intensity, are expected to elicit distinct experiences, perceptions and emotional responses from the patients, contingent on the nature of their assigned intervention.</p><p>We assume that both quantitative and qualitative data on the usability and acceptability of the robotic intervention will provide valuable insights into the patient’s ‘lived experience’.<xref rid="R61" ref-type="bibr">61</xref> Qualitatively exploring the unique perspectives of PwMS and severe gait disability and collecting their suggestions regarding possible barriers and strategies for participation might inform future intervention implementation.<xref rid="R62" ref-type="bibr">62</xref> Since RAGT is safe and well tolerated by patients with MS,<xref rid="R63" ref-type="bibr">63</xref> we expect patients to provide positive feedback on the robotic intervention.</p><p>Our study may have some limitations. First, the pilot nature of the study does not allow any definitive conclusions due to the low number of subjects recruited. Second, the absence of a follow-up evaluation of more than 3 months does not allow us to conclude the effectiveness of the low-intensity intervention at progressively increasing intensity over time.</p><p>If the pilot study’s findings confirm our hypothesis, a randomised trial on a larger group of subjects would allow us to confirm our results.</p></sec></body><back><ack><p>The authors would like to thank Giulia Fregna, Gabriele Perachiotti, Anna Crepaldi, Giovanni Piva, Isolde Martina Busch and Valeria Donisi for their help in data collection and patient management.</p></ack><fn-group><fn fn-type="other"><p><bold>Contributors:</bold> Study conception and design: AB, NL, FM and SS. Data collection: AB, NL, MR, SG and LZ. Writing–original draft preparation: AB and NL. Writing–review and editing: MG, FM and SS. Supervision: MG, VB, FM and SS. Project administration: AB, NL, FM and SS. Funding acquisition: FM. All authors read and agreed to the published version of the manuscript.</p></fn><fn fn-type="other"><p><bold>Funding:</bold> This work was supported by #NEXTGENERATIONEU (NGEU), funded by the Ministry of University and Research (MUR), National Recovery and Resilience Plan (NRRP), project MNESYS (PE0000006)—A Multiscale integrated approach to the study of the nervous system in health and disease (DN. 1553 11.10.2022).</p></fn><fn fn-type="COI-statement"><p><bold>Competing interests:</bold> None declared.</p></fn><fn fn-type="other"><p><bold>Patient and public involvement:</bold> Patients and/or the public were involved in the design, or conduct, or reporting, or dissemination plans of this research. Refer to the Methods section for further details.</p></fn><fn fn-type="other"><p><bold>Provenance and peer review:</bold> Not commissioned; externally peer reviewed.</p></fn><fn fn-type="other"><p><bold>Supplemental material:</bold> This content has been supplied by the author(s). It has not been vetted by BMJ Publishing Group Limited (BMJ) and may not have been peer-reviewed. Any opinions or recommendations discussed are solely those of the author(s) and are not endorsed by BMJ. BMJ disclaims all liability and responsibility arising from any reliance placed on the content. Where the content includes any translated material, BMJ does not warrant the accuracy and reliability of the translations (including but not limited to local regulations, clinical guidelines, terminology, drug names and drug dosages), and is not responsible for any error and/or omissions arising from translation and adaptation or otherwise.</p></fn></fn-group><sec sec-type="data-availability"><title>Data availability statement</title><p>No data are available.</p></sec><sec sec-type="ethics-statement"><title>Ethics statements</title><sec><title>Patient consent for publication</title><p content-type="ethics-consent-to-publish">Not applicable.</p></sec><sec><title>Ethics approval</title><p content-type="ethics-approval">The PROGR-EX study protocol was approved by the local ethical committee in July 2023 (Comitato Etico di Area Vasta Emilia Centro, CE-AVEC, protocol code: EM417-2023_845/2019/Sper/AOUFe_EM1). Participants gave informed consent to participate in the study before taking part. The privacy of the participants and their medical records will be guaranteed by treating the data according to the Italian Law n. 196/2003, the ‘Safe Harbor Act’ (2000/520/CE), and the ‘European Union Data Protection Directive (95/46/EC 24 October 1995)’.</p></sec></sec><ref-list><title>References</title><ref id="R1"><label>1</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Gunzler</surname>
+<given-names>DD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>De Nadai</surname>
+<given-names>AS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Miller</surname>
+<given-names>DM</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Long-term trajectories of ambulatory impairment in multiple sclerosis</article-title>. <source>Mult Scler</source>
+<year>2023</year>;<volume>29</volume>:<fpage>1282</fpage>–<lpage>95</lpage>. <pub-id pub-id-type="doi">10.1177/13524585231187521</pub-id>
+<pub-id pub-id-type="pmid">37503861</pub-id>
+<pub-id pub-id-type="pmcid">PMC10528275</pub-id></mixed-citation></ref><ref id="R2"><label>2</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Walton</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>King</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rechtman</surname>
+<given-names>L</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Rising prevalence of multiple sclerosis worldwide: insights from the Atlas of MS</article-title>. <source>Mult Scler</source>
+<year>2020</year>;<volume>26</volume>:<fpage>1816</fpage>–<lpage>21</lpage>. <pub-id pub-id-type="doi">10.1177/1352458520970841</pub-id>
+<pub-id pub-id-type="pmid">33174475</pub-id>
+<pub-id pub-id-type="pmcid">PMC7720355</pub-id></mixed-citation></ref><ref id="R3"><label>3</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Larocca</surname>
+<given-names>NG</given-names>
+</string-name>
+</person-group>. <article-title>Impact of walking impairment in multiple sclerosis: perspectives of patients and care partners</article-title>. <source>Patient</source>
+<year>2011</year>;<volume>4</volume>:<fpage>189</fpage>–<lpage>201</lpage>. <pub-id pub-id-type="doi">10.2165/11591150-000000000-00000</pub-id>
+<pub-id pub-id-type="pmid">21766914</pub-id>
+</mixed-citation></ref><ref id="R4"><label>4</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Motl</surname>
+<given-names>RW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Goldman</surname>
+<given-names>M</given-names>
+</string-name>
+</person-group>. <article-title>Physical inactivity, neurological disability, and cardiorespiratory fitness in multiple sclerosis</article-title>. <source>Acta Neurol Scand</source>
+<year>2011</year>;<volume>123</volume>:<fpage>98</fpage>–<lpage>104</lpage>. <pub-id pub-id-type="doi">10.1111/j.1600-0404.2010.01361.x</pub-id>
+<pub-id pub-id-type="pmid">21108624</pub-id>
+<pub-id pub-id-type="pmcid">PMC3148147</pub-id></mixed-citation></ref><ref id="R5"><label>5</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Heine</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wens</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Langeskov-Christensen</surname>
+<given-names>M</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Cardiopulmonary fitness is related to disease severity in multiple sclerosis</article-title>. <source>Mult Scler</source>
+<year>2016</year>;<volume>22</volume>:<fpage>231</fpage>–<lpage>8</lpage>. <pub-id pub-id-type="doi">10.1177/1352458515581437</pub-id>
+<pub-id pub-id-type="pmid">26014607</pub-id>
+</mixed-citation></ref><ref id="R6"><label>6</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Amatya</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Khan</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Galea</surname>
+<given-names>M</given-names>
+</string-name>
+</person-group>. <article-title>Rehabilitation for people with multiple sclerosis: an overview of Cochrane reviews</article-title>. <source>Cochrane Database Syst Rev</source>
+<year>2019</year>;<volume>1</volume>:<elocation-id>CD012732</elocation-id>. <pub-id pub-id-type="doi">10.1002/14651858.CD012732.pub2</pub-id>
+<pub-id pub-id-type="pmid">30637728</pub-id>
+<pub-id pub-id-type="pmcid">PMC6353175</pub-id></mixed-citation></ref><ref id="R7"><label>7</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Morone</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Paolucci</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cherubini</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Robot-assisted gait training for stroke patients: current state of the art and perspectives of robotics</article-title>. <source>Neuropsychiatr Dis Treat</source>
+<year>2017</year>;<volume>13</volume>:<fpage>1303</fpage>–<lpage>11</lpage>. <pub-id pub-id-type="doi">10.2147/NDT.S114102</pub-id>
+<pub-id pub-id-type="pmid">28553117</pub-id>
+<pub-id pub-id-type="pmcid">PMC5440028</pub-id></mixed-citation></ref><ref id="R8"><label>8</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Alashram</surname>
+<given-names>AR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Annino</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Padua</surname>
+<given-names>E</given-names>
+</string-name>
+</person-group>. <article-title>Robot-assisted gait training in individuals with spinal cord injury: a systematic review for the clinical effectiveness of Lokomat</article-title>. <source>J Clin Neurosci</source>
+<year>2021</year>;<volume>91</volume>:<fpage>260</fpage>–<lpage>9</lpage>. <pub-id pub-id-type="doi">10.1016/j.jocn.2021.07.019</pub-id>
+<pub-id pub-id-type="pmid">34373038</pub-id>
+</mixed-citation></ref><ref id="R9"><label>9</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>O’Brien</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Adans-Dester</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scarton</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Robotic-assisted gait training as part of the rehabilitation program in persons with traumatic and anoxic brain injury</article-title>. <source>Archives of Physical Medicine and Rehabilitation</source>
+<year>2016</year>;<volume>97</volume>:<elocation-id>e117</elocation-id>. <pub-id pub-id-type="doi">10.1016/j.apmr.2016.08.366</pub-id>
+</mixed-citation></ref><ref id="R10"><label>10</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Carmignano</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fundarò</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bonaiuti</surname>
+<given-names>D</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Robot-assisted gait training in patients with Parkinson’s disease: implications for clinical practice. a systematic review</article-title>. <source>NeuroRehabilitation</source>
+<year>2022</year>;<volume>51</volume>:<fpage>649</fpage>–<lpage>63</lpage>. <pub-id pub-id-type="doi">10.3233/NRE-220026</pub-id>
+<pub-id pub-id-type="pmid">35570502</pub-id>
+</mixed-citation></ref><ref id="R11"><label>11</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Gandolfi</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Geroin</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Picelli</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Robot-assisted vs. sensory integration training in treating gait and balance dysfunctions in patients with multiple sclerosis: a randomized controlled trial</article-title>. <source>Front Hum Neurosci</source>
+<year>2014</year>;<volume>8</volume>:<elocation-id>318</elocation-id>. <pub-id pub-id-type="doi">10.3389/fnhum.2014.00318</pub-id>
+<pub-id pub-id-type="pmid">24904361</pub-id>
+<pub-id pub-id-type="pmcid">PMC4033226</pub-id></mixed-citation></ref><ref id="R12"><label>12</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Calabrò</surname>
+<given-names>RS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cassio</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mazzoli</surname>
+<given-names>D</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>What does evidence tell us about the use of gait Robotic devices in patients with multiple sclerosis? A comprehensive systematic review on functional outcomes and clinical recommendations</article-title>. <source>Eur J Phys Rehabil Med</source>
+<year>2021</year>;<volume>57</volume>:<fpage>841</fpage>–<lpage>9</lpage>. <pub-id pub-id-type="doi">10.23736/S1973-9087.21.06915-X</pub-id>
+<pub-id pub-id-type="pmid">34547886</pub-id>
+</mixed-citation></ref><ref id="R13"><label>13</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Straudi</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fanciullacci</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Martinuzzi</surname>
+<given-names>C</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>The effects of robot-assisted gait training in progressive multiple sclerosis: a randomized controlled trial</article-title>. <source>Mult Scler</source>
+<year>2016</year>;<volume>22</volume>:<fpage>373</fpage>–<lpage>84</lpage>. <pub-id pub-id-type="doi">10.1177/1352458515620933</pub-id>
+<pub-id pub-id-type="pmid">26658817</pub-id>
+</mixed-citation></ref><ref id="R14"><label>14</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Straudi</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lamberti</surname>
+<given-names>N</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Robot-assisted gait training is not superior to intensive overground walking in multiple sclerosis with severe disability (the RAGTIME study): a randomized controlled trial</article-title>. <source>Mult Scler</source>
+<year>2020</year>;<volume>26</volume>:<fpage>716</fpage>–<lpage>24</lpage>. <pub-id pub-id-type="doi">10.1177/1352458519833901</pub-id>
+<pub-id pub-id-type="pmid">30829117</pub-id>
+</mixed-citation></ref><ref id="R15"><label>15</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Lamberti</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Straudi</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Donadi</surname>
+<given-names>M</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Effectiveness of blood flow-restricted slow walking on mobility in severe multiple sclerosis: a pilot randomized trial</article-title>. <source>Scand J Med Sci Sports</source>
+<year>2020</year>;<volume>30</volume>:<fpage>1999</fpage>–<lpage>2009</lpage>. <pub-id pub-id-type="doi">10.1111/sms.13764</pub-id>
+<pub-id pub-id-type="pmid">32645227</pub-id>
+</mixed-citation></ref><ref id="R16"><label>16</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mascoli</surname>
+<given-names>F</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Training rather than walking: the test in -train out program for home-based rehabilitation in peripheral arteriopathy</article-title>. <source>Circ J</source>
+<year>2008</year>;<volume>72</volume>:<fpage>946</fpage>–<lpage>52</lpage>. <pub-id pub-id-type="doi">10.1253/circj.72.946</pub-id>
+<pub-id pub-id-type="pmid">18503221</pub-id>
+</mixed-citation></ref><ref id="R17"><label>17</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mandini</surname>
+<given-names>S</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Near-infrared spectroscopy assessment following exercise training in patients with intermittent Claudication and in untrained healthy participants</article-title>. <source>Vasc Endovascular Surg</source>
+<year>2012</year>;<volume>46</volume>:<fpage>315</fpage>–<lpage>24</lpage>. <pub-id pub-id-type="doi">10.1177/1538574412443318</pub-id>
+<pub-id pub-id-type="pmid">22529160</pub-id>
+</mixed-citation></ref><ref id="R18"><label>18</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Traina</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ficarra</surname>
+<given-names>V</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>A “test in-train out” program versus a “go home and walk” intervention for home-based exercise therapy in patients with peripheral artery disease: a randomized controlled trial</article-title>. <source>Scand J Med Sci Sports</source>
+<year>2024</year>;<volume>34</volume>:<elocation-id>e14584</elocation-id>. <pub-id pub-id-type="doi">10.1111/sms.14584</pub-id>
+<pub-id pub-id-type="pmid">38349067</pub-id>
+</mixed-citation></ref><ref id="R19"><label>19</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cavazza</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ferraresi</surname>
+<given-names>G</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Effects of a “test in-train out” walking program versus supervised standard rehabilitation in chronic stroke patients: a feasibility and pilot randomized study</article-title>. <source>Eur J Phys Rehabil Med</source>
+<year>2016</year>;<volume>52</volume>:<fpage>279</fpage>–<lpage>87</lpage>.<pub-id pub-id-type="pmid">26883341</pub-id>
+</mixed-citation></ref><ref id="R20"><label>20</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Lamberti</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Straudi</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Effects of low-intensity endurance and resistance training on mobility in chronic stroke survivors: a pilot randomized controlled study</article-title>. <source>Eur J Phys Rehabil Med</source>
+<year>2017</year>;<volume>53</volume>:<fpage>228</fpage>–<lpage>39</lpage>. <pub-id pub-id-type="doi">10.23736/S1973-9087.16.04322-7</pub-id>
+<pub-id pub-id-type="pmid">27626795</pub-id>
+</mixed-citation></ref><ref id="R21"><label>21</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mallamaci</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>D’Arrigo</surname>
+<given-names>G</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Exercise in patients on dialysis: a multicenter, randomized clinical trial</article-title>. <source>J Am Soc Nephrol</source>
+<year>2017</year>;<volume>28</volume>:<fpage>1259</fpage>–<lpage>68</lpage>. <pub-id pub-id-type="doi">10.1681/ASN.2016030378</pub-id>
+<pub-id pub-id-type="pmid">27909047</pub-id>
+<pub-id pub-id-type="pmcid">PMC5373448</pub-id></mixed-citation></ref><ref id="R22"><label>22</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Catizone</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mandini</surname>
+<given-names>S</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Acute and long-term effects of an exercise program for dialysis patients prescribed in hospital and performed at home</article-title>. <source>J Nephrol</source>
+<year>2008</year>;<volume>21</volume>:<fpage>871</fpage>–<lpage>8</lpage>.<pub-id pub-id-type="pmid">19034871</pub-id>
+</mixed-citation></ref><ref id="R23"><label>23</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Baggetta</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>D’Arrigo</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Torino</surname>
+<given-names>C</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Effect of a home based, low intensity, physical exercise program in older adults dialysis patients: a secondary analysis of the EXCITE trial</article-title>. <source>BMC Geriatr</source>
+<year>2018</year>;<volume>18</volume>:<elocation-id>248</elocation-id>. <pub-id pub-id-type="doi">10.1186/s12877-018-0938-5</pub-id>
+<pub-id pub-id-type="pmid">30342464</pub-id>
+<pub-id pub-id-type="pmcid">PMC6196029</pub-id></mixed-citation></ref><ref id="R24"><label>24</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Lamberti</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Baroni</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Motor cortical activation assessment in progressive multiple sclerosis patients enrolled in gait rehabilitation: a secondary analysis of the RAGTIME trial assisted by functional near-infrared spectroscopy</article-title>. <source>Diagnostics (Basel)</source>
+<year>2021</year>;<volume>11</volume>:<elocation-id>1068</elocation-id>. <pub-id pub-id-type="doi">10.3390/diagnostics11061068</pub-id>
+<pub-id pub-id-type="pmid">34207923</pub-id>
+<pub-id pub-id-type="pmcid">PMC8227480</pub-id></mixed-citation></ref><ref id="R25"><label>25</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Berger</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Horst</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Müller</surname>
+<given-names>S</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Current state and future prospects of EEG and fNIRS in robot-assisted gait rehabilitation: a brief review</article-title>. <source>Front Hum Neurosci</source>
+<year>2019</year>;<volume>13</volume>:<elocation-id>172</elocation-id>. <pub-id pub-id-type="doi">10.3389/fnhum.2019.00172</pub-id>
+<pub-id pub-id-type="pmid">31231200</pub-id>
+<pub-id pub-id-type="pmcid">PMC6561323</pub-id></mixed-citation></ref><ref id="R26"><label>26</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Rosenkranz</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ploughman</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hvid</surname>
+<given-names>LG</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>The Moxfo initiative-mechanisms of action: biomarkers in multiple sclerosis exercise studies</article-title>. <source>Mult Scler</source>
+<year>2023</year>;<volume>29</volume>:<fpage>1569</fpage>–<lpage>77</lpage>. <pub-id pub-id-type="doi">10.1177/13524585231204453</pub-id>
+<pub-id pub-id-type="pmid">37880953</pub-id>
+<pub-id pub-id-type="pmcid">PMC10637103</pub-id></mixed-citation></ref><ref id="R27"><label>27</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Pérez</surname>
+<given-names>MMG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eisele</surname>
+<given-names>SJG</given-names>
+</string-name>
+</person-group>. <article-title>Micrornas as a possible biomarker in the treatment of multiple sclerosis</article-title>. <source>IBRO Neurosci Rep</source>
+<year>2022</year>;<volume>13</volume>:<fpage>492</fpage>–<lpage>9</lpage>. <pub-id pub-id-type="doi">10.1016/j.ibneur.2022.11.001</pub-id>
+<pub-id pub-id-type="pmid">36439971</pub-id>
+<pub-id pub-id-type="pmcid">PMC9685387</pub-id></mixed-citation></ref><ref id="R28"><label>28</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Chan</surname>
+<given-names>A-W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tetzlaff</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gøtzsche</surname>
+<given-names>PC</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>SPIRIT 2013 explanation and elaboration: guidance for protocols of clinical trials</article-title>. <source>BMJ</source>
+<year>2013</year>;<volume>346</volume>:<elocation-id>e7586</elocation-id>. <pub-id pub-id-type="doi">10.1136/bmj.e7586</pub-id>
+<pub-id pub-id-type="pmid">23303884</pub-id>
+<pub-id pub-id-type="pmcid">PMC3541470</pub-id></mixed-citation></ref><ref id="R29"><label>29</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Kurtzke</surname>
+<given-names>JF</given-names>
+</string-name>
+</person-group>. <article-title>Rating neurologic impairment in multiple sclerosis: an expanded disability status scale (EDSS)</article-title>. <source>Neurology</source>
+<year>1983</year>;<volume>33</volume>:<fpage>1444</fpage>–<lpage>52</lpage>. <pub-id pub-id-type="doi">10.1212/wnl.33.11.1444</pub-id>
+<pub-id pub-id-type="pmid">6685237</pub-id>
+</mixed-citation></ref><ref id="R30"><label>30</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Kalinowski</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cutter</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bozinov</surname>
+<given-names>N</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>The timed 25-foot walk in a large cohort of multiple sclerosis patients</article-title>. <source>Mult Scler</source>
+<year>2022</year>;<volume>28</volume>:<fpage>289</fpage>–<lpage>99</lpage>. <pub-id pub-id-type="doi">10.1177/13524585211017013</pub-id>
+<pub-id pub-id-type="pmid">34100297</pub-id>
+<pub-id pub-id-type="pmcid">PMC8795230</pub-id></mixed-citation></ref><ref id="R31"><label>31</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Beatty</surname>
+<given-names>WW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Goodkin</surname>
+<given-names>DE</given-names>
+</string-name>
+</person-group>. <article-title>Screening for cognitive impairment in multiple sclerosis. An evaluation of the mini-mental state examination</article-title>. <source>Arch Neurol</source>
+<year>1990</year>;<volume>47</volume>:<fpage>297</fpage>–<lpage>301</lpage>. <pub-id pub-id-type="doi">10.1001/archneur.1990.00530030069018</pub-id>
+<pub-id pub-id-type="pmid">2310313</pub-id>
+</mixed-citation></ref><ref id="R32"><label>32</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Fischer</surname>
+<given-names>JS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rudick</surname>
+<given-names>RA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cutter</surname>
+<given-names>GR</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>The multiple sclerosis functional composite measure (MSFC): an integrated approach to MS clinical outcome assessment</article-title>. <source>Mult Scler</source>
+<year>1999</year>;<volume>5</volume>:<fpage>244</fpage>–<lpage>50</lpage>. <pub-id pub-id-type="doi">10.1177/135245859900500409</pub-id>
+<pub-id pub-id-type="pmid">10467383</pub-id>
+</mixed-citation></ref><ref id="R33"><label>33</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Kalron</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dolev</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Givon</surname>
+<given-names>U</given-names>
+</string-name>
+</person-group>. <article-title>Further construct validity of the timed up-and-go test as a measure of ambulation in multiple sclerosis patients</article-title>. <source>Eur J Phys Rehabil Med</source>
+<year>2017</year>;<volume>53</volume>:<fpage>841</fpage>–<lpage>7</lpage>. <pub-id pub-id-type="doi">10.23736/S1973-9087.17.04599-3</pub-id>
+<pub-id pub-id-type="pmid">28290192</pub-id>
+</mixed-citation></ref><ref id="R34"><label>34</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Goldman</surname>
+<given-names>MD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Marrie</surname>
+<given-names>RA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cohen</surname>
+<given-names>JA</given-names>
+</string-name>
+</person-group>. <article-title>Evaluation of the six-minute walk in multiple sclerosis subjects and healthy controls</article-title>. <source>Mult Scler</source>
+<year>2008</year>;<volume>14</volume>:<fpage>383</fpage>–<lpage>90</lpage>. <pub-id pub-id-type="doi">10.1177/1352458507082607</pub-id>
+<pub-id pub-id-type="pmid">17942508</pub-id>
+</mixed-citation></ref><ref id="R35"><label>35</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Berg</surname>
+<given-names>KO</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wood-Dauphinee</surname>
+<given-names>SL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Williams</surname>
+<given-names>JI</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Measuring balance in the elderly: validation of an instrument</article-title>. <source>Can J Public Health</source>
+<year>1992</year>;<volume>83 Suppl 2</volume>:<fpage>S7</fpage>–<lpage>11</lpage>.<pub-id pub-id-type="pmid">1468055</pub-id>
+</mixed-citation></ref><ref id="R36"><label>36</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Cattaneo</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Regola</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Meotti</surname>
+<given-names>M</given-names>
+</string-name>
+</person-group>. <article-title>Validity of six balance disorders scales in persons with multiple sclerosis</article-title>. <source>Disabil Rehabil</source>
+<year>2006</year>;<volume>28</volume>:<fpage>789</fpage>–<lpage>95</lpage>. <pub-id pub-id-type="doi">10.1080/09638280500404289</pub-id>
+<pub-id pub-id-type="pmid">16754576</pub-id>
+</mixed-citation></ref><ref id="R37"><label>37</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Bohannon</surname>
+<given-names>RW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Smith</surname>
+<given-names>MB</given-names>
+</string-name>
+</person-group>. <article-title>Interrater reliability of a modified Ashworth scale of muscle spasticity</article-title>. <source>Phys Ther</source>
+<year>1987</year>;<volume>67</volume>:<fpage>206</fpage>–<lpage>7</lpage>. <pub-id pub-id-type="doi">10.1093/ptj/67.2.206</pub-id>
+<pub-id pub-id-type="pmid">3809245</pub-id>
+</mixed-citation></ref><ref id="R38"><label>38</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Hobart</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lamping</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fitzpatrick</surname>
+<given-names>R</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>The multiple sclerosis impact scale (MSIS-29): a new patient-based outcome measure</article-title>. <source>Brain</source>
+<year>2001</year>;<volume>124</volume>:<fpage>962</fpage>–<lpage>73</lpage>. <pub-id pub-id-type="doi">10.1093/brain/124.5.962</pub-id>
+<pub-id pub-id-type="pmid">11335698</pub-id>
+</mixed-citation></ref><ref id="R39"><label>39</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Marengo</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rosato</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gamberini</surname>
+<given-names>G</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Examining the validity of the multiple-sclerosis walking scale-12 with Rasch analysis: results from an Italian study</article-title>. <source>Mult Scler Relat Disord</source>
+<year>2019</year>;<volume>36</volume>:<fpage>101400</fpage>. <pub-id pub-id-type="doi">10.1016/j.msard.2019.101400</pub-id>
+<pub-id pub-id-type="pmid">31557678</pub-id>
+</mixed-citation></ref><ref id="R40"><label>40</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Ottonello</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pellicciari</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giordano</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Rasch analysis of the fatigue severity scale in Italian subjects with multiple sclerosis</article-title>. <source>J Rehabil Med</source>
+<year>2016</year>;<volume>48</volume>:<fpage>597</fpage>–<lpage>603</lpage>. <pub-id pub-id-type="doi">10.2340/16501977-2116</pub-id>
+<pub-id pub-id-type="pmid">27344968</pub-id>
+</mixed-citation></ref><ref id="R41"><label>41</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Beck</surname>
+<given-names>AT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Epstein</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brown</surname>
+<given-names>G</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>An inventory for measuring clinical anxiety: psychometric properties</article-title>. <source>J Consult Clin Psychol</source>
+<year>1988</year>;<volume>56</volume>:<fpage>893</fpage>–<lpage>7</lpage>. <pub-id pub-id-type="doi">10.1037//0022-006x.56.6.893</pub-id>
+<pub-id pub-id-type="pmid">3204199</pub-id>
+</mixed-citation></ref><ref id="R42"><label>42</label><mixed-citation publication-type="other">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Beck</surname>
+<given-names>AT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Steer</surname>
+<given-names>RA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brown</surname>
+<given-names>G</given-names>
+</string-name>
+</person-group>. <article-title>Beck depression inventory–II</article-title>. <year>1996</year>. <pub-id pub-id-type="doi">10.1037/t00742-000</pub-id>
+</mixed-citation></ref><ref id="R43"><label>43</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Monticone</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giorgi</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Baiardi</surname>
+<given-names>P</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Development of the Italian version of the Tampa scale of Kinesiophobia (TSK-I): cross-cultural adaptation, factor analysis, reliability, and validity</article-title>. <source>Spine</source>
+<year>2010</year>;<volume>35</volume>:<fpage>1241</fpage>–<lpage>6</lpage>. <pub-id pub-id-type="doi">10.1097/BRS.0b013e3181bfcbf6</pub-id>
+<pub-id pub-id-type="pmid">20216338</pub-id>
+</mixed-citation></ref><ref id="R44"><label>44</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Derogatis</surname>
+<given-names>LR</given-names>
+</string-name>
+</person-group>. <article-title>The psychosocial adjustment to illness scale (PAIS)</article-title>. <source>J Psychosom Res</source>
+<year>1986</year>;<volume>30</volume>:<fpage>77</fpage>–<lpage>91</lpage>. <pub-id pub-id-type="doi">10.1016/0022-3999(86)90069-3</pub-id>
+<pub-id pub-id-type="pmid">3701670</pub-id>
+</mixed-citation></ref><ref id="R45"><label>45</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Bongelli</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fermani</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Canestrari</surname>
+<given-names>C</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Italian validation of the situational brief cope scale (I-brief cope)</article-title>. <source>PLoS ONE</source>
+<year>2022</year>;<volume>17</volume>:<elocation-id>e0278486</elocation-id>. <pub-id pub-id-type="doi">10.1371/journal.pone.0278486</pub-id>
+<pub-id pub-id-type="pmid">36454789</pub-id>
+<pub-id pub-id-type="pmcid">PMC9714734</pub-id></mixed-citation></ref><ref id="R46"><label>46</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Felisatti</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mandini</surname>
+<given-names>S</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Resting muscle oxygen consumption by near-infrared spectroscopy in peripheral arterial disease: a parameter to be considered in a clinical setting</article-title>
+<source>Angiology</source>
+<year>2010</year>;<volume>61</volume>:<fpage>530</fpage>–<lpage>6</lpage>. <pub-id pub-id-type="doi">10.1177/0003319710362975</pub-id>
+<pub-id pub-id-type="pmid">20395235</pub-id>
+</mixed-citation></ref><ref id="R47"><label>47</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Malagoni</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Felisatti</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lamberti</surname>
+<given-names>N</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Muscle oxygen consumption by NIRS and mobility in multiple sclerosis patients</article-title>. <source>BMC Neurol</source>
+<year>2013</year>;<volume>13</volume>:<elocation-id>52</elocation-id>. <pub-id pub-id-type="doi">10.1186/1471-2377-13-52</pub-id>
+<pub-id pub-id-type="pmid">23718840</pub-id>
+<pub-id pub-id-type="pmcid">PMC3717115</pub-id></mixed-citation></ref><ref id="R48"><label>48</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Kato</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Izumiyama</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koizumi</surname>
+<given-names>H</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Near-infrared spectroscopic topography as a tool to monitor motor reorganization after hemiparetic stroke: a comparison with functional MRI</article-title>. <source>Stroke</source>
+<year>2002</year>;<volume>33</volume>:<fpage>2032</fpage>–<lpage>6</lpage>. <pub-id pub-id-type="doi">10.1161/01.str.0000021903.52901.97</pub-id>
+<pub-id pub-id-type="pmid">12154258</pub-id>
+</mixed-citation></ref><ref id="R49"><label>49</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Lamberti</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Manfredini</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nardi</surname>
+<given-names>F</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Cortical oxygenation during a motor task to evaluate recovery in subacute stroke patients: a study with near-infrared spectroscopy</article-title>. <source>Neurol Int</source>
+<year>2022</year>;<volume>14</volume>:<fpage>322</fpage>–<lpage>35</lpage>. <pub-id pub-id-type="doi">10.3390/neurolint14020026</pub-id>
+<pub-id pub-id-type="pmid">35466207</pub-id>
+<pub-id pub-id-type="pmcid">PMC9036242</pub-id></mixed-citation></ref><ref id="R50"><label>50</label><mixed-citation publication-type="book">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Schneider</surname>
+<given-names>W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Eschman</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zuccolotto</surname>
+<given-names>A</given-names>
+</string-name>
+</person-group>. <source>E-prime reference guide. Psychology software tools</source>. <publisher-loc>Pittsburge, PA</publisher-loc>, <year>2002</year>.</mixed-citation></ref><ref id="R51"><label>51</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Antonioni</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Galluccio</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Baroni</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Event-related desynchronization during action observation is an early predictor of recovery in subcortical stroke: an EEG study</article-title>. <source>Ann Phys Rehabil Med</source>
+<year>2024</year>;<volume>67</volume>:<fpage>101817</fpage>. <pub-id pub-id-type="doi">10.1016/j.rehab.2024.101817</pub-id>
+<pub-id pub-id-type="pmid">38479116</pub-id>
+</mixed-citation></ref><ref id="R52"><label>52</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>He</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhu</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wang</surname>
+<given-names>J</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>A highly efficient method for isolating urinary exosomes</article-title>. <source>Int J Mol Med</source>
+<year>2019</year>;<volume>43</volume>:<fpage>83</fpage>–<lpage>90</lpage>. <pub-id pub-id-type="doi">10.3892/ijmm.2018.3944</pub-id>
+<pub-id pub-id-type="pmid">30365060</pub-id>
+<pub-id pub-id-type="pmcid">PMC6257847</pub-id></mixed-citation></ref><ref id="R53"><label>53</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Levstek</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vujkovac</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cokan Vujkovac</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Urinary-derived extracellular vesicles reveal a distinct microRNA signature associated with the development and progression of Fabry nephropathy</article-title>. <source>Front Med (Lausanne)</source>
+<year>2023</year>;<volume>10</volume>:<elocation-id>1143905</elocation-id>. <pub-id pub-id-type="doi">10.3389/fmed.2023.1143905</pub-id>
+<pub-id pub-id-type="pmid">37035314</pub-id>
+<pub-id pub-id-type="pmcid">PMC10076752</pub-id></mixed-citation></ref><ref id="R54"><label>54</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Grassilli</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vezzali</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cairo</surname>
+<given-names>S</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Targeting the Vav1/miR-29B axis as a potential approach for treating selected molecular subtypes of triple-negative breast cancer</article-title>. <source>Oncol Rep</source>
+<year>2021</year>;<volume>45</volume>:<elocation-id>83</elocation-id>. <pub-id pub-id-type="doi">10.3892/or.2021.8034</pub-id>
+<pub-id pub-id-type="pmid">33846812</pub-id></mixed-citation></ref><ref id="R55"><label>55</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Thabane</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ma</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chu</surname>
+<given-names>R</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>A tutorial on pilot studies: the what, why and how</article-title>. <source>BMC Med Res Methodol</source>
+<year>2010</year>;<volume>10</volume>:<fpage>1</fpage>. <pub-id pub-id-type="doi">10.1186/1471-2288-10-1</pub-id>
+<pub-id pub-id-type="pmid">20053272</pub-id>
+<pub-id pub-id-type="pmcid">PMC2824145</pub-id></mixed-citation></ref><ref id="R56"><label>56</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Moretti</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Vliet</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bensing</surname>
+<given-names>J</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>A standardized approach to qualitative content analysis of focus group discussions from different countries</article-title>. <source>Patient Educ Couns</source>
+<year>2011</year>;<volume>82</volume>:<fpage>420</fpage>–<lpage>8</lpage>. <pub-id pub-id-type="doi">10.1016/j.pec.2011.01.005</pub-id>
+<pub-id pub-id-type="pmid">21292424</pub-id>
+</mixed-citation></ref><ref id="R57"><label>57</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Khan</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Amatya</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Galea</surname>
+<given-names>MP</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Neurorehabilitation: applied neuroplasticity</article-title>. <source>J Neurol</source>
+<year>2017</year>;<volume>264</volume>:<fpage>603</fpage>–<lpage>15</lpage>. <pub-id pub-id-type="doi">10.1007/s00415-016-8307-9</pub-id>
+<pub-id pub-id-type="pmid">27778158</pub-id>
+</mixed-citation></ref><ref id="R58"><label>58</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Gunn</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Markevics</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Haas</surname>
+<given-names>B</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Systematic review: the effectiveness of interventions to reduce falls and improve balance in adults with multiple sclerosis</article-title>. <source>Arch Phys Med Rehabil</source>
+<year>2015</year>;<volume>96</volume>:<fpage>1898</fpage>–<lpage>912</lpage>. <pub-id pub-id-type="doi">10.1016/j.apmr.2015.05.018</pub-id>
+<pub-id pub-id-type="pmid">26070975</pub-id>
+</mixed-citation></ref><ref id="R59"><label>59</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Jones</surname>
+<given-names>CD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Motl</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sandroff</surname>
+<given-names>BM</given-names>
+</string-name>
+</person-group>. <article-title>Depression in multiple sclerosis: is one approach for its management enough</article-title>. <source>Mult Scler Relat Disord</source>
+<year>2021</year>;<volume>51</volume>:<fpage>102904</fpage>. <pub-id pub-id-type="doi">10.1016/j.msard.2021.102904</pub-id>
+<pub-id pub-id-type="pmid">33780807</pub-id>
+</mixed-citation></ref><ref id="R60"><label>60</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Kyriakatis</surname>
+<given-names>GM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Besios</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lykou</surname>
+<given-names>PM</given-names>
+</string-name>
+</person-group>. <article-title>The effect of therapeutic exercise on depressive symptoms in people with multiple sclerosis - a systematic review</article-title>. <source>Mult Scler Relat Disord</source>
+<year>2022</year>;<volume>68</volume>:<fpage>104407</fpage>. <pub-id pub-id-type="doi">10.1016/j.msard.2022.104407</pub-id>
+<pub-id pub-id-type="pmid">36544309</pub-id>
+</mixed-citation></ref><ref id="R61"><label>61</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Newman</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Thompson</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Roberts</surname>
+<given-names>AP</given-names>
+</string-name>
+</person-group>. <article-title>Helping practitioners understand the contribution of qualitative research to evidence-based practice</article-title>. <source>Evid Based Nurs</source>
+<year>2006</year>;<volume>9</volume>:<fpage>4</fpage>–<lpage>7</lpage>. <pub-id pub-id-type="doi">10.1136/ebn.9.1.4</pub-id>
+<pub-id pub-id-type="pmid">16440470</pub-id>
+</mixed-citation></ref><ref id="R62"><label>62</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Donisi</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Poli</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mazzi</surname>
+<given-names>MA</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Promoting participatory research in chronicity: the ESPRIMO biopsychosocial intervention for young adults with multiple sclerosis</article-title>. <source>Front Psychol</source>
+<year>2022</year>;<volume>13</volume>:<elocation-id>1042234</elocation-id>. <pub-id pub-id-type="doi">10.3389/fpsyg.2022.1042234</pub-id>
+<pub-id pub-id-type="pmid">36405126</pub-id>
+<pub-id pub-id-type="pmcid">PMC9669711</pub-id></mixed-citation></ref><ref id="R63"><label>63</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<string-name name-style="western">
+<surname>Yeh</surname>
+<given-names>S-W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lin</surname>
+<given-names>L-F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tam</surname>
+<given-names>K-W</given-names>
+</string-name>, <etal>et al</etal>
+</person-group>. <article-title>Efficacy of robot-assisted gait training in multiple sclerosis: a systematic review and meta-analysis</article-title>. <source>Mult Scler Relat Disord</source>
+<year>2020</year>;<volume>41</volume>:<fpage>102034</fpage>. <pub-id pub-id-type="doi">10.1016/j.msard.2020.102034</pub-id>
+<pub-id pub-id-type="pmid">32200337</pub-id>
+</mixed-citation></ref></ref-list></back></article>

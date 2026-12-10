@@ -1,0 +1,1954 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article id="ajag70034" xml:lang="en" article-type="review-article" dtd-version="1.4"><?da-xref-anchor-style autodetect?><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Australas J Ageing</journal-id><journal-id journal-id-type="iso-abbrev">Australas J Ageing</journal-id><journal-id journal-id-type="pmc-domain-id">379</journal-id><journal-id journal-id-type="pmc-domain">blackwellopen</journal-id><journal-id journal-id-type="nlm-id">9808874</journal-id><journal-id journal-id-type="publisher-id">AJAG</journal-id><journal-title-group><journal-title>Australasian Journal on Ageing</journal-title></journal-title-group><issn pub-type="ppub">1440-6381</issn><issn pub-type="epub">1741-6612</issn><?publisher_abbrev blackwell?><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>Wiley Open Access Collection</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC12048698</article-id><article-id pub-id-type="pmcid-ver">PMC12048698.1</article-id><article-id pub-id-type="pmcaid">12048698</article-id><article-id pub-id-type="pmcaiid">12048698</article-id><article-id pub-id-type="pmid">40317851</article-id><article-id pub-id-type="doi">10.1111/ajag.70034</article-id><article-id pub-id-type="publisher-id">AJAG70034</article-id><article-id pub-id-type="other">AAJA-2024-220.R2</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Review Article</subject></subj-group><subj-group subj-group-type="heading"><subject>Review Article</subject></subj-group></article-categories><title-group><article-title>Effectiveness of technological interventions on psychosocial well‐being and perception of technological interventions among people with Parkinson's disease: A systematic review</article-title><alt-title alt-title-type="left-running-head">Lau et al.</alt-title></title-group><contrib-group><contrib id="ajag70034-cr-0001" contrib-type="author"><name name-style="western"><surname>Lau</surname><given-names initials="TK">Terence Kenneth</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0003-1951-1954</contrib-id><xref rid="ajag70034-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="ajag70034-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="ajag70034-cr-0002" contrib-type="author"><name name-style="western"><surname>Tse</surname><given-names initials="MK">Man‐Kei</given-names></name><xref rid="ajag70034-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="ajag70034-cr-0003" contrib-type="author"><name name-style="western"><surname>Liu</surname><given-names initials="Y">Yaqin</given-names></name><xref rid="ajag70034-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="ajag70034-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="ajag70034-aff-0004" ref-type="aff">
+<sup>4</sup>
+</xref></contrib><contrib id="ajag70034-cr-0004" contrib-type="author" corresp="yes"><name name-style="western"><surname>Leung</surname><given-names initials="AYM">Angela Y. M.</given-names></name><xref rid="ajag70034-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><xref rid="ajag70034-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="ajag70034-aff-0004" ref-type="aff">
+<sup>4</sup>
+</xref><address><email>angela.ym.leung@polyu.edu.hk</email></address></contrib></contrib-group><aff id="ajag70034-aff-0001">
+<label>
+<sup>1</sup>
+</label>
+<institution>The Hong Kong Polytechnic University School of Nursing</institution>
+<city>Hung Hom</city>
+<country country="HK">Hong Kong</country>
+</aff><aff id="ajag70034-aff-0002">
+<label>
+<sup>2</sup>
+</label>
+<institution>The Hong Kong Polytechnic University WHO Collaborating Centre for Community Health Services</institution>
+<city>Hong Kong</city>
+<country country="CN">China</country>
+</aff><aff id="ajag70034-aff-0003">
+<label>
+<sup>3</sup>
+</label>
+<institution>The Chinese University of Hong Kong</institution>
+<city>Hong Kong</city>
+<country country="CN">China</country>
+</aff><aff id="ajag70034-aff-0004">
+<label>
+<sup>4</sup>
+</label>
+<institution>The Hong Kong Polytechnic University Research Institute for Smart Ageing (RISA)</institution>
+<city>Hong Kong</city>
+<country country="CN">China</country>
+</aff><author-notes><corresp id="correspondenceTo">
+<label>*</label>
+<bold>Correspondence</bold>
+<break/>
+Angela Y. M. Leung, School of Nursing, The Hong Kong Polytechnic University, Hung Hom, Hong Kong.<break/>
+Email: <email>angela.ym.leung@polyu.edu.hk</email>
+<break/>
+</corresp></author-notes><pub-date pub-type="epub"><day>02</day><month>5</month><year>2025</year></pub-date><pub-date pub-type="ppub"><month>6</month><year>2025</year></pub-date><volume>44</volume><issue seq="150">2</issue><issue-id pub-id-type="pmc-issue-id">487870</issue-id><issue-id pub-id-type="doi">10.1111/ajag.v44.2</issue-id><elocation-id>e70034</elocation-id><history>
+<date date-type="rev-recd"><day>21</day><month>3</month><year>2025</year></date>
+<date date-type="received"><day>12</day><month>7</month><year>2024</year></date>
+<date date-type="accepted"><day>06</day><month>4</month><year>2025</year></date>
+</history><pub-history><event event-type="pmc-release"><date><day>03</day><month>05</month><year>2025</year></date></event><event event-type="pmc-live"><date><day>04</day><month>05</month><year>2025</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-09-24 12:01:38.440"><day>24</day><month>09</month><year>2026</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2025 The Author(s). <italic toggle="yes">Australasian Journal on Ageing</italic> published by John Wiley &amp; Sons Australia, Ltd on behalf of AJA Inc.</copyright-statement><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="AJAG-44-0.pdf"><?pdf-name AJAG-44-0.pdf?><?pdf-size 568812?><?pdf-md5 683542170f8b3255bcdd85775a9a4274?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:019a/12048698/683542170f8b/AJAG-44-0.pdf?></self-uri><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:AJAG-44-0.pdf"/><abstract><title>Abstract</title><sec id="ajag70034-sec-0001"><title>Objectives</title><p>The increasing number of technological interventions related to Parkinson's disease (PD) signifies growing research interest in the PD technological domain. It remains unknown how these interventions could affect the psychosocial health of people with PD. This systematic review aims to explore how technological interventions affect people with PD psychosocial well‐being and their perception towards these interventions.</p></sec><sec id="ajag70034-sec-0002"><title>Method</title><p>A systematic review was conducted using Cochrane Library®, Embase®, IEEE Xplore Digital Library®, PsycInfo®, PubMed® and Web of Science® databases following PRISMA guidelines. Two individual assessors conducted quality appraisals using the Mixed Method Appraisal Tool. Both quantitative narrative and qualitative thematic synthesis were adopted to analyse the extracted data.</p></sec><sec id="ajag70034-sec-0003"><title>Results</title><p>This review included 27 articles with 752 people with PD, with seven categories of technologies implemented in physical rehabilitation. Qualitative findings indicated the overarching theme of coping with technological intervention. Three themes were identified: user perception of intervention design and functional appropriateness, attitude shift and coping, and perceived benefits from technological interventions. Unsuccessful coping attempts and overcomplicated intervention designs induced negative emotions and affected the psychosocial well‐being of people with PD.</p></sec><sec id="ajag70034-sec-0004"><title>Conclusions</title><p>Although most PD technological interventions focused on physical rehabilitation, people with PD reported a psychosocial gain in improved autonomy and reinforced social relationships during the intervention period. A better rewardability intervention design was considered more satisfying and could promote self‐acceptance rather than stress‐inducing. Interventions' technological complexity should match participants' expectations and technological literacy to facilitate the coping process with the intervention for people with PD. More research would be required to quantify the reported psychosocial gain and examine the technological literacy of people with PD when designing a more appropriate intervention regime.</p></sec></abstract><kwd-group kwd-group-type="author-generated"><kwd id="ajag70034-kwd-0001">digital health</kwd><kwd id="ajag70034-kwd-0002">Parkinson's disease</kwd><kwd id="ajag70034-kwd-0003">psychological well‐being</kwd></kwd-group><counts><fig-count count="1"/><table-count count="3"/><page-count count="19"/><word-count count="10100"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>June 2025</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:6.5.5 mode:remove_FC converted:03.05.2025</meta-value></custom-meta></custom-meta-group></article-meta><notes><p content-type="self-citation">
+<mixed-citation publication-type="journal" id="AJAG70034-cit-2001">
+<string-name name-style="western">
+<surname>Lau</surname>
+<given-names>TK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tse</surname>
+<given-names>M‐K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Liu</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Leung</surname>
+<given-names>AYM</given-names>
+</string-name>. <article-title>Effectiveness of technological interventions on psychosocial well‐being and perception of technological interventions among people with Parkinson's disease: A systematic review</article-title>. <source>Australas J Ageing</source>. <year>2025</year>;<volume>44</volume>:<elocation-id>e70034</elocation-id>. doi:<pub-id pub-id-type="doi">10.1111/ajag.70034</pub-id>
+<pub-id pub-id-type="pmcid">PMC12048698</pub-id><pub-id pub-id-type="pmid">40317851</pub-id></mixed-citation>
+</p></notes></front><body id="ajag70034-body-0001"><p>
+<boxed-text position="anchor" content-type="box" id="ajag70034-blkfxd-0001" orientation="portrait"><caption><title>Practice impact</title></caption><p>The current review identified the potential psychosocial benefits of implementing technological physical rehabilitative interventions among PD populations. To support the adaptation of the interventions, professional supports and introductory sessions could be provided, and involving people with PD to co‐design and develop the interventions could also be considered.</p></boxed-text>
+</p><sec id="ajag70034-sec-0005"><label>1</label><title>INTRODUCTION</title><p>The prevalence of Parkinson's disease (PD) has doubled to 6.1 million individuals worldwide in recent years.<xref rid="ajag70034-bib-0001" ref-type="bibr">
+<sup>1</sup>
+</xref> People with PD not only experience a wide range of motor and non‐motor symptoms but also comorbidity with psychiatric disorders.<xref rid="ajag70034-bib-0002" ref-type="bibr">
+<sup>2</sup>
+</xref> They experience worsening psychosocial symptoms along their disease progression, which could lead to reduced social activities and social seclusion.<xref rid="ajag70034-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref> The self‐reported loneliness of people with PD not only documented how it affected their depressive and sleep dysfunction symptoms' severity,<xref rid="ajag70034-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref>, <xref rid="ajag70034-bib-0004" ref-type="bibr">
+<sup>4</sup>
+</xref> but also how it could induce self‐stigmatisation, a persistent obstacle in PD history.<xref rid="ajag70034-bib-0005" ref-type="bibr">
+<sup>5</sup>
+</xref>, <xref rid="ajag70034-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref>
+</p><p>The construct of psychosocial well‐being often overlaps with the quality of life (QoL) construct, as the World Health Organization (WHO) defined the latter as a multi‐dimensional construct that spanned across physical, psychological and social domains in how an individual would evaluate their position in life based on their goals, expectations and concerns.<xref rid="ajag70034-bib-0007" ref-type="bibr">
+<sup>7</sup>
+</xref>, <xref rid="ajag70034-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref> Ambiguity often leads to varied definitions across the literature<xref rid="ajag70034-bib-0009" ref-type="bibr">
+<sup>9</sup>
+</xref> when QoL is considered synonymous with subjective well‐being<xref rid="ajag70034-bib-0010" ref-type="bibr">
+<sup>10</sup>
+</xref> or subjective well‐being with additional human needs.<xref rid="ajag70034-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref> Well‐being involves psychological, social and emotional well‐being domains, as established in the early 90s.<xref rid="ajag70034-bib-0012" ref-type="bibr">
+<sup>12</sup>
+</xref>, <xref rid="ajag70034-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="ajag70034-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref> It includes an individual's optimal functioning on personal and societal levels, emphasising positive effects and avoiding undesirable emotions<xref rid="ajag70034-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref> and could serve as a protective factor for both motor and non‐motor PD symptoms.<xref rid="ajag70034-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>
+</p><p>Conventional non‐pharmacological interventions supporting people with PD primarily focus on physical rehabilitation<xref rid="ajag70034-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref> to slow down PD progression or as symptom relief. With recent technological advancements, technology elements have been imbued within PD research for multidisciplinary telemedicine, wearable remote sensor monitoring, virtual reality (VR) gait training, exergaming in physical therapy or exoskeletons and robotic gait assistance for neurorehabilitation.<xref rid="ajag70034-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref> These elements could benefit the physical and cognitive functions among people with PD who are over 65 years old.<xref rid="ajag70034-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref> A meta‐analysis revealed that the combination of Nintendo Wii and physiotherapy was more effective in promoting balance and QoL than traditional rehabilitation alone.<xref rid="ajag70034-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref> Other reviews identified different technological applications, such as wearable devices<xref rid="ajag70034-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="ajag70034-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> and VR rehabilitation<xref rid="ajag70034-bib-0023" ref-type="bibr">
+<sup>23</sup>
+</xref> that could also promote QoL and enhance physical attributes, such as stride length, gait and balance, without noticeable adverse effects.</p><p>While the efficacy of technological intervention on the physical attributes of people with PD has been extensively researched in technological PD interventions, their other focal point, QoL, unavoidably overlaps with the physical domain, leading to an inconclusive efficacy within the psychosocial domain. In addition, with only one review that briefly examined the usability of VR training for stroke patients and people with PD,<xref rid="ajag70034-bib-0024" ref-type="bibr">
+<sup>24</sup>
+</xref> how people with PD perceive these technological interventions and their efficacy within psychosocial well‐being remains unknown in the literature. This review aimed to explore how technological interventions affect the psychosocial well‐being of people with PD and how people with PD feel about these interventions.</p></sec><sec sec-type="methods" id="ajag70034-sec-0006"><label>2</label><title>METHODS</title><sec id="ajag70034-sec-0007"><label>2.1</label><title>Literature search</title><p>Five databases were selected for the current review, namely Embase, MEDLINE, Web of Science, PsycInfo and CENTRAL from Cochrane Library with e‐publications ahead of their printings. These databases were systematically searched in November 2021 using the Population, Intervention, Comparison and Outcome (PICO) search strategy. Additional Medical Subject Headings (MeSH) for PubMed were used. Search keywords and their synonyms were shown in Table <xref rid="ajag70034-tbl-0001" ref-type="table">1</xref>.</p><table-wrap position="float" id="ajag70034-tbl-0001" content-type="TABLE" orientation="portrait"><label>TABLE 1</label><caption><p>Search keywords and strategy for databases and MeSH term for PubMed.</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><thead valign="bottom"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="bottom" rowspan="1" colspan="1">Categories</th><th align="left" valign="bottom" rowspan="1" colspan="1">Keywords and synonyms</th></tr></thead><tbody valign="top"><tr><td align="left" colspan="2" valign="top" rowspan="1">Population (P)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Target population</p>
+<p>AND</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">aged [MeSH] OR aged[Title/Abstract] OR older adults[Title/Abstract] OR Senior[Title/Abstract] OR over age 60[Title/Abstract] OR over age 65[Title/Abstract] OR elderly[Title/Abstract] OR Young‐old [Title/Abstract] OR old‐old[Title/Abstract] OR long‐term care[Title/Abstract] OR late life[Title/Abstract] OR old age[Title/Abstract] OR older people [Title/Abstract]</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Condition</td><td align="left" valign="top" rowspan="1" colspan="1">Parkinson Disease[MeSH] OR Parkinson Disease[Title/Abstract] OR parkinsonism [Title/Abstract] OR parkinson's disease[Title/Abstract] OR Parkinson[Title/Abstract] OR parkinsonian syndromes [Title/Abstract]</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Intervention (I)</td><td align="left" valign="top" rowspan="1" colspan="1">Wearable Electronic Devices [MeSH] OR wearable technology[Title/Abstract] OR wearable sensors[Title/Abstract] OR wearable[Title/Abstract] OR technology[Title/Abstract] OR technologies[Title/Abstract] OR technological intervention[Title/Abstract] OR Robotics[Title/Abstract] OR Robotic[Title/Abstract] OR Robots[Title/Abstract] OR Robot [Title/Abstract] OR social robots[Title/Abstract] OR surgical robots[Title/Abstract] OR assistive robots[Title/Abstract] OR Robotic system[Title/Abstract] OR Virtual reality[Title/Abstract] OR VR[Title/Abstract] OR Augmented reality[Title/Abstract] OR AR[Title/Abstract]</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Outcome (O)</td><td align="left" valign="top" rowspan="1" colspan="1">psychosocial well‐being[Title/Abstract] OR psychosocial wellbeing[Title/Abstract] OR psychological well‐being[Title/Abstract] OR psychological wellbeing[Title/Abstract] OR Subjective well‐being[Title/Abstract] OR Subjective wellbeing[Title/Abstract] OR social well‐being[Title/Abstract] OR social wellbeing[Title/Abstract] OR Life satisfaction[Title/Abstract] OR Happiness[Title/Abstract] OR Quality of life[Title/Abstract] OR social connectedness[Title/Abstract]</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Combination</td><td align="left" valign="top" rowspan="1" colspan="1">P AND I AND O</td></tr></tbody></table></table-wrap></sec><sec id="ajag70034-sec-0008"><label>2.2</label><title>Screening and eligibility criteria</title><p>Articles were required to fit the following inclusion criteria in the current review: (1) have people with PD as their target population; (2) quantitative, qualitative or mixed‐method study design; (3) primary research with technological intervention; (4) involves at least one method to explore user perception or psychosocial well‐being of people with PD; (5) available full‐text; (6) published between 2000 and 2022. The current review focused on research after 2000 since the technological PD research trend has been steadily growing since the late 2000s, and more were published after 2016.<xref rid="ajag70034-bib-0025" ref-type="bibr">
+<sup>25</sup>
+</xref>
+</p><p>Articles were excluded if the following criteria were met: (1) involved technological intervention that solely acted as a platform for professionals to provide therapy; (2) involved in medication titration; (3) brain stimulation studies; (4) grey literature, such as conference papers, presentations or posters; (5) not written in English; and (6) study protocol.</p></sec><sec id="ajag70034-sec-0009"><label>2.3</label><title>Data extraction</title><p>The title and abstract of each article were screened by the researcher, followed by a subsequent full‐text screening. A manual search included three articles with embedded qualitative elements<xref rid="ajag70034-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref>, <xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="ajag70034-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref> from the key journal (<italic toggle="yes">Sensor</italic>) and Google Scholar since the user perception related to the psychosocial well‐being domains of people with PD was not explicitly stated in the abstract. Data were extracted from the eligible literature for further analysis: (1) the basic information (first author, publishing year and location), (2) study design, (3) demographic data of participants, (4) details of intervention (dosage, duration and frequency), (5) related psychosocial domains and (6) result.</p></sec><sec id="ajag70034-sec-0010"><label>2.4</label><title>Quality appraisal</title><p>A Mixed Method Appraisal Tool (MMAT version 2018)<xref rid="ajag70034-bib-0029" ref-type="bibr">
+<sup>29</sup>
+</xref> was used to evaluate the quality of the selected paper. The MMAT is considered a unique and promising tool<xref rid="ajag70034-bib-0030" ref-type="bibr">
+<sup>30</sup>
+</xref> that allows investigators to appraise quantitative, qualitative and mixed‐method studies using the same appraisal tool. The MMAT recorded a moderately replicable to perfect consensus inter‐rater reliability in its previous version. Two reviewers (L.T.K. and T.M,K) appraised the quality of each article independently based on the following procedures. Researchers completed the two screening questions and then categorised articles into three main categories: qualitative, mixed‐method and quantitative study design to appraise their respective criteria.<xref rid="ajag70034-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>
+</p><p>Quality assessment identified a good fit between research designs and questions. The MMAT rating ranged from 25% to 100% (25% for each criterion passed). Twenty‐five studies passed more than three assessment criteria. One study that scored 25% was a case study of a PD patient, hence the relatively high risk of bias. Eight studies utilised various qualitative research elements, from open‐ended questions within the questionnaire to individual semi‐structured interviews with purposeful sampling. Only three studies were classified as mixed‐method or qualitative studies according to the standards of the MMAT. All inter‐rater discrepancies were discussed until consensus was reached, and no paper was excluded due to low‐quality ratings.<xref rid="ajag70034-bib-0029" ref-type="bibr">
+<sup>29</sup>
+</xref>
+</p></sec><sec id="ajag70034-sec-0011"><label>2.5</label><title>Data analysis</title><p>A mixed‐method data synthesis approach was adopted to clarify how complex interventions could serve the PD population.<xref rid="ajag70034-bib-0032" ref-type="bibr">
+<sup>32</sup>
+</xref> A thematic synthesis approach proposed by Thomas and Harden<xref rid="ajag70034-bib-0033" ref-type="bibr">
+<sup>33</sup>
+</xref> was adopted to synthesise the appropriateness, acceptability and perceived effectiveness from extracted qualitative data and which aimed for conceptual saturation. The process started with inductive free coding on selected articles, without hierarchical structure, in order to understand the phenomenon without the constraint of the research objectives. Similar codes were then grouped for descriptive themes and revisited for consistency and interpretation. Finally, analytical themes were synthesised based on the research objectives that were established on the primary data, but also with a fresh perspective and understanding of the reviewed topic.<xref rid="ajag70034-bib-0034" ref-type="bibr">
+<sup>34</sup>
+</xref>
+</p><p>With most of the included articles (<italic toggle="yes">n</italic> = 24) having integrated QoL measurements, eight QoL and five different emotional well‐being measurements were implemented to assess the subjective well‐being domains of people with PD. Meta‐analysis was not feasible for synthesising quantitative data due to the wide variety of implemented psychometric tools. Therefore, due to high heterogeneity, a narrative synthesis was adopted to analyse quantitative data.<xref rid="ajag70034-bib-0035" ref-type="bibr">
+<sup>35</sup>
+</xref>
+</p><p>Ethics statement is not applicable for the current review as it only involves published journal articles.</p></sec></sec><sec sec-type="results" id="ajag70034-sec-0012"><label>3</label><title>RESULTS</title><p>The systematic search of six databases retrieved 336 publications. A further 14 papers were included from the key journal (<italic toggle="yes">Sensor</italic>) and Google Scholar. After removing duplications, 265 studies' abstracts and titles were screened for eligibility. Forty‐nine journals were successfully extracted for full‐text review, and 27 studies fulfilled the inclusion criteria. The screening process is illustrated with the PRISMA flow chart<xref rid="ajag70034-bib-0036" ref-type="bibr">
+<sup>36</sup>
+</xref> shown in Figure <xref rid="ajag70034-fig-0001" ref-type="fig">1</xref>.</p><fig position="float" fig-type="FIGURE" id="ajag70034-fig-0001" orientation="portrait"><label>FIGURE 1</label><caption><p>PRISMA flow chart.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-1" orientation="portrait" xlink:href="AJAG-44-0-g001.jpg"><?image-name AJAG-44-0-g001.jpg?><?image-size 116334?><?image-md5 b21bb3f27f6c945b6a44db449c5e87c6?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1183?><?image-original-width 1064?><?image-scaled-height 788?><?image-scaled-width 709?><?image-cloudpmc-urn urn:cdn:blobs/019a/12048698/b21bb3f27f6c/AJAG-44-0-g001.jpg?><?thumb-name AJAG-44-0-g001.gif?><?thumb-size 3168?><?thumb-md5 e1d9df15e37aaff1cd559bd8ac00ffdb?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 111?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/019a/12048698/e1d9df15e37a/AJAG-44-0-g001.gif?></graphic></fig><sec id="ajag70034-sec-0013"><label>3.1</label><title>Overview of reviewed articles</title><p>Twenty‐seven studies across 13 countries published from 2010 to 2022 were selected for this review. There were 24 quantitative studies, two qualitative studies and one mixed‐method study, with 12 being pilot studies or case reports. The majority of the reviewed articles were published from 2018 onward (<italic toggle="yes">n</italic> = 19), and the interventions lasted an average of 6.4 weeks. About half of the studies were completed in Europe (<italic toggle="yes">n</italic> = 13), while a few studies were done in North America (<italic toggle="yes">n</italic> = 5), Asia (<italic toggle="yes">n</italic> = 5) and South America (<italic toggle="yes">n</italic> = 4). Different technologies were used in these studies: gaming applications (<italic toggle="yes">n</italic> = 8); gait and balance training (<italic toggle="yes">n</italic> = 8); wearable devices (<italic toggle="yes">n</italic> = 4); mobile applications (<italic toggle="yes">n</italic> = 3); telehealth system (<italic toggle="yes">n</italic> = 2); metronome (<italic toggle="yes">n</italic> = 1); social robot (<italic toggle="yes">n</italic> = 1); and VR/AR technology (<italic toggle="yes">n</italic> = 11). Extracted data are presented in Table <xref rid="ajag70034-tbl-0002" ref-type="table">2</xref>.</p><table-wrap position="float" id="ajag70034-tbl-0002" content-type="TABLE" orientation="portrait"><label>TABLE 2</label><caption><p>Psychosocial‐related user perception and effectiveness of PD technological intervention.</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><thead valign="bottom"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="bottom" rowspan="1" colspan="1">Authors, years, place and setting</th><th align="left" valign="bottom" rowspan="1" colspan="1">Study design</th><th align="left" valign="bottom" rowspan="1" colspan="1">Sample</th><th align="left" valign="bottom" rowspan="1" colspan="1">Intervention</th><th align="left" valign="bottom" rowspan="1" colspan="1">Related well‐being domains</th><th align="left" valign="bottom" rowspan="1" colspan="1">Perception</th><th align="left" valign="bottom" rowspan="1" colspan="1">Effectiveness</th></tr></thead><tbody valign="top"><tr><td align="left" colspan="7" valign="top" rowspan="1">Wearable device</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Cochen De Cock et al.<xref rid="ajag70034-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>
+</p>
+<p>France</p>
+<p>Setting: Community—Home based</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 45</p>
+<p>Mean age: 65</p>
+<p>Male: 56%</p>
+<p>MDS‐UPDRS‐III: ≥1 and &lt;3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Smartphone application and a wearable sensor (BeatWalk) for gait rehabilitation by modifying music tempo to induce spontaneous gait</p>
+<p>Duration: 4 weeks</p>
+<p>Frequency: 5 days/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Positive emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0001"><list-item id="ajag70034-li-0001"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0002"><p>T1: Week 4</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">More neutral responses were noted on user enjoyment</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>EQ‐5D: QoL score significantly improved (mean score: 9.14 at T0; 7.86 at T1, <italic toggle="yes">p</italic> = 0.05)</p>
+<p>LARS: and degree of apathy was significantly decreased (mean score: ‐7.3 at T0; ‐9.0 at T1. <italic toggle="yes">p</italic> = 0.02)</p>
+<p>BDI and PAS: No significant differences (<italic toggle="yes">p</italic> =  0.91 &amp; 0.57 respectively)</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Tunur et al.<xref rid="ajag70034-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref>
+</p>
+<p>USA</p>
+<p>Setting: Community</p>
+</td><td align="char" char="×" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 7</p>
+<p>Mean age: 69</p>
+<p>Male: 43%</p>
+<p>H and Y stage: &gt;3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>AR dancing application (moving through glass) with google glass to improve mobility and balance</p>
+<p>Duration: 3 weeks</p>
+<p>Frequency: Daily</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Positive and negative emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0002"><list-item id="ajag70034-li-0003"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0004"><p>T1: Week 3</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Participants would regard using the application as an enjoyable experience and identified positive effects from intervention</p>
+<p>Barriers identified as confusing instructions, difficult controls and uncomfortable to wear</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">PDQL and BDI: No significant differences (statistic not shown)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Hermanns et al.<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>
+</p>
+<p>USA</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative descriptive with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 5</p>
+<p>Mean age: 73</p>
+<p>Male: 60%</p>
+<p>H and Y stage: 1–4</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>The combination of a physical activity tracker (Fitbit Alta HR) and a tablet (iPad) to view exercise videos and access online support group</p>
+<p>Duration: 12 weeks</p>
+<p>Frequency: Three times/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SocWB‐</p>
+<p>Social integration</p>
+<p>PWB‐</p>
+<p>Positive relations with other</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0003"><list-item id="ajag70034-li-0005"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0006"><p>T1: Week 12</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Reported with negative evaluation, such as ‘terrible’, ‘do not like it’ or ‘never very good at it’ if people with Parkinson's disease fail to master the operation techniques</p>
+<p>Themes identified: <italic toggle="yes">Encouragement</italic>
+</p>
+<p>Messages shared were inspiring, courage and hope inducing among peers</p>
+<p>
+<italic toggle="yes">Support</italic>
+</p>
+<p>This theme was most prominent in regards on using a tracker and doing physical activity, thinking of a workaround themselves</p>
+<p>
+<italic toggle="yes">Group participations</italic>
+</p>
+<p>If all participants were more involved, it could enhance the likability of the intervention</p>
+<p>Frustration was noted if people with Parkinson's disease cannot participate in such social interaction</p>
+</td><td align="char" char="×" valign="top" rowspan="1" colspan="1">
+<p>FACT‐G: No significant difference identified in total score and the following subscales (Wilcoxon signed‐rank tests. <italic toggle="yes">p</italic> &gt; 0.05)</p>
+<p>Physical well‐being</p>
+<p>Social/ Family well‐being</p>
+<p>Emotional well‐being</p>
+<p>Functional well‐being</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Volpe et al.<xref rid="ajag70034-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref>
+</p>
+<p>Canada</p>
+<p>Setting: Clinical</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 40</p>
+<p>G1 Mean age: 66.5</p>
+<p>G2 Mean age: 69.6</p>
+<p>Male: 40%</p>
+<p>H and Y stage: ≥2</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Wearable Proprioceptive Stabiliser (EquistasiH) with combination of physiotherapy for rehabilitation of postural instability</p>
+<p>Duration: 2 months</p>
+<p>Frequency of wearing the intervention:</p>
+<p>1–3 weeks: 6 days/week</p>
+<p>4–8 weeks: 5 days/week</p>
+<p>G1: active device</p>
+<p>G2: Inactive device</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐39</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0004"><list-item id="ajag70034-li-0007"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0008"><p>T1: Weeks 8–9</p></list-item><list-item id="ajag70034-li-0009"><p>T2: Week 16</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PDQ‐39: G1 has a significant improvement on QoL score from T0–T1 (‐48.8%, <italic toggle="yes">p</italic> = 0.004) and improvement retained at T2 in G1 (<italic toggle="yes">p</italic> = 0.039)</p>
+</td></tr><tr><td align="left" colspan="7" valign="top" rowspan="1">Mobile apps</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Kim et al.<xref rid="ajag70034-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>
+</p>
+<p>Korea</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 21</p>
+<p>Mean age: 72.4</p>
+<p>Male: 19%</p>
+<p>H and Y stage: 1–4</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>A mobile application to facilitate exercise, including stretching, aerobic, balance and coordination and vocal exercises</p>
+<p>Duration: 8 weeks</p>
+<p>Frequency: Duration set by therapist</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Satisfaction</p>
+<p>Negative emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0005"><list-item id="ajag70034-li-0010"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0011"><p>T1: Week 8</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Positive responses on self‐reported usability questionnaire, such as ‘satisfaction’, ‘role expectation for rehabilitation’ and ‘adequate difficulty’ were noted from participants</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>GDS—short form: Significant improvements (<italic toggle="yes">p</italic> = 0.04) in depression</p>
+<p>PDQ‐39: Significant improvements in total score (<italic toggle="yes">p</italic> = 0.02), but non‐significant change in emotional well‐being domain (<italic toggle="yes">p</italic> =  0.93)</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Campo‐Prieto et al.<xref rid="ajag70034-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref>
+</p>
+<p>Spain</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Qualitative study</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 4</p>
+<p>Mean age: 62.2</p>
+<p>Male: 75%</p>
+<p>H and Y stage: 2</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>An immersive virtual environment accessed by HTC Vive ProTM for physical rehabilitation</p>
+<p>Duration: Two sessions in 2 weeks</p>
+<p>Frequency: Not specified</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Satisfaction</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>GEQ scores highlighted positive items</p>
+<p>Positive response from Satisfaction Ad Hoc Questionnaire includes the intervention being entertaining and fun, realistic motivating and relaxing</p>
+<p>One respondent replied that is their best experience to date while some other also claim the intervention period was too short</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Ginis et al.<xref rid="ajag70034-bib-0055" ref-type="bibr">
+<sup>55</sup>
+</xref>
+</p>
+<p>Belgium</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 40</p>
+<p>Mean age: Not specified</p>
+<p>Male: Not specified</p>
+<p>H and Y stage: 2–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>CuPiD system, a smartphone device with two built in applications, ABF‐gait (audio biofeedback) and FOG‐cue (instrumented cueing)</p>
+<p>G1: CuPiD training</p>
+<p>G2: Control training</p>
+<p>Duration: 6 weeks</p>
+<p>Frequency: Three times/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>EWB‐</p>
+<p>Balance of positive and negative emotions</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0006"><list-item id="ajag70034-li-0012"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0013"><p>T1: Week 6</p></list-item><list-item id="ajag70034-li-0014"><p>T2: Week 10</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SF‐36: Reported with significant time by group effect (F<sub>(2,108)</sub> = 1.58, <italic toggle="yes">p</italic> &lt; 0.05, η<sup>2</sup> = 0.06) on physical health domain. QoL maintained in intervention group but noted deterioration for control among people with Parkinson's disease</p>
+<p>No significant difference on mental health subdomain score for both groups (<italic toggle="yes">p</italic> = 0.75)</p>
+</td></tr><tr><td align="left" colspan="7" valign="top" rowspan="1">Gaming</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>van Beek et al.<xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>
+</p>
+<p>Switzerland</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative descriptive with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 10</p>
+<p>Mean age: 65.4</p>
+<p>Male: 70%</p>
+<p>H and Y stages: 2–4</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Exergaming (Leap Motion Controller) Dexterity Intervention with augmented VR</p>
+<p>Duration: 4 weeks</p>
+<p>Frequency: Two time/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Positive emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0007"><list-item id="ajag70034-li-0015"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0016"><p>T1: Week 4</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Participants were noted with generally positive impressions and enjoyed the interactive elements of the intervention, but a high level of concentration was required because of intervention's difficult level</p>
+<p>The low sensitivity of the device was reported by people with Parkinson's disease and two of them wished the intervention to last longer</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PDQ‐39: Significant time × group interaction effect in total (F<sub>(1,8)</sub> = 8.53, <italic toggle="yes">p</italic> = 0.02, η<sup>2</sup> = 0.52)score for poor dexterity participants, while no significant improvement could be found with good dexterity participants (<italic toggle="yes">p</italic> = 0.93)</p>
+<p>No subjective well‐being/ social subdomain scores of PDQ‐39 was reported</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Sánchez‐Herrera‐Baeza et al.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>
+</p>
+<p>Spain</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Mixed methods</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 6</p>
+<p>Mean age: 74.5</p>
+<p>Male: 83%</p>
+<p>H and Y stage: 1–4</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Serious gaming (immersive VR) with leap motion to improve the function of upper extremities</p>
+<p>Duration: 6 weeks</p>
+<p>Frequency: Three times/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PWB‐
+<list list-type="order" id="ajag70034-list-0008"><list-item id="ajag70034-li-0017"><p>Personal growth</p></list-item><list-item id="ajag70034-li-0018"><p>Positive relations with other</p></list-item><list-item id="ajag70034-li-0019"><p>Autonomy</p></list-item></list>
+</p>
+<p>SocWB‐</p>
+<p>Social integration</p>
+<p>SubWB‐
+<list list-type="order" id="ajag70034-list-0009"><list-item id="ajag70034-li-0020"><p>Negative emotions</p></list-item><list-item id="ajag70034-li-0021"><p>Satisfaction</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Psychological:</p>
+<p>Participant feels awkward, nervous, at fear and surprised during the adaptation period, but gradually becoming more comfortable</p>
+<p>participants believed the intervention is more of a mental challenge than a physical one, it improved their mental and cognitive state more than the targeted physical state</p>
+<p>Social:</p>
+<p>The intervention encouraged participants to share their experience among themselves, provide mutual support and facing the intervention together</p>
+<p>Barriers and facilitators:</p>
+<p>Overcoming challenges would give them a sense of satisfaction, become more competent on daily living and bring them closer to their family. But failed to do so would lead to sense of frustration</p>
+<p>Nervousness and tension were noted as they wish to do their best. Boredom experienced was originated from the monotonous intervention design</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Participants showed a high degree of satisfaction with CSQ‐8. (mean of 3.66/4)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Nuic et al.<xref rid="ajag70034-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref>
+</p>
+<p>France</p>
+<p>Setting: Not specified</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 10 (with FOG and/or postural instability)</p>
+<p>Mean age: 64.2</p>
+<p>Male: 50%</p>
+<p>H and Y stage: ≥3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>A customised videogame hosted in Kinect system, where participants would response to visual/auditory cues</p>
+<p>Duration: 9 weeks</p>
+<p>Frequency: Three sessions/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Positive emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0010"><list-item id="ajag70034-li-0022"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0023"><p>T1: 9th session</p></list-item><list-item id="ajag70034-li-0024"><p>T2: 18th session</p></list-item><list-item id="ajag70034-li-0025"><p>T3: Week 12</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Seven out of 10 participants rated the game as amusing</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>EPN‐31: Non‐significant change (χ<sup>2</sup>(5) = 3.08, <italic toggle="yes">p</italic> = 0.69) identified in participants' negative affect, with their positive affects decreasing over time (F<sub>(5,45)</sub> = 1.88, <italic toggle="yes">p</italic>‐0.11)</p>
+<p>PDQ‐39SI: Non‐significant change in QoL (<italic toggle="yes">p</italic> = 0.13)</p>
+<p>No subjective well‐being/ social subdomain scores of PDQ‐39SI was reported</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Alves et al.<xref rid="ajag70034-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>
+</p>
+<p>Brazil</p>
+<p>Setting: Laboratories</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 27</p>
+<p>Mean age: 61</p>
+<p>Male: 93%</p>
+<p>H and Y stage: 1</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Motor and cognitive games that hosted on Xbox Kinect and Nintendo Wii</p>
+<p>G1: Nintendo Wii™</p>
+<p>G2: Xbox Kinect™</p>
+<p>G3: Control group (no rehabilitation)</p>
+<p>Duration: 5 weeks</p>
+<p>Frequency: Two sessions/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Negative emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0011"><list-item id="ajag70034-li-0026"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0027"><p>T1: Week 1</p></list-item><list-item id="ajag70034-li-0028"><p>T2: Week 5</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>BAI: G1 were noted with significantly decreased anxiety levels from T0‐T1 (F<sub>(2,19)</sub> = 3.76, <italic toggle="yes">p</italic> = 0.045) and sustained till follow‐up (<italic toggle="yes">p</italic> = 0.031)</p>
+<p>G2 failed to improve anxiety level (p≥ 0.05, power= 0.112)</p>
+<p>WHOQOL‐OLD: No significant difference on QoL among all three groups (<italic toggle="yes">p</italic> ≥ 0.05, power = 0.102)</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Ferraz et al.<xref rid="ajag70034-bib-0056" ref-type="bibr">
+<sup>56</sup>
+</xref>
+</p>
+<p>Brazil</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 62</p>
+<p>Mean age: 69</p>
+<p>Male: 60%</p>
+<p>H and Y stage: 2–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Exergaming with Xbox 360 Kinect, containing a series of mini games</p>
+<p>Duration: 8 weeks</p>
+<p>Frequency: Three sessions/week</p>
+<p>G1: Functional training</p>
+<p>G2: Bicycle exercise,</p>
+<p>G3: Exergaming</p>
+<p>Goal: Walking capacity</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Negative emotion</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0012"><list-item id="ajag70034-li-0029"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0030"><p>T1: Week 8</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>GDS: No significant difference across all groups (<italic toggle="yes">p</italic> &gt; 0.05)</p>
+<p>G1:</p>
+<p>EQ‐5D: Significantly improved total score (<italic toggle="yes">p</italic> = 0.014)</p>
+<p>PDQ‐39: No significant difference (<italic toggle="yes">p</italic> = 0.069)</p>
+<p>G3:</p>
+<p>EQ‐5D: No significant difference (<italic toggle="yes">p</italic> = 0.31)</p>
+<p>PDQ‐39: Significantly improved total score (<italic toggle="yes">p</italic> = 0.004)</p>
+<p>No subjective well‐being/ social subdomain scores of PDQ‐39 was reported</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Pompeu et al.<xref rid="ajag70034-bib-0057" ref-type="bibr">
+<sup>57</sup>
+</xref>
+</p>
+<p>Brazil</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 7</p>
+<p>Mean age: 72</p>
+<p>Male: 86%</p>
+<p>H and Y Stage: 2–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Using Kinect games for motor and cognitive training, includes elements of balancing and postural adjustments</p>
+<p>Duration: 6 weeks</p>
+<p>Frequency: Three sessions/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐39</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0013"><list-item id="ajag70034-li-0031"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0032"><p>T1: Week 6</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39: Improved total mean score ( T0= 27.8 T1 = 22.34 )</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Santos et al.<xref rid="ajag70034-bib-0058" ref-type="bibr">
+<sup>58</sup>
+</xref>
+</p>
+<p>Brazil</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 45</p>
+<p>Mean age: 64.3</p>
+<p>Male: 76%</p>
+<p>H and Y Stage: 1–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Virtual rehabilitation (VR) with Nintendo Wii</p>
+<p>Duration: 8 weeks</p>
+<p>Frequency: Two sessions/week</p>
+<p>G1: Nintendo Wii</p>
+<p>G2: Conventional Exercises</p>
+<p>G3: Nintendo Wii + Conventional Exercises</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐39</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0014"><list-item id="ajag70034-li-0033"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0034"><p>T1: Week 8</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39: Significantly improved QoL among all groups (<italic toggle="yes">p</italic> &lt; 0.05). But no significant between group difference (<italic toggle="yes">p</italic> = 0.331)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Yuan et al.<xref rid="ajag70034-bib-0059" ref-type="bibr">
+<sup>58</sup>
+</xref>
+</p>
+<p>Taiwan</p>
+<p>Setting: Clinical</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 24</p>
+<p>G1 Mean age: 67.8</p>
+<p>G2 Mean age: 66.5</p>
+<p>Male: 46%</p>
+<p>H and Y stages: 1–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Customised interactive video game‐based (IVGB) training (XaviX entertainment system) on balance</p>
+<p>Duration: 12 weeks</p>
+<p>Frequency: 3 days/week</p>
+<p>Gp1: 6‐week intervention + 6‐week control phase (no exercise)</p>
+<p>Gp2: 6‐week control phase + 6‐week intervention</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>SF‐36</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0015"><list-item id="ajag70034-li-0035"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0036"><p>T1: Week 6</p></list-item><list-item id="ajag70034-li-0037"><p>T2: Week 12</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">SF‐36: No significant difference observed between all subscales (<italic toggle="yes">p</italic> &gt; 0.02) after adjusting alpha value to .0031 with Bonferroni method</td></tr><tr><td align="left" colspan="7" valign="top" rowspan="1">Telehealth</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Chatto et al.<xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>
+</p>
+<p>Georgia</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative descriptive with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Participant: 67 years old</p>
+<p>Female</p>
+<p>H and Y Stage: 2</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>System for Technology‐Augmented Rehabilitation and Training (START) incorporated with an AI assistant that would provide guidance and feedback to participants when they were doing home exercise program</p>
+<p>Duration: 4 months</p>
+<p>Frequency: N.A.</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PWB‐</p>
+<p>Self‐acceptance</p>
+<p>SubWB‐</p>
+<p>Satisfaction</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0016"><list-item id="ajag70034-li-0038"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0039"><p>T1: Week 4</p></list-item><list-item id="ajag70034-li-0040"><p>T2: Week 16</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Noted with high satisfaction on intervention system and it is easy to learn, operate and timing saving nature, praising its reliability and privacy</p>
+<p>Reported being pleased with her overall experience but would be discouraged from her perceived poor performance and being confused with the feedback mechanism during the semi‐structured interview</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PDQ‐39: Scores decreased slightly from 30 to 25 (T1 and T2), indicating an improvement in her overall quality of life from T0</p>
+<p>No subjective well‐being/ social subdomain scores of PDQ‐39 was reported</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Isernia et al.<xref rid="ajag70034-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref>
+</p>
+<p>Italy</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 62</p>
+<p>Mean age: 66.8</p>
+<p>Male: 54.8</p>
+<p>H and Y stage: = &lt;2</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>The Human Empowerment Aging and Disability (HEAD) tele‐rehab program (VR) contain videos to improve balance, strength of upper and lower extremities and cognitive aspect, such as memory and dual‐task capabilities</p>
+<p>Duration (clinic): 1 month</p>
+<p>Frequency (clinic): three times/week</p>
+<p>Duration (home): 1 months</p>
+<p>Frequency (home): 5 times/week</p>
+<p>G1: HEAD Program</p>
+<p>G2: Usual Care</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Positive and negative emotions</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0017"><list-item id="ajag70034-li-0041"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0042"><p>T1: Week 4</p></list-item><list-item id="ajag70034-li-0043"><p>(end of ClinicHead)</p></list-item><list-item id="ajag70034-li-0044"><p>T2: Week 16</p></list-item><list-item id="ajag70034-li-0045"><p>(end of HomeHead)</p></list-item><list-item id="ajag70034-li-0046"><p>T3: Week 28</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SF‐12: Significantly improved mental health subscale from T0 to T1 (t = 2.18, df = 29, <italic toggle="yes">p</italic> = 0.029 )</p>
+<p>PANAS: Significant improvement on positive affect from T0 to T1 (t = 2.35, df = 30, <italic toggle="yes">p</italic> = 0.019)</p>
+</td></tr><tr><td align="left" colspan="7" valign="top" rowspan="1">Training</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Brandín‐De la Cruz et al.<xref rid="ajag70034-bib-0060" ref-type="bibr">
+<sup>60</sup>
+</xref>
+</p>
+<p>Spain</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 12</p>
+<p>Mean age: 68.8</p>
+<p>Male: 58%</p>
+<p>H and Y stage: Not specified</p>
+<p>Setting: Clinical—inpatient</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Immersive VR and antigravity treadmill training for gait rehabilitation</p>
+<p>Duration: 4 weeks</p>
+<p>Frequency: Three sessions/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐Satisfaction</p>
+<p>SF‐36</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0018"><list-item id="ajag70034-li-0047"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0048"><p>T1: Week 4</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">7/9 participants reported being ‘very satisfied’ with the training on a 5‐point Likert scale, while the others rated the intervention as ‘quite satisfied’</td><td align="left" valign="top" rowspan="1" colspan="1">SF‐36: Significant differences associated with small‐medium effect sizes on physical functioning (<italic toggle="yes">p</italic> = 0.027, d = 0.4), role physical (<italic toggle="yes">p</italic> = 0.049, d = 0.6), and bodily pain (<italic toggle="yes">p</italic> = 0.018, d = 0.5). But no significant change in mental health (<italic toggle="yes">p</italic> = 0.212, d = 0.4) and social functioning (<italic toggle="yes">p</italic> = 0.263, d = 0.4) subscale</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Capecci et al.<xref rid="ajag70034-bib-0061" ref-type="bibr">
+<sup>61</sup>
+</xref>
+</p>
+<p>Italy</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 110</p>
+<p>Mean age: 67.6</p>
+<p>Male: 45%</p>
+<p>H and Y stage: ≥2</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Robot‐assisted gait training (G‐EO system) for gait rehabilitation</p>
+<p>Duration: 4 weeks</p>
+<p>Frequency: 5 days/week</p>
+<p>G1: Robot‐assisted gait training</p>
+<p>G2: Treadmill training</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐39</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0019"><list-item id="ajag70034-li-0049"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0050"><p>T1: Week 4</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39: Significant time effect (F =  41.9, <italic toggle="yes">p</italic> &lt; 0.0001), but non‐significant group by time effect (F = 1.6, <italic toggle="yes">p</italic> = 0.2)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Lo et al.<xref rid="ajag70034-bib-0045" ref-type="bibr">
+<sup>45</sup>
+</xref>
+</p>
+<p>USA</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 4 with FOG</p>
+<p>Mean age: 63.3</p>
+<p>Male: 75%</p>
+<p>H and Y stage: Not specified</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Robot‐assisted treadmill (exoskeleton) training to reduce FOG episodes and improving gait</p>
+<p>Duration: 5 weeks</p>
+<p>Frequency: Two sessions/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB</p>
+<p>SocWB</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0020"><list-item id="ajag70034-li-0051"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0052"><p>T1: Week 5</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PDQ‐39: No meaningful changes  in Communication subscale</p>
+<p>Meaningful effect size changes on Emotional well‐being (d = ‐0.56) and Social Support (d = ‐0.52)domains. These improvements were described as ‘unexpected’ by authors</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Paker et al.<xref rid="ajag70034-bib-0062" ref-type="bibr">
+<sup>62</sup>
+</xref>
+</p>
+<p>Turkey</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 12</p>
+<p>Mean age: 65.5</p>
+<p>Male: 50%</p>
+<p>H and Y stage: 1–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Robotic treadmill training on the functional mobility and walking capacity in the ambulatory participants</p>
+<p>Duration: 5 weeks</p>
+<p>Frequency: Two session/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐39</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0021"><list-item id="ajag70034-li-0053"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0054"><p>T1: Week 5</p></list-item><list-item id="ajag70034-li-0055"><p>T2: Week 12</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PDQ: Total score was significantly improved at T1 (<italic toggle="yes">p</italic> = 0.03), while the improvement did not sustain to week T2 (<italic toggle="yes">p</italic> = 0.0117)</p>
+<p>HADS: Only measured at baseline</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Wang et al.<xref rid="ajag70034-bib-0063" ref-type="bibr">
+<sup>63</sup>
+</xref>
+</p>
+<p>China</p>
+<p>Setting: Clinical—inpatient</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 52</p>
+<p>G1 Mean age: 60.1</p>
+<p>G2: Mean age: 62</p>
+<p>Male: 56%</p>
+<p>H and Y stage: 1–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>C‐Mill (augmented reality treadmill) gait training</p>
+<p>Goal: To improves walking adaptability</p>
+<p>Duration: 1 week</p>
+<p>Frequency: Daily</p>
+<p>G1: Postural instability/gait difficulty group</p>
+<p>G2: Non postural instability/gait difficulty group</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQL</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0022"><list-item id="ajag70034-li-0056"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0057"><p>T1: Week 1</p></list-item><list-item id="ajag70034-li-0058"><p>T2: Week 12</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">PDQL: Only G2 reported with significant improvement (<italic toggle="yes">p</italic> = 0.021), no between group difference could be identified (<italic toggle="yes">p</italic> = 0.378)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Yang et al.<xref rid="ajag70034-bib-0064" ref-type="bibr">
+<sup>64</sup>
+</xref>
+</p>
+<p>Taiwan</p>
+<p>Setting: Community—Home based</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post and follow‐up design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 23</p>
+<p>G1 Mean age: 72.5</p>
+<p>G2 Mean age: 75.4</p>
+<p>Male: 74%</p>
+<p>H and Y stages: 2–3</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>VR balance training system</p>
+<p>Duration: 6 weeks</p>
+<p>Frequency: Two session/week</p>
+<p>G1: VR balance training</p>
+<p>G2: Conventional training</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐39</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0023"><list-item id="ajag70034-li-0059"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0060"><p>T1: Week 6</p></list-item><list-item id="ajag70034-li-0061"><p>T2: Week 8</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>PDQ‐39: Significant improvement on total score for both groups and retained till T2 (T1 &lt; T0, <italic toggle="yes">p</italic> = 0.047; T2 &lt; T0, <italic toggle="yes">p</italic> = 0.022)</p>
+<p>No significant group by time effect could be identified (<italic toggle="yes">p</italic> = 0.806).</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Pilleri et al.<xref rid="ajag70034-bib-0065" ref-type="bibr">
+<sup>65</sup>
+</xref>
+</p>
+<p>Italy</p>
+<p>Setting: Laboratory</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐RCT with pre–post design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 20</p>
+<p>Median age: 64.5</p>
+<p>Male: Not specified</p>
+<p>H and Y stage: 2.5–4</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>An over‐ground motor driven footboards that would move at a stable speed, and can be adjusted according to participants' ability</p>
+<p>Duration: 3 weeks</p>
+<p>Frequency: 5 days/week</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>No WB‐related subdomain scores were reported from PDQ‐8</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0024"><list-item id="ajag70034-li-0062"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0063"><p>T1: Week 3</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐8: Significantly improved total score (<italic toggle="yes">p</italic> = 0.033)</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Pazzaglia et al.<xref rid="ajag70034-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref>
+</p>
+<p>Italy</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with pre–post study design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 51</p>
+<p>Mean age: 71</p>
+<p>Male: 69%</p>
+<p>H and Y stage: Not specified</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>VR rehabilitation, with Each VR session consisted of multiple exercises</p>
+<p>Duration: 6 weeks</p>
+<p>Frequency: Three sessions/week</p>
+<p>G1: Virtual reality program</p>
+<p>G2: Conventional Program</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Balance of positive and negative emotions</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0025"><list-item id="ajag70034-li-0064"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0065"><p>T1: Week 6</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">SF‐36: Significant improvement on the mental composite score in G1 (<italic toggle="yes">p</italic> = 0.037)</td></tr><tr><td align="left" colspan="7" valign="top" rowspan="1">Robot</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Wilson et al.<xref rid="ajag70034-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref>
+</p>
+<p>USA</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Qualitative study</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 10</p>
+<p>Mean age: Not specified</p>
+<p>Male: Not specified</p>
+<p>Stage: Early to moderate</p>
+<p>Setting: Not specified</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Social robot with medication sorting abilities</p>
+<p>Duration: One time</p>
+<p>Frequency: N.A.</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB‐</p>
+<p>Negative emotion</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Generally reported with negative reactions; for example, of frustration, confusion and struggle when operating the robot</p>
+<p>Considered using social robot for medication sorting is an overkill</p>
+<p>Annoyance was noted from the lack of assistance provided</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" colspan="7" valign="top" rowspan="1">Other</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">
+<p>Elston et al.<xref rid="ajag70034-bib-0046" ref-type="bibr">
+<sup>46</sup>
+</xref>
+</p>
+<p>UK</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT with cross‐over and ‘wash‐out’ period design</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Total participants: 42</p>
+<p>Mean age: 71.5</p>
+<p>Male: 67%</p>
+<p>H and Y stage: 2–4</p>
+<p>Setting: Community</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Portable electronic metronome as acoustic cueing to improve mobility and ADL</p>
+<p>Duration: 10 weeks</p>
+<p>Frequency: N.A.</p>
+<p>G1: Early group</p>
+<p>G2: Late group</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SubWB</p>
+<p>‐Measured at
+<list list-type="simple" id="ajag70034-list-0026"><list-item id="ajag70034-li-0066"><p>T0: Baseline</p></list-item><list-item id="ajag70034-li-0067"><p>T1: Week 4</p></list-item><list-item id="ajag70034-li-0068"><p>T2: Week 10</p></list-item><list-item id="ajag70034-li-0069"><p>T3: Week 14</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">
+<p>SF‐36: Subjective meaningful change identified in role limitation (emotion) but non‐significant group by time interaction on all subdomains (<italic toggle="yes">p</italic> &gt; 0.25)</p>
+<p>PDQ‐39: Non‐significant group by time interaction across all psychosocial domains (<italic toggle="yes">p</italic> &gt; 0.1) and reduced QOL in the emotion domain (score increased by 0.83)</p>
+</td></tr></tbody></table><table-wrap-foot id="ajag70034-ntgp-0001"><fn id="ajag70034-note-0001"><p>Abbreviations: BAI, Beck Anxiety Inventory; BDI, Depression Inventory; CSQ‐8, Client Satisfaction Questionnaire; EPN‐31, Positive and Negative Emotionality Questionnaire; EQ‐5D, EuroQol‐5 Dimension; FACT‐G, functional assessment of cancer therapy—general; GDS, Geriatric Depression Scale; GEQ, Game Experience Questionnaire (postgame module); H&amp;Y, Hoehn &amp; Yahr; HADS, Hospital Anxiety and Depression Scale; LARS, Lille Apathy Rating Scale; PANAS, positive affect and negative affect schedule; PAS, Parkinson Anxiety Scale; PDQ, Parkinson's Disease Questionnaire; PDQL, Parkinson's Disease Quality of Life Questionnaire; PWB, psychological well‐being; SF, Short Form Health Survey; SocWB, social well‐being; SubWB, subjective well‐being; WHOQOLOLD, World Health Organization Quality of Life for Older Persons.</p></fn></table-wrap-foot></table-wrap><p>The 27 studies involved 752 participants, with a sample size ranging from 1 to 110 and a mean participant count of 28. The mean age of people with PD ranged from 61 to 74.5 years old, and 50% of participants were male. Twenty‐two studies adopted the Hoehn and Yahr staging scale<xref rid="ajag70034-bib-0066" ref-type="bibr">
+<sup>66</sup>
+</xref> to assess the motor functioning of their participants.</p></sec><sec id="ajag70034-sec-0014"><label>3.2</label><title>Thematic synthesis of qualitative data</title><p>‘Coping with PD technological interventions’ was identified as the overarching theme of the current review. Three psychosocial well‐being‐related themes were identified throughout the coping process: user perception of intervention design and functional appropriateness, attitude shift during coping attempts and the perceived psychosocial benefits from technological interventions.</p></sec><sec id="ajag70034-sec-0015"><label>3.3</label><title>Users' perception of the intervention design and functional appropriateness</title><p>Functional appropriateness represents the ability of an intervention to execute its intended usage.<xref rid="ajag70034-bib-0037" ref-type="bibr">
+<sup>37</sup>
+</xref> Before people with PD come into contact with the technological interventions, they will form an expectation of its intended use, design and duration. An appropriately designed intervention could induce a sense of satisfaction or reduce negative emotions when using underachieved interventions.</p><p>Intervention design and module duration were of concern among people with PD. An overcomplicated design led to a sense of frustration, struggle and annoyance. People with PD stated that using a social robot for medication sorting was ‘overkill’ when a smartphone would be considered ‘sufficient’ for medicine management.<xref rid="ajag70034-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref> On the operational aspect, people with PD were confused by the feedback mechanism should it lack sufficient elaboration or provide contradictory audio and visual performance evaluations within an AI‐assisted home exercise program.<xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref> On the contrary, if the intervention presented high reliability, high privacy and was easy to learn and operate, people with PD would be pleased with their overall experience and rate the intervention with a high satisfaction rating.<xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>
+</p><p>Intervention duration was explored in exergaming studies by Campo‐Prieto et al.<xref rid="ajag70034-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref> and van Beek et al.<xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref> where intervention duration was set between 10 and 30 min per session. Ten out of 13 participants were satisfied with the session duration, and the remaining indicated a preference for an extended session, showing that participants appreciated appropriately designed interventions.</p></sec><sec id="ajag70034-sec-0016"><label>3.4</label><title>Attitude shift during coping attempts</title><sec id="ajag70034-sec-0017"><label>3.4.1</label><title>Initial emotional responses</title><p>Undesirable emotions were shown in people with PD upon the initial contact with the technological interventions when they failed to achieve their intended use. Poor performance evaluation in task‐based interventions was reported to cause people with PD nervousness, tension and discouragement, as participants wanted to excel in the intervention study or achieve a higher score.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref> In addition, frustration was reported in the activity tracking study by Hermann et al.<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref> if participants failed to engage in online social interaction via the embedded online support group. Awkwardness, fear, boredom and frustration were also reported from people with PD when they tried a series of VR gaming interventions.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> In contrast, pleasant feelings were also identified, where people with PD found interventions amusing and enjoyable in gaming.<xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>, <xref rid="ajag70034-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref> and AR dancing.<xref rid="ajag70034-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref>
+</p></sec><sec id="ajag70034-sec-0018"><label>3.4.2</label><title>Barriers that were encountered</title><p>Technological difficulties encountered by people with PD were focused on system operation, levels of difficulties and cognitive demand. People with PD found it challenging to navigate the intervention system if the system had poor hardware sensitivity or confusing instructions, and feedback was given. Technical support was required from fellow participants and researchers for possible workarounds/guidance.<xref rid="ajag70034-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref>, <xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>, <xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>, <xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>, <xref rid="ajag70034-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref>
+</p><p>In addition, people with PD regarded VR gaming interventions as more cognitively demanding than the intended physical challenges and were more of a mental challenge than physical rehabilitation.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> Similar mental challenges were observed in the exergaming intervention, where participants claimed the intervention required a high concentration level due to its difficulty setting.<xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>
+</p></sec><sec id="ajag70034-sec-0019"><label>3.4.3</label><title>Attitude shift</title><p>If people with PD successfully overcame the aforementioned challenges and transitioned through the initial adaptation period, the reported nervousness and awkward feelings gradually subsided as they became comfortable and experienced in managing the intervention.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> Similar scenarios were also found in the activity tracking study,<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref> where people with PD initially evaluated the intervention negatively when they failed to cope with the intervention (through iPad) but had no problems working through it once they figured it out.</p></sec></sec><sec id="ajag70034-sec-0020"><label>3.5</label><title>Perceived psychosocial benefits from technological interventions</title><sec id="ajag70034-sec-0021"><label>3.5.1</label><title>Social support</title><p>Improved peer interactions and relationships were identified from the reviewed articles. People with PD experienced a sense of satisfaction and were closer to their family after overcoming the previously mentioned technological and cognitive challenges.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> The activity tracking study by Hermann et al. encouraged people with PD to share their experience of performing physical activities with fellow participants in their virtual support group.<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref> Prosocial behaviours were expressed through peer encouragement and support. These peer interactions were described as inspiring, hope‐inducing and supportive.</p><p>During the VR gaming study, mutual support among participants was observed by the sharing of their experiences of overcoming challenges and comparing scores with each other.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> Such interactive features between the exergaming intervention and people with PD were highly valued.<xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>
+</p></sec><sec id="ajag70034-sec-0022"><label>3.5.2</label><title>Autonomy</title><p>From the VR gaming intervention,<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> people with PD asserted that the intervention had more effect on mental and cognitive state than physical attributes, and it promoted their autonomy by helping them become more competent in daily living.</p></sec></sec><sec id="ajag70034-sec-0023"><label>3.6</label><title>Effectiveness on improving psychosocial well‐being</title><sec id="ajag70034-sec-0024"><label>3.6.1</label><title>Emotional well‐being</title><p>The positive and negative emotional feelings of people with PD were the most quantitatively measured psychosocial domain among the reviewed articles and were often embedded into QoL scales. Among the 24 studies measuring QoL, 14 utilised the PD Questionnaire (PDQ; <italic toggle="yes">n</italic> = 14), and six adopted the Short Form‐12 and 36 (SF‐12 and SF‐36). While only nine (four RCTs; four non‐RCTs; one descriptive study) reported the psychosocial subscale of the QoL scale, three (one RCT and two non‐RCTs) documented the following significant subdomain changes (see Table <xref rid="ajag70034-tbl-0003" ref-type="table">3</xref>).</p><table-wrap position="float" id="ajag70034-tbl-0003" content-type="TABLE" orientation="portrait"><label>TABLE 3</label><caption><p>Psychosocial improvements identified from reviewed articles.</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><thead valign="bottom"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="bottom" rowspan="1" colspan="1">Reviewed articles</th><th align="left" valign="bottom" rowspan="1" colspan="1">Study type</th><th align="left" valign="bottom" rowspan="1" colspan="1">Scales adopted</th><th align="left" valign="bottom" rowspan="1" colspan="1">Effectiveness</th></tr></thead><tbody valign="top"><tr><td align="left" colspan="4" valign="top" rowspan="1">Wearable device</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Cochen De Cock et al.<xref rid="ajag70034-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0027"><list-item id="ajag70034-li-0070"><p>EQ5‐D</p></list-item><list-item id="ajag70034-li-0071"><p>LARS</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0028"><list-item id="ajag70034-li-0072"><p>Overall QoL score significantly improved</p></list-item><list-item id="ajag70034-li-0073"><p>Degree of apathy was significantly decreased</p></list-item></list>
+</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Volpe et al.<xref rid="ajag70034-bib-0054" ref-type="bibr">
+<sup>54</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39:</td><td align="left" valign="top" rowspan="1" colspan="1">Significant improvement on overall QoL score</td></tr><tr><td align="left" colspan="4" valign="top" rowspan="1">Mobile apps</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Kim et al.<xref rid="ajag70034-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0029"><list-item id="ajag70034-li-0074"><p>GDS—short form</p></list-item><list-item id="ajag70034-li-0075"><p>PDQ‐39</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0030"><list-item id="ajag70034-li-0076"><p>Significantly reduced in depressive symptoms</p></list-item><list-item id="ajag70034-li-0077"><p>Significantly improved total score, but not emotional well‐being subdomain</p></list-item></list>
+</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Ginis et al.<xref rid="ajag70034-bib-0055" ref-type="bibr">
+<sup>55</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">SF‐36</td><td align="left" valign="top" rowspan="1" colspan="1">Significant time by group effect on physical health domain, but no significant difference on mental health subdomain</td></tr><tr><td align="left" colspan="4" valign="top" rowspan="1">Gaming</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">van Beek et al.<xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative descriptive</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Significant time × group interaction effect in total score for poor dexterity participants</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Alves et al.<xref rid="ajag70034-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0031"><list-item id="ajag70034-li-0078"><p>BAI</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0032"><list-item id="ajag70034-li-0079"><p>Significantly reduced anxiety levels in Nintendo Wii™ group till follow‐up</p></list-item></list>
+</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Ferraz et al.<xref rid="ajag70034-bib-0056" ref-type="bibr">
+<sup>56</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0033"><list-item id="ajag70034-li-0080"><p>EQ‐5D</p></list-item><list-item id="ajag70034-li-0081"><p>PDQ‐39</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>Functional training group:
+<list list-type="order" id="ajag70034-list-0034"><list-item id="ajag70034-li-0082"><p>Significantly improved total score</p></list-item><list-item id="ajag70034-li-0083"><p>Non‐significant changes</p></list-item></list>
+</p>
+<p>Exergaming group:
+<list list-type="order" id="ajag70034-list-0035"><list-item id="ajag70034-li-0084"><p>Non‐significant changes</p></list-item><list-item id="ajag70034-li-0085"><p>Significantly improved total score</p></list-item></list>
+</p>
+</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Pompeu et al.<xref rid="ajag70034-bib-0057" ref-type="bibr">
+<sup>57</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Improved total score</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Santos et al.<xref rid="ajag70034-bib-0058" ref-type="bibr">
+<sup>58</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Significantly improved QOL across all groups</td></tr><tr><td align="left" colspan="4" valign="top" rowspan="1">Telehealth</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Chatto et al.<xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative descriptive</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Improved QOL score on one participant</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Isernia et al.<xref rid="ajag70034-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0036"><list-item id="ajag70034-li-0086"><p>SF‐12</p></list-item><list-item id="ajag70034-li-0087"><p>PANAS</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0037"><list-item id="ajag70034-li-0088"><p>Significantly improved mental health subscale</p></list-item><list-item id="ajag70034-li-0089"><p>Significantly improved positive affect</p></list-item></list>
+</p>
+</td></tr><tr><td align="left" colspan="4" valign="top" rowspan="1">Training</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Brandín‐De la Cruz et al.<xref rid="ajag70034-bib-0060" ref-type="bibr">
+<sup>60</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">SF‐36</td><td align="left" valign="top" rowspan="1" colspan="1">Significant differences documented in physical domains, but not mental health subscale</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Capecci et al.<xref rid="ajag70034-bib-0061" ref-type="bibr">
+<sup>61</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Total score decreased by 15%</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Lo et al.<xref rid="ajag70034-bib-0045" ref-type="bibr">
+<sup>45</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Meaningful effect size changes on Emotional well‐being and Social Support domains, but not in Communication subscale</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Paker et al.<xref rid="ajag70034-bib-0062" ref-type="bibr">
+<sup>62</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ</td><td align="left" valign="top" rowspan="1" colspan="1">Significantly improved overall score</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Wang et al.<xref rid="ajag70034-bib-0063" ref-type="bibr">
+<sup>63</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">PDQL</td><td align="left" valign="top" rowspan="1" colspan="1">Only non‐postural instability/ gait difficulty group reported with significant improvement</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Yang et al.<xref rid="ajag70034-bib-0064" ref-type="bibr">
+<sup>64</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐39</td><td align="left" valign="top" rowspan="1" colspan="1">Significantly improved total score for both groups with pairwise comparisons</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Pilleri et al.<xref rid="ajag70034-bib-0065" ref-type="bibr">
+<sup>65</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative non‐randomised</td><td align="left" valign="top" rowspan="1" colspan="1">PDQ‐8</td><td align="left" valign="top" rowspan="1" colspan="1">Significantly improved total score</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Pazzaglia et al.<xref rid="ajag70034-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">SF‐36</td><td align="left" valign="top" rowspan="1" colspan="1">Significantly improved mental composite score</td></tr><tr><td align="left" colspan="4" valign="top" rowspan="1">Metronome</td></tr><tr><td align="left" style="padding-left:10%" valign="top" rowspan="1" colspan="1">Elston et al.<xref rid="ajag70034-bib-0046" ref-type="bibr">
+<sup>46</sup>
+</xref>
+</td><td align="left" valign="top" rowspan="1" colspan="1">Quantitative RCT</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0038"><list-item id="ajag70034-li-0090"><p>SF‐36</p></list-item></list>
+</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">
+<p>
+<list list-type="order" id="ajag70034-list-0039"><list-item id="ajag70034-li-0091"><p>Subjective meaningful change in role limitation (emotion)</p></list-item></list>
+</p>
+</td></tr></tbody></table><table-wrap-foot id="ajag70034-ntgp-0002"><fn id="ajag70034-note-0002"><p>Abbreviations: BAI, Beck Anxiety Inventory; EQ‐5D, EuroQol‐5 Dimension; GDS, Geriatric Depression Scale; LARS, Lille Apathy Rating Scale; PANAS, positive affect and negative affect schedule; PDQ, Parkinson's Disease Questionnaire; PDQL, Parkinson's Disease Quality of Life Questionnaire; SF, Short Form Health Survey.</p></fn></table-wrap-foot></table-wrap><p>The VR rehabilitation conducted by Isernia et al.<xref rid="ajag70034-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref> and Pazzaglia et al.<xref rid="ajag70034-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref> significantly improved mental composite scores in the SF‐12 and SF‐36, respectively. It was suggested that VR rehabilitation could be integrated with telerehabilitation and retain its beneficial effect (although the interventions usually had a small effect size) until follow‐up<xref rid="ajag70034-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref> and was considered more effective than the conventional regime<xref rid="ajag70034-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref> In addition to the significant QoL improvement recorded by Isernia et al.,<xref rid="ajag70034-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref> they also identified a significant correlation between participants' positive mood and intervention adherence and a small effect size on the Positive Affect and Negative Affect Scale.</p><p>Other meaningful changes in QoL were documented in treadmill training,<xref rid="ajag70034-bib-0045" ref-type="bibr">
+<sup>45</sup>
+</xref> where a small‐to‐moderate effect size (−.49 to −.56) was reported across the PDQ‐39's emotional and social subdomains among four participants. The authors further noted that such psychosocial subdomain improvements were unexpected. Although there was no significant difference between the SF‐36 and PDQ‐39 scores in a metronome RCT study,<xref rid="ajag70034-bib-0046" ref-type="bibr">
+<sup>46</sup>
+</xref> the reported subjective clinically improved SF‐36 emotion (role limitation) domain suggested possible mental health benefits that warrant a larger scale RCT for confirmation.</p><p>Among the other eight reviewed studies measuring depressive and anxiety symptoms in people with PD, four studies recorded significant mood improvements after using the interventions. A significant reduction of anxiety symptoms was observed in the motor and cognitive gaming intervention, and such effect was sustained for 1 month after the five‐week intervention.<xref rid="ajag70034-bib-0047" ref-type="bibr">
+<sup>47</sup>
+</xref> This effect was only observed within the Nintendo Wii but not in the Xbox Kinect group. Another wearable intervention in a gait rehabilitation study, BeatWalk, significantly reduced the apathy level (via the Lille Apathy Rating Scale) of people with PD, but not Beck's Depression Inventory nor the Parkinson Anxiety Scale score.<xref rid="ajag70034-bib-0048" ref-type="bibr">
+<sup>48</sup>
+</xref> Finally, a pilot mhealth exercise study identified a reduction in depressive symptoms in the Geriatric Depression Scale—short form.<xref rid="ajag70034-bib-0049" ref-type="bibr">
+<sup>49</sup>
+</xref>
+</p></sec><sec id="ajag70034-sec-0025"><label>3.6.2</label><title>Social well‐being</title><p>Social well‐being improvements were also highlighted in the reviewed qualitative data. Two studies explored the perks of encouraged social interaction among people with PD.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref> The integration of social interaction induced a sense of unity and mutual support among people with PD and their families, through face‐to‐face sharing<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> or via online support groups.<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>
+</p></sec></sec></sec><sec sec-type="discussion" id="ajag70034-sec-0026"><label>4</label><title>DISCUSSION</title><p>Almost all the reviewed studies (26 out of 27) focused on physical rehabilitation, while psychosocial well‐being was not set as the focus of the investigation. Developing and implementing interventions that aim to improve the psychosocial well‐being of people with PD has not yet been fully explored, but both quantitative and qualitative data showed promising results of using technological intervention to promote psychosocial well‐being among people with PD, even if they were focused on physical rehabilitation.</p><sec id="ajag70034-sec-0027"><label>4.1</label><title>Unexpected effect on psychosocial well‐being</title><p>Quantitatively speaking, there was limited data about psychosocial well‐being among people with PD. Although the current review was able to identify potential therapeutic effects from technological interventions, they predominately targeted physical rehabilitation and measured emotional well‐being within QoL scales or a few other psychometric scales on emotions. There is a lack of quantitative evidence on the effect of these technological interventions on the psychological and social well‐being domains of people with PD. Therefore, no conclusive statement could be drawn on their therapeutic impact on the psychosocial well‐being of people with PD. Future psychosocial research among the PD population could capitalise on this research gap in designing psychosocial‐oriented technological PD interventions and address this lack of unified psychosocial measurements by adopting psychosocial‐orientated scales, such as the Mental Health Continuum Short Form,<xref rid="ajag70034-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref> to explore and quantify their interventions' psychosocial effectiveness comprehensively.</p><p>Secondly, the reviewed qualitative data complemented the existing quantitative psychosocial improvements by capturing the attitude shift of people with PD during the adaptation period. In addition, the unexpected psychosocial improvements in this review echoed another systematic review, which suggested multidisciplinary physical rehabilitation therapy targeting mobility and activities of daily living can significantly reduce depressive and anxiety symptoms among people with PD.<xref rid="ajag70034-bib-0002" ref-type="bibr">
+<sup>2</sup>
+</xref>
+</p><p>This social well‐being promoting nature also aligns with a recent review reporting interactive social elements in technological interventions that could benefit community‐dwelling older adults.<xref rid="ajag70034-bib-0067" ref-type="bibr">
+<sup>67</sup>
+</xref> At the same time, more evidence is required to compare the effectiveness of online and offline communication modes on social well‐being among people with PD.</p><p>In addition, a VR rehabilitation study<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> highlighted the psychological well‐being gained from its participants. Participants reported their autonomy would be promoted alongside improved performance in activities of daily living, and the intervention would improve their mental and cognitive state more than the intended physical attributes, echoing the extracted quantitative data. The authors from the robot‐assisted treadmill training described the PDQ‐39 mental and social subscale improvements as unexpected.<xref rid="ajag70034-bib-0045" ref-type="bibr">
+<sup>45</sup>
+</xref> However, without reporting the applied psychosocial‐related QoL subdomains, previous studies missed the opportunity to quantify the reported psychosocial gain from technological interventions, making it impossible to make a conclusive statement on the effectiveness of these interventions on psychosocial well‐being.</p></sec><sec id="ajag70034-sec-0028"><label>4.2</label><title>Factors affecting the psychosocial well‐being of people with Parkinson's disease</title><sec id="ajag70034-sec-0029"><label>4.2.1</label><title>Coping with intervention</title><p>The coping process with technological intervention has been identified as the psychosocial well‐being determining factor. A recent systematic review conducted by Sevcenko and Lindgren<xref rid="ajag70034-bib-0024" ref-type="bibr">
+<sup>24</sup>
+</xref> briefly mentioned that an unsuccessful implementation of VR physical training among stroke and PD older adults could have originated from participants' negative preconceptions. This review resonated with their findings and further delineates that undesirable emotions developed during the adaptation period could transition into a more positive side upon successful coping. Whether an intervention could be successfully implemented should not be solely based on the preconception but on participants' technological literacy, available technical support and intervention design.</p></sec><sec id="ajag70034-sec-0030"><label>4.2.2</label><title>Technological literacy</title><p>Despite the rapid technological advancement in PD research, the lack of intervention on the technological illiteracy of people with PD has been stressed among scholars<xref rid="ajag70034-bib-0050" ref-type="bibr">
+<sup>50</sup>
+</xref> and stays true among selected articles. Technological literacy has been described as the ability of an individual to operate, manage, assess and make sense of a given technology and is categorised into awareness, praxis (training and practices) and phronesis (technological competence).<xref rid="ajag70034-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> An individual has to be aware of and familiar with the use and functionalities of the technology to become competent.<xref rid="ajag70034-bib-0052" ref-type="bibr">
+<sup>52</sup>
+</xref>
+</p><p>Participants who experienced technical difficulties in the reviewed articles displayed a lack of computing knowledge and the necessary skills to operate the interventions. They remained at the first two levels of technological literacy (awareness and praxis), requiring technical support from others due to not being aware of the latest technological trends or not being familiarised with the system navigation. For example, people with PD who reportedly grew up using punch cards instead of computers and were unfamiliar with the implemented smart tablet<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref> or had difficulties comprehending the instructions for operating social robots and Google Glass.<xref rid="ajag70034-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref>, <xref rid="ajag70034-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref> Negative psychosocial influences, such as frustration, struggle and annoyance, would persist without appropriate intervention.<xref rid="ajag70034-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref>
+</p><p>Some people with PD were noted to exhibit phronesis levels of technological literacy in some rare incidents and took the advisory role of guiding their peers in need.<xref rid="ajag70034-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref> Technology‐literate individuals were believed to be more comfortable and objective with technology, resulting in fewer negative emotions when interacting with technological products.<xref rid="ajag70034-bib-0051" ref-type="bibr">
+<sup>51</sup>
+</xref> Noteworthy, such actions can simultaneously facilitate peer support and promote social well‐being among people with PD.</p><p>The gap between the technological literacy of people with PD and the technological demand of the implemented intervention could contribute to a prolonged adaptation, undesirable emotions and a reduced possibility of people with PD mastering the intervention. Future research should therefore provide sufficient technical support from research staff, or adopt ‘training the trainer’ to promote peer support among people with PD and enhance the capability and technological literacy among people with PD in navigating the intervention.</p></sec><sec id="ajag70034-sec-0031"><label>4.2.3</label><title>Intervention rewardability and design</title><p>The complexity and rewardability of the intervention would also affect the psychological well‐being of people with PD. Good intervention performance would induce a sense of achievement and encourage self‐acceptance, and the improved activities of daily living could also grant them a sense of autonomy.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref> Some task‐based interventions were considered by people with PD to be stress‐inducing, resulting in undesirable emotions or discouragement due to poor performance.<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="ajag70034-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>
+</p><p>The extracted user reviews also generated insight into designing a more PD‐friendly intervention. People with PD considered having professional supervision, setting introductory sessions,<xref rid="ajag70034-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref>, <xref rid="ajag70034-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref> and a more progressive module duration according to the ability of people with PD<xref rid="ajag70034-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref> should help reduce the adaptation period. By gradually increasing the module duration as the subject progresses, researchers can create a task‐based intervention with fitting difficulties, maintaining an appropriate intervention difficulty. Interventions should be challenging enough to achieve the intended physical rehabilitation goal and induce a sense of achievement instead of discouraging people with PD. Future research could take in recommendations from people with PD, or consider adopting the co‐design approach by involving people with PD in the intervention development, improving the existing practices, maximising the intended therapeutic outcomes,<xref rid="ajag70034-bib-0053" ref-type="bibr">
+<sup>53</sup>
+</xref> and empowering the involved people with PD.</p></sec></sec><sec id="ajag70034-sec-0032"><label>4.3</label><title>Limitations</title><sec id="ajag70034-sec-0033"><label>4.3.1</label><title>Quality of selected studies</title><p>Due to the heterogeneity of the reviewed papers, the current review adopted a narrative synthesis but not a meta‐analysis approach. Therefore, no effect size can be calculated. In addition, due to the relatively small sample size (44% of the reviewed articles were pilot studies, <italic toggle="yes">n</italic> = 12) and limited amount of the data presented, there is a possibility that the current review cannot fully capture the psychosocial effect of the selected technological interventions.</p><p>Although qualitative data were extracted and synthesised into reported themes, the level of evidence was of low quality. Thus, a rigorous qualitative methodological approach was not adopted and such studies cannot be classified as mixed‐method design by the standards of the MMAT, leading to reduced trustworthiness for qualitative data. More sophisticated qualitative methodology and empirical studies (e.g. large‐scale RCT) would be required to examine the effectiveness of PD technological intervention.</p></sec></sec></sec><sec sec-type="conclusions" id="ajag70034-sec-0034"><label>5</label><title>CONCLUSIONS</title><p>This systematic review identified the rising trend in exploring how technological intervention could interfere with the psychological well‐being of people with PD, summarised the users' perception of using technological interventions, and examined the potential effects of these interventions on the psychosocial well‐being of people with PD.</p><p>We identified <italic toggle="yes">coping with the technological intervention</italic> as an overarching theme, where the user perception of intervention design and functional appropriateness, attitude shift during coping attempts and the perceived psychosocial benefits from technological interventions were linked to the psychosocial well‐being of people with PD. Technological interventions specific to PD have the capability of enhancing the psychosocial well‐being of people with PD and are worth further investigation. The technological literacy of people with PD, and intervention design could be considered before implementing technological interventions in order to shorten the adaptation period and reduce undesirable emotions among people with PD.</p></sec><sec sec-type="COI-statement" id="ajag70034-sec-0036"><title>CONFLICT OF INTEREST STATEMENT</title><p>No conflicts of interest declared.</p></sec></body><back><ack id="ajag70034-sec-0035"><title>ACKNOWLEDGEMENTS</title><p>The doctoral student is supported by the Teaching Postgraduate Studentship scheme at The Hong Kong Polytechnic University.</p></ack><sec sec-type="data-availability" id="ajag70034-sec-0038"><title>DATA AVAILABILITY STATEMENT</title><p>The data that support the findings of this study are available from the corresponding author upon reasonable request.</p></sec><ref-list content-type="cited-references" id="ajag70034-bibl-0001"><title>REFERENCES</title><ref id="ajag70034-bib-0001"><label>1</label><mixed-citation publication-type="journal" id="ajag70034-cit-0001">
+<string-name name-style="western">
+<surname>Dorsey</surname>
+<given-names>ER</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Elbaz</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nichols</surname>
+<given-names>E</given-names>
+</string-name>, et al. <article-title>Global, regional, and national burden of Parkinson's disease, 1990–2016: a systematic analysis for the Global Burden of Disease Study 2016</article-title>. <source>Lancet Neurol</source>. <year>2018</year>;<volume>17</volume>(<issue>11</issue>):<fpage>939</fpage>‐<lpage>953</lpage>.<pub-id pub-id-type="pmid">30287051</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S1474-4422(18)30295-3</pub-id><pub-id pub-id-type="pmcid">PMC6191528</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0002"><label>2</label><mixed-citation publication-type="journal" id="ajag70034-cit-0002">
+<string-name name-style="western">
+<surname>Yang</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sajatovic</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Walter</surname>
+<given-names>BL</given-names>
+</string-name>. <article-title>Psychosocial interventions for depression and anxiety in Parkinson's disease</article-title>. <source>J Geriatr Psychiatry Neurol</source>. <year>2012</year>;<volume>25</volume>(<issue>2</issue>):<fpage>113</fpage>‐<lpage>121</lpage>.<pub-id pub-id-type="pmid">22689704</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/0891988712445096</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0003"><label>3</label><mixed-citation publication-type="journal" id="ajag70034-cit-0003">
+<string-name name-style="western">
+<surname>Soleimani</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Negarandeh</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bastani</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Greysen</surname>
+<given-names>R</given-names>
+</string-name>. <article-title>Disrupted social connectedness in people with Parkinson's disease</article-title>. <source>Br J Community Nurs</source>. <year>2014</year>;<volume>19</volume>(<issue>3</issue>):<fpage>136</fpage>‐<lpage>141</lpage>.<pub-id pub-id-type="pmid">24897835</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.12968/bjcn.2014.19.3.136</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0004"><label>4</label><mixed-citation publication-type="journal" id="ajag70034-cit-0004">
+<string-name name-style="western">
+<surname>Subramanian</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Farahnik</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mischley</surname>
+<given-names>LK</given-names>
+</string-name>. <article-title>Synergy of pandemics‐social isolation is associated with worsened Parkinson severity and quality of life</article-title>. <source>NPJ Parkinsons Dis</source>. <year>2020</year>;<volume>6</volume>(<issue>1</issue>):<fpage>28</fpage>.<pub-id pub-id-type="pmid">33083522</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/s41531-020-00128-9</pub-id><pub-id pub-id-type="pmcid">PMC7545190</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0005"><label>5</label><mixed-citation publication-type="journal" id="ajag70034-cit-0005">
+<string-name name-style="western">
+<surname>Nijhof</surname>
+<given-names>G</given-names>
+</string-name>. <article-title>Parkinson's disease as a problem of shame in public appearance</article-title>. <source>Sociol Health Illn</source>. <year>1995</year>;<volume>17</volume>(<issue>2</issue>):<fpage>193</fpage>‐<lpage>205</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0006"><label>6</label><mixed-citation publication-type="journal" id="ajag70034-cit-0006">
+<string-name name-style="western">
+<surname>Hanff</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Leist</surname>
+<given-names>AK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fritz</surname>
+<given-names>JV</given-names>
+</string-name>, et al. <article-title>Determinants of self‐stigma in people with Parkinson's disease: a mixed methods scoping review</article-title>. <source>J Parkinsons Dis</source>. <year>2022</year>;<volume>12</volume>(<issue>2</issue>):<fpage>509</fpage>‐<lpage>522</lpage>. doi:<pub-id pub-id-type="doi">10.3233/JPD-212869</pub-id>
+<pub-id pub-id-type="pmid">34842199</pub-id>
+<pub-id pub-id-type="pmcid">PMC8925108</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0007"><label>7</label><mixed-citation publication-type="journal" id="ajag70034-cit-0007">
+<string-name name-style="western">
+<surname>Eiroa‐Orosa</surname>
+<given-names>FJ</given-names>
+</string-name>. <article-title>Understanding psychosocial wellbeing in the context of complex and multidimensional problems</article-title>. <source>Int J Environ Res Public Health</source>. <year>2020</year>;<volume>17</volume>(<issue>16</issue>):<elocation-id>5937</elocation-id>.<pub-id pub-id-type="pmid">32824249</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/ijerph17165937</pub-id><pub-id pub-id-type="pmcid">PMC7460093</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0008"><label>8</label><mixed-citation publication-type="book" id="ajag70034-cit-0008">
+<collab collab-type="authors">World Health Organization</collab>
+. <source>Programme on Mental Health: WHOQOL User Manual</source>. <publisher-name>World Health Organization</publisher-name>; <year>1998</year>.</mixed-citation></ref><ref id="ajag70034-bib-0009"><label>9</label><mixed-citation publication-type="journal" id="ajag70034-cit-0009">
+<string-name name-style="western">
+<surname>Pinto</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fumincelli</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mazzo</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Caldeira</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Martins</surname>
+<given-names>JC</given-names>
+</string-name>. <article-title>Comfort, well‐being and quality of life: discussion of the differences and similarities among the concepts</article-title>. <source>Porto Biomed J</source>. <year>2017</year>;<volume>2</volume>(<issue>1</issue>):<fpage>6</fpage>‐<lpage>12</lpage>.<pub-id pub-id-type="pmid">32258577</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.pbj.2016.11.003</pub-id><pub-id pub-id-type="pmcid">PMC6806988</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0010"><label>10</label><mixed-citation publication-type="journal" id="ajag70034-cit-0010">
+<string-name name-style="western">
+<surname>Camfield</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Skevington</surname>
+<given-names>SM</given-names>
+</string-name>. <article-title>On subjective well‐being and quality of life</article-title>. <source>J Health Psychol</source>. <year>2008</year>;<volume>13</volume>(<issue>6</issue>):<fpage>764</fpage>‐<lpage>775</lpage>.<pub-id pub-id-type="pmid">18697889</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/1359105308093860</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0011"><label>11</label><mixed-citation publication-type="journal" id="ajag70034-cit-0011">
+<string-name name-style="western">
+<surname>Costanza</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fisher</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ali</surname>
+<given-names>S</given-names>
+</string-name>, et al. <article-title>Quality of life: an approach integrating opportunities, human needs, and subjective well‐being</article-title>. <source>Ecol Econ</source>. <year>2007</year>;<volume>61</volume>(<issue>2–3</issue>):<fpage>267</fpage>‐<lpage>276</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0012"><label>12</label><mixed-citation publication-type="journal" id="ajag70034-cit-0012">
+<string-name name-style="western">
+<surname>Ryff</surname>
+<given-names>CD</given-names>
+</string-name>. <article-title>Happiness is everything, or is it? Explorations on the meaning of psychological well‐being</article-title>. <source>J Pers Soc Psychol</source>. <year>1989</year>;<volume>57</volume>(<issue>6</issue>):<fpage>1069</fpage>‐<lpage>1081</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0013"><label>13</label><mixed-citation publication-type="journal" id="ajag70034-cit-0013">
+<string-name name-style="western">
+<surname>Keyes</surname>
+<given-names>CLM</given-names>
+</string-name>. <article-title>Social well‐being</article-title>. <source>Soc Psychol Q</source>. <year>1998</year>;<volume>61</volume>(<issue>2</issue>):<fpage>121</fpage>‐<lpage>140</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0014"><label>14</label><mixed-citation publication-type="miscellaneous" id="ajag70034-cit-0014">
+<string-name name-style="western">
+<surname>Keyes</surname>
+<given-names>C</given-names>
+</string-name>. <article-title>
+Overview of the mental health continuum short form (MHC‐SF)
+</article-title>. <year>2018</year>. doi:<pub-id pub-id-type="doi">10.13140/RG.2.2.24204.62088</pub-id>
+<pub-id pub-id-type="pmid">20973032</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0015"><label>15</label><mixed-citation publication-type="journal" id="ajag70034-cit-0015">
+<string-name name-style="western">
+<surname>Ryan</surname>
+<given-names>RM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Deci</surname>
+<given-names>EL</given-names>
+</string-name>. <article-title>On happiness and human potentials: a review of research on hedonic and eudaimonic well‐being</article-title>. <source>Annu Rev Psychol</source>. <year>2001</year>;<volume>52</volume>:<fpage>141</fpage>‐<lpage>166</lpage>.<pub-id pub-id-type="pmid">11148302</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1146/annurev.psych.52.1.141</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0016"><label>16</label><mixed-citation publication-type="journal" id="ajag70034-cit-0016">
+<string-name name-style="western">
+<surname>Vescovelli</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sarti</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ruini</surname>
+<given-names>C</given-names>
+</string-name>. <article-title>Subjective and psychological well‐being in Parkinson's disease: a systematic review</article-title>. <source>Acta Neurol Scand</source>. <year>2018</year>;<volume>138</volume>(<issue>1</issue>):<fpage>12</fpage>‐<lpage>23</lpage>.<pub-id pub-id-type="pmid">29696627</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/ane.12946</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0017"><label>17</label><mixed-citation publication-type="journal" id="ajag70034-cit-0017">
+<string-name name-style="western">
+<surname>Cools</surname>
+<given-names>CI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>De Vries</surname>
+<given-names>NM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bloem</surname>
+<given-names>BR</given-names>
+</string-name>. <article-title>Happiness: a novel outcome in Parkinson studies?</article-title>
+<source>J Parkinsons Dis</source>. <year>2020</year>;<volume>10</volume>(<issue>3</issue>):<fpage>1261</fpage>‐<lpage>1266</lpage>.<pub-id pub-id-type="pmid">32568107</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/JPD-201999</pub-id><pub-id pub-id-type="pmcid">PMC7458517</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0018"><label>18</label><mixed-citation publication-type="journal" id="ajag70034-cit-0018">
+<string-name name-style="western">
+<surname>Luis‐Martínez</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Monje</surname>
+<given-names>MHG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Antonini</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sánchez‐Ferro</surname>
+<given-names>Á</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mestre</surname>
+<given-names>TA</given-names>
+</string-name>. <article-title>Technology‐enabled care: integrating multidisciplinary care in Parkinson's disease through digital technology</article-title>. <source>Front Neurol</source>. <year>2020</year>;<volume>11</volume>:<elocation-id>575975</elocation-id>.<pub-id pub-id-type="pmid">33250846</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fneur.2020.575975</pub-id><pub-id pub-id-type="pmcid">PMC7673441</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0019"><label>19</label><mixed-citation publication-type="journal" id="ajag70034-cit-0019">
+<string-name name-style="western">
+<surname>Bevilacqua</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Benadduci</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barbarossa</surname>
+<given-names>F</given-names>
+</string-name>, et al. <article-title>Effectiveness of technological interventions for older adults with Parkinson disease: systematic review</article-title>. <source>JMIR Serious Games</source>. <year>2024</year>;<volume>12</volume>:<elocation-id>e53431</elocation-id>.<pub-id pub-id-type="pmid">39250193</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.2196/53431</pub-id><pub-id pub-id-type="pmcid">PMC11430395</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0020"><label>20</label><mixed-citation publication-type="journal" id="ajag70034-cit-0020">
+<string-name name-style="western">
+<surname>Santos</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scaldaferri</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Santos</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ribeiro</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Neto</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Melo</surname>
+<given-names>A</given-names>
+</string-name>. <article-title>Effects of the Nintendo Wii training on balance rehabilitation and quality of life of patients with Parkinson's disease: a systematic review and meta‐analysis</article-title>. <source>NeuroRehabilitation</source>. <year>2019</year>;<volume>44</volume>(<issue>4</issue>):<fpage>569</fpage>‐<lpage>577</lpage>.<pub-id pub-id-type="pmid">31256088</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/NRE-192700</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0021"><label>21</label><mixed-citation publication-type="journal" id="ajag70034-cit-0021">
+<string-name name-style="western">
+<surname>Godoi</surname>
+<given-names>BB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Amorim</surname>
+<given-names>GD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Quiroga</surname>
+<given-names>DG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Holanda</surname>
+<given-names>VM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Júlio</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tournier</surname>
+<given-names>MB</given-names>
+</string-name>. <article-title>Parkinson's disease and wearable devices, new perspectives for a public health issue: an integrative literature review</article-title>. <source>Rev Assoc Med Bras</source>. <year>2019</year>;<volume>65</volume>(<issue>11</issue>):<fpage>1413</fpage>‐<lpage>1420</lpage>. doi:<pub-id pub-id-type="doi">10.1590/1806-9282.65.11.1413</pub-id>
+<pub-id pub-id-type="pmid">31800906</pub-id>
+</mixed-citation></ref><ref id="ajag70034-bib-0022"><label>22</label><mixed-citation publication-type="journal" id="ajag70034-cit-0022">
+<string-name name-style="western">
+<surname>Channa</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Popescu</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ciobanu</surname>
+<given-names>V</given-names>
+</string-name>. <article-title>Wearable solutions for patients with Parkinson's disease and neurocognitive disorder: a systematic review</article-title>. <source>Sensors (Basel)</source>. <year>2020</year>;<volume>20</volume>(<issue>9</issue>):<elocation-id>2713</elocation-id>.<pub-id pub-id-type="pmid">32397516</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/s20092713</pub-id><pub-id pub-id-type="pmcid">PMC7249148</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0023"><label>23</label><mixed-citation publication-type="journal" id="ajag70034-cit-0023">
+<string-name name-style="western">
+<surname>Dockx</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bekkers</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Van den Bergh</surname>
+<given-names>V</given-names>
+</string-name>, et al. <article-title>Virtual reality for rehabilitation in Parkinson's disease</article-title>. <source>Cochrane Database Syst Rev</source>. <year>2016</year>;<volume>12</volume>(<issue>12</issue>):<elocation-id>CD010760</elocation-id>. doi:<pub-id pub-id-type="doi">10.1002/14651858.CD010760.pub2</pub-id>
+<pub-id pub-id-type="pmid">28000926</pub-id>
+<pub-id pub-id-type="pmcid">PMC6463967</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0024"><label>24</label><mixed-citation publication-type="journal" id="ajag70034-cit-0024">
+<string-name name-style="western">
+<surname>Sevcenko</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lindgren</surname>
+<given-names>I</given-names>
+</string-name>. <article-title>The effects of virtual reality training in stroke and Parkinson's disease rehabilitation: a systematic review and a perspective on usability</article-title>. <source>Eur Rev Aging Phys Act</source>. <year>2022</year>;<volume>19</volume>(<issue>1</issue>):<fpage>4</fpage>.<pub-id pub-id-type="pmid">35078401</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s11556-022-00283-3</pub-id><pub-id pub-id-type="pmcid">PMC8903585</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0025"><label>25</label><mixed-citation publication-type="miscellaneous" id="ajag70034-cit-0025">
+<string-name name-style="western">
+<surname>Deb</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bhat</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>An</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shill</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ogras</surname>
+<given-names>UY</given-names>
+</string-name>. <article-title>Trends in technology usage for Parkinson's disease assessment: a systematic review</article-title>. <italic toggle="yes">medRxiv</italic>. <year>2021</year>:2021.02.01.21250939. <pub-id pub-id-type="doi">10.1101/2021.02.01.21250939</pub-id>
+</mixed-citation></ref><ref id="ajag70034-bib-0026"><label>26</label><mixed-citation publication-type="journal" id="ajag70034-cit-0026">
+<string-name name-style="western">
+<surname>Campo‐Prieto</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rodríguez‐Fuentes</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cancela‐Carral</surname>
+<given-names>JM</given-names>
+</string-name>. <article-title>Can immersive virtual reality videogames help Parkinson's disease patients? A case study</article-title>. <source>Sensors</source>. <year>2021</year>;<volume>21</volume>(<issue>14</issue>):<fpage>4825</fpage>.<pub-id pub-id-type="pmid">34300565</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/s21144825</pub-id><pub-id pub-id-type="pmcid">PMC8309850</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0027"><label>27</label><mixed-citation publication-type="journal" id="ajag70034-cit-0027">
+<string-name name-style="western">
+<surname>Sánchez‐Herrera‐Baeza</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cano‐de‐la‐Cuerda</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oña‐Simbaña</surname>
+<given-names>ED</given-names>
+</string-name>, et al. <article-title>The impact of a novel immersive virtual reality technology associated with serious games in Parkinson's disease patients on upper limb rehabilitation: a mixed methods intervention study</article-title>. <source>Sensors</source>. <year>2020</year>;<volume>20</volume>(<issue>8</issue>):<elocation-id>2168</elocation-id>.<pub-id pub-id-type="pmid">32290517</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/s20082168</pub-id><pub-id pub-id-type="pmcid">PMC7218715</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0028"><label>28</label><mixed-citation publication-type="journal" id="ajag70034-cit-0028">
+<string-name name-style="western">
+<surname>Wilson</surname>
+<given-names>JR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tickle‐Degnen</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scheutz</surname>
+<given-names>M</given-names>
+</string-name>. <article-title>Challenges in designing a fully autonomous socially assistive robot for people with Parkinson's disease</article-title>. <source>ACM Trans Hum Robot Interact</source>. <year>2020</year>;<volume>9</volume>(<issue>3</issue>):<fpage>1</fpage>‐<lpage>31</lpage>. doi:<pub-id pub-id-type="doi">10.1145/3379179</pub-id>
+</mixed-citation></ref><ref id="ajag70034-bib-0029"><label>29</label><mixed-citation publication-type="miscellaneous" id="ajag70034-cit-0029">
+<string-name name-style="western">
+<surname>Hong</surname>
+<given-names>QN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pluye</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fàbregues</surname>
+<given-names>S</given-names>
+</string-name>, et al. <article-title>Mixed Methods Appraisal Tool (MMAT), version 2018</article-title>. Registration of copyright, 2018. 1148552(10).</mixed-citation></ref><ref id="ajag70034-bib-0030"><label>30</label><mixed-citation publication-type="journal" id="ajag70034-cit-0030">
+<string-name name-style="western">
+<surname>Pace</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pluye</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bartlett</surname>
+<given-names>G</given-names>
+</string-name>, et al. <article-title>Testing the reliability and efficiency of the pilot Mixed Methods Appraisal Tool (MMAT) for systematic mixed studies review</article-title>. <source>Int J Nurs Stud</source>. <year>2012</year>;<volume>49</volume>(<issue>1</issue>):<fpage>47</fpage>‐<lpage>53</lpage>.<pub-id pub-id-type="pmid">21835406</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.ijnurstu.2011.07.002</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0031"><label>31</label><mixed-citation publication-type="journal" id="ajag70034-cit-0031">
+<string-name name-style="western">
+<surname>Hong</surname>
+<given-names>QN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fàbregues</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bartlett</surname>
+<given-names>G</given-names>
+</string-name>, et al. <article-title>The Mixed Methods Appraisal Tool (MMAT) version 2018 for information professionals and researchers</article-title>. <source>Educ Inf</source>. <year>2018</year>;<volume>34</volume>(<issue>4</issue>):<fpage>285</fpage>‐<lpage>291</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0032"><label>32</label><mixed-citation publication-type="journal" id="ajag70034-cit-0032">
+<string-name name-style="western">
+<surname>Noyes</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Booth</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moore</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Flemming</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tunçalp</surname>
+<given-names>Ö</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shakibazadeh</surname>
+<given-names>E</given-names>
+</string-name>. <article-title>Synthesising quantitative and qualitative evidence to inform guidelines on complex interventions: clarifying the purposes, designs and outlining some methods</article-title>. <source>BMJ Glob Health</source>. <year>2019</year>;<volume>4</volume>(<issue>Suppl 1</issue>):<elocation-id>e000893</elocation-id>. doi:<pub-id pub-id-type="doi">10.1136/bmjgh-2018-000893</pub-id>
+<pub-id pub-id-type="pmcid">PMC6350750</pub-id><pub-id pub-id-type="pmid">30775016</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0033"><label>33</label><mixed-citation publication-type="journal" id="ajag70034-cit-0033">
+<string-name name-style="western">
+<surname>Thomas</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Harden</surname>
+<given-names>A</given-names>
+</string-name>. <article-title>Methods for the thematic synthesis of qualitative research in systematic reviews</article-title>. <source>BMC Med Res Methodol</source>. <year>2008</year>;<volume>8</volume>:<fpage>45</fpage>.<pub-id pub-id-type="pmid">18616818</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/1471-2288-8-45</pub-id><pub-id pub-id-type="pmcid">PMC2478656</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0034"><label>34</label><mixed-citation publication-type="journal" id="ajag70034-cit-0034">
+<string-name name-style="western">
+<surname>Barnett‐Page</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Thomas</surname>
+<given-names>J</given-names>
+</string-name>. <article-title>Methods for the synthesis of qualitative research: a critical review</article-title>. <source>BMC Med Res Methodol</source>. <year>2009</year>;<volume>9</volume>:<fpage>59</fpage>.<pub-id pub-id-type="pmid">19671152</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/1471-2288-9-59</pub-id><pub-id pub-id-type="pmcid">PMC3224695</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0035"><label>35</label><mixed-citation publication-type="miscellaneous" id="ajag70034-cit-0035">
+<string-name name-style="western">
+<surname>Popay</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Roberts</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sowden</surname>
+<given-names>A</given-names>
+</string-name>, et al. <article-title>Guidance on the conduct of narrative synthesis in systematic reviews. A product from the ESRC methods programme. Version</article-title>. <year>2006</year>;1(1):b92.</mixed-citation></ref><ref id="ajag70034-bib-0036"><label>36</label><mixed-citation publication-type="journal" id="ajag70034-cit-0036">
+<string-name name-style="western">
+<surname>Page</surname>
+<given-names>MJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McKenzie</surname>
+<given-names>JE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bossuyt</surname>
+<given-names>PM</given-names>
+</string-name>, et al. <article-title>The PRISMA 2020 statement: an updated guideline for reporting systematic reviews</article-title>. <source>J Clin Epidemiol</source>. <year>2021</year>;<volume>134</volume>:<fpage>178</fpage>‐<lpage>189</lpage>.<pub-id pub-id-type="pmid">33789819</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jclinepi.2021.03.001</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0037"><label>37</label><mixed-citation publication-type="journal" id="ajag70034-cit-0037">
+<string-name name-style="western">
+<surname>Rodríguez</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oviedo</surname>
+<given-names>JR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Piattini</surname>
+<given-names>M</given-names>
+</string-name>. <article-title>Evaluation of software product functional suitability: a case study</article-title>. <source>Softw Qual Prof</source>. <year>2016</year>;<volume>18</volume>(<issue>3</issue>):<fpage>18</fpage>‐<lpage>29</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0038"><label>38</label><mixed-citation publication-type="journal" id="ajag70034-cit-0038">
+<string-name name-style="western">
+<surname>Chatto</surname>
+<given-names>CA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>York</surname>
+<given-names>PT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Slade</surname>
+<given-names>CP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hasson</surname>
+<given-names>SM</given-names>
+</string-name>. <article-title>Use of a telehealth system to enhance a home exercise program for a person with Parkinson disease: a case report</article-title>. <source>J Neurol Phys Ther</source>. <year>2018</year>;<volume>42</volume>(<issue>1</issue>):<fpage>22</fpage>‐<lpage>29</lpage>.<pub-id pub-id-type="pmid">29206708</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1097/NPT.0000000000000209</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0039"><label>39</label><mixed-citation publication-type="journal" id="ajag70034-cit-0039">
+<string-name name-style="western">
+<surname>van Beek</surname>
+<given-names>JJW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Wegen</surname>
+<given-names>EEH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bohlhalter</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vanbellingen</surname>
+<given-names>T</given-names>
+</string-name>. <article-title>Exergaming‐based dexterity training in persons with Parkinson disease: a pilot feasibility study</article-title>. <source>J Neurol Phys Ther</source>. <year>2019</year>;<volume>43</volume>(<issue>3</issue>):<fpage>168</fpage>‐<lpage>174</lpage>.<pub-id pub-id-type="pmid">31136450</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1097/NPT.0000000000000278</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0040"><label>40</label><mixed-citation publication-type="journal" id="ajag70034-cit-0040">
+<string-name name-style="western">
+<surname>Hermanns</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Haas</surname>
+<given-names>BK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lisk</surname>
+<given-names>J</given-names>
+</string-name>. <article-title>Engaging older adults with Parkinson's disease in physical activity using technology: a feasibility study</article-title>. <source>Gerontol Geriatr Med</source>. <year>2019</year>;<volume>5</volume>:<elocation-id>2333721419842671</elocation-id>.<pub-id pub-id-type="pmid">31069250</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/2333721419842671</pub-id><pub-id pub-id-type="pmcid">PMC6492351</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0041"><label>41</label><mixed-citation publication-type="journal" id="ajag70034-cit-0041">
+<string-name name-style="western">
+<surname>Nuic</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vinti</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Karachi</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Foulon</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Hamme</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Welter</surname>
+<given-names>ML</given-names>
+</string-name>. <article-title>The feasibility and positive effects of a customised videogame rehabilitation programme for freezing of gait and falls in Parkinson's disease patients: a pilot study</article-title>. <source>J Neuroeng Rehabil</source>. <year>2018</year>;<volume>15</volume>:<fpage>31</fpage>.<pub-id pub-id-type="pmid">29636105</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12984-018-0375-x</pub-id><pub-id pub-id-type="pmcid">PMC5894136</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0042"><label>42</label><mixed-citation publication-type="journal" id="ajag70034-cit-0042">
+<string-name name-style="western">
+<surname>Tunur</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>DeBlois</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yates‐Horton</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rickford</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Columna</surname>
+<given-names>LA</given-names>
+</string-name>. <article-title>Augmented reality‐based dance intervention for individuals with Parkinson's disease: a pilot study</article-title>. <source>Disabil Health J</source>. <year>2020</year>;<volume>13</volume>(<issue>2</issue>):<elocation-id>100848</elocation-id>.<pub-id pub-id-type="pmid">31679951</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.dhjo.2019.100848</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0043"><label>43</label><mixed-citation publication-type="journal" id="ajag70034-cit-0043">
+<string-name name-style="western">
+<surname>Isernia</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>di Tella</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pagliari</surname>
+<given-names>C</given-names>
+</string-name>, et al. <article-title>Effects of an innovative telerehabilitation intervention for people with Parkinson's disease on quality of life, motor, and non‐motor abilities</article-title>. <source>Front Neurol</source>. <year>2020</year>;<volume>11</volume>:<fpage>846</fpage>.<pub-id pub-id-type="pmid">32903506</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fneur.2020.00846</pub-id><pub-id pub-id-type="pmcid">PMC7438538</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0044"><label>44</label><mixed-citation publication-type="journal" id="ajag70034-cit-0044">
+<string-name name-style="western">
+<surname>Pazzaglia</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Imbimbo</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tranchita</surname>
+<given-names>E</given-names>
+</string-name>, et al. <article-title>Comparison of virtual reality rehabilitation and conventional rehabilitation in Parkinson's disease: a randomised controlled trial</article-title>. <source>Physiotherapy</source>. <year>2020</year>;<volume>106</volume>:<fpage>36</fpage>‐<lpage>42</lpage>.<pub-id pub-id-type="pmid">32026844</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.physio.2019.12.007</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0045"><label>45</label><mixed-citation publication-type="journal" id="ajag70034-cit-0045">
+<string-name name-style="western">
+<surname>Lo</surname>
+<given-names>AC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chang</surname>
+<given-names>VC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gianfrancesco</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Friedman</surname>
+<given-names>JH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Patterson</surname>
+<given-names>TS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Benedicto</surname>
+<given-names>DF</given-names>
+</string-name>. <article-title>Reduction of freezing of gait in Parkinson's disease by repetitive robot‐assisted treadmill training: a pilot study</article-title>. <source>J Neuroeng Rehabil</source>. <year>2010</year>;<volume>7</volume>:<fpage>51</fpage>.<pub-id pub-id-type="pmid">20946640</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/1743-0003-7-51</pub-id><pub-id pub-id-type="pmcid">PMC2972300</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0046"><label>46</label><mixed-citation publication-type="journal" id="ajag70034-cit-0046">
+<string-name name-style="western">
+<surname>Elston</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Honan</surname>
+<given-names>W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Powell</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gormley</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stein</surname>
+<given-names>K</given-names>
+</string-name>. <article-title>Do metronomes improve the quality of life in people with Parkinson's disease? A pragmatic, single‐blind, randomized cross‐over trial</article-title>. <source>Clin Rehabil</source>. <year>2010</year>;<volume>24</volume>(<issue>6</issue>):<fpage>523</fpage>‐<lpage>532</lpage>.<pub-id pub-id-type="pmid">20483888</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/0269215509360646</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0047"><label>47</label><mixed-citation publication-type="journal" id="ajag70034-cit-0047">
+<string-name name-style="western">
+<surname>Alves</surname>
+<given-names>MLM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mesquita</surname>
+<given-names>BS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Morais</surname>
+<given-names>WS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Leal</surname>
+<given-names>JC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Satler</surname>
+<given-names>CE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>dos Santos Mendes</surname>
+<given-names>FA</given-names>
+</string-name>. <article-title>Nintendo Wii versus Xbox Kinect for assisting people with Parkinson's disease</article-title>. <source>Percept Mot Skills</source>. <year>2018</year>;<volume>125</volume>(<issue>3</issue>):<fpage>546</fpage>‐<lpage>565</lpage>.<pub-id pub-id-type="pmid">29665760</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/0031512518769204</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0048"><label>48</label><mixed-citation publication-type="journal" id="ajag70034-cit-0048">
+<string-name name-style="western">
+<surname>Cochen De Cock</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dotov</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Damm</surname>
+<given-names>L</given-names>
+</string-name>, et al. <article-title>BeatWalk: personalized music‐based gait rehabilitation in Parkinson's disease</article-title>. <source>Front Psychol</source>. <year>2021</year>;<volume>12</volume>:<elocation-id>655121</elocation-id>.<pub-id pub-id-type="pmid">33981279</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fpsyg.2021.655121</pub-id><pub-id pub-id-type="pmcid">PMC8109247</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0049"><label>49</label><mixed-citation publication-type="journal" id="ajag70034-cit-0049">
+<string-name name-style="western">
+<surname>Kim</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yun</surname>
+<given-names>SJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sung</surname>
+<given-names>KS</given-names>
+</string-name>, et al. <article-title>Exercise management using a mobile app in patients with parkinsonism: prospective, open‐label, single‐arm pilot study</article-title>. <source>JMIR Mhealth Uhealth</source>. <year>2021</year>;<volume>9</volume>(<issue>8</issue>):<fpage>e27662</fpage>.<pub-id pub-id-type="pmid">34463635</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.2196/27662</pub-id><pub-id pub-id-type="pmcid">PMC8441602</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0050"><label>50</label><mixed-citation publication-type="journal" id="ajag70034-cit-0050">
+<string-name name-style="western">
+<surname>Espay</surname>
+<given-names>AJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hausdorff</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sánchez‐Ferro</surname>
+<given-names>Á</given-names>
+</string-name>, et al. <article-title>A roadmap for implementation of patient‐centered digital outcome measures in Parkinson's disease obtained using mobile health technologies</article-title>. <source>Mov Disord</source>. <year>2019</year>;<volume>34</volume>(<issue>5</issue>):<fpage>657</fpage>‐<lpage>663</lpage>.<pub-id pub-id-type="pmid">30901495</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/mds.27671</pub-id><pub-id pub-id-type="pmcid">PMC6520192</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0051"><label>51</label><mixed-citation publication-type="journal" id="ajag70034-cit-0051">
+<string-name name-style="western">
+<surname>Dugger</surname>
+<given-names>WE</given-names>
+<suffix>Jr</suffix>
+</string-name>. <article-title>Standards for technological literacy</article-title>. <source>Phi Delta Kappan</source>. <year>2001</year>;<volume>82</volume>(<issue>7</issue>):<fpage>513</fpage>‐<lpage>517</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0052"><label>52</label><mixed-citation publication-type="journal" id="ajag70034-cit-0052">
+<string-name name-style="western">
+<surname>Davies</surname>
+<given-names>RS</given-names>
+</string-name>. <article-title>Understanding technology literacy: a framework for evaluating educational technology integration</article-title>. <source>TechTrends</source>. <year>2011</year>;<volume>55</volume>(<issue>5</issue>):<fpage>45</fpage>‐<lpage>52</lpage>.</mixed-citation></ref><ref id="ajag70034-bib-0053"><label>53</label><mixed-citation publication-type="journal" id="ajag70034-cit-0053">
+<string-name name-style="western">
+<surname>Revenas</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hvitfeldt Forsberg</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Granström</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wannheden</surname>
+<given-names>C</given-names>
+</string-name>. <article-title>Co‐designing an ehealth service for the co‐care of Parkinson disease: explorative study of values and challenges</article-title>. <source>JMIR Res Protoc</source>. <year>2018</year>;<volume>7</volume>(<issue>10</issue>):<elocation-id>e11278</elocation-id>.<pub-id pub-id-type="pmid">30377143</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.2196/11278</pub-id><pub-id pub-id-type="pmcid">PMC6234336</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0054"><label>54</label><mixed-citation publication-type="journal" id="ajag70034-cit-0054">
+<string-name name-style="western">
+<surname>Volpe</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giantin</surname>
+<given-names>MG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fasano</surname>
+<given-names>A</given-names>
+</string-name>. <article-title>A wearable proprioceptive stabilizer (Equistasi(R)) for rehabilitation of postural instability in Parkinson's disease: a phase II randomized double‐blind, double‐dummy, controlled study</article-title>. <source>PLoS One</source>. <year>2014</year>;<volume>9</volume>(<issue>11</issue>):<elocation-id>e112065</elocation-id>.<pub-id pub-id-type="pmid">25401967</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1371/journal.pone.0112065</pub-id><pub-id pub-id-type="pmcid">PMC4234681</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0055"><label>55</label><mixed-citation publication-type="journal" id="ajag70034-cit-0055">
+<string-name name-style="western">
+<surname>Ginis</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nieuwboer</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dorfman</surname>
+<given-names>M</given-names>
+</string-name>, et al. <article-title>Feasibility and effects of home‐based smartphone‐delivered automated feedback training for gait in people with Parkinson's disease: a pilot randomized controlled trial</article-title>. <source>Parkinsonism Relat Disord</source>. <year>2016</year>;<volume>22</volume>:<fpage>28</fpage>‐<lpage>34</lpage>.<pub-id pub-id-type="pmid">26777408</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.parkreldis.2015.11.004</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0056"><label>56</label><mixed-citation publication-type="journal" id="ajag70034-cit-0056">
+<string-name name-style="western">
+<surname>Ferraz</surname>
+<given-names>DD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Trippo</surname>
+<given-names>KV</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Duarte</surname>
+<given-names>GP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Neto</surname>
+<given-names>MG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bernardes Santos</surname>
+<given-names>KO</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Filho</surname>
+<given-names>JO</given-names>
+</string-name>. <article-title>The effects of functional training, bicycle exercise, and exergaming on walking capacity of elderly patients with Parkinson disease: a pilot randomized controlled single‐blinded trial</article-title>. <source>Arch Phys Med Rehabil</source>. <year>2018</year>;<volume>99</volume>(<issue>5</issue>):<fpage>826</fpage>‐<lpage>833</lpage>.<pub-id pub-id-type="pmid">29337023</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.apmr.2017.12.014</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0057"><label>57</label><mixed-citation publication-type="journal" id="ajag70034-cit-0057">
+<string-name name-style="western">
+<surname>Pompeu</surname>
+<given-names>JE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Arduini</surname>
+<given-names>LA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Botelho</surname>
+<given-names>AR</given-names>
+</string-name>, et al. <article-title>Feasibility, safety and outcomes of playing Kinect Adventures! for people with Parkinson's disease: a pilot study</article-title>. <source>Physiotherapy</source>. <year>2014</year>;<volume>100</volume>(<issue>2</issue>):<fpage>162</fpage>‐<lpage>168</lpage>.<pub-id pub-id-type="pmid">24703891</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.physio.2013.10.003</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0058"><label>58</label><mixed-citation publication-type="journal" id="ajag70034-cit-0058">
+<string-name name-style="western">
+<surname>Santos</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Machado</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Santos</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ribeiro</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Melo</surname>
+<given-names>A</given-names>
+</string-name>. <article-title>Efficacy of the Nintendo Wii combination with conventional exercises in the rehabilitation of individuals with Parkinson's disease: a randomized clinical trial</article-title>. <source>NeuroRehabilitation</source>. <year>2019</year>;<volume>45</volume>(<issue>2</issue>):<fpage>255</fpage>‐<lpage>263</lpage>.<pub-id pub-id-type="pmid">31498138</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/NRE-192771</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0059"><label>59</label><mixed-citation publication-type="journal" id="ajag70034-cit-0059">
+<string-name name-style="western">
+<surname>Yuan</surname>
+<given-names>RY</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chen</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Peng</surname>
+<given-names>CW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lin</surname>
+<given-names>YN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chang</surname>
+<given-names>YT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lai</surname>
+<given-names>CH</given-names>
+</string-name>. <article-title>Effects of interactive video‐game‐based exercise on balance in older adults with mild‐to‐moderate Parkinson's disease</article-title>. <source>J Neuroeng Rehabil</source>. <year>2020</year>;<volume>17</volume>(<issue>1</issue>):<fpage>91</fpage>. doi:<pub-id pub-id-type="doi">10.1186/s12984-020-00725-y</pub-id>
+<pub-id pub-id-type="pmid">32660512</pub-id>
+<pub-id pub-id-type="pmcid">PMC7359629</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0060"><label>60</label><mixed-citation publication-type="journal" id="ajag70034-cit-0060">
+<string-name name-style="western">
+<surname>Brandin‐De la Cruz</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Secorro</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Calvo</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Benyoucef</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herrero</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bellosta‐López</surname>
+<given-names>P</given-names>
+</string-name>. <article-title>Immersive virtual reality and antigravity treadmill training for gait rehabilitation in Parkinson's disease: a pilot and feasibility study</article-title>. <source>Rev Neurol</source>. <year>2020</year>;<volume>71</volume>(<issue>12</issue>):<fpage>447</fpage>‐<lpage>454</lpage>.<pub-id pub-id-type="pmid">33319347</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.33588/rn.7112.2020352</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0061"><label>61</label><mixed-citation publication-type="journal" id="ajag70034-cit-0061">
+<string-name name-style="western">
+<surname>Capecci</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pournajaf</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Galafate</surname>
+<given-names>D</given-names>
+</string-name>, et al. <article-title>Clinical effects of robot‐assisted gait training and treadmill training for Parkinson's disease. A randomized controlled trial</article-title>. <source>Ann Phys Rehabil Med</source>. <year>2019</year>;<volume>62</volume>(<issue>5</issue>):<fpage>303</fpage>‐<lpage>312</lpage>.<pub-id pub-id-type="pmid">31377382</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.rehab.2019.06.016</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0062"><label>62</label><mixed-citation publication-type="journal" id="ajag70034-cit-0062">
+<string-name name-style="western">
+<surname>Paker</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bugdayci</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Goksenoglu</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sen</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kesiktas</surname>
+<given-names>N</given-names>
+</string-name>. <article-title>Effects of robotic treadmill training on functional mobility, walking capacity, motor symptoms and quality of life in ambulatory patients with Parkinson's disease: a preliminary prospective longitudinal study</article-title>. <source>NeuroRehabilitation</source>. <year>2013</year>;<volume>33</volume>(<issue>2</issue>):<fpage>323</fpage>‐<lpage>328</lpage>.<pub-id pub-id-type="pmid">23949054</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/NRE-130962</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0063"><label>63</label><mixed-citation publication-type="journal" id="ajag70034-cit-0063">
+<string-name name-style="western">
+<surname>Wang</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gao</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yan</surname>
+<given-names>H</given-names>
+</string-name>, et al. <article-title>Efficacy of C‐Mill gait training for improving walking adaptability in early and middle stages of Parkinson's disease</article-title>. <source>Gait Posture</source>. <year>2022</year>;<volume>91</volume>:<fpage>79</fpage>‐<lpage>85</lpage>.<pub-id pub-id-type="pmid">34656008</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.gaitpost.2021.10.010</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0064"><label>64</label><mixed-citation publication-type="journal" id="ajag70034-cit-0064">
+<string-name name-style="western">
+<surname>Yang</surname>
+<given-names>WC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wang</surname>
+<given-names>HK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wu</surname>
+<given-names>RM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lo</surname>
+<given-names>CS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lin</surname>
+<given-names>KH</given-names>
+</string-name>. <article-title>Home‐based virtual reality balance training and conventional balance training in Parkinson's disease: a randomized controlled trial</article-title>. <source>J Formos Med Assoc</source>. <year>2016</year>;<volume>115</volume>(<issue>9</issue>):<fpage>734</fpage>‐<lpage>743</lpage>.<pub-id pub-id-type="pmid">26279172</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jfma.2015.07.012</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0065"><label>65</label><mixed-citation publication-type="journal" id="ajag70034-cit-0065">
+<string-name name-style="western">
+<surname>Pilleri</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weis</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zabeo</surname>
+<given-names>L</given-names>
+</string-name>, et al. <article-title>Overground robot assisted gait trainer for the treatment of drug‐resistant freezing of gait in Parkinson disease</article-title>. <source>J Neurol Sci</source>. <year>2015</year>;<volume>355</volume>(<issue>1–2</issue>):<fpage>75</fpage>‐<lpage>78</lpage>.<pub-id pub-id-type="pmid">26048047</pub-id>
+<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jns.2015.05.023</pub-id></mixed-citation></ref><ref id="ajag70034-bib-0066"><label>66</label><mixed-citation publication-type="journal" id="ajag70034-cit-0066">
+<string-name name-style="western">
+<surname>Hoehn</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yahr</surname>
+<given-names>MD</given-names>
+</string-name>. <article-title>Parkinsonism: onset, progression, and mortality</article-title>. <source>Neurology</source>. <year>1998</year>;<volume>50</volume>(<issue>2</issue>):<fpage>318</fpage>‐<lpage>344</lpage>. doi:<pub-id pub-id-type="doi">10.1212/wnl.50.2.318</pub-id>
+<pub-id pub-id-type="pmid">9484345</pub-id>
+</mixed-citation></ref><ref id="ajag70034-bib-0067"><label>67</label><mixed-citation publication-type="journal" id="ajag70034-cit-0067">
+<string-name name-style="western">
+<surname>Heins</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boots</surname>
+<given-names>LMM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koh</surname>
+<given-names>WQ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Neven</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Verhey</surname>
+<given-names>FRJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>de Vugt</surname>
+<given-names>ME</given-names>
+</string-name>. <article-title>The effects of technological interventions on social participation of community‐dwelling older adults with and without dementia: a systematic review</article-title>. <source>Journal of Clinical Medicine</source>. <year>2021</year>;<volume>10</volume>(<issue>11</issue>):<elocation-id>2308</elocation-id>. doi:<pub-id pub-id-type="doi">10.3390/jcm10112308</pub-id>
+<pub-id pub-id-type="pmid">34070660</pub-id>
+<pub-id pub-id-type="pmcid">PMC8198527</pub-id></mixed-citation></ref></ref-list></back></article>
