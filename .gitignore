@@ -13,6 +13,13 @@ data/raw/sci_scai_physionet/*
 data/raw/stroke_fullbody_figshare/*
 !data/raw/stroke_fullbody_figshare/.gitkeep
 
+# Large local biomechanical datasets (exceed GitHub size limits; keep locally)
+data/AB06/
+data/AB07/
+data/AB08/
+papers/data/*.mat
+papers/data/MAT_normalizedData_*.xlsx
+
 # OS clutter
 .DS_Store
 __MACOSX/

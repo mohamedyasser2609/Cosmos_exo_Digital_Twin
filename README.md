@@ -14,8 +14,9 @@ Data foundation, curated Q1/Q2 clinical literature corpus, and unified 9-table p
 - `data/exo_digital_twin.db` — Populated SQLite database combining all 6 data categories.
 - `data/raw/` — Downloaded open-access datasets (`stroke_imu_zenodo/`, `biomech_georgia_tech/physionet_gaitndd/`) plus `DATASET_ACCESS_GUIDE.md` for cloning the CWRU bearing dataset (890 MB, gitignored) and dropping in credentialed/browser-only datasets (PhysioNet SCAI-SCI, Figshare Van Criekinge 2023).
 - `data/simulated/` & `data/patients/` — Clearly labelled synthetic longitudinal Stroke & SCI cohorts (30 patients × 16 sessions, strictly isolated per patient), unverified prototype Cosmos exoskeleton telemetry (`cosmos_telemetry.csv`), and simulated actuator degradation logs (`actuator_degradation.csv`).
-- `scripts/` — Reproducible pipelines (`build_evidence_table.py`, `generate_simulated_data.py`, `ingest_all_to_db.py`).
+- `scripts/` — Reproducible pipelines (`build_evidence_table.py`, `generate_simulated_data.py`, `ingest_all_to_db.py`, `generate_task_plan_docs.py`, `generate_member_task_pdf.py`, `generate_simple_technical_pdf.py`).
 - `DATA_GAP_REPORT.md` — Full audit and status across all 6 data categories.
+- `TASKS_3_WEEKS.md` / `TASKS_3_WEEKS.csv` / `Cosmos_Bionics_Digital_Twin_3_Week_Task_Plan.pdf` (by Week) / `Cosmos_Bionics_Digital_Twin_Member_Task_Plan.pdf` (by Member) / `Cosmos_Bionics_Digital_Twin_Simple_Technical_Guide.pdf` (1-page-per-member simplified technical guide) — Finalized 3-week execution plan.
 
 ## Quick Setup
 ```bash
