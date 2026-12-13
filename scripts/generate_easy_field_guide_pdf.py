@@ -78,7 +78,7 @@ SYSTEM_PARTS = [
 
 MEMBERS = [
     {
-        "name": "Member 1 — Research Search, AI Assistant & Clinical Rules",
+        "name": "M, P, F (Combined — Track 1) — Research Search, AI Assistant & Clinical Rules",
         "fields": "RAG · LLM · Data Analysis",
         "tools": "Python, FAISS / Chroma, Scikit-learn (Text Search), Ollama / LLM, Pandas",
         "accent": "#1B4F72",
@@ -136,7 +136,7 @@ MEMBERS = [
         ],
     },
     {
-        "name": "Member 2 — Patient Recovery ML & Therapy Plan Comparison",
+        "name": "Salma (Member 2) — Patient Recovery ML & Therapy Plan Comparison",
         "fields": "ML · Data Analysis · Simulation",
         "tools": "Python, SciPy, NumPy, Pandas, Matplotlib",
         "accent": "#117864",
@@ -194,7 +194,7 @@ MEMBERS = [
         ],
     },
     {
-        "name": "Member 3 — 3D Human-Exoskeleton Model, Simulation & Gait Sensors",
+        "name": "Omar (Member 3) — 3D Human-Exoskeleton Model, Simulation & Gait Sensors",
         "fields": "3D Modeling · Simulation · IoT / Sensors · Data Analysis",
         "tools": "Three.js, JavaScript / HTML, Python, SciPy, Pandas",
         "accent": "#7D3C98",
@@ -252,7 +252,7 @@ MEMBERS = [
         ],
     },
     {
-        "name": "Member 4 — Doctor Dashboard UI, Visual Charts & Clinical Reports",
+        "name": "Hany (Member 4) — Doctor Dashboard UI, Visual Charts & Clinical Reports",
         "fields": "UI · Data Analysis · Connections · DB",
         "tools": "Streamlit, Plotly, Python, Pandas, ReportLab (PDF), OBS / Screen Recorder",
         "accent": "#B9770E",
@@ -271,7 +271,7 @@ MEMBERS = [
                 "wk": "Week 1",
                 "title": "2. Main Dashboard Layout & Live Connection Test",
                 "field": "UI + Connections",
-                "how_done": "Build the 4-tab dashboard screen and connect it to Member 6's backend using sample patient data.",
+                "how_done": "Build the 4-tab dashboard screen and connect it to M, P, F's (Track 6) backend using sample patient data.",
                 "how_works": "Lets the user pick a patient and clearly shows badges for Real vs. Simulated data.",
                 "tools": "Streamlit, Python",
             },
@@ -310,7 +310,7 @@ MEMBERS = [
         ],
     },
     {
-        "name": "Member 5 — Hardware Fault ML, Sensor Simulation & Offline Mode",
+        "name": "M, P, F (Combined — Track 5) — Hardware Fault ML, Sensor Simulation & Offline Mode",
         "fields": "ML · IoT / Sensors · Simulation · UI · Connections",
         "tools": "Python, Scikit-learn, SciPy, NumPy, Pandas, Streamlit",
         "accent": "#922B21",
@@ -368,7 +368,7 @@ MEMBERS = [
         ],
     },
     {
-        "name": "Member 6 — Database Isolation, System Connections & Integration",
+        "name": "M, P, F (Combined — Track 6) — Database Isolation, System Connections & Integration",
         "fields": "DB · Connections · ML / LLM Integration",
         "tools": "Python, SQLite, FastAPI, Pytest",
         "accent": "#1F618D",
@@ -395,7 +395,7 @@ MEMBERS = [
                 "wk": "Week 2",
                 "title": "3. Connect Sensor & Safety Modules to UI",
                 "field": "Connections + DB + IoT / Sensors",
-                "how_done": "Link Member 1's safety alerts, Member 2's progress scores, and Member 3's walking sensor numbers to the backend.",
+                "how_done": "Link M, P, F's (Track 1) safety alerts, Salma's progress scores, and Omar's walking sensor numbers to the backend.",
                 "how_works": "When the dashboard selects a patient, the backend sends their walking metrics, 50 Hz angles, and safety warnings.",
                 "tools": "Python, FastAPI, SQLite",
             },
