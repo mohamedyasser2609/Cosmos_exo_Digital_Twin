@@ -1,0 +1,18 @@
+{
+  "generated_at_utc": "2026-12-14T13:33:36.870674+00:00",
+  "chunks_path": "data/processed/rag/chunks.jsonl",
+  "total_chunks": 23059,
+  "abstract_chunks": 2068,
+  "fulltext_xml_chunks": 20991,
+  "xml_papers_parsed": 612,
+  "sci_active_papers_input": 1769,
+  "sci_eligible_chunks": 9848,
+  "doi_verified_chunks": 23059,
+  "filters_enforced": [
+    "pub_year >= 2016",
+    "journal_quartile in ('Q1', 'Q2')",
+    "uid verified in exo_digital_twin.db (research_documents)",
+    "JATS <ref-list>, <back>, acknowledgments, funding, formulas stripped",
+    "Stroke-only papers isolated from condition='sci' pool"
+  ]
+}

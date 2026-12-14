@@ -1,0 +1,22 @@
+# Configurable clinical & hardware safety thresholds for Cosmos Bionics Digital Twin.
+# Hardware thresholds are explicitly marked as simulated demo limits until Cosmos Bionics
+# provides official OEM actuator specifications.
+
+metadata:
+  hardware_threshold_provenance: simulated_demo_threshold
+  clinical_threshold_provenance: published_clinical_guideline
+
+hardware_limits:
+  motor_temp_max_c: 65.0
+  motor_current_peak_a: 12.0
+  safe_error_codes:
+    - "NONE"
+    - ""
+
+clinical_thresholds:
+  spasticity_mas_min: 3.0
+  gait_asymmetry_max_pct: 15.0
+  session_fatigue_drop_max_pct: 15.0
+  session_rpe_max: 17.0
+  plateau_consecutive_sessions: 3
+  autonomic_dysreflexia_sbp_rise_mmhg: 20.0

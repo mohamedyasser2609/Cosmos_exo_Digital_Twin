@@ -1,0 +1,300 @@
+"""
+M1-2 · Offline BM25 Clinical Evidence Retriever (AI 4 RAG).
+
+Loads data/processed/rag/chunks.jsonl into an offline rank_bm25 index with:
+  - Clinical tokenization & abbreviation expansion (SCI, 10MWT, 6MWT, WISCI-II,
+    SCIM-III, LEMS, MAS, T6, tSCS, ROM)
+  - Strict condition filtering: condition="sci" (default) excludes Stroke-only
+    papers and prioritizes explicit SCI Q1/Q2 RCTs, guidelines, and systematic reviews
+  - 100% DB-verified DOI enforcement (require_doi=True by default)
+  - Per-paper deduplication (max_per_paper=1 by default so top-k returns k distinct DOIs)
+  - Automatic mtime-validated pickle caching for <50 ms offline queries
+"""
+
+from __future__ import annotations
+
+import json
+import pickle
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+from rank_bm25 import BM25Okapi
+
+from src.rag.chunk_papers import DEFAULT_CHUNKS_PATH, DEFAULT_RAG_DIR, build_rag_chunks
+
+DEFAULT_BM25_CACHE_PATH = DEFAULT_RAG_DIR / "bm25_cache.pkl"
+
+TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)?")
+
+STOPWORDS: frozenset[str] = frozenset(
+    {
+        "a", "an", "and", "are", "as", "at", "be", "been", "being", "but", "by",
+        "can", "could", "did", "do", "does", "done", "during", "each", "either",
+        "for", "from", "further", "had", "has", "have", "having", "he", "her",
+        "here", "hers", "him", "his", "how", "however", "i", "if", "in", "into",
+        "is", "it", "its", "itself", "may", "might", "more", "most", "must",
+        "no", "nor", "not", "of", "on", "once", "only", "or", "other", "our",
+        "ours", "out", "over", "own", "same", "she", "should", "so", "some",
+        "such", "than", "that", "the", "their", "theirs", "them", "then",
+        "there", "these", "they", "this", "those", "through", "to", "too",
+        "under", "until", "up", "very", "was", "we", "were", "what", "when",
+        "where", "which", "while", "who", "whom", "why", "will", "with", "would",
+        "also", "between", "both", "using", "used", "use", "study", "studies",
+        "results", "based", "among", "within", "across",
+    }
+)
+
+# Lightweight clinical query expansion so short clinician abbreviations match full prose
+CLINICAL_QUERY_EXPANSIONS: dict[str, tuple[str, ...]] = {
+    "sci": ("spinal", "cord", "injury"),
+    "10mwt": ("10-meter", "walk", "walking", "speed"),
+    "6mwt": ("6-minute", "walk", "endurance", "distance"),
+    "tug": ("timed", "up", "go"),
+    "wisci": ("walking", "index", "spinal", "cord"),
+    "wisci-ii": ("wisci", "walking", "index", "spinal"),
+    "scim": ("spinal", "cord", "independence", "measure"),
+    "scim-iii": ("scim", "independence", "measure"),
+    "lems": ("lower", "extremity", "motor", "score"),
+    "mas": ("modified", "ashworth", "spasticity"),
+    "tscs": ("transcutaneous", "spinal", "cord", "stimulation"),
+    "rom": ("range", "motion"),
+}
+
+EVIDENCE_BOOST: dict[str, float] = {
+    "guideline": 1.14,
+    "systematic_review": 1.10,
+    "rct": 1.10,
+    "clinical_trial": 1.05,
+    "observational": 1.00,
+}
+
+
+def tokenize_clinical(text: str, *, expand_abbreviations: bool = False) -> list[str]:
+    """Tokenize biomedical/engineering text while preserving hyphenated clinical scales."""
+    raw_tokens = TOKEN_RE.findall(text.lower())
+    out: list[str] = []
+    for tok in raw_tokens:
+        if tok in STOPWORDS or (len(tok) == 1 and not tok.isdigit()):
+            continue
+        out.append(tok)
+        # Also split hyphenated tokens (e.g. 'wisci-ii' -> 'wisci') for recall
+        if "-" in tok:
+            head = tok.split("-", 1)[0]
+            if len(head) >= 2 and head not in STOPWORDS:
+                out.append(head)
+        if expand_abbreviations and tok in CLINICAL_QUERY_EXPANSIONS:
+            out.extend(CLINICAL_QUERY_EXPANSIONS[tok])
+    return out
+
+
+def _matches_condition(cond_tags: list[str], condition: str) -> bool:
+    cond = (condition or "sci").strip().lower()
+    if cond == "all":
+        return True
+    if cond == "sci":
+        # Allow explicit SCI papers + general exoskeleton biomechanics/guidelines;
+        # strictly exclude Stroke-only papers ('stroke' without 'sci').
+        return ("sci" in cond_tags) or ("exo_general" in cond_tags)
+    if cond == "sci_strict":
+        return "sci" in cond_tags
+    if cond == "stroke":
+        return "stroke" in cond_tags
+    return cond in cond_tags
+
+
+class ClinicalBM25Retriever:
+    """Offline BM25 retriever over verified 2016–2026 Q1/Q2 chunks."""
+
+    def __init__(
+        self,
+        chunks_path: Path = DEFAULT_CHUNKS_PATH,
+        cache_path: Path | None = DEFAULT_BM25_CACHE_PATH,
+    ) -> None:
+        if not chunks_path.is_file():
+            build_rag_chunks(chunks_out=chunks_path)
+
+        self.chunks_path = chunks_path
+        self.chunks: list[dict[str, Any]] = []
+        with chunks_path.open(encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    self.chunks.append(json.loads(line))
+
+        stat = chunks_path.stat()
+        cache_sig = (stat.st_size, int(stat.st_mtime_ns), len(self.chunks))
+
+        loaded_bm25: BM25Okapi | None = None
+        if cache_path is not None and cache_path.is_file():
+            try:
+                with cache_path.open("rb") as cf:
+                    saved_sig, saved_bm25 = pickle.load(cf)
+                if saved_sig == cache_sig and isinstance(saved_bm25, BM25Okapi):
+                    loaded_bm25 = saved_bm25
+            except Exception:
+                loaded_bm25 = None
+
+        if loaded_bm25 is not None:
+            self.bm25 = loaded_bm25
+        else:
+            corpus_tokens = [
+                tokenize_clinical(f"{c['title']} {c['section']} {c['text']}")
+                for c in self.chunks
+            ]
+            self.bm25 = BM25Okapi(corpus_tokens)
+            if cache_path is not None:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                with cache_path.open("wb") as cf:
+                    pickle.dump((cache_sig, self.bm25), cf, protocol=pickle.HIGHEST_PROTOCOL)
+
+    def search(
+        self,
+        query: str,
+        k: int = 5,
+        condition: str = "sci",
+        *,
+        quartiles: tuple[str, ...] = ("Q1", "Q2"),
+        require_doi: bool = True,
+        max_per_paper: int = 1,
+    ) -> list[dict[str, Any]]:
+        """
+        Retrieve top-k verified Q1/Q2 evidence chunks offline.
+
+        Parameters
+        ----------
+        query : str
+            Clinical or biomechanical search query.
+        k : int
+            Number of passages to return (default 5).
+        condition : str
+            'sci' (default, blocks Stroke-only papers), 'sci_strict', 'stroke', or 'all'.
+        quartiles : tuple[str, ...]
+            Allowed SCImago quartiles (default ('Q1', 'Q2')).
+        require_doi : bool
+            When True (default), only return chunks whose DOI is non-empty and
+            verified inside exo_digital_twin.db.
+        max_per_paper : int
+            Maximum chunks returned from the same paper UID (default 1 = k distinct papers).
+        """
+        if not query or not query.strip() or k <= 0:
+            return []
+
+        q_tokens = tokenize_clinical(query, expand_abbreviations=True)
+        if not q_tokens:
+            return []
+
+        raw_scores = self.bm25.get_scores(q_tokens)
+        allowed_q = {q.upper() for q in quartiles}
+        cond_norm = (condition or "sci").strip().lower()
+
+        scored_indices: list[tuple[float, int]] = []
+        for idx, base_score in enumerate(raw_scores):
+            if base_score <= 0.0:
+                continue
+            chunk = self.chunks[idx]
+            if chunk.get("journal_quartile") not in allowed_q:
+                continue
+            if int(chunk.get("year", 0)) < 2016:
+                continue
+            if require_doi and (not chunk.get("doi") or not chunk.get("doi_in_db", False)):
+                continue
+
+            ctags = chunk.get("condition_tags") or []
+            if not _matches_condition(ctags, cond_norm):
+                continue
+
+            adj_score = float(base_score)
+            # Prioritize explicit SCI clinical evidence over generic exo mechanics on SCI queries
+            if cond_norm == "sci" and "sci" in ctags:
+                adj_score *= 1.25
+            if chunk.get("journal_quartile") == "Q1":
+                adj_score *= 1.08
+            adj_score *= EVIDENCE_BOOST.get(str(chunk.get("evidence_level", "")), 1.0)
+
+            scored_indices.append((adj_score, idx))
+
+        scored_indices.sort(key=lambda pair: pair[0], reverse=True)
+
+        results: list[dict[str, Any]] = []
+        paper_counts: dict[str, int] = {}
+
+        for score, idx in scored_indices:
+            chunk = self.chunks[idx]
+            uid = chunk["uid"]
+            if max_per_paper > 0 and paper_counts.get(uid, 0) >= max_per_paper:
+                continue
+            paper_counts[uid] = paper_counts.get(uid, 0) + 1
+
+            doi = chunk.get("doi", "")
+            quartile = chunk.get("journal_quartile", "")
+            year = chunk.get("year", "")
+            results.append(
+                {
+                    "rank": len(results) + 1,
+                    "score": round(score, 4),
+                    "chunk_id": chunk["chunk_id"],
+                    "uid": uid,
+                    "doi": doi,
+                    "pmid": chunk.get("pmid", ""),
+                    "pmcid": chunk.get("pmcid", ""),
+                    "title": chunk["title"],
+                    "journal": chunk.get("journal", ""),
+                    "year": year,
+                    "journal_quartile": quartile,
+                    "evidence_level": chunk.get("evidence_level", ""),
+                    "section": chunk["section"],
+                    "source_type": chunk["source_type"],
+                    "condition_tags": chunk.get("condition_tags", []),
+                    "citation_label": f"[DOI: {doi} | {quartile} | {year}]",
+                    "provenance": "published_aggregate",
+                    "text": chunk["text"],
+                }
+            )
+            if len(results) >= k:
+                break
+
+        return results
+
+
+_DEFAULT_RETRIEVER: ClinicalBM25Retriever | None = None
+
+
+def get_retriever(
+    chunks_path: Path = DEFAULT_CHUNKS_PATH,
+    cache_path: Path | None = DEFAULT_BM25_CACHE_PATH,
+) -> ClinicalBM25Retriever:
+    """Return singleton offline BM25 retriever instance."""
+    global _DEFAULT_RETRIEVER
+    if _DEFAULT_RETRIEVER is None or _DEFAULT_RETRIEVER.chunks_path != chunks_path:
+        _DEFAULT_RETRIEVER = ClinicalBM25Retriever(chunks_path=chunks_path, cache_path=cache_path)
+    return _DEFAULT_RETRIEVER
+
+
+def search(
+    query: str,
+    k: int = 5,
+    condition: str = "sci",
+    **kwargs: Any,
+) -> list[dict[str, Any]]:
+    """Module-level convenience wrapper for offline Q1/Q2 evidence search."""
+    return get_retriever().search(query=query, k=k, condition=condition, **kwargs)
+
+
+if __name__ == "__main__":
+    q = " ".join(sys.argv[1:]) or "exoskeleton gait training walking speed incomplete spinal cord injury WISCI 10MWT"
+    t0 = time.perf_counter()
+    ret = get_retriever()
+    t_load = (time.perf_counter() - t0) * 1000.0
+    t1 = time.perf_counter()
+    hits = ret.search(q, k=5, condition="sci")
+    t_query = (time.perf_counter() - t1) * 1000.0
+    print(f"Query: {q!r} | Load: {t_load:.1f} ms | Search: {t_query:.1f} ms | Hits: {len(hits)}")
+    for h in hits:
+        print(
+            f"  #{h['rank']} ({h['score']:.2f}) {h['citation_label']} [{h['source_type']} · {h['section']}]\n"
+            f"     Title: {h['title']}\n"
+            f"     Snippet: {h['text'][:200]}..."
+        )
