@@ -1,0 +1,17 @@
+{
+  "patient_id": "EXOSTIM_S17",
+  "condition": "sci",
+  "age": 36,
+  "sex": "M",
+  "height_cm": 178.0,
+  "weight_kg": 70.0,
+  "stroke_type": "",
+  "affected_side": "bilateral",
+  "time_since_onset_days": 66,
+  "injury_level": "C4",
+  "ais_grade": "C",
+  "source_dataset": "zenodo_10995944_exostim_sci_rct",
+  "provenance": "measured",
+  "license": "CC-BY-4.0",
+  "notes": "Real EXOSTIM SCI RCT subject #17; arm=sham (exo+sham); aetiology=Traumatic"
+}

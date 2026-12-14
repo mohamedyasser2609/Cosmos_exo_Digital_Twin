@@ -1,0 +1,43 @@
+patient_id,condition,age,sex,height_cm,weight_kg,stroke_type,affected_side,time_since_onset_days,injury_level,ais_grade,source_dataset,provenance,license,notes
+SIM_P016,sci,56,F,165.1,68.8,,bilateral,334,C7,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (spasticity_limited); parameterized from Q1 literature MCIDs.
+SIM_P017,sci,28,F,184.1,71.6,,bilateral,169,T6,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (fast_responder); parameterized from Q1 literature MCIDs.
+SIM_P018,sci,31,M,173.5,91.8,,bilateral,716,T8,C,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (moderate_responder); parameterized from Q1 literature MCIDs.
+SIM_P019,sci,52,M,183.9,62.2,,bilateral,366,T8,C,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (plateau_fatigue); parameterized from Q1 literature MCIDs.
+SIM_P020,sci,32,F,172.7,74.5,,bilateral,201,T6,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (spasticity_limited); parameterized from Q1 literature MCIDs.
+SIM_P021,sci,47,F,161.6,69.9,,bilateral,266,T6,C,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (fast_responder); parameterized from Q1 literature MCIDs.
+SIM_P022,sci,22,M,159.7,77.6,,bilateral,435,C7,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (moderate_responder); parameterized from Q1 literature MCIDs.
+SIM_P023,sci,27,F,164.0,59.0,,bilateral,370,T12,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (plateau_fatigue); parameterized from Q1 literature MCIDs.
+SIM_P024,sci,34,M,168.6,64.4,,bilateral,401,L1,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (spasticity_limited); parameterized from Q1 literature MCIDs.
+SIM_P025,sci,54,M,182.8,61.4,,bilateral,386,C7,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (fast_responder); parameterized from Q1 literature MCIDs.
+SIM_P026,sci,37,F,165.7,67.1,,bilateral,448,T6,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (moderate_responder); parameterized from Q1 literature MCIDs.
+SIM_P027,sci,31,F,158.6,77.1,,bilateral,179,L1,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (plateau_fatigue); parameterized from Q1 literature MCIDs.
+SIM_P028,sci,36,F,178.4,69.9,,bilateral,281,T12,C,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (spasticity_limited); parameterized from Q1 literature MCIDs.
+SIM_P029,sci,50,F,180.2,82.6,,bilateral,582,T10,C,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (fast_responder); parameterized from Q1 literature MCIDs.
+SIM_P030,sci,34,M,158.9,90.0,,bilateral,300,T6,D,synthetic_longitudinal_v1,simulated,CC0-1.0 (synthetic),Synthetic longitudinal patient (moderate_responder); parameterized from Q1 literature MCIDs.
+EXOSTIM_S01,sci,57,M,165.0,65.0,,bilateral,56,T9,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #1; arm=tscs (exo+tscs); aetiology=Post-surgical
+EXOSTIM_S02,sci,21,M,180.0,73.0,,bilateral,165,C4,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #2; arm=tscs (exo+tscs); aetiology=Inflammatory
+EXOSTIM_S03,sci,43,M,165.0,75.0,,bilateral,85,D10,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #3; arm=tscs (exo+tscs); aetiology=Vascular
+EXOSTIM_S04,sci,44,M,186.0,117.0,,bilateral,139,T4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #4; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S07,sci,61,M,179.0,90.0,,bilateral,146,T10,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #7; arm=tscs (exo+tscs); aetiology=Inflammatory
+EXOSTIM_S08,sci,36,M,174.0,70.0,,bilateral,90,C6,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #8; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S09,sci,53,M,175.0,98.0,,bilateral,103,C4,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #9; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S12,sci,53,M,170.0,75.0,,bilateral,59,C4,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #12; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S13,sci,39,M,182.0,80.0,,bilateral,110,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #13; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S18,sci,71,M,180.0,97.0,,bilateral,123,T10,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #18; arm=tscs (exo+tscs); aetiology=Post-surgical
+EXOSTIM_S19,sci,62,M,178.0,100.0,,bilateral,120,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #19; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S20,sci,29,M,172.0,75.0,,bilateral,127,T10,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #20; arm=tscs (exo+tscs); aetiology=Vascular
+EXOSTIM_S22,sci,34,M,187.0,67.0,,bilateral,146,C4,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #22; arm=tscs (exo+tscs); aetiology=Traumatic
+EXOSTIM_S24,sci,60,M,167.0,75.0,,bilateral,59,T6,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #24; arm=tscs (exo+tscs); aetiology=Inflammatory
+EXOSTIM_S05,sci,61,M,175.0,90.0,,bilateral,160,T10,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #5; arm=sham (exo+sham); aetiology=Vascular
+EXOSTIM_S06,sci,49,M,178.0,78.0,,bilateral,64,T8,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #6; arm=sham (exo+sham); aetiology=Vascular
+EXOSTIM_S10,sci,38,M,185.0,67.0,,bilateral,88,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #10; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S11,sci,23,M,180.0,62.0,,bilateral,177,C5,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #11; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S14,sci,67,M,160.0,54.0,,bilateral,145,C2,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #14; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S15,sci,66,F,157.0,60.0,,bilateral,161,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #15; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S16,sci,34,M,170.0,65.0,,bilateral,98,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #16; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S17,sci,36,M,178.0,70.0,,bilateral,66,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #17; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S21,sci,40,M,198.0,90.0,,bilateral,60,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #21; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S23,sci,57,M,178.0,105.0,,bilateral,121,C4,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #23; arm=sham (exo+sham); aetiology=Traumatic
+EXOSTIM_S25,sci,59,F,157.0,52.0,,bilateral,159,T11,C,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #25; arm=sham (exo+sham); aetiology=Vascular
+EXOSTIM_S26,sci,76,F,150.0,45.0,,bilateral,39,C5,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #26; arm=sham (exo+sham); aetiology=Post-surgical
+EXOSTIM_S27,sci,27,M,170.0,75.0,,bilateral,140,C8,D,zenodo_10995944_exostim_sci_rct,measured,CC-BY-4.0,Real EXOSTIM SCI RCT subject #27; arm=sham (exo+sham); aetiology=Vascular

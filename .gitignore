@@ -2,8 +2,11 @@
 .venv/
 venv/
 __pycache__/
+.pytest_cache/
 *.py[cod]
 *.log
+data/processed/rag/*.pkl
+data/processed/rag/chunks.jsonl
 
 # Large archives & nested third-party git repos (re-clone via DATASET_ACCESS_GUIDE.md)
 *.zip

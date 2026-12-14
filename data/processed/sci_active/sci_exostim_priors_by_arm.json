@@ -1,0 +1,178 @@
+{
+  "source": "EXOSTIM RCT (Zenodo 10995944, CC-BY-4.0)",
+  "provenance": "measured",
+  "arms": {
+    "tscs": {
+      "lems_post": {
+        "n": 14,
+        "mean_change": 4.143,
+        "sd_change": 3.207,
+        "min_change": 0.0,
+        "max_change": 10.0
+      },
+      "lems_fu": {
+        "n": 14,
+        "mean_change": 7.143,
+        "sd_change": 4.074,
+        "min_change": 1.0,
+        "max_change": 13.0
+      },
+      "speed_post": {
+        "n": 14,
+        "mean_change": 0.156,
+        "sd_change": 0.155,
+        "min_change": 0.0,
+        "max_change": 0.458
+      },
+      "speed_fu": {
+        "n": 14,
+        "mean_change": 0.267,
+        "sd_change": 0.259,
+        "min_change": 0.0,
+        "max_change": 0.994
+      },
+      "m6_post": {
+        "n": 14,
+        "mean_change": 39.336,
+        "sd_change": 39.861,
+        "min_change": 0.0,
+        "max_change": 120.0
+      },
+      "m6_fu": {
+        "n": 14,
+        "mean_change": 69.015,
+        "sd_change": 61.011,
+        "min_change": 0.0,
+        "max_change": 221.0
+      },
+      "wisci_post": {
+        "n": 14,
+        "mean_change": 2.929,
+        "sd_change": 3.562,
+        "min_change": 0,
+        "max_change": 10
+      },
+      "wisci_fu": {
+        "n": 14,
+        "mean_change": 5.357,
+        "sd_change": 4.601,
+        "min_change": 0,
+        "max_change": 16
+      },
+      "scim_post": {
+        "n": 14,
+        "mean_change": 9.214,
+        "sd_change": 9.234,
+        "min_change": 0.0,
+        "max_change": 34.0
+      },
+      "scim_fu": {
+        "n": 14,
+        "mean_change": 12.357,
+        "sd_change": 8.758,
+        "min_change": 2.0,
+        "max_change": 31.0
+      },
+      "mas_post": {
+        "n": 14,
+        "mean_change": -0.179,
+        "sd_change": 0.696,
+        "min_change": -1.5,
+        "max_change": 1.5
+      },
+      "mas_fu": {
+        "n": 14,
+        "mean_change": -0.071,
+        "sd_change": 0.584,
+        "min_change": -1.0,
+        "max_change": 1.0
+      }
+    },
+    "sham": {
+      "lems_post": {
+        "n": 13,
+        "mean_change": 2.615,
+        "sd_change": 3.38,
+        "min_change": -2.0,
+        "max_change": 10.0
+      },
+      "lems_fu": {
+        "n": 13,
+        "mean_change": 3.769,
+        "sd_change": 3.678,
+        "min_change": -2.0,
+        "max_change": 10.0
+      },
+      "speed_post": {
+        "n": 13,
+        "mean_change": 0.12,
+        "sd_change": 0.189,
+        "min_change": 0.0,
+        "max_change": 0.599
+      },
+      "speed_fu": {
+        "n": 13,
+        "mean_change": 0.185,
+        "sd_change": 0.263,
+        "min_change": 0.0,
+        "max_change": 0.649
+      },
+      "m6_post": {
+        "n": 13,
+        "mean_change": 43.065,
+        "sd_change": 72.15,
+        "min_change": 0.0,
+        "max_change": 223.0
+      },
+      "m6_fu": {
+        "n": 13,
+        "mean_change": 56.262,
+        "sd_change": 86.668,
+        "min_change": 0.0,
+        "max_change": 251.0
+      },
+      "wisci_post": {
+        "n": 13,
+        "mean_change": 1.385,
+        "sd_change": 2.501,
+        "min_change": 0,
+        "max_change": 8
+      },
+      "wisci_fu": {
+        "n": 13,
+        "mean_change": 1.923,
+        "sd_change": 2.532,
+        "min_change": 0,
+        "max_change": 8
+      },
+      "scim_post": {
+        "n": 13,
+        "mean_change": 9.0,
+        "sd_change": 10.901,
+        "min_change": -2.0,
+        "max_change": 38.0
+      },
+      "scim_fu": {
+        "n": 13,
+        "mean_change": 10.154,
+        "sd_change": 13.171,
+        "min_change": -5.0,
+        "max_change": 38.0
+      },
+      "mas_post": {
+        "n": 13,
+        "mean_change": -0.115,
+        "sd_change": 0.506,
+        "min_change": -1.0,
+        "max_change": 0.5
+      },
+      "mas_fu": {
+        "n": 13,
+        "mean_change": -0.269,
+        "sd_change": 0.753,
+        "min_change": -1.5,
+        "max_change": 1.0
+      }
+    }
+  }
+}

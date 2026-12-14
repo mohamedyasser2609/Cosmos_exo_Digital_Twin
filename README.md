@@ -1,29 +1,63 @@
 # Cosmos Bionics Exoskeleton Digital Twin & Physiotherapy AI Copilot
 
-Data foundation, curated Q1/Q2 clinical literature corpus, and unified 9-table patient-isolated database for an evidence-based exoskeleton rehabilitation digital twin (Stroke & Spinal Cord Injury).
+Evidence-based lower-limb exoskeleton rehabilitation digital twin and clinical decision-support system (**Phase 1: Spinal Cord Injury · SCI-First**), built on a unified 9-table patient-isolated SQLite architecture and 4,456 verified Q1/Q2 research papers (2016–2026).
 
-## Core Design Principles
-- **Clinician-in-the-loop decision support:** The AI monitors gait, surfaces evidence-backed therapy options, and forecasts expected progress ranges — it never takes autonomous clinical actions.
-- **Strict patient isolation:** No cross-patient data mixing. Each patient's history is isolated (`data/patients/<patient_id>/`) and forecasts start from published Q1/Q2 literature priors updated only with that patient's own sessions.
-- **Explicit provenance tracking:** Every database record is tagged as `measured`, `calculated`, `simulated`, or `published_aggregate`.
+## Core Engineering Guardrails
+- **Clinician-in-the-Loop Decision Support Only:** Monitors 50 Hz gait & hardware telemetry, retrieves Q1/Q2 clinical evidence, and forecasts **80% uncertainty intervals** (`p10–p90`) — never autonomous clinical orders. Every recommendation requires explicit physiotherapist sign-off (`Approve / Modify / Reject`).
+- **Strict Per-Patient Isolation (`0%` Cross-Patient Learning):** No cross-patient data pooling or training. Forecasts initialize from stratified published Q1/Q2 priors and update strictly on that individual patient's own sessions (`data/patients/<patient_id>/`).
+- **Explicit Data Provenance:** Every measurement, threshold, and record is tagged as `measured`, `calculated`, `simulated`, or `published_aggregate`.
+- **Phase-1 SCI Focus (Phase-2 Stroke Preserved):** Active runtime views (`v_sci_*`) and `data/processed/sci_active/` isolate Spinal Cord Injury cohorts (`EXOSTIM` RCT + synthetic longitudinal SCI), while keeping all Stroke datasets untouched on disk for Phase 2.
 
-## Repository Structure
-- `schema/schema.sql` — Unified 9-table relational schema (`patient_profiles`, `clinical_assessments`, `rehabilitation_sessions`, `gait_measurements`, `exoskeleton_telemetry`, `maintenance_events`, `research_documents`, `model_predictions`, `doctor_reports`).
-- `papers/` — **4,456 strictly 2016–2026 Q1 & Q2 papers** (`2,853 Q1`, `1,603 Q2`, `2,128 core`) filtered via official SCImago SJR rankings (`sjr_latest.csv`), plus **614 open-access full-text XMLs** (`papers/fulltext/`).
-- `knowledge/` — Structured clinical evidence table (`evidence_table.csv` / `.json`, 624 high-evidence rows), official scoring manuals & MCID/MDC cutoffs (`clinical_assessments_manual.json`), and safety/contraindication rules (`safety_contraindications.json`).
-- `data/exo_digital_twin.db` — Populated SQLite database combining all 6 data categories.
-- `data/raw/` — Downloaded open-access datasets (`stroke_imu_zenodo/`, `biomech_georgia_tech/physionet_gaitndd/`) plus `DATASET_ACCESS_GUIDE.md` for cloning the CWRU bearing dataset (890 MB, gitignored) and dropping in credentialed/browser-only datasets (PhysioNet SCAI-SCI, Figshare Van Criekinge 2023).
-- `data/simulated/` & `data/patients/` — Clearly labelled synthetic longitudinal Stroke & SCI cohorts (30 patients × 16 sessions, strictly isolated per patient), unverified prototype Cosmos exoskeleton telemetry (`cosmos_telemetry.csv`), and simulated actuator degradation logs (`actuator_degradation.csv`).
-- `scripts/` — Reproducible pipelines (`build_evidence_table.py`, `generate_simulated_data.py`, `ingest_all_to_db.py`, `generate_task_plan_docs.py`, `generate_member_task_pdf.py`, `generate_simple_technical_pdf.py`).
-- `DATA_GAP_REPORT.md` — Full audit and status across all 6 data categories.
-- `TASKS_3_WEEKS.md` / `TASKS_3_WEEKS.csv` / `Cosmos_Bionics_Digital_Twin_3_Week_Task_Plan.pdf` (by Week) / `Cosmos_Bionics_Digital_Twin_Member_Task_Plan.pdf` (by Member) / `Cosmos_Bionics_Digital_Twin_Simple_Technical_Guide.pdf` (1-page-per-member simplified technical guide) — Finalized 3-week execution plan.
+---
 
-## Quick Setup
+## System Architecture (`AI 1` – `AI 5`)
+
+| Module | Method | Role |
+| :--- | :--- | :--- |
+| **`AI 1` · Gait & Biomechanics** | 50 Hz Butterworth DSP (`scipy`) + Three.js 3D Twin | Filtering, heel-strike gait segmentation, cadence, ROM, L/R symmetry index, and offline 3D replay |
+| **`AI 2` · Recovery Forecaster** | Conjugate Normal-Normal Bayesian Regression | Per-patient 4–8 week `80%` credible trajectory bands + MCID evaluation + safety-filtered FITT plan ranking |
+| **`AI 3` · Predictive Maintenance** | File-Split Random Forest + Isolation Forest (`scikit-learn`) | Bearing vibration fault classification (CWRU benchmark) + `0–100%` actuator thermal/current health score |
+| **`AI 4` · Safety & Clinical RAG** | Deterministic Rule Engine + Offline BM25 (`rank-bm25`) | Hard contraindication/red-flag screening (`CONTRA_01..05`, `FLAG_*`) + top-k Q1/Q2 SCI passage retrieval |
+| **`AI 5` · Clinical Report Copilot** | Local `Qwen2.5-7B-Instruct` (Ollama) + Citation Verifier | Synthesizes validated model outputs and retrieved Q1/Q2 DOIs into clinician-ready assessment reports |
+
+---
+
+## Repository Layout
+
+```text
+exo-digital-twin/
+├── config/
+│   └── device_limits.yaml          # Actuator demo thresholds (tagged simulated_demo_threshold)
+├── data/
+│   ├── exo_digital_twin.db         # Unified 9-table SQLite database + v_sci_* views
+│   ├── processed/sci_active/       # Active Phase-1 SCI bundle (42 SCI patients, EXOSTIM priors, 1,769 SCI papers)
+│   ├── patients/                   # Strictly isolated per-patient folders (EXOSTIM_S01..S27, SIM_P001..P030)
+│   ├── raw/                        # Open-access datasets (EXOSTIM SCI RCT, PhysioNet gait, CWRU, SDALLE)
+│   └── simulated/                  # 50 Hz prototype Cosmos telemetry & actuator degradation traces
+├── knowledge/                      # Q1/Q2 evidence table, clinical MCID manuals, safety_contraindications.json
+├── papers/                         # 4,456 SCImago-verified Q1/Q2 papers (2016–2026) + 614 JATS full-text XMLs
+├── schema/schema.sql               # 9-table relational schema
+├── scripts/                        # Data ingestion, SCI active bundle preparation, and corpus builders
+├── src/                            # Application modules (clinical, rag, ai, gait, maintenance, contracts, api, ui)
+└── tests/                          # Pytest verification suite
+```
+
+---
+
+## Team Datasets & Research Papers Hub (Google Drive)
+
+Large raw datasets, prebuilt RAG caches, and team documentation PDFs are hosted on the shared **Cosmos Bionics Digital Twin Team Hub**:
+- **Google Drive Hub:** https://drive.google.com/drive/folders/18kMMJZlf7ypxeON5rBiChyk6j4RYupH5
+- See `data/raw/DATASET_ACCESS_GUIDE.md` for per-member download & `unzip` instructions.
+
+---
+
+## Quick Start
+
 ```bash
-# Optional: pull the 890 MB CWRU Bearing Fault dataset for predictive maintenance
-git clone --depth 1 https://github.com/s-whynot/CWRU-dataset.git data/raw/maint_bearing/cwru_dataset
+# Run unit tests in the project virtual environment
+.venv/bin/pytest -v
 
-# Regenerate simulated data & rebuild the unified SQLite database
-python3 scripts/generate_simulated_data.py
-python3 scripts/ingest_all_to_db.py
+# Refresh the Phase-1 SCI active bundle & SQLite views
+.venv/bin/python scripts/prepare_sci_active.py
 ```

@@ -1,0 +1,4 @@
+assessment_id,patient_id,session_number,assessment_date,assessment_stage,fma_le,bbs,mas_score,fac,lems,scim_iii,wisci_ii,sensory_score,walk_10m_speed_ms,walk_6m_dist_m,tug_sec,assistance_level,source_dataset,provenance
+EXOSTIM_S17_PRE,EXOSTIM_S17,1,,baseline,,,3.0,,17.0,21.0,0,,0.0,0.0,152.4,exo_sham_rct,zenodo_10995944_exostim_sci_rct,measured
+EXOSTIM_S17_POST,EXOSTIM_S17,2,,interim,,,2.0,,27.0,32.0,0,,0.0,0.0,152.4,exo_sham_rct,zenodo_10995944_exostim_sci_rct,measured
+EXOSTIM_S17_FU,EXOSTIM_S17,3,,followup,,,2.0,,24.0,29.0,0,,0.0,0.0,152.4,exo_sham_rct,zenodo_10995944_exostim_sci_rct,measured

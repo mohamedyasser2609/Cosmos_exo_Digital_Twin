@@ -1,0 +1,4 @@
+session_id,patient_id,session_number,session_date,duration_min,therapy_type,dosage_intensity,exo_mode,exo_assist_pct,step_count,mean_speed_ms,adverse_events,clinician_notes,source_dataset,provenance
+EXOSTIM_S18_PRE,EXOSTIM_S18,1,,0.0,exoskeleton_gait_plus_tscs,clinical_rct_protocol,overground_exoskeleton_rct,,,0.0,none_reported,EXOSTIM RCT PRE evaluation (tscs arm),zenodo_10995944_exostim_sci_rct,measured
+EXOSTIM_S18_POST,EXOSTIM_S18,2,,60.0,exoskeleton_gait_plus_tscs,clinical_rct_protocol,overground_exoskeleton_rct,,,0.167,none_reported,EXOSTIM RCT POST evaluation (tscs arm),zenodo_10995944_exostim_sci_rct,measured
+EXOSTIM_S18_FU,EXOSTIM_S18,3,,60.0,exoskeleton_gait_plus_tscs,clinical_rct_protocol,overground_exoskeleton_rct,,,0.167,none_reported,EXOSTIM RCT FU evaluation (tscs arm),zenodo_10995944_exostim_sci_rct,measured

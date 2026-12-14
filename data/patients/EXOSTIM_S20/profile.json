@@ -1,0 +1,17 @@
+{
+  "patient_id": "EXOSTIM_S20",
+  "condition": "sci",
+  "age": 29,
+  "sex": "M",
+  "height_cm": 172.0,
+  "weight_kg": 75.0,
+  "stroke_type": "",
+  "affected_side": "bilateral",
+  "time_since_onset_days": 127,
+  "injury_level": "T10",
+  "ais_grade": "C",
+  "source_dataset": "zenodo_10995944_exostim_sci_rct",
+  "provenance": "measured",
+  "license": "CC-BY-4.0",
+  "notes": "Real EXOSTIM SCI RCT subject #20; arm=tscs (exo+tscs); aetiology=Vascular"
+}
