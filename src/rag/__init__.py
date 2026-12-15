@@ -1,4 +1,4 @@
-"""Offline clinical literature chunking and BM25 RAG package (AI 4)."""
+"""Offline clinical literature chunking, BM25 RAG, and Qwen2.5-7B AI 5 Report Engine."""
 
 from __future__ import annotations
 
@@ -6,9 +6,13 @@ from typing import Any
 
 __all__ = [
     "ClinicalBM25Retriever",
+    "ask_clinical_copilot",
     "build_rag_chunks",
     "extract_jats_sections",
+    "generate_clinical_report",
     "get_retriever",
+    "load_single_patient_chart",
+    "sanitize_and_verify_citations",
     "search",
 ]
 
@@ -22,4 +26,13 @@ def __getattr__(name: str) -> Any:
         from src.rag import retriever
 
         return getattr(retriever, name)
+    if name in (
+        "ask_clinical_copilot",
+        "generate_clinical_report",
+        "load_single_patient_chart",
+        "sanitize_and_verify_citations",
+    ):
+        from src.rag import copilot
+
+        return getattr(copilot, name)
     raise AttributeError(f"module 'src.rag' has no attribute {name!r}")

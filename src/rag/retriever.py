@@ -125,30 +125,49 @@ class ClinicalBM25Retriever:
                     self.chunks.append(json.loads(line))
 
         stat = chunks_path.stat()
-        cache_sig = (stat.st_size, int(stat.st_mtime_ns), len(self.chunks))
+        cache_sig = ("v2_sci_subindex", stat.st_size, int(stat.st_mtime_ns), len(self.chunks))
+        self.sci_indices: list[int] = [
+            i
+            for i, c in enumerate(self.chunks)
+            if _matches_condition(c.get("condition_tags") or [], "sci")
+            and int(c.get("year", 0)) >= 2016
+            and c.get("journal_quartile") in ("Q1", "Q2")
+            and bool(c.get("doi"))
+            and bool(c.get("doi_in_db", False))
+        ]
 
-        loaded_bm25: BM25Okapi | None = None
+        loaded_pair: tuple[BM25Okapi, BM25Okapi] | None = None
         if cache_path is not None and cache_path.is_file():
             try:
                 with cache_path.open("rb") as cf:
-                    saved_sig, saved_bm25 = pickle.load(cf)
-                if saved_sig == cache_sig and isinstance(saved_bm25, BM25Okapi):
-                    loaded_bm25 = saved_bm25
+                    saved_sig, saved_all, saved_sci = pickle.load(cf)
+                if (
+                    saved_sig == cache_sig
+                    and isinstance(saved_all, BM25Okapi)
+                    and isinstance(saved_sci, BM25Okapi)
+                ):
+                    loaded_pair = (saved_all, saved_sci)
             except Exception:
-                loaded_bm25 = None
+                loaded_pair = None
 
-        if loaded_bm25 is not None:
-            self.bm25 = loaded_bm25
+        if loaded_pair is not None:
+            self.bm25, self.bm25_sci = loaded_pair
         else:
             corpus_tokens = [
                 tokenize_clinical(f"{c['title']} {c['section']} {c['text']}")
                 for c in self.chunks
             ]
             self.bm25 = BM25Okapi(corpus_tokens)
+            sci_tokens = [corpus_tokens[i] for i in self.sci_indices]
+            self.bm25_sci = BM25Okapi(sci_tokens)
             if cache_path is not None:
                 cache_path.parent.mkdir(parents=True, exist_ok=True)
                 with cache_path.open("wb") as cf:
-                    pickle.dump((cache_sig, self.bm25), cf, protocol=pickle.HIGHEST_PROTOCOL)
+                    pickle.dump(
+                        (cache_sig, self.bm25, self.bm25_sci),
+                        cf,
+                        protocol=pickle.HIGHEST_PROTOCOL,
+                    )
 
     def search(
         self,
@@ -182,16 +201,23 @@ class ClinicalBM25Retriever:
         if not query or not query.strip() or k <= 0:
             return []
 
-        q_tokens = tokenize_clinical(query, expand_abbreviations=True)
+        q_tokens = list(dict.fromkeys(tokenize_clinical(query, expand_abbreviations=True)))
         if not q_tokens:
             return []
 
-        raw_scores = self.bm25.get_scores(q_tokens)
         allowed_q = {q.upper() for q in quartiles}
         cond_norm = (condition or "sci").strip().lower()
 
         scored_indices: list[tuple[float, int]] = []
-        for idx, base_score in enumerate(raw_scores):
+        if cond_norm == "sci" and require_doi and allowed_q == {"Q1", "Q2"}:
+            raw_scores = self.bm25_sci.get_scores(q_tokens)
+            iter_pairs = ((raw_scores[pos], orig_idx) for pos, orig_idx in enumerate(self.sci_indices))
+        else:
+            raw_scores = self.bm25.get_scores(q_tokens)
+            iter_pairs = enumerate(raw_scores)
+            iter_pairs = ((base_score, idx) for idx, base_score in iter_pairs)
+
+        for base_score, idx in iter_pairs:
             if base_score <= 0.0:
                 continue
             chunk = self.chunks[idx]

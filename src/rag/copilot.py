@@ -1,0 +1,890 @@
+"""
+M1-4 · Automated Clinical Report Generator (AI 5) & Optional Q&A Copilot.
+
+Primary Backend Entry Point (`generate_clinical_report`):
+  Zero doctor input required. Automatically ingests a single patient's:
+    1. Profile & full longitudinal PRE -> POST -> FU assessment history (SQLite)
+    2. Validated safety alerts (M1-1) & clinical/gait anomaly findings (M1-3)
+    3. Optional AI 1 (gait), AI 2 (80% forecast & ranked plans), AI 3 (hardware) outputs
+    4. Top-k offline DB-verified Q1/Q2 SCI research passages (M1-2 BM25)
+  Synthesizes a structured, citation-verified clinical report via local Ollama
+  `qwen2.5:7b` (with deterministic DOI firewall, offline cache, and extractive fallback).
+
+Secondary Optional Feature (`ask_clinical_copilot`):
+  Answers an explicit clinician question grounded in the same single-patient chart
+  and Q1/Q2 evidence passages.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+if __package__ is None or __package__ == "":
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+
+import requests
+
+from src.clinical.diagnosis_support import (
+    CLINICAL_SUPPORT_DISCLAIMER,
+    analyze_clinical_patterns,
+    diagnose_patient_from_db,
+    to_mapping,
+)
+from src.rag.chunk_papers import DEFAULT_DB_PATH, DEFAULT_RAG_DIR, load_db_verified_records
+from src.rag.retriever import search as rag_search
+
+DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
+DEFAULT_MODEL = "qwen2.5:7b"
+DEFAULT_ANSWER_CACHE_PATH = DEFAULT_RAG_DIR / "answer_cache.json"
+
+# Matches standard DOI strings such as 10.1038/s41586-023-06094-5
+DOI_REGEX = re.compile(r"\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)")
+# Matches any bracketed DOI block, including multi-DOI blocks like [DOI: a, DOI: b] or malformed [DOI: 10.xxxx.yyy]
+BRACKET_DOI_BLOCK_REGEX = re.compile(r"\[[^\]]*\b(?:DOI\s*:\s*|10\.\d{4,9}[/.])[^\]]*\]", re.IGNORECASE)
+
+REPORT_SYSTEM_PROMPT = """You are the Cosmos Bionics Automated Clinical Report Generator (AI 5 · Phase 1: Spinal Cord Injury).
+You are a backend synthesis engine — NOT a chatbot. Follow these strict rules without exception:
+1. ZERO QUESTIONS TO THE DOCTOR: Do NOT ask questions or prompt the physiotherapist for information. Produce a complete, self-contained clinical assessment report from the data provided.
+2. EXACT PATIENT NUMBERS & SCALE DIRECTIONS ONLY: Explicitly quote the patient's real profile (injury level, AIS grade, age, provenance) and longitudinal assessment trajectory (baseline -> latest values and observed deltas) exactly as given in VALIDATED PATIENT CHART. Never invent, alter, or confuse metric names (10MWT is walking speed in m/s; 6MWT is walking distance in meters). Scale directions: LOWER MAS (spasticity) and LOWER TUG (seconds) are clinical IMPROVEMENTS; HIGHER LEMS, 10MWT speed, 6MWT distance, WISCI-II, and SCIM-III are clinical IMPROVEMENTS.
+3. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from RETRIEVED Q1/Q2 EVIDENCE PASSAGES. NEVER cite any DOI outside that list.
+4. SAFETY FIRST & DECISION SUPPORT ONLY: State active CONTRA_* / FLAG_* alerts clearly. Never issue autonomous clinical orders or single-point recovery guarantees; frame recommendations as safe options pending physiotherapist Approve / Modify / Reject sign-off.
+5. EXACT 4-SECTION FORMAT (keep Section 1 compact — 2-line profile summary + compact metric deltas — so all 4 sections fit cleanly in ~400 words):
+   ### 1. Patient Profile & Observed Progress
+   ### 2. Safety & Contraindication Status
+   ### 3. Clinical Analysis & Evidence Synthesis
+   ### 4. Recommended Safe Therapy Focus & Next-Session Monitoring"""
+
+QA_SYSTEM_PROMPT = """You are the Cosmos Bionics Clinical Physiotherapy Q&A Copilot (Phase 1: Spinal Cord Injury).
+Follow these strict medical governance rules without exception:
+1. GROUNDING ONLY: Base every clinical statement strictly on the provided VALIDATED PATIENT CHART, VALIDATED MODEL OUTPUTS, and RETRIEVED Q1/Q2 EVIDENCE PASSAGES. Do NOT invent studies, statistics, authors, or numbers.
+2. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from the provided passage list. NEVER cite any DOI outside that list.
+3. SAFETY FIRST: If any CONTRA_* or FLAG_* safety alert is present, state it first.
+4. DECISION SUPPORT ONLY: Frame all guidance as options for licensed physiotherapist review and sign-off; never issue autonomous clinical orders or single-point recovery promises."""
+
+
+def _normalize_doi(raw_doi: str) -> str:
+    return raw_doi.strip().rstrip(".,;:)").lower()
+
+
+def _safe_delta(first: float | None, last: float | None) -> float | None:
+    if first is None or last is None:
+        return None
+    return round(float(last) - float(first), 3)
+
+
+LOWER_IS_BETTER_METRICS: frozenset[str] = frozenset({"mas_score", "tug_sec"})
+
+
+def _classify_change(field: str, delta: float | None) -> str:
+    if delta is None or abs(delta) < 1e-6:
+        return "UNCHANGED"
+    if field in LOWER_IS_BETTER_METRICS:
+        return "IMPROVED" if delta < 0 else "WORSENED"
+    return "IMPROVED" if delta > 0 else "WORSENED"
+
+
+def load_single_patient_chart(
+    patient_id: str,
+    *,
+    db_path: Path = DEFAULT_DB_PATH,
+    up_to_stage: str | None = None,
+) -> dict[str, Any]:
+    """
+    Strictly single-patient SQLite reader returning profile, longitudinal
+    assessment history (capped at `up_to_stage` when provided so there is zero
+    future-visit leakage), computed deltas, and session summary.
+    Never reads or aggregates any other patient_id.
+    """
+    pid = (patient_id or "").strip()
+    if not pid or "%" in pid or "*" in pid:
+        raise ValueError("load_single_patient_chart requires a single exact non-empty patient_id.")
+
+    con = sqlite3.connect(db_path)
+    con.row_factory = sqlite3.Row
+    cur = con.cursor()
+
+    prof_row = cur.execute(
+        "SELECT * FROM patient_profiles WHERE patient_id = ?",
+        (pid,),
+    ).fetchone()
+    if prof_row is None:
+        con.close()
+        raise KeyError(f"Patient {pid!r} not found in {db_path}")
+
+    stage_order = {"baseline": 1, "interim": 2, "followup": 3}
+    max_sess_num = stage_order.get((up_to_stage or "").strip().lower())
+
+    if max_sess_num is not None:
+        assess_rows = [
+            dict(r)
+            for r in cur.execute(
+                """SELECT session_number, assessment_stage, lems, mas_score,
+                          walk_10m_speed_ms, walk_6m_dist_m, tug_sec, wisci_ii, scim_iii,
+                          assistance_level, provenance
+                   FROM clinical_assessments
+                   WHERE patient_id = ? AND session_number <= ?
+                   ORDER BY session_number ASC""",
+                (pid, max_sess_num),
+            ).fetchall()
+        ]
+    else:
+        assess_rows = [
+            dict(r)
+            for r in cur.execute(
+                """SELECT session_number, assessment_stage, lems, mas_score,
+                          walk_10m_speed_ms, walk_6m_dist_m, tug_sec, wisci_ii, scim_iii,
+                          assistance_level, provenance
+                   FROM clinical_assessments
+                   WHERE patient_id = ?
+                   ORDER BY session_number ASC""",
+                (pid,),
+            ).fetchall()
+        ]
+
+    sess_rows = [
+        {k: v for k, v in dict(r).items() if v is not None and v != "" and k != "patient_id"}
+        for r in cur.execute(
+            """SELECT *
+               FROM rehabilitation_sessions
+               WHERE patient_id = ?
+               ORDER BY session_number ASC""",
+            (pid,),
+        ).fetchall()
+    ]
+    con.close()
+
+    prof = dict(prof_row)
+    tracked_fields = ("lems", "mas_score", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii")
+    deltas: dict[str, Any] = {}
+    if assess_rows:
+        for fld in tracked_fields:
+            non_null = [(r["assessment_stage"], r[fld]) for r in assess_rows if r.get(fld) is not None]
+            if len(non_null) >= 2:
+                chg = _safe_delta(non_null[0][1], non_null[-1][1])
+                deltas[fld] = {
+                    "baseline_stage": non_null[0][0],
+                    "baseline": non_null[0][1],
+                    "latest_stage": non_null[-1][0],
+                    "latest": non_null[-1][1],
+                    "change": chg,
+                    "clinical_direction": _classify_change(fld, chg),
+                }
+            elif len(non_null) == 1:
+                deltas[fld] = {
+                    "baseline_stage": non_null[0][0],
+                    "baseline": non_null[0][1],
+                    "latest_stage": non_null[0][0],
+                    "latest": non_null[0][1],
+                    "change": 0.0,
+                    "clinical_direction": "UNCHANGED",
+                }
+
+    # Compact longitudinal history omitting null columns for clean LLM context
+    compact_history: list[dict[str, Any]] = []
+    for r in assess_rows:
+        entry = {
+            k: v
+            for k, v in r.items()
+            if v is not None and v != "" and k not in ("provenance",)
+        }
+        compact_history.append(entry)
+
+    return {
+        "patient_id": pid,
+        "profile": {
+            "patient_id": prof.get("patient_id"),
+            "condition": prof.get("condition"),
+            "age": prof.get("age"),
+            "sex": prof.get("sex"),
+            "injury_level": prof.get("injury_level"),
+            "ais_grade": prof.get("ais_grade"),
+            "time_since_onset_days": prof.get("time_since_onset_days"),
+            "provenance": prof.get("provenance"),
+            "notes": prof.get("notes"),
+        },
+        "assessments_count": len(compact_history),
+        "assessment_history": compact_history,
+        "observed_deltas": deltas,
+        "sessions_count": len(sess_rows),
+        "latest_session": sess_rows[-1] if sess_rows else None,
+    }
+
+
+def sanitize_and_verify_citations(
+    answer_text: str,
+    allowed_passages: list[dict[str, Any]],
+    db_verified_dois: set[str] | None = None,
+) -> tuple[str, list[str], list[str]]:
+    """
+    Deterministic post-generation citation firewall.
+
+    - Keeps only DOIs that belong to `allowed_passages` (and `db_verified_dois` if given).
+    - Strips any hallucinated / unretrieved `[DOI: ...]` brackets or bare DOIs from `answer_text`.
+    - Returns `(cleaned_text, verified_cited_dois, stripped_unverified_dois)`.
+    """
+    allowed_map: dict[str, str] = {}
+    for p in allowed_passages:
+        d = (p.get("doi") or "").strip()
+        if not d:
+            continue
+        norm = _normalize_doi(d)
+        if db_verified_dois is not None and norm not in db_verified_dois:
+            continue
+        allowed_map[norm] = d
+
+    verified_used: list[str] = []
+    stripped_bad: list[str] = []
+
+    def _replace_bracket_block(match: re.Match[str]) -> str:
+        inner = match.group(0)[1:-1]
+        # Extract all valid-looking or dot-typo DOI tokens inside the bracket block
+        candidates = re.findall(r"(10\.\d{4,9}[/.][-._;()/:A-Za-z0-9]+)", inner)
+        kept_tags: list[str] = []
+        for raw in candidates:
+            raw_clean = raw.rstrip(".,;:)")
+            norm = _normalize_doi(raw_clean)
+            if norm in allowed_map:
+                canonical = allowed_map[norm]
+                if canonical not in verified_used:
+                    verified_used.append(canonical)
+                tag = f"[DOI: {canonical}]"
+                if tag not in kept_tags:
+                    kept_tags.append(tag)
+            else:
+                if raw_clean not in stripped_bad:
+                    stripped_bad.append(raw_clean)
+        return " ".join(kept_tags)
+
+    cleaned = BRACKET_DOI_BLOCK_REGEX.sub(_replace_bracket_block, answer_text)
+
+    def _replace_bare(match: re.Match[str]) -> str:
+        raw = match.group(1)
+        trailing = ""
+        while raw and raw[-1] in ".,;:)":
+            trailing = raw[-1] + trailing
+            raw = raw[:-1]
+        norm = _normalize_doi(raw)
+        if norm in allowed_map:
+            canonical = allowed_map[norm]
+            if canonical not in verified_used:
+                verified_used.append(canonical)
+            return canonical + trailing
+        if raw not in stripped_bad:
+            stripped_bad.append(raw)
+        return "[citation removed]" + trailing
+
+    placeholders: dict[str, str] = {}
+    for idx, d in enumerate(verified_used):
+        tag = f"[DOI: {d}]"
+        ph = f"__VERIFIED_DOI_TAG_{idx}__"
+        placeholders[ph] = tag
+        cleaned = cleaned.replace(tag, ph)
+
+    cleaned = DOI_REGEX.sub(_replace_bare, cleaned)
+
+    for ph, tag in placeholders.items():
+        cleaned = cleaned.replace(ph, tag)
+
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned).strip()
+
+    if not verified_used and allowed_map:
+        top_canonical = list(allowed_map.values())[:3]
+        verified_used.extend(top_canonical)
+        refs = ", ".join(f"[DOI: {d}]" for d in top_canonical)
+        cleaned = f"{cleaned}\n\nGrounded Q1/Q2 References: {refs}"
+
+    return cleaned, verified_used, stripped_bad
+
+
+def _build_auto_rag_query(
+    patient_chart: dict[str, Any] | None,
+    clinical_report: dict[str, Any] | None,
+    forecast_map: dict[str, Any],
+    hardware_map: dict[str, Any],
+) -> str:
+    """Automatically derive a targeted SCI Q1/Q2 retrieval query from patient state (zero user input)."""
+    parts = ["incomplete spinal cord injury robotic exoskeleton gait training rehabilitation"]
+    if patient_chart:
+        prof = patient_chart.get("profile", {})
+        if prof.get("ais_grade"):
+            parts.append(f"AIS {prof['ais_grade']}")
+        deltas = patient_chart.get("observed_deltas", {})
+        if "walk_6m_dist_m" in deltas or "walk_10m_speed_ms" in deltas:
+            parts.append("6MWT 10MWT walking speed endurance WISCI-II LEMS")
+        if "mas_score" in deltas and (deltas["mas_score"].get("latest") or 0) >= 2.0:
+            parts.append("spasticity Modified Ashworth Scale")
+        notes = str(prof.get("notes") or "").lower()
+        if "tscs" in notes:
+            parts.append("transcutaneous spinal cord stimulation tSCS")
+    if clinical_report and clinical_report.get("findings"):
+        parts.extend(f["title"] for f in clinical_report["findings"][:3])
+    if forecast_map.get("plateau_flag"):
+        parts.append("walking recovery plateau therapy intensity dosage")
+    if hardware_map and hardware_map.get("health_score_pct") is not None and hardware_map["health_score_pct"] < 80:
+        parts.append("exoskeleton safety torque actuator monitoring")
+    return " ".join(parts)
+
+
+def _build_extractive_report_fallback(
+    patient_chart: dict[str, Any] | None,
+    clinical_report: dict[str, Any] | None,
+    passages: list[dict[str, Any]],
+    forecast_map: dict[str, Any],
+    ranked_plans: list[dict[str, Any]] | None,
+    hardware_map: dict[str, Any],
+) -> str:
+    """Deterministic zero-question clinical report when Ollama is unavailable."""
+    lines: list[str] = ["### 1. Patient Profile & Observed Progress"]
+    if patient_chart:
+        p = patient_chart["profile"]
+        lines.append(
+            f"- **Patient:** `{p['patient_id']}` ({p.get('age')}y {p.get('sex')}, "
+            f"Level `{p.get('injury_level')}`, `AIS {p.get('ais_grade')}`, "
+            f"Provenance: `{p.get('provenance')}`)"
+        )
+        deltas = patient_chart.get("observed_deltas", {})
+        if deltas:
+            summary_bits = []
+            for metric, info in deltas.items():
+                summary_bits.append(
+                    f"`{metric}`: {info['baseline']} -> {info['latest']} (change: {info['change']:+g})"
+                )
+            lines.append("- **Observed Longitudinal Changes:** " + " | ".join(summary_bits))
+    elif clinical_report:
+        lines.append(f"- **Patient:** `{clinical_report.get('patient_id') or 'SCI Patient'}`")
+
+    lines.append("\n### 2. Safety & Contraindication Status")
+    if clinical_report:
+        safe_flag = clinical_report.get("is_safe_for_exoskeleton", True)
+        lines.append(
+            f"- **Exoskeleton Eligibility:** "
+            f"{'SAFE (with precautions)' if safe_flag else 'BLOCKED — Contraindication Active'}"
+        )
+        alerts = clinical_report.get("safety_alerts", [])
+        if alerts:
+            for alert in alerts:
+                lines.append(
+                    f"- **[{alert['severity'].upper()}] {alert['id']}:** {alert['reason']} "
+                    f"*(Action: {alert['recommendation']})*"
+                )
+        else:
+            lines.append("- No active `CONTRA_*` or `FLAG_*` alerts triggered.")
+
+    lines.append("\n### 3. Clinical Analysis & Evidence Synthesis")
+    if clinical_report and clinical_report.get("findings"):
+        for f in clinical_report["findings"]:
+            lines.append(
+                f"- **{f['title']}** (`{f['observed_metric']} = {f['observed_value']}`): "
+                f"{f['clinical_hypotheses'][0]}"
+            )
+    if forecast_map and forecast_map.get("ci_lower_80") is not None:
+        lines.append(
+            f"- **AI 2 Trajectory Forecast ({forecast_map.get('outcome', 'Outcome')}):** "
+            f"80% credible range `[{forecast_map['ci_lower_80']}, {forecast_map['ci_upper_80']}]` "
+            f"(mean `{forecast_map.get('predicted_mean')}`, confidence `{forecast_map.get('data_confidence', 'N/A')}`)."
+        )
+    if hardware_map and hardware_map.get("health_score_pct") is not None:
+        lines.append(
+            f"- **AI 3 Hardware Health:** `{hardware_map['health_score_pct']}%` *(simulated demo threshold)*."
+        )
+    for p in passages[:3]:
+        snippet = p["text"][:240].strip() + ("..." if len(p["text"]) > 240 else "")
+        lines.append(
+            f"- **{p['title']}** ({p['year']}, {p['journal_quartile']}) [DOI: {p['doi']}]: {snippet}"
+        )
+
+    lines.append("\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring")
+    if ranked_plans:
+        for idx, plan in enumerate(ranked_plans[:2], start=1):
+            lines.append(f"- **Option #{idx}:** {plan.get('name', plan.get('plan_id', 'Safe SCI Plan'))}")
+    elif clinical_report and clinical_report.get("findings"):
+        for f in clinical_report["findings"]:
+            lines.append(f"- {f['physiotherapy_focus_options'][0]}")
+    else:
+        lines.append(
+            "- Continue structured progressive overground exoskeleton gait training while tracking "
+            "10MWT, 6MWT, LEMS, and WISCI-II against SCI MCID cutoffs."
+        )
+    lines.append("- *Pending licensed physiotherapist `Approve / Modify / Reject` sign-off.*")
+    return "\n".join(lines)
+
+
+def _build_prompt_payload(
+    *,
+    patient_chart: dict[str, Any] | None,
+    clinical_report: dict[str, Any] | None,
+    passages: list[dict[str, Any]],
+    forecast_map: dict[str, Any],
+    ranked_plans: list[dict[str, Any]] | None,
+    hardware_map: dict[str, Any],
+    question: str | None = None,
+) -> str:
+    ctx_blocks: list[str] = []
+
+    if patient_chart:
+        p = patient_chart["profile"]
+        metric_labels = {
+            "lems": "LEMS (motor score, higher=better)",
+            "mas_score": "MAS spasticity (lower=better)",
+            "walk_10m_speed_ms": "10MWT walking speed m/s (higher=better)",
+            "walk_6m_dist_m": "6MWT walking distance m (higher=better)",
+            "tug_sec": "TUG time sec (lower=better)",
+            "wisci_ii": "WISCI-II walking index (higher=better)",
+            "scim_iii": "SCIM-III independence (higher=better)",
+        }
+        chart_lines = [
+            f"Patient ID: {p.get('patient_id')} | Age/Sex: {p.get('age')}y {p.get('sex')} | "
+            f"Injury: {p.get('injury_level')} SCI, AIS {p.get('ais_grade')} | "
+            f"Onset: {p.get('time_since_onset_days')} days | Provenance: {p.get('provenance')}",
+            f"Notes: {p.get('notes')}",
+            f"Assessments included ({patient_chart.get('assessments_count', 0)} visits up to current session):",
+        ]
+        for fld, info in patient_chart.get("observed_deltas", {}).items():
+            label = metric_labels.get(fld, fld)
+            chart_lines.append(
+                f"  - {label}: {info['baseline']} ({info['baseline_stage']}) -> "
+                f"{info['latest']} ({info['latest_stage']}) | delta={info['change']:+g} -> {info['clinical_direction']}"
+            )
+        ctx_blocks.append("VALIDATED PATIENT CHART (SINGLE-PATIENT ISOLATED DATA):\n" + "\n".join(chart_lines))
+
+    if clinical_report:
+        alert_lines = [
+            f"  - [{a['severity'].upper()}] {a['id']}: {a['reason']} | Action: {a['recommendation']}"
+            for a in clinical_report.get("safety_alerts", [])
+        ] or ["  - None"]
+        finding_lines = [
+            f"  - {f['pattern_id']} ({f['observed_metric']}={f['observed_value']}): "
+            f"{f['clinical_hypotheses'][0]} | Focus: {f['physiotherapy_focus_options'][0]}"
+            for f in clinical_report.get("findings", [])
+        ] or ["  - None"]
+        ctx_blocks.append(
+            "VALIDATED AI-4 SAFETY & ANOMALY REPORT:\n"
+            f"Safe for Exoskeleton: {clinical_report.get('is_safe_for_exoskeleton')}\n"
+            "Safety Alerts:\n" + "\n".join(alert_lines) + "\n"
+            "Detected Clinical/Gait Patterns:\n" + "\n".join(finding_lines)
+        )
+
+    if forecast_map:
+        ctx_blocks.append("VALIDATED AI-2 80% RECOVERY FORECAST:\n" + json.dumps(forecast_map, indent=2))
+    if ranked_plans:
+        ctx_blocks.append("VALIDATED AI-2 SAFETY-FILTERED FITT PLANS:\n" + json.dumps(ranked_plans, indent=2))
+    if hardware_map:
+        ctx_blocks.append("VALIDATED AI-3 HARDWARE HEALTH:\n" + json.dumps(hardware_map, indent=2))
+
+    ev_lines: list[str] = []
+    for idx, p in enumerate(passages[:5], start=1):
+        ev_lines.append(
+            f"PASSAGE {idx} | [DOI: {p['doi']}] | {p['journal_quartile']} ({p['year']}) | "
+            f"{p['title']}\nContent: {p['text'][:420]}"
+        )
+    ctx_blocks.append(
+        "RETRIEVED Q1/Q2 EVIDENCE PASSAGES (ONLY CITE DOIs FROM THIS LIST):\n"
+        + "\n\n".join(ev_lines)
+    )
+
+    if question:
+        ctx_blocks.append(f"CLINICIAN QUESTION:\n{question.strip()}")
+    else:
+        ctx_blocks.append(
+            "TASK:\nGenerate the complete 4-section automated clinical report for this exact patient. "
+            "Use the exact IMPROVED/WORSENED/UNCHANGED directions and verified [DOI: ...] tags above. "
+            "Do NOT ask any questions."
+        )
+
+    return "\n\n---\n\n".join(ctx_blocks)
+
+
+def _cache_key(
+    mode: str,
+    question_or_tag: str,
+    patient_id: str,
+    condition: str,
+    alert_ids: list[str],
+    pattern_ids: list[str],
+    has_forecast: bool,
+    has_hardware: bool,
+) -> str:
+    payload = json.dumps(
+        {
+            "mode": mode,
+            "q": " ".join(question_or_tag.lower().split()),
+            "pid": patient_id,
+            "cond": condition.lower(),
+            "alerts": sorted(alert_ids),
+            "patterns": sorted(pattern_ids),
+            "fc": has_forecast,
+            "hw": has_hardware,
+        },
+        sort_keys=True,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
+
+
+def load_answer_cache(cache_path: Path = DEFAULT_ANSWER_CACHE_PATH) -> dict[str, Any]:
+    if not cache_path.is_file():
+        return {}
+    try:
+        return json.loads(cache_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def save_answer_cache(cache: dict[str, Any], cache_path: Path = DEFAULT_ANSWER_CACHE_PATH) -> None:
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _run_synthesis(
+    *,
+    mode: str,
+    question: str | None,
+    patient_id: str | None,
+    assessment_stage: str | None,
+    profile: Any,
+    assessment: Any,
+    gait_metrics: Any,
+    session_metrics: Any,
+    forecast_summary: Any,
+    ranked_plans: list[Any] | None,
+    hardware_summary: Any,
+    condition: str,
+    k: int,
+    model: str,
+    ollama_url: str,
+    timeout_sec: float,
+    use_cache: bool,
+    cache_path: Path,
+    allow_extractive_fallback: bool,
+    db_path: Path,
+) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    forecast_map = to_mapping(forecast_summary)
+    hardware_map = to_mapping(hardware_summary)
+    plans_list = [to_mapping(p) for p in ranked_plans] if ranked_plans else None
+
+    patient_chart: dict[str, Any] | None = None
+    clinical_report: dict[str, Any] | None = None
+
+    if patient_id:
+        patient_chart = load_single_patient_chart(
+            patient_id,
+            db_path=db_path,
+            up_to_stage=assessment_stage,
+        )
+        clinical_report = diagnose_patient_from_db(
+            patient_id,
+            db_path=db_path,
+            assessment_stage=assessment_stage,
+            gait_metrics=gait_metrics,
+            session_metrics=session_metrics,
+            k_papers=2,
+        )
+    elif profile is not None or assessment is not None or gait_metrics is not None:
+        clinical_report = analyze_clinical_patterns(
+            profile,
+            assessment=assessment,
+            gait_metrics=gait_metrics,
+            session_metrics=session_metrics,
+            k_papers=2,
+        )
+
+    effective_pid = (clinical_report.get("patient_id") if clinical_report else (patient_id or "")).strip()
+    effective_cond = (clinical_report.get("condition") if clinical_report else condition).strip().lower() or "sci"
+
+    # Build targeted BM25 search query (automatic in report mode, question-guided in Q&A mode)
+    if question:
+        search_query = question.strip()
+        if clinical_report and clinical_report.get("findings"):
+            search_query += " " + " ".join(f["title"] for f in clinical_report["findings"][:2])
+    else:
+        search_query = _build_auto_rag_query(patient_chart, clinical_report, forecast_map, hardware_map)
+
+    passages = rag_search(
+        search_query,
+        k=k,
+        condition=effective_cond,
+        require_doi=True,
+        max_per_paper=1,
+    )
+
+    seen_dois = {_normalize_doi(p["doi"]) for p in passages if p.get("doi")}
+    if clinical_report:
+        for finding in clinical_report.get("findings", []):
+            for ev in finding.get("supporting_evidence", []):
+                nd = _normalize_doi(ev.get("doi", ""))
+                if nd and nd not in seen_dois and len(passages) < k + 2:
+                    seen_dois.add(nd)
+                    passages.append({**ev, "text": ev.get("snippet", "")})
+
+    alert_ids = [a["id"] for a in (clinical_report.get("safety_alerts", []) if clinical_report else [])]
+    pattern_ids = [f["pattern_id"] for f in (clinical_report.get("findings", []) if clinical_report else [])]
+    gait_sig = (
+        hashlib.sha256(json.dumps(to_mapping(gait_metrics), sort_keys=True).encode("utf-8")).hexdigest()[:8]
+        if gait_metrics
+        else "nogait"
+    )
+    stage_tag = assessment_stage or "latest"
+    base_tag = question if question else f"auto_report::{stage_tag}"
+    ckey = _cache_key(
+        mode,
+        f"{base_tag}::{gait_sig}",
+        effective_pid,
+        effective_cond,
+        alert_ids,
+        pattern_ids,
+        bool(forecast_map),
+        bool(hardware_map),
+    )
+
+    if use_cache:
+        cache = load_answer_cache(cache_path)
+        if ckey in cache:
+            cached_entry = dict(cache[ckey])
+            cached_entry["generation_mode"] = "cache_hit"
+            cached_entry["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
+            return cached_entry
+
+    _, db_dois = load_db_verified_records(db_path)
+
+    raw_answer = ""
+    generation_mode = "ollama_llm"
+    ollama_error: str | None = None
+
+    sys_prompt = REPORT_SYSTEM_PROMPT if mode == "auto_report" else QA_SYSTEM_PROMPT
+    user_prompt = _build_prompt_payload(
+        patient_chart=patient_chart,
+        clinical_report=clinical_report,
+        passages=passages,
+        forecast_map=forecast_map,
+        ranked_plans=plans_list,
+        hardware_map=hardware_map,
+        question=question,
+    )
+    is_loopback = "127.0.0.1" in ollama_url or "localhost" in ollama_url
+
+    try:
+        resp = requests.post(
+            ollama_url,
+            json={
+                "model": model,
+                "system": sys_prompt,
+                "prompt": user_prompt,
+                "stream": False,
+                "options": {
+                    "temperature": 0.1,
+                    "top_p": 0.9,
+                    "num_ctx": 8192,
+                    "num_predict": 850,
+                },
+            },
+            timeout=timeout_sec,
+            proxies={"http": None, "https": None} if is_loopback else None,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+        raw_answer = str(payload.get("response") or "").strip()
+        if not raw_answer:
+            raise RuntimeError("Ollama returned an empty response body.")
+        if mode == "auto_report" and effective_pid and effective_pid not in raw_answer:
+            raise RuntimeError(
+                f"LLM response omitted expected patient_id {effective_pid!r}; falling back to deterministic synthesis."
+            )
+    except Exception as exc:
+        ollama_error = f"{type(exc).__name__}: {exc}"
+        if not allow_extractive_fallback:
+            raise
+        generation_mode = "extractive_fallback"
+        raw_answer = _build_extractive_report_fallback(
+            patient_chart,
+            clinical_report,
+            passages,
+            forecast_map,
+            plans_list,
+            hardware_map,
+        )
+
+    cleaned_answer, verified_dois, stripped_dois = sanitize_and_verify_citations(
+        raw_answer,
+        passages,
+        db_verified_dois=db_dois,
+    )
+
+    citations_meta = [
+        {
+            "doi": p["doi"],
+            "title": p["title"],
+            "journal": p.get("journal", ""),
+            "year": p["year"],
+            "journal_quartile": p["journal_quartile"],
+            "section": p.get("section", "Abstract"),
+            "citation_label": p.get("citation_label", f"[DOI: {p['doi']}]"),
+        }
+        for p in passages
+        if _normalize_doi(p.get("doi", "")) in {_normalize_doi(d) for d in verified_dois}
+    ]
+
+    result = {
+        "report_mode": mode,
+        "cache_key": ckey,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "patient_id": effective_pid,
+        "condition": effective_cond,
+        "question": question.strip() if question else None,
+        "model": model if generation_mode == "ollama_llm" else "deterministic_extractive_rag",
+        "generation_mode": generation_mode,
+        "patient_chart": patient_chart,
+        "is_safe_for_exoskeleton": (
+            clinical_report["is_safe_for_exoskeleton"] if clinical_report else True
+        ),
+        "safety_alerts": clinical_report["safety_alerts"] if clinical_report else [],
+        "clinical_findings": clinical_report["findings"] if clinical_report else [],
+        "report_markdown": cleaned_answer,
+        "answer_markdown": cleaned_answer,  # alias for backward compatibility
+        "cited_dois": verified_dois,
+        "citations": citations_meta,
+        "stripped_unverified_dois": stripped_dois,
+        "retrieved_passage_count": len(passages),
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+        "ollama_fallback_reason": ollama_error,
+        "provenance": "published_aggregate_plus_clinical_rules",
+        "decision_support_only": True,
+        "requires_clinician_signoff": True,
+        "disclaimer": CLINICAL_SUPPORT_DISCLAIMER,
+    }
+
+    if use_cache and generation_mode == "ollama_llm":
+        cache = load_answer_cache(cache_path)
+        cache[ckey] = result
+        save_answer_cache(cache, cache_path)
+
+    return result
+
+
+def generate_clinical_report(
+    patient_id: str,
+    *,
+    assessment_stage: str | None = None,
+    gait_metrics: Any = None,
+    session_metrics: Any = None,
+    forecast_summary: Any = None,
+    ranked_plans: list[Any] | None = None,
+    hardware_summary: Any = None,
+    k: int = 5,
+    model: str = DEFAULT_MODEL,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    timeout_sec: float = 120.0,
+    use_cache: bool = True,
+    cache_path: Path = DEFAULT_ANSWER_CACHE_PATH,
+    allow_extractive_fallback: bool = True,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> dict[str, Any]:
+    """
+    PRIMARY AI-5 BACKEND PIPELINE (Zero Doctor Input Required).
+
+    Automatically loads a single patient's isolated chart + longitudinal scores,
+    runs M1-1 safety rules, M1-3 clinical anomaly detection, M1-2 Q1/Q2 SCI RAG,
+    combines optional AI 1/AI 2/AI 3 outputs, and produces a complete clinical
+    report via local Qwen2.5-7B with 100% verified DOIs.
+    """
+    return _run_synthesis(
+        mode="auto_report",
+        question=None,
+        patient_id=patient_id,
+        assessment_stage=assessment_stage,
+        profile=None,
+        assessment=None,
+        gait_metrics=gait_metrics,
+        session_metrics=session_metrics,
+        forecast_summary=forecast_summary,
+        ranked_plans=ranked_plans,
+        hardware_summary=hardware_summary,
+        condition="sci",
+        k=k,
+        model=model,
+        ollama_url=ollama_url,
+        timeout_sec=timeout_sec,
+        use_cache=use_cache,
+        cache_path=cache_path,
+        allow_extractive_fallback=allow_extractive_fallback,
+        db_path=db_path,
+    )
+
+
+def ask_clinical_copilot(
+    question: str,
+    *,
+    patient_id: str | None = None,
+    assessment_stage: str | None = None,
+    profile: Any = None,
+    assessment: Any = None,
+    gait_metrics: Any = None,
+    session_metrics: Any = None,
+    forecast_summary: Any = None,
+    ranked_plans: list[Any] | None = None,
+    hardware_summary: Any = None,
+    condition: str = "sci",
+    k: int = 5,
+    model: str = DEFAULT_MODEL,
+    ollama_url: str = DEFAULT_OLLAMA_URL,
+    timeout_sec: float = 120.0,
+    use_cache: bool = True,
+    cache_path: Path = DEFAULT_ANSWER_CACHE_PATH,
+    allow_extractive_fallback: bool = True,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> dict[str, Any]:
+    """
+    OPTIONAL SECONDARY FEATURE: Answer an explicit physiotherapist question
+    grounded strictly in the single patient's chart and Q1/Q2 evidence passages.
+    """
+    if not question or not question.strip():
+        raise ValueError("Clinician question must be a non-empty string.")
+
+    return _run_synthesis(
+        mode="qa",
+        question=question,
+        patient_id=patient_id,
+        assessment_stage=assessment_stage,
+        profile=profile,
+        assessment=assessment,
+        gait_metrics=gait_metrics,
+        session_metrics=session_metrics,
+        forecast_summary=forecast_summary,
+        ranked_plans=ranked_plans,
+        hardware_summary=hardware_summary,
+        condition=condition,
+        k=k,
+        model=model,
+        ollama_url=ollama_url,
+        timeout_sec=timeout_sec,
+        use_cache=use_cache,
+        cache_path=cache_path,
+        allow_extractive_fallback=allow_extractive_fallback,
+        db_path=db_path,
+    )
+
+
+if __name__ == "__main__":
+    pid_arg = sys.argv[1] if len(sys.argv) > 1 else "EXOSTIM_S01"
+    if len(sys.argv) > 2:
+        # Optional Q&A mode when a question argument is provided
+        q_arg = " ".join(sys.argv[2:])
+        out = ask_clinical_copilot(q_arg, patient_id=pid_arg, use_cache=True)
+    else:
+        # Default automated backend report mode (zero doctor input)
+        out = generate_clinical_report(pid_arg, use_cache=True)
+
+    print(
+        f"ReportMode: {out['report_mode']} | Generation: {out['generation_mode']} | "
+        f"Model: {out['model']} | Latency: {out['latency_ms']} ms | "
+        f"Verified DOIs: {out['cited_dois']} | Stripped: {out['stripped_unverified_dois']}\n"
+    )
+    print(out["report_markdown"])
