@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from src.clinical.safety_rules import check_patient
-from src.maintenance.load_scenarios import load_scenarios
+from src.maintenance.load_scenarios import evaluate_scenario_from_db, load_scenarios
 from src.maintenance.simulate_scenarios import (
     compute_asymmetry_pct,
     compute_fatigue_drop_pct,
@@ -144,3 +144,54 @@ def test_load_scenarios_passes_foreign_key_check(tmp_path):
     fk_errors = con.execute("PRAGMA foreign_key_check").fetchall()
     con.close()
     assert fk_errors == []
+
+
+def test_load_scenarios_stores_expected_gait_measurements(tmp_path):
+    # Verify gait_measurements stores 4 simulated rows (22.0% for asymmetry, < 15% for others) idempotently
+    db_path = _create_temp_db(tmp_path)
+    load_scenarios(db_path)
+    load_scenarios(db_path)
+    con = sqlite3.connect(db_path)
+    rows = con.execute(
+        "SELECT session_id, symmetry_index, provenance FROM gait_measurements"
+    ).fetchall()
+    con.close()
+    assert len(rows) == 4
+    by_session = {sid: (sym, prov) for sid, sym, prov in rows}
+    assert by_session["SIM_ASYM_S01"] == (22.0, "simulated")
+    for clean_sid in ("SIM_NORM_S01", "SIM_FATIGUE_S01", "SIM_THERMAL_S01"):
+        sym, prov = by_session[clean_sid]
+        assert sym < 15.0
+        assert prov == "simulated"
+
+
+def test_db_normal_scenario_returns_no_flags(tmp_path):
+    # Verify normal session loaded from SQLite triggers zero safety flags
+    db_path = _create_temp_db(tmp_path)
+    load_scenarios(db_path)
+    alerts = evaluate_scenario_from_db(db_path, "SIM_NORM_S01")
+    assert [a["id"] for a in alerts] == []
+
+
+def test_db_asymmetry_scenario_returns_only_flag_asymmetry(tmp_path):
+    # Verify asymmetry session loaded from SQLite triggers ONLY FLAG_ASYMMETRY and no others
+    db_path = _create_temp_db(tmp_path)
+    load_scenarios(db_path)
+    alerts = evaluate_scenario_from_db(db_path, "SIM_ASYM_S01")
+    assert [a["id"] for a in alerts] == ["FLAG_ASYMMETRY"]
+
+
+def test_db_fatigue_scenario_returns_only_flag_fatigue(tmp_path):
+    # Verify fatigue session loaded from SQLite triggers ONLY FLAG_FATIGUE and no others
+    db_path = _create_temp_db(tmp_path)
+    load_scenarios(db_path)
+    alerts = evaluate_scenario_from_db(db_path, "SIM_FATIGUE_S01")
+    assert [a["id"] for a in alerts] == ["FLAG_FATIGUE"]
+
+
+def test_db_thermal_scenario_returns_only_flag_actuator_thermal_current(tmp_path):
+    # Verify thermal session loaded from SQLite triggers ONLY FLAG_ACTUATOR_THERMAL_CURRENT and no others
+    db_path = _create_temp_db(tmp_path)
+    load_scenarios(db_path)
+    alerts = evaluate_scenario_from_db(db_path, "SIM_THERMAL_S01")
+    assert [a["id"] for a in alerts] == ["FLAG_ACTUATOR_THERMAL_CURRENT"]
