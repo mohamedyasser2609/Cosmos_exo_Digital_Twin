@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-14T13:33:36.870674+00:00",
-  "chunks_path": "data/processed/rag/chunks.jsonl",
+  "generated_at_utc": "2026-12-15T13:44:43.377383+00:00",
+  "chunks_path": "data\\processed\\rag\\chunks.jsonl",
   "total_chunks": 23059,
   "abstract_chunks": 2068,
   "fulltext_xml_chunks": 20991,
