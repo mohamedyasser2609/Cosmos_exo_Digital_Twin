@@ -32,6 +32,8 @@ SCI_ASSESSMENTS = (
 
 
 def _exostim_values(patient_id: str, field: str) -> dict[str, float]:
+    if not SCI_ASSESSMENTS.is_file():
+        pytest.skip("measured SCI assessment data is not bundled")
     with SCI_ASSESSMENTS.open("r", encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
     patient_rows = {

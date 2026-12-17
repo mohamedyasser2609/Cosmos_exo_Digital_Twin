@@ -4,6 +4,8 @@ This guide documents the public A2 interfaces (`M2-1` through `M2-6`), their JSO
 
 ## 1. Database & Provenance Defaults
 
+- **Runtime dependency:** Install the AI4 safety-rule YAML parser with
+  `python -m pip install -r requirements-a2.txt`.
 - **Default database:** `src.ai.a2_data.DEFAULT_DB_PATH` automatically resolves to `external_data/github_snapshot/data/exo_digital_twin.db` (read-only URI `?mode=ro` + `PRAGMA query_only = ON`) when root `data/exo_digital_twin.db` is absent or 0 bytes.
 - **SCI-only scope:** All A2 modules operate strictly on `condition = "sci"` via `v_sci_patients`, `v_sci_assessments`, and `v_sci_sessions`. Stroke records are never read or pooled.
 - **Source-status overlay:** `A2Service` and `PatientIsolatedForecaster` attach `ExostimSourceStatusOverlay` by default when `PUBLIC DATASET EXOSTIM_clean.xlsx` is present, preserving `non_completion`, `last_result_carry_forward`, and `source_mapping_mismatch` exclusions without modifying SQLite.
@@ -42,3 +44,4 @@ This guide documents the public A2 interfaces (`M2-1` through `M2-6`), their JSO
 1. **RAG corpus (`tests/test_retriever.py`):** `data/processed/rag/chunks.jsonl`, `papers/metadata.csv`, `papers/fulltext/`, and a populated root `data/exo_digital_twin.db` are required before AI4 RAG / AI5 citation retrieval tests pass.
 2. **Runtime clinical inputs for AI4 plan filtering:** Real-time or session-level measured gait asymmetry/fatigue signals and exoskeleton telemetry (`motor_temp_c`, `motor_current_a`, `error_code`) are not populated for EXOSTIM participants.
 3. **Clinical evidence gaps:** Independent SCI `(prior_mean, prior_variance, observation_noise_variance)` packages, patient-level assessment timestamps, per-session 1–12 outcome logs, and validated 8-week FITT plan effects remain unavailable.
+4. **Locally supplied measured data:** The A2 demo and measured-cohort evaluation require the populated read-only SCI SQLite database and EXOSTIM workbook. These clinical source files are intentionally not included in this branch.

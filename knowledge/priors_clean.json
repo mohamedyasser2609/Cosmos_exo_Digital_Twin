@@ -1,0 +1,1721 @@
+{
+  "schema_version": "1.0",
+  "condition": "sci",
+  "stroke_pooling_excluded": true,
+  "simulated_data_excluded": true,
+  "clinical_validity_claimed": false,
+  "active_prior_count": 0,
+  "keyed_prior_slot_count": 70,
+  "independent_evidence_registry": {
+    "records": [
+      {
+        "record_id": "hank-rct-wisci-ii-change-contrast-2023",
+        "evidence_class": "research_only_aggregate_treatment_contrast",
+        "condition": "sci",
+        "outcome": {
+          "field": "wisci_ii",
+          "name": "WISCI-II",
+          "scale": "ordinal levels 0-20",
+          "reported_unit": "points",
+          "direction": "higher_is_better"
+        },
+        "population": {
+          "injury_stage": "less than 1 year since injury",
+          "ais_grades_included": [
+            "C",
+            "D"
+          ],
+          "ais_grade_specific_effects_available": false,
+          "randomized_total_n": 23,
+          "analyzed_total_n": 21
+        },
+        "protocol": {
+          "intervention": "HANK ambulatory exoskeleton gait training",
+          "duration_weeks": 5,
+          "sessions_total": 15,
+          "sessions_per_week": 3,
+          "walking_minutes_per_session": 30,
+          "approximate_total_session_minutes": 60,
+          "control": "traditional gait training",
+          "control_sessions_total": 15,
+          "control_minutes_per_session": 30
+        },
+        "arm_change_summaries": {
+          "intervention": {
+            "mean_change": 3.54,
+            "sd_change": 2.65,
+            "analyzed_n": 11
+          },
+          "control": {
+            "mean_change": 0.7,
+            "sd_change": 1.49,
+            "analyzed_n": 10
+          }
+        },
+        "contrast": {
+          "estimand": "intervention_minus_control_difference_in_mean_change",
+          "estimate": 2.84,
+          "standard_error_approx": 0.927588,
+          "welch_degrees_of_freedom_approx": 16.012788,
+          "confidence_level": 0.95,
+          "confidence_interval_95_approx": {
+            "lower": 0.873606,
+            "upper": 4.806394
+          },
+          "calculation": "Independent-arm Welch contrast: estimate = 3.54 - 0.70; SE = sqrt(2.65^2/11 + 1.49^2/10); Welch-Satterthwaite df; two-sided t critical value 2.1199 at df approximately 16.013.",
+          "limitations": [
+            "Derived from rounded published change means and SDs; the SE and confidence interval are approximate.",
+            "This is uncertainty in an aggregate difference in means, not an individual prediction interval or individual response variance.",
+            "WISCI-II is ordinal; the numeric mean-change contrast does not establish equal clinical distance between score levels."
+          ]
+        },
+        "source": {
+          "doi": "10.1186/s12984-023-01158-z",
+          "publication": "Gil-Agudo et al., Exoskeleton-based training improves walking independence in incomplete spinal cord injury patients: results from a randomized controlled trial, 2023",
+          "clinical_trial_id": "NCT03477123",
+          "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10039497/",
+          "correction_doi": "10.1186/s12984-023-01281-x",
+          "correction_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10657615/",
+          "verified_fields": [
+            "Arm allocation and analyzed sample sizes",
+            "AIS C/D arm composition",
+            "WISCI-II mean change and SD by arm",
+            "Five-week training protocol"
+          ]
+        },
+        "a2_use": {
+          "active_prior_eligible": false,
+          "patient_forecast_use": false,
+          "calibration_or_evaluation_use": false,
+          "plan_ranking_use": false,
+          "ais_grade_key": null,
+          "plan_id": null,
+          "kept_separate_from_exostim": true,
+          "exostim_or_other_cohort_pooling": false,
+          "reason": "Pooled AIS C/D aggregate contrast with no A2 plan mapping; it is not an individual trajectory prior, observation-noise estimate, or supported input to the current ordinal forecaster."
+        }
+      }
+    ],
+    "note": "Contains only independently verified SCI evidence records. The HANK WISCI-II aggregate contrast is retained for research provenance and remains excluded from active patient priors."
+  },
+  "active_reviewed_model_evidence": {},
+  "keyed_priors": {
+    "sci|C|lems|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|lems|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|lems|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|lems|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|lems|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|scim_iii|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|scim_iii|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|scim_iii|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|scim_iii|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|scim_iii|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_6m_dist_m|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_6m_dist_m|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_6m_dist_m|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_6m_dist_m|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_6m_dist_m|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|tug_sec|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|tug_sec|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|tug_sec|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|tug_sec|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|tug_sec|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|wisci_ii|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|C|wisci_ii|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|C|wisci_ii|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|C|wisci_ii|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|C|wisci_ii|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|C|mas_score|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|mas_score|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|mas_score|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|mas_score|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|mas_score|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_10m_speed_ms|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_10m_speed_ms|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_10m_speed_ms|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_10m_speed_ms|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|C|walk_10m_speed_ms|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "C",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|lems|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|lems|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|lems|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|lems|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|lems|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "lems",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|scim_iii|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|scim_iii|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|scim_iii|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|scim_iii|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|scim_iii|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "scim_iii",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_6m_dist_m|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_6m_dist_m|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_6m_dist_m|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_6m_dist_m|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_6m_dist_m|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_6m_dist_m",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|tug_sec|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|tug_sec|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|tug_sec|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|tug_sec|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|tug_sec|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "tug_sec",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|wisci_ii|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|D|wisci_ii|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|D|wisci_ii|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|D|wisci_ii|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|D|wisci_ii|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "wisci_ii",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [
+        "10.1186/s12984-023-01158-z"
+      ],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "10.1186/s12984-023-01158-z"
+      ]
+    },
+    "sci|D|mas_score|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|mas_score|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|mas_score|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|mas_score|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|mas_score|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "mas_score",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "ordinal_outcome_requires_ordinal_likelihood"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_10m_speed_ms|SCI_PLAN_01": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_01",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_10m_speed_ms|SCI_PLAN_02": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_02",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_10m_speed_ms|SCI_PLAN_03": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_03",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_10m_speed_ms|SCI_PLAN_04": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_04",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    },
+    "sci|D|walk_10m_speed_ms|SCI_PLAN_05": {
+      "condition": "sci",
+      "ais_grade": "D",
+      "outcome": "walk_10m_speed_ms",
+      "plan_id": "SCI_PLAN_05",
+      "status": "unavailable",
+      "active_prior_eligible": false,
+      "prior_mean": null,
+      "prior_variance": null,
+      "observation_noise_variance": null,
+      "blocker_reasons": [
+        "no_independent_prior_mean_and_variance_for_key",
+        "no_separately_evidenced_observation_noise_variance",
+        "no_validated_plan_specific_8_week_effect",
+        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+      ],
+      "related_independent_dois": [],
+      "source_dois": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944"
+      ]
+    }
+  },
+  "exostim_descriptive_by_ais_and_arm": {
+    "available": false,
+    "reason": "Populated SQLite database unavailable: data\\source-not-bundled.sqlite",
+    "subgroups": {}
+  },
+  "exostim_arm_json_reference": {
+    "present": false,
+    "source": null,
+    "provenance": null,
+    "independent_prior_eligible": false,
+    "overlaps_evaluation_cohort": true,
+    "arms": {}
+  },
+  "sci_literature_audit": {
+    "source_path": "data\\source-not-bundled-evidence.csv",
+    "present": false,
+    "total_rows": 0,
+    "sci_only_rows": 0,
+    "excluded_mixed_stroke_and_sci_rows": 0,
+    "excluded_other_rows": 0,
+    "sci_only_distinct_dois": [],
+    "note": "Evidence discovery CSV not present."
+  },
+  "mcid_references": {
+    "source_path": "knowledge/clinical_assessments_manual.json",
+    "primary_guideline_references": [
+      "Moore et al. (2018) A Core Set of Outcome Measures for Adults With Neurologic Conditions Undergoing Rehabilitation: A Clinical Practice Guideline (JNPT, Q1, DOI: 10.1097/npt.0000000000000229)",
+      "Hornby et al. (2020) Clinical Practice Guideline to Improve Locomotor Function Following Chronic Stroke, Incomplete Spinal Cord Injury, and Brain Injury (JNPT, Q1, DOI: 10.1097/npt.0000000000000303)"
+    ],
+    "outcomes": {
+      "10MWT": {
+        "unit": "m/s",
+        "sci_thresholds": {
+          "sci_incomplete": "0.10 - 0.13 m/s (MDC ~0.13 m/s)"
+        },
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      },
+      "6MWT": {
+        "unit": "meters",
+        "sci_thresholds": {
+          "sci_incomplete": "45.8 m (MDC ~45.8 m)"
+        },
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      },
+      "TUG": {
+        "unit": "seconds",
+        "sci_thresholds": {
+          "sci_incomplete": "MDC ~10.8 s (or ~30% change)"
+        },
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      },
+      "MAS": {
+        "unit": "ordinal grade",
+        "sci_thresholds": {},
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      },
+      "LEMS": {
+        "unit": "points",
+        "sci_thresholds": {
+          "sci": "3.66 - 5 points"
+        },
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      },
+      "SCIM-III": {
+        "unit": "points",
+        "sci_thresholds": {
+          "sci_total_small": "4 points",
+          "sci_total_substantial": "10 points"
+        },
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      },
+      "WISCI-II": {
+        "unit": "ordinal level",
+        "sci_thresholds": {
+          "sci": "1-level change is clinically meaningful"
+        },
+        "usable_as_prior_or_noise": false,
+        "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
+      }
+    }
+  }
+}

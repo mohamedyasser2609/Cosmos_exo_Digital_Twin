@@ -438,4 +438,3 @@ class A2DataLoader:
                 "Measured SCI view contains duplicate patient identifiers."
             )
         return patient_ids
-

@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "condition": "sci",
+  "provenance": "published_aggregate",
+  "plan_effects_available": false,
+  "clinical_validity_claimed": false,
+  "limitations": [
+    "FITT plans define rehabilitation protocol categories and safety metadata only.",
+    "No validated 8-week plan-specific treatment effects or outcome distributions are bundled.",
+    "AI4 safety screening must execute before any plan filtering or comparison."
+  ],
+  "plans": [
+    {
+      "plan_id": "SCI_PLAN_01",
+      "name": "High-Frequency Overground Exoskeleton Gait Training",
+      "condition": "sci",
+      "uses_exoskeleton": true,
+      "fitt": {
+        "frequency": "5 sessions/week",
+        "intensity": "Moderate-to-high stepping intensity (40-60% exoskeleton assist, target RPE 13-15)",
+        "time": "45 minutes continuous/semi-continuous stepping",
+        "type": "Overground powered exoskeleton task-specific gait training"
+      },
+      "sessions_per_week": 5,
+      "session_duration_min": 45,
+      "exo_assist_pct_range": [40, 60],
+      "target_rpe_range": [13, 15],
+      "protocol_features": {
+        "interval_rest_bouts": false,
+        "slow_cadence_torque_limited": false,
+        "adjunctive_tscs": false
+      },
+      "safety_precaution_notes": {
+        "FLAG_FATIGUE": "Not adapted for intra-session fatigue; review or transition to interval rest protocol when fatigue is flagged.",
+        "FLAG_SPASTICITY": "Requires actuator torque/cadence review if MAS >= 3.0.",
+        "FLAG_ASYMMETRY": "Monitor bilateral stance/step-length asymmetry and apply unilateral cueing.",
+        "FLAG_PLATEAU": "Review dosage progression or adjunctive modality if walking speed plateaus."
+      },
+      "source_refs": [
+        "doi:10.1097/npt.0000000000000303",
+        "knowledge/safety_contraindications.json"
+      ],
+      "plan_effects_available": false,
+      "validated_8_week_effect": null
+    },
+    {
+      "plan_id": "SCI_PLAN_02",
+      "name": "Standard Overground Exoskeleton Interval-Rest Protocol",
+      "condition": "sci",
+      "uses_exoskeleton": true,
+      "fitt": {
+        "frequency": "3 sessions/week",
+        "intensity": "Moderate intensity (50-70% exoskeleton assist, target RPE 11-13 with scheduled rest bouts)",
+        "time": "30-45 minutes total (short 5-8 min walking bouts with seated/standing recovery)",
+        "type": "Overground powered exoskeleton gait training with fatigue-paced intervals"
+      },
+      "sessions_per_week": 3,
+      "session_duration_min": 35,
+      "exo_assist_pct_range": [50, 70],
+      "target_rpe_range": [11, 13],
+      "protocol_features": {
+        "interval_rest_bouts": true,
+        "slow_cadence_torque_limited": false,
+        "adjunctive_tscs": false
+      },
+      "safety_precaution_notes": {
+        "FLAG_FATIGUE": "Includes structured interval rest bouts consistent with AI4 fatigue precaution.",
+        "FLAG_SPASTICITY": "Verify torque ceiling and warm-up stretching if MAS >= 3.0.",
+        "FLAG_ASYMMETRY": "Supports targeted unilateral cueing between intervals.",
+        "FLAG_PLATEAU": "Suitable baseline structure for clinician-supervised progression."
+      },
+      "source_refs": [
+        "doi:10.1097/npt.0000000000000303",
+        "knowledge/safety_contraindications.json"
+      ],
+      "plan_effects_available": false,
+      "validated_8_week_effect": null
+    },
+    {
+      "plan_id": "SCI_PLAN_03",
+      "name": "Low-Cadence Torque-Limited Exoskeleton + Tone Management",
+      "condition": "sci",
+      "uses_exoskeleton": true,
+      "fitt": {
+        "frequency": "3 sessions/week",
+        "intensity": "Low-to-moderate intensity (60-80% exoskeleton assist, slow cadence, target RPE 10-12)",
+        "time": "30 minutes (including pre-gait tone-reduction stretching)",
+        "type": "Slow-cadence, torque-limited exoskeleton stepping with spasticity management"
+      },
+      "sessions_per_week": 3,
+      "session_duration_min": 30,
+      "exo_assist_pct_range": [60, 80],
+      "target_rpe_range": [10, 12],
+      "protocol_features": {
+        "interval_rest_bouts": true,
+        "slow_cadence_torque_limited": true,
+        "adjunctive_tscs": false
+      },
+      "safety_precaution_notes": {
+        "FLAG_FATIGUE": "Lower cadence and rest breaks accommodate elevated fatigue.",
+        "FLAG_SPASTICITY": "Designed around AI4 FLAG_SPASTICITY review (slow cadence, torque limit check, tone management).",
+        "FLAG_ASYMMETRY": "Low-cadence stepping assists symmetry control.",
+        "FLAG_PLATEAU": "Conservative stepping cadence; clinician review needed if progression stalls."
+      },
+      "source_refs": [
+        "knowledge/safety_contraindications.json",
+        "knowledge/clinical_assessments_manual.json"
+      ],
+      "plan_effects_available": false,
+      "validated_8_week_effect": null
+    },
+    {
+      "plan_id": "SCI_PLAN_04",
+      "name": "Exoskeleton Gait + Transcutaneous Spinal Cord Stimulation (tSCS) Protocol",
+      "condition": "sci",
+      "uses_exoskeleton": true,
+      "fitt": {
+        "frequency": "4 sessions/week",
+        "intensity": "Moderate stepping intensity (50-70% exoskeleton assist paired with clinician-configured tSCS)",
+        "time": "45-60 minutes",
+        "type": "Robotic exoskeleton gait training combined with transcutaneous spinal cord stimulation"
+      },
+      "sessions_per_week": 4,
+      "session_duration_min": 60,
+      "exo_assist_pct_range": [50, 70],
+      "target_rpe_range": [12, 14],
+      "protocol_features": {
+        "interval_rest_bouts": false,
+        "slow_cadence_torque_limited": false,
+        "adjunctive_tscs": true
+      },
+      "safety_precaution_notes": {
+        "FLAG_FATIGUE": "Monitor intra-session speed drop and RPE; split into shorter bouts if fatigue occurs.",
+        "FLAG_SPASTICITY": "Review actuator torque limits and stimulation response if MAS >= 3.0.",
+        "FLAG_ASYMMETRY": "Monitor gait symmetry during combined stimulation.",
+        "FLAG_PLATEAU": "Adjunctive neuromodulation protocol referenced in EXOSTIM RCT structure; individual 8-week effect remains unvalidated."
+      },
+      "source_refs": [
+        "doi:10.1186/s12984-025-01545-8",
+        "zenodo:10995944",
+        "knowledge/safety_contraindications.json"
+      ],
+      "plan_effects_available": false,
+      "validated_8_week_effect": null
+    },
+    {
+      "plan_id": "SCI_PLAN_05",
+      "name": "Non-Exoskeleton Seated Balance, Core & Upper-Limb Conditioning",
+      "condition": "sci",
+      "uses_exoskeleton": false,
+      "fitt": {
+        "frequency": "3-5 sessions/week",
+        "intensity": "Low-to-moderate intensity (target RPE 11-13, no robotic lower-limb weight-bearing)",
+        "time": "30-45 minutes",
+        "type": "Seated trunk stabilization, upper-limb ergometry/resistance, and passive ROM stretching"
+      },
+      "sessions_per_week": 4,
+      "session_duration_min": 35,
+      "exo_assist_pct_range": null,
+      "target_rpe_range": [11, 13],
+      "protocol_features": {
+        "interval_rest_bouts": true,
+        "slow_cadence_torque_limited": false,
+        "adjunctive_tscs": false
+      },
+      "safety_precaution_notes": {
+        "FLAG_FATIGUE": "Seated pacing avoids upright ambulatory fall/fatigue risk.",
+        "FLAG_SPASTICITY": "Gentle passive/active ROM remains feasible under clinician clearance.",
+        "FLAG_ASYMMETRY": "Addresses trunk balance without exoskeleton loading.",
+        "FLAG_PLATEAU": "Fallback non-exoskeleton conditioning when exoskeleton plans are blocked by CONTRA_01..05 or hardware faults."
+      },
+      "source_refs": [
+        "knowledge/safety_contraindications.json"
+      ],
+      "plan_effects_available": false,
+      "validated_8_week_effect": null
+    }
+  ]
+}

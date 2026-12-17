@@ -49,6 +49,11 @@
 
 ## 5. Reproduction Commands (Windows)
 
+The demo writes `docs/a2_demo_output.json` and refreshes this report when run.
+The JSON is generated locally rather than versioned because it contains
+patient-specific forecast and assessment outputs. A source database and
+workbook are required; neither is bundled with this A2 implementation.
+
 ```powershell
 .venv\Scripts\python.exe scripts\run_a2_demo.py
 .venv\Scripts\python.exe -m pytest tests\test_a2_demo.py -v

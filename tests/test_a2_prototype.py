@@ -807,4 +807,3 @@ def test_service_rejects_stroke_trajectory(tmp_path: Path) -> None:
         service.outcome_trajectory(
             "SYNTH_STROKE_SERVICE", "walk_6m_dist_m"
         )
-

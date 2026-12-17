@@ -64,8 +64,18 @@ def test_synthetic_session_evaluation_is_explicitly_blocked() -> None:
     )
 
     assert audit["status"] == "blocked"
-    assert audit["patient_count"] == 15
-    assert "not outcome assessments" in audit["reason"]
+    expected_patient_count = (
+        15
+        if SYNTHETIC_ASSESSMENTS.is_file() and SYNTHETIC_SESSIONS.is_file()
+        else 0
+    )
+    assert audit["patient_count"] == expected_patient_count
+    expected_reason = (
+        "not outcome assessments"
+        if expected_patient_count
+        else "source is unavailable"
+    )
+    assert expected_reason in audit["reason"]
 
 
 def test_missing_synthetic_sources_are_reported_as_blocked(tmp_path: Path) -> None:

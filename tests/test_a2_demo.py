@@ -8,8 +8,6 @@ from pathlib import Path
 import pytest
 
 from scripts.run_a2_demo import (
-    DEFAULT_JSON_OUT,
-    DEFAULT_MD_OUT,
     run_demo,
 )
 from src.ai.a2_data import DEFAULT_DB_PATH
@@ -23,6 +21,7 @@ def test_executable_a2_demo_runs_on_measured_db_and_produces_outputs(
 
     json_out = tmp_path / "a2_demo_output.json"
     md_out = tmp_path / "a2_demo_report.md"
+    assert not json_out.exists()
     payload = run_demo(
         database=DEFAULT_DB_PATH,
         json_out=json_out,
@@ -68,12 +67,3 @@ def test_executable_a2_demo_runs_on_measured_db_and_produces_outputs(
     report_text = md_out.read_text(encoding="utf-8")
     assert "A2 Executable Demonstration Report" in report_text
     assert "80% Prediction Interval" in report_text
-
-
-def test_persisted_demo_artifacts_exist_and_match_schema() -> None:
-    if not DEFAULT_DB_PATH.is_file() or DEFAULT_DB_PATH.stat().st_size == 0:
-        pytest.skip("populated database not present")
-    assert DEFAULT_JSON_OUT.is_file()
-    assert DEFAULT_MD_OUT.is_file()
-    data = json.loads(DEFAULT_JSON_OUT.read_text(encoding="utf-8"))
-    assert data["demo_metadata"]["measured_only_cohort"] is True
