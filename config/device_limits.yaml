@@ -20,3 +20,8 @@ clinical_thresholds:
   session_rpe_max: 17.0
   plateau_consecutive_sessions: 3
   autonomic_dysreflexia_sbp_rise_mmhg: 20.0
+  knee_rom_min_deg: 40.0
+  hip_rom_min_deg: 25.0
+  toe_clearance_min_cm: 1.5
+  stance_pct_high_max: 68.0
+  cadence_low_steps_min: 45.0
