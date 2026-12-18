@@ -28,6 +28,7 @@ EXPECTED_RESULT_KEYS = {
     "basis",
     "vibration_imputed",
     "safety_ceiling_applied",
+    "unsafe_error_codes",
 }
 
 
@@ -136,3 +137,17 @@ def test_mean_score_decreases_across_four_bench_degradation_segments():
     mean_530_598 = float(bench_df[bench_df["operating_hours"] >= 530.0]["health_score"].mean())
 
     assert mean_0_360 > mean_362_418 > mean_420_528 > mean_530_598
+
+
+def test_unsafe_error_codes_field_and_unchanged_scores():
+    # Verify unsafe_error_codes reports distinct codes cleanly without changing scores
+    therm_res = score_joint_health(make_thermal())
+    assert therm_res["hip_l"]["unsafe_error_codes"] == []
+    assert therm_res["hip_l"]["score"] == 0.0
+
+    df_warn = make_normal_walk().copy()
+    df_warn.loc[df_warn.index[-5:], "error_code"] = "WARN_THERMAL_DRIFT"
+    warn_res = score_joint_health(df_warn)
+    assert warn_res["hip_l"]["unsafe_error_codes"] == ["WARN_THERMAL_DRIFT"]
+    assert warn_res["hip_l"]["score"] == 0.0
+    assert warn_res["hip_l"]["status"] == "Critical"

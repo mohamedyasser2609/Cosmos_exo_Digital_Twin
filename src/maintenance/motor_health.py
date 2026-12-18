@@ -133,28 +133,36 @@ def _peak_from_value(val: Any) -> float:
     return float(np.nanmax(arr))
 
 
+def _extract_unsafe_error_codes(values: Any, safe_codes: set[str]) -> list[str]:
+    """Return sorted distinct error_code strings outside the safe_error_codes set."""
+    # Treat None or NaN as empty/safe; collect stripped codes that are not in safe_codes
+    if values is None:
+        return []
+    items = [values] if isinstance(values, str) else list(pd.Series(values).dropna())
+    found = {
+        str(item).strip()
+        for item in items
+        if str(item).strip().upper() not in safe_codes
+    }
+    return sorted(found)
+
+
 def _has_unsafe_error_code(values: Any, safe_codes: set[str]) -> bool:
     """Return True if any error_code entry is outside the safe_error_codes set."""
-    # Treat None or NaN as empty/safe; check stripped uppercase strings against safe_codes
-    if values is None:
-        return False
-    items = [values] if isinstance(values, str) else list(pd.Series(values).dropna())
-    for item in items:
-        if str(item).strip().upper() not in safe_codes:
-            return True
-    return False
+    return bool(_extract_unsafe_error_codes(values, safe_codes))
 
 
 def _score_single_actuator(
     peak_temp_c: float,
     peak_current_a: float,
     peak_vibration_rms: float | None,
-    has_unsafe_error: bool,
+    unsafe_error_codes: list[str],
     basis: str,
     model_bundle: Mapping[str, Any],
     hw_limits: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Compute the 0-100% health score dictionary for a single joint/actuator."""
+    has_unsafe_error = bool(unsafe_error_codes)
     # Impute missing vibration_rms with the 0..360 h healthy median when scoring gait telemetry
     medians = model_bundle["healthy_medians"]
     if peak_vibration_rms is None or np.isnan(peak_vibration_rms):
@@ -245,6 +253,7 @@ def _score_single_actuator(
         "basis": basis,
         "vibration_imputed": vibration_imputed,
         "safety_ceiling_applied": safety_ceiling_applied,
+        "unsafe_error_codes": list(unsafe_error_codes),
     }
 
 
@@ -275,10 +284,10 @@ def score_joint_health(
         shared_vib = _peak_from_value(telemetry_df["vibration_rms"])
     else:
         shared_vib = None
-    shared_unsafe_err = (
-        _has_unsafe_error_code(telemetry_df["error_code"], safe_codes)
+    shared_unsafe_codes = (
+        _extract_unsafe_error_codes(telemetry_df["error_code"], safe_codes)
         if "error_code" in telemetry_df.columns
-        else False
+        else []
     )
 
     # Compute the shared device-level score once
@@ -286,7 +295,7 @@ def score_joint_health(
         peak_temp_c=shared_temp_c,
         peak_current_a=shared_curr_a,
         peak_vibration_rms=shared_vib,
-        has_unsafe_error=shared_unsafe_err,
+        unsafe_error_codes=shared_unsafe_codes,
         basis="shared_device_telemetry",
         model_bundle=bundle,
         hw_limits=hw_limits,
@@ -306,17 +315,17 @@ def score_joint_health(
             j_temp = _peak_from_value(temp_raw) if temp_raw is not None else shared_temp_c
             j_curr = _peak_from_value(curr_raw) if curr_raw is not None else shared_curr_a
             j_vib = _peak_from_value(vib_raw) if vib_raw is not None else None
-            j_err = (
-                _has_unsafe_error_code(err_raw, safe_codes)
+            j_err_codes = (
+                _extract_unsafe_error_codes(err_raw, safe_codes)
                 if err_raw is not None
-                else shared_unsafe_err
+                else shared_unsafe_codes
             )
 
             results[joint] = _score_single_actuator(
                 peak_temp_c=j_temp,
                 peak_current_a=j_curr,
                 peak_vibration_rms=j_vib,
-                has_unsafe_error=j_err,
+                unsafe_error_codes=j_err_codes,
                 basis="per_joint",
                 model_bundle=bundle,
                 hw_limits=hw_limits,

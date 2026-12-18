@@ -23,14 +23,18 @@ PLACEHOLDER_SOURCE = "cosmos_telemetry_simulated_unverified_v1"
 DERIVED_COLUMNS_TO_DROP = ["calc_knee_ang_vel_deg_s", "calc_knee_ang_acc_deg_s2"]
 
 
-def load_scenarios(db_path: Path | str) -> int:
+def load_scenarios(
+    db_path: Path | str,
+    patient_id: str = PLACEHOLDER_PATIENT_ID,
+    create_patient: bool = True,
+) -> int:
     """Load all four simulated scenarios and gait summaries into SQLite safely (idempotent)."""
-    # Build all four scenario DataFrames in memory
+    # Build all four scenario DataFrames using the single provided patient_id
     scenarios = [
-        ("normal", make_normal_walk()),
-        ("asymmetry", make_asymmetry()),
-        ("fatigue", make_fatigue()),
-        ("thermal", make_thermal()),
+        ("normal", make_normal_walk(patient_id=patient_id)),
+        ("asymmetry", make_asymmetry(patient_id=patient_id)),
+        ("fatigue", make_fatigue(patient_id=patient_id)),
+        ("thermal", make_thermal(patient_id=patient_id)),
     ]
 
     # Open the SQLite database and enforce foreign-key constraints
@@ -39,21 +43,22 @@ def load_scenarios(db_path: Path | str) -> int:
         con.execute("PRAGMA foreign_keys = ON;")
         cur = con.cursor()
 
-        # Insert the synthetic placeholder patient profile if it does not already exist
-        cur.execute(
-            """
-            INSERT OR IGNORE INTO patient_profiles (
-                patient_id, condition, source_dataset, provenance, notes
-            ) VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                PLACEHOLDER_PATIENT_ID,
-                "sci",
-                PLACEHOLDER_SOURCE,
-                "simulated",
-                "Synthetic placeholder patient for M5-1 scenario telemetry.",
-            ),
-        )
+        # Insert the patient profile row only when create_patient is True
+        if create_patient:
+            cur.execute(
+                """
+                INSERT OR IGNORE INTO patient_profiles (
+                    patient_id, condition, source_dataset, provenance, notes
+                ) VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    patient_id,
+                    "sci",
+                    PLACEHOLDER_SOURCE,
+                    "simulated",
+                    "Synthetic placeholder patient for M5-1 scenario telemetry.",
+                ),
+            )
 
         # Insert one session row, one gait_measurements summary row, and 500 telemetry rows per scenario
         total_rows_processed = 0
@@ -70,7 +75,7 @@ def load_scenarios(db_path: Path | str) -> int:
                 """,
                 (
                     session_id,
-                    PLACEHOLDER_PATIENT_ID,
+                    patient_id,
                     session_num,
                     "placeholder_m5_1_scenario",
                     f"Synthetic placeholder session for {scenario_name} scenario.",
@@ -96,7 +101,7 @@ def load_scenarios(db_path: Path | str) -> int:
                 """,
                 (
                     f"{session_id}_GAIT",
-                    PLACEHOLDER_PATIENT_ID,
+                    patient_id,
                     session_id,
                     f"m5_1_{scenario_name}",
                     "exoskeleton_level_walk",

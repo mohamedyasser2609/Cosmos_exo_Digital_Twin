@@ -195,3 +195,36 @@ def test_db_thermal_scenario_returns_only_flag_actuator_thermal_current(tmp_path
     load_scenarios(db_path)
     alerts = evaluate_scenario_from_db(db_path, "SIM_THERMAL_S01")
     assert [a["id"] for a in alerts] == ["FLAG_ACTUATOR_THERMAL_CURRENT"]
+
+
+def test_load_scenarios_existing_custom_patient_no_fk_error_and_idempotent(tmp_path):
+    # Verify loading with an existing custom patient_id and create_patient=False works and is idempotent
+    db_path = _create_temp_db(tmp_path)
+    con = sqlite3.connect(db_path)
+    con.execute(
+        """
+        INSERT INTO patient_profiles (patient_id, condition, source_dataset, provenance)
+        VALUES ('SIM_CUSTOM', 'sci', 'test_seed', 'simulated')
+        """
+    )
+    con.commit()
+    con.close()
+
+    load_scenarios(db_path, patient_id="SIM_CUSTOM", create_patient=False)
+    load_scenarios(db_path, patient_id="SIM_CUSTOM", create_patient=False)
+
+    con = sqlite3.connect(db_path)
+    fk_errors = con.execute("PRAGMA foreign_key_check").fetchall()
+    norm_prof = con.execute("SELECT * FROM patient_profiles WHERE patient_id = 'SIM_NORM'").fetchone()
+    sess_pids = {r[0] for r in con.execute("SELECT DISTINCT patient_id FROM rehabilitation_sessions").fetchall()}
+    gait_pids = {r[0] for r in con.execute("SELECT DISTINCT patient_id FROM gait_measurements").fetchall()}
+    telem_pids = {r[0] for r in con.execute("SELECT DISTINCT patient_id FROM exoskeleton_telemetry").fetchall()}
+    telem_count = con.execute("SELECT COUNT(*) FROM exoskeleton_telemetry").fetchone()[0]
+    con.close()
+
+    assert fk_errors == []
+    assert norm_prof is None
+    assert sess_pids == {"SIM_CUSTOM"}
+    assert gait_pids == {"SIM_CUSTOM"}
+    assert telem_pids == {"SIM_CUSTOM"}
+    assert telem_count == 2000

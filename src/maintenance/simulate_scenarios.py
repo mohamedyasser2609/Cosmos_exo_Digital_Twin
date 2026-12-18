@@ -23,7 +23,7 @@ def load_device_limits(limits_path: Path = LIMITS_PATH) -> dict:
         return yaml.safe_load(f)
 
 
-def make_normal_walk() -> pd.DataFrame:
+def make_normal_walk(patient_id: str = "SIM_NORM") -> pd.DataFrame:
     """Generate 10 seconds of 50 Hz normal walking telemetry (500 rows)."""
     # Set up time points for 10 seconds at 50 Hz (0.02 seconds per step, 500 rows total)
     sample_rate_hz = 50
@@ -70,7 +70,7 @@ def make_normal_walk() -> pd.DataFrame:
         {
             "telemetry_id": telemetry_ids,
             "session_id": "SIM_NORM_S01",
-            "patient_id": "SIM_NORM",
+            "patient_id": patient_id,
             "timestamp_sec": np.round(t, 2),
             "robot_hip_angle_l_deg": hip_l,
             "robot_hip_angle_r_deg": hip_r,
@@ -97,10 +97,10 @@ def make_normal_walk() -> pd.DataFrame:
     return df
 
 
-def make_asymmetry() -> pd.DataFrame:
+def make_asymmetry(patient_id: str = "SIM_NORM") -> pd.DataFrame:
     """Copy normal walk and reduce right-leg hip and knee swing amplitude to 78% of left."""
     # Start from an exact copy of normal walk and update session_id and telemetry_id
-    df = make_normal_walk().copy()
+    df = make_normal_walk(patient_id=patient_id).copy()
     df["session_id"] = "SIM_ASYM_S01"
     df["telemetry_id"] = [f"SIM_ASYM_S01_T{i:04d}" for i in range(len(df))]
 
@@ -111,10 +111,10 @@ def make_asymmetry() -> pd.DataFrame:
     return df
 
 
-def make_fatigue() -> pd.DataFrame:
+def make_fatigue(patient_id: str = "SIM_NORM") -> pd.DataFrame:
     """Copy normal walk and shrink both legs' swing amplitude linearly from 100% to 70%."""
     # Start from an exact copy of normal walk and update session_id and telemetry_id
-    df = make_normal_walk().copy()
+    df = make_normal_walk(patient_id=patient_id).copy()
     df["session_id"] = "SIM_FATIGUE_S01"
     df["telemetry_id"] = [f"SIM_FATIGUE_S01_T{i:04d}" for i in range(len(df))]
 
@@ -130,10 +130,10 @@ def make_fatigue() -> pd.DataFrame:
     return df
 
 
-def make_thermal() -> pd.DataFrame:
+def make_thermal(patient_id: str = "SIM_NORM") -> pd.DataFrame:
     """Copy normal walk and ramp motor temperature linearly from 39 to 70 C."""
     # Start from an exact copy of normal walk and update session_id and telemetry_id
-    df = make_normal_walk().copy()
+    df = make_normal_walk(patient_id=patient_id).copy()
     df["session_id"] = "SIM_THERMAL_S01"
     df["telemetry_id"] = [f"SIM_THERMAL_S01_T{i:04d}" for i in range(len(df))]
 
