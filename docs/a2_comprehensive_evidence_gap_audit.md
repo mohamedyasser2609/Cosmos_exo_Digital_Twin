@@ -1,5 +1,14 @@
 # A2 Comprehensive Evidence and Data Gap Audit
 
+## Evidence recovery update (2026-12-18)
+
+Evidence sources and model gates have since been rechecked. See [evidence registry](evidence_registry.json) and [outcome coverage report](outcome_coverage_report.md) for the current findings. The prior sections below document the earlier implementation state and are superseded where they describe prototype forecasts or calibration.
+
+- The active prior file retains 13 numeric EXOSTIM arm/outcome summaries as `published_aggregate` reference records, including three TUG summaries calculated from status-filtered patient records. They overlap the 27-patient evaluation cohort; they are not independent forecast priors. `forecast_model_prior_count` is 0. Hand-set prototype means/SDs and fabricated noise defaults were removed.
+- The local evidence table and database contain discovery/citation metadata, not paper tables. The local paper corpus is absent. Four online sources were inspected and are enumerated with their extracted findings in `evidence_registry.json`; none supplied a complete, target-specific prior plus observation-noise package for patient prediction.
+- Patient-local forecasts now return unavailable with a reason when parameters are unsupported. Evaluation metrics therefore report no forecasts rather than score an ungrounded model. Simulated records remain clearly tagged and their numeric 4–8 week forecast slots are null until a valid model/noise specification exists.
+- M2-5 compares observed measured S01/S03 histories and the explicitly simulated equal-baseline twins. It no longer presents a prototype posterior as a measured or simulated patient forecast.
+
 ## Scope and method
 
 This is a read-only, SCI-only audit of M2-1 through M2-6. The populated snapshot database was opened in SQLite read-only mode; the empty root database and source records were not modified. Existing evaluator metrics were recomputed in memory. A second in-memory sensitivity run excluded source-marked non-completion and last-result values; it did not alter the database, model files, reports, or clinical records. No pytest suite was run for this audit.
