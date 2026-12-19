@@ -143,10 +143,12 @@ def test_filter_safe_plans_blocks_exo_when_contraindicated():
 
 
 def test_real_db_exostim_integration():
-    db_path = PROJECT_ROOT / "data" / "exo_digital_twin.db"
-    if not db_path.exists():
-        pytest.skip("exo_digital_twin.db not present")
-    con = sqlite3.connect(db_path)
+    from src.ai.a2_data import DEFAULT_DB_PATH
+
+    db_path = DEFAULT_DB_PATH
+    if not db_path.is_file() or db_path.stat().st_size == 0:
+        pytest.skip("populated exo_digital_twin.db not present")
+    con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     # Find any real EXOSTIM assessment with MAS >= 3.0
     row = con.execute(

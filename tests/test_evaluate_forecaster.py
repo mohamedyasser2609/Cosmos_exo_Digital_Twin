@@ -119,20 +119,20 @@ def test_synthetic_patient_is_never_added_to_measured_lo_po(tmp_path: Path) -> N
     assert result.simulated_patients_excluded == 0
     assert result.measured_patients_held_out == 27
     assert result.eligible_holdout_cases == 24
-    assert result.forecast_count == 24
+    assert result.forecast_count + result.unavailable_count == result.eligible_holdout_cases
+    assert result.cross_patient_training_used is False
     assert all(
         patient.profile["provenance"] == "measured"
         for patient in measured
     )
 
 
-def test_carried_forward_followups_are_excluded_from_targets_and_fold_training(
+def test_carried_forward_followups_are_excluded_and_no_other_patient_trains_the_model(
     monkeypatch,
 ) -> None:
     if not RECOVERED_DATABASE.is_file():
         pytest.skip("recovered measured database is not present")
 
-    from src.ai.a2_empirical_models import _triplet
     from src.ai.a2_forecaster import ordered_eligible_assessments
 
     _loader, _patient_ids, measured = load_measured_sci_patients(
@@ -148,7 +148,7 @@ def test_carried_forward_followups_are_excluded_from_targets_and_fold_training(
     forecaster = A2Forecaster()
     original_forecast = forecaster.forecast_patient
     observed_targets = []
-    s03_fold_triplets = []
+    cross_patient_training_calls = []
 
     def recording_forecast(
         patient, target_field, request=None, *, assessment_history=None,
@@ -160,16 +160,7 @@ def test_carried_forward_followups_are_excluded_from_targets_and_fold_training(
         )
         observed_targets.append(patient.patient_id)
         training_patients = training_patients or ()
-        s03_training = next(
-            (
-                candidate
-                for candidate in training_patients
-                if candidate.patient_id == "EXOSTIM_S03"
-            ),
-            None,
-        )
-        if s03_training is not None:
-            s03_fold_triplets.append(_triplet(s03_training, "lems"))
+        cross_patient_training_calls.append(bool(training_patients))
         return original_forecast(
             patient,
             target_field,
@@ -186,8 +177,8 @@ def test_carried_forward_followups_are_excluded_from_targets_and_fold_training(
     assert result.unavailable_reason_counts[
         "followup_target_source_last_result_carry_forward"
     ] == 3
-    assert s03_fold_triplets
-    assert all(triplet is None for triplet in s03_fold_triplets)
+    assert not any(cross_patient_training_calls)
+    assert result.cross_patient_training_used is False
     assert all(
         row.measurements["lems"].eligible_for_forecast
         for patient in measured
@@ -214,8 +205,10 @@ def test_reporter_accepts_only_fold_safe_results(tmp_path: Path) -> None:
     assert all(result.patient_level_isolation for result in results)
     assert all(result.simulated_patients_excluded == 0 for result in results)
     lems = next(result for result in results if result.target_field == "lems")
-    assert lems.model_rmse is not None
-    assert lems.no_change_baseline_rmse is not None
+    assert lems.forecast_count == 0
+    assert lems.unavailable_count == lems.eligible_holdout_cases
+    assert lems.model_rmse is None
+    assert lems.no_change_baseline_rmse is None
     assert lems.intervals_inside + lems.intervals_outside == lems.interval_coverage_count
     assert synthetic_audit["status"] == "blocked"
     assert "M2-6 SCI Forecaster Calibration" in report

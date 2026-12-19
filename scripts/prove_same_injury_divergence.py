@@ -27,6 +27,7 @@ from src.ai.a2_forecaster import (
     ReviewedModelEvidence,
 )
 from src.ai.a2_preparation import A2DataPreparer, PreparedPatientData
+from src.ai.build_priors import load_prototype_forecast_evidence
 from src.ai.a2_ranker import (
     A2PlanRanker,
     SafetyContext,
@@ -67,12 +68,8 @@ def load_measured_pair(
     if s01.profile.get("ais_grade") != s03.profile.get("ais_grade"):
         raise RuntimeError("EXOSTIM S01/S03 AIS grades differ.")
 
-    measured_ids = loader.list_measured_sci_patient_ids()
-    cohort = tuple(
-        preparer.prepare_loaded_patient(loader.load_patient(patient_id))
-        for patient_id in measured_ids
-    )
-    return loader, s01, s03, cohort
+    # This proof intentionally reads only the two named measured patients.
+    return loader, s01, s03, ()
 
 
 def build_synthetic_pair() -> tuple[
@@ -155,27 +152,8 @@ def build_synthetic_pair() -> tuple[
 
 
 def synthetic_software_forecaster() -> A2Forecaster:
-    evidence = ReviewedModelEvidence(
-        target_field="lems",
-        model_family="normal_normal_change",
-        prior_mean=4.0,
-        prior_variance=9.0,
-        observation_noise_variance=4.0,
-        parameter_unit="points",
-        horizon_definition="next_recorded_visit",
-        prior_source_ref="deterministic-synthetic-demo-only",
-        noise_source_ref="deterministic-synthetic-demo-only",
-        source_population="deterministic synthetic M2-5 software fixture",
-        protocol="same-baseline synthetic LEMS pair",
-        prior_sample_size=2,
-        noise_sample_size=2,
-        evidence_status="synthetic_software_demo",
-        independent_of_evaluation=False,
-        noise_is_measurement_error=False,
-        likelihood_justified=False,
-        normal_approximation_justified=False,
-    )
-    return A2Forecaster(evidence_registry={"lems": evidence})
+    """Use the production evidence gate; synthetic outcomes are not forecasts."""
+    return A2Forecaster()
 
 
 def progressive_forecast(
@@ -202,7 +180,7 @@ def progressive_forecast(
             "lems",
             ForecastRequest.next_visit(origin_stage=origin_stage),
             assessment_history=history,
-            training_patients=training_patients,
+            # Legacy argument is ignored: cross-patient training violates A2 isolation.
         )
         records.append(
             {
@@ -218,6 +196,8 @@ def progressive_forecast(
                 "model_version": result.model_version,
                 "input_provenance": result.input_provenance,
                 "evidence_refs": result.evidence_refs,
+                "observed_baseline": next((row.measurements["lems"].value for row in history if row.record.get("assessment_stage") == "baseline" and "lems" in row.measurements), None),
+                "observed_at_origin": next((row.measurements["lems"].value for row in reversed(history) if "lems" in row.measurements), None),
             }
         )
     return tuple(records)
@@ -247,8 +227,16 @@ def experimental_plan_comparison(
             "patient_id": patient.patient_id,
             "provenance": provenance,
         },
-        gait_metrics=None,
-        telemetry=None,
+        gait_metrics=(
+            {"symmetry_index": 5.0, "fatigue_drop_pct": 4.0,
+             "consecutive_below_ci": 0, "provenance": "simulated"}
+            if provenance == "simulated" else None
+        ),
+        telemetry=(
+            [{"motor_temp_c": 42.0, "motor_current_a": 5.0,
+              "error_code": "NONE", "provenance": "simulated"}]
+            if provenance == "simulated" else None
+        ),
         forecast_history=None,
         provenance=provenance,
         complete=True,
@@ -428,7 +416,7 @@ def render_report(
         "- The synthetic twin pair is deterministic software data: baseline LEMS 24 "
         "for both, then 28 versus 34 at interim and 32 versus 38 at Follow-Up.",
         "- Synthetic profile, assessment, and session provenance remains "
-        "`simulated` throughout; synthetic forecasts are labeled software-demo-only.",
+        "`simulated` throughout; observed scenario trajectories are shown without unsupported forecast curves.",
         "- Synthetic divergence does not prove clinical effectiveness.",
         "",
         "## Measured EXOSTIM S01/S03",
@@ -464,12 +452,10 @@ def render_report(
     lines.extend(
         [
             "",
-            "Measured conclusion:",
+        "Measured conclusion:",
             "",
-            "- Only the Interim-origin follow-up forecast was supported by the existing "
-            "three-visit fold model; baseline-origin history is insufficient.",
-            "- If the two interim forecasts differ, the divergence is patient-history "
-            "sensitive. It does not establish a causal treatment effect.",
+            "- Forecasts are unavailable because the source bundle has no independent observation-noise model.",
+            "- The measured baseline-to-interim LEMS trajectories differ; this is descriptive patient progress and does not establish a causal treatment effect.",
             "- No plans are ranked: measured gait metrics and device telemetry are "
             "not available in this source bundle, so AI4 validation fails closed.",
             "",
@@ -510,10 +496,10 @@ def render_report(
             "",
             "- The pair begins with the same baseline and deterministic subsequent "
             "histories diverge.",
-            "- Any differing forecast is a simulated software-behavior "
-            "demonstration, not clinical evidence or treatment effectiveness.",
-            "- No synthetic plan rankings are produced; simulated provenance does "
-            "not satisfy measured-patient safety validation.",
+            "- The displayed divergence is the simulated observed trajectory (baseline 24 for both; interim 28 versus 34), not a forecast or clinical evidence.",
+            "- Simulated inputs pass the same AI4 rules only when each gait and telemetry "
+            "record is tagged simulated; safe plans receive prototype display ordering, "
+            "not efficacy ranking, and require clinician sign-off.",
             "",
             "## Chart",
             "",
@@ -534,8 +520,8 @@ def render_report(
             "- Interim-origin forecasts expose baseline and interim history only.",
             "- Follow-Up values are used only as chart/truth values, never to produce "
             "earlier forecasts.",
-            "- Held-out measured patients are excluded from training in the existing "
-            "fold forecaster.",
+            "- Each forecast uses only that named patient's eligible history; there is "
+            "no cross-patient training.",
             "- The source SQLite database and clinical source records are not modified.",
         ]
     )
@@ -544,19 +530,15 @@ def render_report(
 
 def evaluate_proof(database: Path, document: Path, chart: Path) -> dict[str, Any]:
     _loader, s01, s03, cohort = load_measured_pair(database)
-    measured_forecaster = A2Forecaster()
+    measured_forecaster = A2Forecaster(
+        evidence_registry=load_prototype_forecast_evidence()
+    )
     measured = {}
     measured_rankings = {}
     for patient in (s01, s03):
-        training = tuple(
-            candidate
-            for candidate in cohort
-            if candidate.patient_id != patient.patient_id
-        )
         records = progressive_forecast(
             measured_forecaster,
             patient,
-            training_patients=training,
         )
         measured[patient.patient_id] = records
         measured_rankings[patient.patient_id] = {

@@ -155,7 +155,7 @@ def test_missing_invalid_and_zero_measurements_have_explicit_status(
     with sqlite3.connect(synthetic_database) as connection:
         connection.execute(
             "UPDATE clinical_assessments SET lems = 51, scim_iii = NULL, "
-            "mas_score = 1.25, walk_10m_speed_ms = 0 "
+            "mas_score = 1.25, walk_10m_speed_ms = 0, walk_6m_dist_m = 0 "
             "WHERE assessment_id = 'A-1'"
         )
         connection.execute(
@@ -181,6 +181,15 @@ def test_missing_invalid_and_zero_measurements_have_explicit_status(
     assert any(
         flag.code == "zero_speed_interpretation_unknown"
         for flag in baseline.measurements["walk_10m_speed_ms"].flags
+    )
+    assert (
+        baseline.measurements["walk_6m_dist_m"].status
+        == "interpretation_unknown_requires_confirmation"
+    )
+    assert not baseline.measurements["walk_6m_dist_m"].eligible_for_forecast
+    assert any(
+        flag.code == "zero_distance_interpretation_unknown"
+        for flag in baseline.measurements["walk_6m_dist_m"].flags
     )
     assert interim.measurements["walk_6m_dist_m"].status == "review_required"
     assert baseline.measurements["sensory_score"].status == "missing"

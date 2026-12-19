@@ -39,10 +39,8 @@ def test_executable_a2_demo_runs_on_measured_db_and_produces_outputs(
     assert payload["measured_cohort_analysis"]["measured_sci_patients_analyzed"] == 27
 
     s01_fc = payload["forecasts"]["EXOSTIM_S01_lems_next_visit"]
-    assert s01_fc["status"] == "available_research_only"
-    assert s01_fc["prediction_interval"]["nominal_level"] == 0.80
-    assert s01_fc["prediction_interval"]["lower"] < s01_fc["point_estimate"]
-    assert s01_fc["point_estimate"] < s01_fc["prediction_interval"]["upper"]
+    assert s01_fc["status"] == "unavailable"
+    assert s01_fc["reason_code"] == "no_independent_prior_and_noise_evidence_configured"
 
     cal_fc = payload["forecasts"]["EXOSTIM_S01_lems_calendar_6w"]
     assert cal_fc["status"] == "unavailable"

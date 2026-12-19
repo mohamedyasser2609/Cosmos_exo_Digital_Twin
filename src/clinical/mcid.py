@@ -7,8 +7,10 @@ No patient values are changed or inferred here.
 from __future__ import annotations
 
 import math
+import json
 from dataclasses import asdict, dataclass
 from numbers import Real
+from pathlib import Path
 from typing import Any
 
 
@@ -60,7 +62,10 @@ _OUTCOME_ALIASES = {
     "LEMS": "LEMS",
 }
 
-_DAY1_FACTOR = 1.28
+_DAY1_FACTOR = 1.2815515655446004
+_EVIDENCE_REGISTRY = (
+    Path(__file__).resolve().parents[2] / "docs" / "evidence_registry.json"
+)
 
 
 def _finite(value: Any) -> bool:
@@ -99,6 +104,7 @@ class PriorBand:
     upper_80: float | None
     source_dois: tuple[str, ...]
     limitation: str
+    outcome: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -165,6 +171,29 @@ def compare_sci_mcid(
                     "is not interpreted as a genuine speed or missing result."
                 ),
             )
+    elif outcome in {"walk_6m_dist_m", "6MWT"}:
+        if float(before) < 0 or float(after) < 0:
+            raise ValueError("6MWT distance values cannot be negative")
+        if float(before) == 0 or float(after) == 0:
+            return MCIDResult(
+                patient_id=patient_id,
+                outcome=canonical_outcome,
+                before=float(before),
+                after=float(after),
+                delta=float(after) - float(before),
+                threshold=float(rule["threshold"]),
+                unit=expected_unit,
+                direction=str(rule["direction"]),
+                status="ambiguous_zero",
+                meaningful_change=False,
+                provenance=tuple(provenance),
+                limitation=(
+                    "A zero 6MWT distance may indicate non-completion; source or "
+                    "clinician confirmation is required before MCID interpretation."
+                ),
+            )
+        before_speed = float(before)
+        after_speed = float(after)
     else:
         before_speed = float(before)
         after_speed = float(after)
@@ -223,24 +252,22 @@ def compare_sci_delta(
 
 
 def build_day1_80_prior_band(
-    mean_gain: Any,
-    sd_gain: Any,
+    mean_gain: Any = None,
+    sd_gain: Any = None,
     *,
     source_dois: tuple[str, ...] = (),
     evidence_status: str = "unverified",
+    outcome: str | None = None,
+    evidence_record_id: str | None = None,
 ) -> PriorBand:
-    """Return mean ± 1.28*sd only for explicitly supported prior evidence.
+    """Return a registry-validated aggregate 80% interval, when eligible.
 
-    MCID values are deliberately excluded. This function requires external
-    prior mean/SD parameters and stable source identifiers supplied by the
-    caller; it does not estimate or invent them.
+    Caller-provided numbers, DOI strings, and evidence labels are never proof of
+    evidence. Parameters must be looked up by record ID in the evidence
+    registry, and that record must explicitly be independent and eligible.
     """
-    clean_dois = tuple(
-        doi.strip()
-        for doi in source_dois
-        if isinstance(doi, str) and doi.strip()
-    )
-    if evidence_status != "independently_supported" or not clean_dois:
+    clean_dois: tuple[str, ...] = ()
+    if not evidence_record_id:
         return PriorBand(
             status="unavailable",
             mean_gain=None,
@@ -249,16 +276,64 @@ def build_day1_80_prior_band(
             upper_80=None,
             source_dois=clean_dois,
             limitation=(
-                "A Day-1 80% prior band requires an independently supported "
-                "prior mean and SD plus source DOI identifiers."
+                "No registry record was provided. Caller supplied parameters, "
+                "DOIs, and evidence_status cannot establish evidence eligibility."
             ),
+            outcome=outcome,
+        )
+    try:
+        registry = json.loads(_EVIDENCE_REGISTRY.read_text(encoding="utf-8"))
+        record = next(
+            row for row in registry.get("numeric_evidence_records", [])
+            if row.get("record_id") == evidence_record_id
+        )
+    except (OSError, ValueError, StopIteration):
+        record = None
+    if record is None:
+        return PriorBand(
+            status="unavailable", mean_gain=None, sd_gain=None,
+            lower_80=None, upper_80=None, source_dois=(),
+            limitation="Evidence record is absent from the registry.", outcome=outcome,
+        )
+    expected_outcome = str(outcome or "").lower()
+    clean_dois = (str(record.get("source_doi")),) if record.get("source_doi") else ()
+    if (
+        not record.get("forecast_prior_eligible")
+        or not record.get("independent_of_evaluation")
+        or record.get("ordinal")
+        or str(record.get("outcome", "")).lower() != expected_outcome
+        or record.get("provenance") not in {"published_aggregate", "independently_reviewed"}
+    ):
+        return PriorBand(
+            status="unavailable", mean_gain=None, sd_gain=None,
+            lower_80=None, upper_80=None, source_dois=clean_dois,
+            limitation=(
+                "Registry record is not an independent, non-ordinal, eligible "
+                "published aggregate for this outcome."
+            ), outcome=outcome,
+        )
+    mean_gain = record.get("mean_change")
+    sd_gain = record.get("sd_change")
+    continuous_outcomes = {
+        "walk_10m_speed_ms", "walk_10m", "10MWT", "walk_6m_dist_m", "6MWT",
+        "lems", "LEMS", "scim_iii", "tug_sec",
+    }
+    if outcome not in continuous_outcomes:
+        return PriorBand(
+            status="unavailable", mean_gain=None, sd_gain=None,
+            lower_80=None, upper_80=None, source_dois=clean_dois,
+            limitation=(
+                "A Day-1 Gaussian prior band requires an explicitly identified "
+                "continuous outcome; ordinal outcomes such as WISCI-II are unsupported."
+            ),
+            outcome=outcome,
         )
     if not _finite(mean_gain) or not _finite(sd_gain):
         raise ValueError("prior mean_gain and sd_gain must be finite")
     mean = float(mean_gain)
     sd = float(sd_gain)
-    if sd < 0:
-        raise ValueError("prior sd_gain must be non-negative")
+    if sd <= 0:
+        raise ValueError("prior sd_gain must be positive")
 
     return PriorBand(
         status="available",
@@ -267,9 +342,10 @@ def build_day1_80_prior_band(
         lower_80=mean - _DAY1_FACTOR * sd,
         upper_80=mean + _DAY1_FACTOR * sd,
         source_dois=clean_dois,
+        outcome=outcome,
         limitation=(
-            "This is a prior band only. It is not evidence of observation noise "
-            "or empirical 80% predictive coverage."
+            "Normal aggregate change interval (mean ± 1.28155 SD), not an "
+            "individual predictive interval or empirical coverage estimate."
         ),
     )
 
@@ -280,6 +356,8 @@ def day1_prior_band(
     *,
     source_dois: tuple[str, ...] = (),
     evidence_status: str = "unverified",
+    outcome: str | None = None,
+    evidence_record_id: str | None = None,
 ) -> PriorBand:
     """Compatibility alias for `build_day1_80_prior_band`."""
     return build_day1_80_prior_band(
@@ -287,4 +365,6 @@ def day1_prior_band(
         sd_gain,
         source_dois=source_dois,
         evidence_status=evidence_status,
+        outcome=outcome,
+        evidence_record_id=evidence_record_id,
     )

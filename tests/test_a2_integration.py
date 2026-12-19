@@ -38,7 +38,9 @@ def test_end_to_end_a2_interfaces_produce_serializable_ai5_ready_payloads() -> N
     keyed_slot = lookup_keyed_prior(
         priors, ais_grade="D", outcome="lems", plan_id="SCI_PLAN_04"
     )
-    assert keyed_slot["status"] == "unavailable"
+    assert keyed_slot["status"] == "cohort_aggregate_reference"
+    assert keyed_slot["active_prior_eligible"] is False
+    assert keyed_slot["observation_noise_variance"] is None
 
     # M2-2: MCID + evidence-gated Day-1 band on EXOSTIM_S01 (24 -> 34 LEMS)
     mcid_res = compare_sci_mcid("lems", 24.0, 34.0, patient_id="EXOSTIM_S01").to_dict()
@@ -51,9 +53,8 @@ def test_end_to_end_a2_interfaces_produce_serializable_ai5_ready_payloads() -> N
         "EXOSTIM_S01", "lems", origin_stage="interim"
     )
     calendar_blocked = forecaster.forecast_calendar_weeks("EXOSTIM_S01", "lems", 6)
-    assert next_visit["status"] == "available_research_only"
-    assert next_visit["prediction_interval"]["nominal_level"] == 0.80
-    assert next_visit["evidence_refs"]
+    assert next_visit["status"] == "unavailable"
+    assert next_visit["reason_code"] == "no_independent_prior_and_noise_evidence_configured"
     assert next_visit["limitations"]
     assert calendar_blocked["status"] == "unavailable"
     assert calendar_blocked["reason_code"] == "calendar_time_model_or_dates_unavailable"
@@ -78,9 +79,10 @@ def test_end_to_end_a2_interfaces_produce_serializable_ai5_ready_payloads() -> N
             "target_metric": next_visit["target_field"],
             "horizon_weeks": next_visit["horizon_weeks"],
             "predicted_mean": next_visit["point_estimate"],
-            "ci_lower_80": next_visit["prediction_interval"]["lower"],
-            "ci_upper_80": next_visit["prediction_interval"]["upper"],
+            "ci_lower_80": (next_visit["prediction_interval"] or {}).get("lower"),
+            "ci_upper_80": (next_visit["prediction_interval"] or {}).get("upper"),
             "evidence_refs": list(next_visit["evidence_refs"]),
+            "unavailable_reason": next_visit["reason_code"],
             "provenance": "calculated",
         },
         "mcid": mcid_res,
@@ -92,7 +94,9 @@ def test_end_to_end_a2_interfaces_produce_serializable_ai5_ready_payloads() -> N
     }
     encoded = json.dumps(ai5_handoff)
     decoded = json.loads(encoded)
-    assert decoded["model_prediction_row"]["ci_lower_80"] < decoded["model_prediction_row"]["ci_upper_80"]
+    assert decoded["model_prediction_row"]["ci_lower_80"] is None
+    assert decoded["model_prediction_row"]["ci_upper_80"] is None
+    assert decoded["model_prediction_row"]["unavailable_reason"] == "no_independent_prior_and_noise_evidence_configured"
     assert decoded["plan_ranking"]["clinical_recommendation"] is False
 
 

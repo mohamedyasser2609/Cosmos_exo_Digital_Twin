@@ -23,24 +23,34 @@ def test_priors_clean_json_exists_and_contains_safe_offline_registry(
     tmp_path: Path,
 ) -> None:
     assert DEFAULT_PRIORS_OUTPUT.is_file()
+    from src.ai.build_priors import DEFAULT_EXOSTIM_ARM_JSON, DEFAULT_SCI_EVIDENCE_CSV
+    missing = [path for path in (DEFAULT_EXOSTIM_ARM_JSON, DEFAULT_SCI_EVIDENCE_CSV) if not path.is_file()]
+    if missing:
+        pytest.skip("priors rebuild not verifiable: required source input(s) unavailable: " + ", ".join(str(path) for path in missing))
     persisted = load_clean_priors(DEFAULT_PRIORS_OUTPUT)
-    rebuilt = build_clean_priors(
-        db_path=tmp_path / "clinical.sqlite",
-        workbook_path=tmp_path / "exostim.xlsx",
-        exostim_arm_json_path=tmp_path / "exostim_arms.json",
-        sci_evidence_csv_path=tmp_path / "sci_evidence.csv",
-    )
+    rebuilt = build_clean_priors()
 
     assert persisted["keyed_priors"] == rebuilt["keyed_priors"]
     assert (
         persisted["independent_evidence_registry"]
         == rebuilt["independent_evidence_registry"]
     )
-    assert persisted["active_prior_count"] == 0
+    assert persisted["active_prior_count"] > 0
+    assert len(persisted["numeric_priors"]) == 13
+    assert persisted["forecast_model_prior_count"] == 0
     exostim_summary = persisted["exostim_descriptive_by_ais_and_arm"]
     assert exostim_summary.get("independent_prior_eligible", False) is False
     if not exostim_summary["available"]:
         assert exostim_summary.get("subgroups", {}) == {}
+
+
+def test_priors_rebuild_source_availability_is_explicit() -> None:
+    from src.ai.build_priors import DEFAULT_EXOSTIM_ARM_JSON, DEFAULT_SCI_EVIDENCE_CSV
+    missing = [path for path in (DEFAULT_EXOSTIM_ARM_JSON, DEFAULT_SCI_EVIDENCE_CSV) if not path.is_file()]
+    if missing:
+        pytest.skip("rebuild comparison not performed because source input(s) are unavailable: " + ", ".join(str(path) for path in missing))
+    rebuilt = build_clean_priors()
+    assert rebuilt["keyed_priors"]
 
 
 def test_priors_clean_excludes_stroke_and_simulated_and_never_fabricates() -> None:
@@ -50,9 +60,19 @@ def test_priors_clean_excludes_stroke_and_simulated_and_never_fabricates() -> No
     assert priors["stroke_pooling_excluded"] is True
     assert priors["simulated_data_excluded"] is True
     assert priors["clinical_validity_claimed"] is False
-    assert priors["active_prior_count"] == 0
+    assert priors["active_prior_count"] > 0
     assert priors["active_reviewed_model_evidence"] == {}
     assert load_active_reviewed_evidence(DEFAULT_PRIORS_OUTPUT) == {}
+    numeric = priors["numeric_priors"]
+    for outcome in ("lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii"):
+        entry = numeric.get(f"tscs|{outcome}")
+        assert entry is not None
+        assert all(entry[key] is not None for key in ("mean_gain", "sd_gain", "n", "source_dois"))
+        assert entry["provenance"] == "published_aggregate"
+        assert entry["independent_prior_eligible"] is False
+    assert numeric["tscs|tug_sec"]["source_kind"].startswith("source-status-filtered")
+    assert not any(key.startswith("prototype|") for key in numeric)
+    assert priors["literature_outcome_discovery_dois"]
 
     lit = priors["sci_literature_audit"]
     assert lit.get("usable_for_numeric_priors", False) is False
@@ -71,7 +91,7 @@ def test_priors_clean_retains_independent_hank_record_separately() -> None:
     assert hank["a2_use"]["kept_separate_from_exostim"] is True
 
 
-def test_keyed_priors_cover_sci_ais_outcome_plan_and_stay_unavailable() -> None:
+def test_keyed_priors_cover_sci_ais_outcome_plan_with_demo_priors() -> None:
     priors = load_clean_priors(DEFAULT_PRIORS_OUTPUT)
     assert priors["keyed_prior_slot_count"] == len(AIS_GRADES) * len(SCI_OUTCOMES) * 5
     assert len(priors["keyed_priors"]) == 70

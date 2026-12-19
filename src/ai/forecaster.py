@@ -13,6 +13,7 @@ Provides:
 from __future__ import annotations
 
 import math
+from datetime import date
 from dataclasses import asdict, dataclass
 from numbers import Real
 from statistics import NormalDist
@@ -28,7 +29,7 @@ from src.ai.a2_forecaster import (
 from src.ai.a2_preparation import PreparedPatientData
 from src.ai.a2_service import A2Service
 from src.ai.a2_source_status import ExostimSourceStatusOverlay
-from src.ai.build_priors import load_active_reviewed_evidence
+from src.ai.build_priors import load_active_reviewed_evidence, load_clean_priors, load_prototype_forecast_evidence
 
 _Z_90 = NormalDist().inv_cdf(0.90)
 
@@ -154,9 +155,8 @@ def fit_single_patient_log_time(
     seen_sessions: set[int] = set()
     for t_val, y_val in observations:
         if (
-            not isinstance(t_val, int)
-            or isinstance(t_val, bool)
-            or t_val < 1
+            not _finite(t_val)
+            or float(t_val) < 0
             or not _finite(y_val)
         ):
             return blocked("invalid_session_observation", simulated_only=(provenance == "simulated"))
@@ -170,9 +170,8 @@ def fit_single_patient_log_time(
         target_session if target_session is not None else clean_obs[-1][0] + 1
     )
     if (
-        not isinstance(actual_target_session, int)
-        or isinstance(actual_target_session, bool)
-        or actual_target_session < 1
+        not _finite(actual_target_session)
+        or float(actual_target_session) < 0
     ):
         return blocked("invalid_target_session", simulated_only=(provenance == "simulated"))
 
@@ -274,7 +273,10 @@ class PatientIsolatedForecaster:
         registry = (
             dict(evidence_registry)
             if evidence_registry is not None
-            else load_active_reviewed_evidence()
+            else {
+                **load_active_reviewed_evidence(),
+                **load_prototype_forecast_evidence(),
+            }
         )
         self._forecaster = A2Forecaster(evidence_registry=registry)
         self._service = A2Service(
@@ -331,6 +333,52 @@ class PatientIsolatedForecaster:
             observation_noise_variance=observation_noise_variance,
             allow_simulated_demo=allow_simulated_demo,
         ).to_dict()
+
+    def forecast_simulated_progress(
+        self, patient_id: str, target_field: str = "walk_10m_speed_ms"
+    ) -> dict[str, Any]:
+        """Report per-session forecast availability without inventing noise parameters."""
+        patient = self._service._preparer.prepare_patient(patient_id)
+        if patient.profile.get("provenance") != "simulated":
+            raise ValueError("This demo endpoint only accepts explicitly simulated patients.")
+        if target_field != "walk_10m_speed_ms":
+            raise ValueError("Per-session simulated outcome currently supports 10MWT speed only.")
+        sessions = sorted(
+            (row.record for row in patient.sessions
+             if row.provenance_eligibility.provenance == "simulated"
+             and _finite(row.record.get("mean_speed_ms"))
+             and row.record.get("session_date")),
+            key=lambda row: int(row["session_number"]),
+        )
+        if not sessions:
+            raise ValueError("No provenance-validated simulated gait sessions are available.")
+        origins = []
+        for session in sessions:
+            session_no = int(session["session_number"])
+            forecasts = [{
+                "weeks_ahead": weeks,
+                "ci_lower_80": None,
+                "predicted_mean": None,
+                "ci_upper_80": None,
+                "interval_width": None,
+                "status": "unavailable",
+                "reason_code": "no_independently_supported_prior_and_observation_noise",
+            } for weeks in range(4, 9)]
+            origins.append({
+                "origin_session": session_no,
+                "origin_date": session["session_date"],
+                "observations_used": session_no,
+                "provenance": "simulated",
+                "cross_patient_reads": 0,
+                "forecasts": forecasts,
+            })
+        return {
+            "patient_id": patient_id, "target_field": target_field,
+            "provenance": "simulated", "model_family": "bayesian_log_time_linear",
+            "forecast_status": "unavailable",
+            "reason_code": "no_independently_supported_prior_and_observation_noise",
+            "clinical_validity_claimed": False, "session_origins": origins,
+        }
 
 
 __all__ = [

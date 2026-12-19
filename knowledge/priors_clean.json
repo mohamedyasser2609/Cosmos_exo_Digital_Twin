@@ -4,7 +4,380 @@
   "stroke_pooling_excluded": true,
   "simulated_data_excluded": true,
   "clinical_validity_claimed": false,
-  "active_prior_count": 0,
+  "active_prior_count": 13,
+  "active_prior_count_semantics": "numeric cohort aggregate references retained; see forecast_model_prior_count for evidence-eligible forecast models",
+  "forecast_model_prior_count": 0,
+  "numeric_priors": {
+    "tscs|lems": {
+      "mean_gain": 7.143,
+      "sd_gain": 4.074,
+      "n": 14,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "points",
+      "arm": "tscs",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "tscs|walk_10m_speed_ms": {
+      "mean_gain": 0.267,
+      "sd_gain": 0.259,
+      "n": 14,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "m/s",
+      "arm": "tscs",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "tscs|walk_6m_dist_m": {
+      "mean_gain": 69.015,
+      "sd_gain": 61.011,
+      "n": 14,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "meters",
+      "arm": "tscs",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "tscs|wisci_ii": {
+      "mean_gain": 5.357,
+      "sd_gain": 4.601,
+      "n": 14,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "points",
+      "arm": "tscs",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "tscs|scim_iii": {
+      "mean_gain": 12.357,
+      "sd_gain": 8.758,
+      "n": 14,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "points",
+      "arm": "tscs",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "sham|lems": {
+      "mean_gain": 3.769,
+      "sd_gain": 3.678,
+      "n": 13,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "points",
+      "arm": "sham",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "sham|walk_10m_speed_ms": {
+      "mean_gain": 0.185,
+      "sd_gain": 0.263,
+      "n": 13,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "m/s",
+      "arm": "sham",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "sham|walk_6m_dist_m": {
+      "mean_gain": 56.262,
+      "sd_gain": 86.668,
+      "n": 13,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "meters",
+      "arm": "sham",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "sham|wisci_ii": {
+      "mean_gain": 1.923,
+      "sd_gain": 2.532,
+      "n": 13,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "points",
+      "arm": "sham",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "sham|scim_iii": {
+      "mean_gain": 10.154,
+      "sd_gain": 13.171,
+      "n": 13,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "points",
+      "arm": "sham",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+      "clinical_validity_claimed": false
+    },
+    "tscs|tug_sec|post": {
+      "mean_gain": -45.57,
+      "sd_gain": 31.1679,
+      "n": 4,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "seconds",
+      "arm": "tscs",
+      "timepoint": "post",
+      "independent_prior_eligible": false,
+      "source_kind": "source-status-filtered EXOSTIM patient-level TUG changes; overlapping cohort-derived descriptive statistic",
+      "clinical_validity_claimed": false
+    },
+    "tscs|tug_sec": {
+      "mean_gain": -50.4275,
+      "sd_gain": 36.6887,
+      "n": 4,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "seconds",
+      "arm": "tscs",
+      "timepoint": "followup",
+      "independent_prior_eligible": false,
+      "source_kind": "source-status-filtered EXOSTIM patient-level TUG changes; overlapping cohort-derived descriptive statistic",
+      "clinical_validity_claimed": false
+    },
+    "sham|tug_sec|post": {
+      "mean_gain": -13.88,
+      "sd_gain": 5.4871,
+      "n": 2,
+      "source_dois": [
+        "10.1186/s12984-025-01545-8"
+      ],
+      "provenance": "published_aggregate",
+      "unit": "seconds",
+      "arm": "sham",
+      "timepoint": "post",
+      "independent_prior_eligible": false,
+      "source_kind": "source-status-filtered EXOSTIM patient-level TUG changes; overlapping cohort-derived descriptive statistic",
+      "clinical_validity_claimed": false
+    }
+  },
+  "literature_outcome_discovery_dois": {
+    "lems": [
+      "10.1002/ana.78144",
+      "10.1002/cns.70932",
+      "10.1007/s10548-024-01072-0",
+      "10.1097/md.0000000000008679",
+      "10.1097/phm.0000000000002320",
+      "10.1097/phm.0000000000002941",
+      "10.1155/2020/2102785",
+      "10.1186/s12883-026-05178-9",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-017-0232-3",
+      "10.1186/s12984-021-00880-w",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s12984-025-01557-4",
+      "10.1186/s12984-025-01649-1",
+      "10.1186/s12984-025-01775-w",
+      "10.1186/s12984-026-01977-w",
+      "10.1186/s13018-025-06044-z",
+      "10.1186/s13063-026-10040-x",
+      "10.1186/s13643-025-02974-1",
+      "10.2196/80995",
+      "10.2340/jrm.v55.4375",
+      "10.3389/fnbot.2026.1806512",
+      "10.3389/fnins.2026.1773917",
+      "10.3389/fphys.2021.756200",
+      "10.3390/biomedicines14061214",
+      "10.3390/brainsci13050703"
+    ],
+    "tug_sec": [
+      "10.1016/j.ctim.2026.103424",
+      "10.1038/s41393-022-00751-8",
+      "10.1038/s41598-022-23556-4",
+      "10.1038/s41598-026-79998-7",
+      "10.1186/s12916-026-04697-z",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-017-0232-3",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s12984-025-01649-1",
+      "10.1186/s12984-026-01977-w",
+      "10.1186/s13643-025-02974-1",
+      "10.1371/journal.pone.0318039",
+      "10.2340/16501977-2601",
+      "10.3389/fneur.2022.772660",
+      "10.3389/fnins.2023.1252651",
+      "10.3389/fphys.2021.756200",
+      "10.3390/biomedicines14061214",
+      "10.3390/ijerph18189517"
+    ],
+    "wisci_ii": [
+      "10.1002/ana.78144",
+      "10.1002/cns.70932",
+      "10.1007/s10548-024-01072-0",
+      "10.1016/j.apmr.2025.04.015",
+      "10.1016/j.clinph.2025.03.027",
+      "10.1016/j.jor.2024.10.036",
+      "10.1038/s41393-022-00751-8",
+      "10.1038/s41598-026-79998-7",
+      "10.1055/s-0036-1593805",
+      "10.1080/09638288.2025.2599840",
+      "10.1097/md.0000000000008679",
+      "10.1097/phm.0000000000002941",
+      "10.1136/bmjopen-2026-116779",
+      "10.1177/09544119251337381",
+      "10.1186/s12883-019-1361-z",
+      "10.1186/s12916-026-04697-z",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-017-0232-3",
+      "10.1186/s12984-024-01492-w",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s12984-025-01649-1",
+      "10.1186/s12984-026-01977-w",
+      "10.1186/s13018-022-03459-w",
+      "10.1186/s13063-026-10040-x",
+      "10.1186/s13643-025-02974-1",
+      "10.1371/journal.pone.0267013",
+      "10.3389/fnbot.2026.1806512",
+      "10.3389/fneur.2022.772660",
+      "10.3390/bioengineering13101138",
+      "10.3390/biomedicines14061214",
+      "10.3390/brainsci13050703",
+      "10.46292/sci25-00057"
+    ],
+    "walk_10m_speed_ms": [
+      "10.1002/ana.78144",
+      "10.1016/j.apmr.2025.04.015",
+      "10.1016/j.ctim.2026.103424",
+      "10.1038/s41393-022-00751-8",
+      "10.1038/s41598-022-23556-4",
+      "10.1038/s41598-026-79998-7",
+      "10.1055/s-0036-1593805",
+      "10.1136/bmjopen-2022-070675",
+      "10.1136/bmjopen-2026-116779",
+      "10.1155/2020/2102785",
+      "10.1177/09544119251337381",
+      "10.1177/21925682251343529",
+      "10.1186/s12883-026-05178-9",
+      "10.1186/s12916-026-04697-z",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s12984-025-01649-1",
+      "10.1186/s12984-025-01775-w",
+      "10.1186/s12984-026-01977-w",
+      "10.1186/s13063-024-08412-2",
+      "10.1186/s13063-026-10040-x",
+      "10.1186/s13643-025-02974-1",
+      "10.1371/journal.pone.0318039",
+      "10.23736/s1973-9087.26.09085-4",
+      "10.3389/fneur.2022.772660",
+      "10.3389/fnins.2026.1773917",
+      "10.3390/bioengineering13101138",
+      "10.3390/biomedicines14061214",
+      "10.3390/brainsci13050703",
+      "10.3390/ijerph18189517"
+    ],
+    "walk_6m_dist_m": [
+      "10.1002/ana.78144",
+      "10.1016/j.jor.2024.10.036",
+      "10.1038/s41393-022-00751-8",
+      "10.1038/s41598-022-23556-4",
+      "10.1038/s41598-026-79998-7",
+      "10.1055/s-0036-1593805",
+      "10.1109/tnsre.2022.3215652",
+      "10.1136/bmjopen-2022-070675",
+      "10.1136/bmjopen-2026-116779",
+      "10.1155/2020/2102785",
+      "10.1177/15459683251399158",
+      "10.1177/21925682251343529",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-021-00880-w",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s12984-025-01649-1",
+      "10.1186/s12984-025-01775-w",
+      "10.1186/s12984-026-01977-w",
+      "10.1186/s13063-024-08412-2",
+      "10.1186/s13643-025-02974-1",
+      "10.1371/journal.pone.0318039",
+      "10.2340/jrm.v57.43423",
+      "10.3389/fnbot.2026.1806512",
+      "10.3389/fneur.2022.772660",
+      "10.3389/fneur.2026.1743421",
+      "10.3389/fphys.2021.756200",
+      "10.3390/bioengineering13101138",
+      "10.5535/arm.230039"
+    ],
+    "scim_iii": [
+      "10.1002/ana.78144",
+      "10.1002/cns.70932",
+      "10.1007/s10548-024-01072-0",
+      "10.1016/j.apmr.2025.04.015",
+      "10.1016/j.jor.2024.10.036",
+      "10.1038/s41393-021-00638-0",
+      "10.1038/s41393-026-01274-2",
+      "10.1038/s41598-026-79998-7",
+      "10.1055/s-0036-1593805",
+      "10.1089/neu.2023.0667",
+      "10.1177/09544119251337381",
+      "10.1177/15459683251352556",
+      "10.1186/s12883-019-1361-z",
+      "10.1186/s12883-026-05178-9",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s13063-026-10040-x",
+      "10.1371/journal.pone.0267013",
+      "10.2196/87088",
+      "10.2340/jrm.v57.42353",
+      "10.3389/fneur.2026.1954856",
+      "10.3389/fnins.2026.1773917",
+      "10.3390/bioengineering13101138",
+      "10.3390/biomedicines14061214",
+      "10.3390/brainsci13050703",
+      "10.3390/ijerph18189517"
+    ]
+  },
   "keyed_prior_slot_count": 70,
   "independent_evidence_registry": {
     "records": [
@@ -105,420 +478,420 @@
       "ais_grade": "C",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|lems|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|lems|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|lems|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|lems|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|scim_iii|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|scim_iii|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|scim_iii|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|scim_iii|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|scim_iii|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_6m_dist_m|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_6m_dist_m|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_6m_dist_m|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_6m_dist_m|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_6m_dist_m|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|tug_sec|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|tug_sec|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|tug_sec|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|tug_sec|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|tug_sec|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|wisci_ii|SCI_PLAN_01": {
       "condition": "sci",
@@ -760,530 +1133,525 @@
       "ais_grade": "C",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_10m_speed_ms|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_10m_speed_ms|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_10m_speed_ms|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|C|walk_10m_speed_ms|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "C",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|lems|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|lems|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|lems|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|lems|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|lems|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "lems",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 7.143,
+      "prior_variance": 16.597476,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|scim_iii|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|scim_iii|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|scim_iii|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|scim_iii|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|scim_iii|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "scim_iii",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 12.357,
+      "prior_variance": 76.70256399999998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_6m_dist_m|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_6m_dist_m|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_6m_dist_m|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_6m_dist_m|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_6m_dist_m|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_6m_dist_m",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 69.015,
+      "prior_variance": 3722.342121,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|tug_sec|SCI_PLAN_01": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|tug_sec|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|tug_sec|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|tug_sec|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|tug_sec|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "tug_sec",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": -50.4275,
+      "prior_variance": 1346.0607076899998,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|wisci_ii|SCI_PLAN_01": {
       "condition": "sci",
@@ -1525,134 +1893,1104 @@
       "ais_grade": "D",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_01",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_10m_speed_ms|SCI_PLAN_02": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_02",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_10m_speed_ms|SCI_PLAN_03": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_03",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_10m_speed_ms|SCI_PLAN_04": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_04",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     },
     "sci|D|walk_10m_speed_ms|SCI_PLAN_05": {
       "condition": "sci",
       "ais_grade": "D",
       "outcome": "walk_10m_speed_ms",
       "plan_id": "SCI_PLAN_05",
-      "status": "unavailable",
+      "status": "cohort_aggregate_reference",
       "active_prior_eligible": false,
-      "prior_mean": null,
-      "prior_variance": null,
+      "prior_mean": 0.267,
+      "prior_variance": 0.067081,
       "observation_noise_variance": null,
       "blocker_reasons": [
-        "no_independent_prior_mean_and_variance_for_key",
-        "no_separately_evidenced_observation_noise_variance",
-        "no_validated_plan_specific_8_week_effect",
-        "10mwt_zero_coding_and_unit_reconciliation_unresolved"
+        "same_cohort_aggregate_not_independent_prior",
+        "observation_noise_not_reported"
       ],
       "related_independent_dois": [],
       "source_dois": [
         "doi:10.1186/s12984-025-01545-8",
         "zenodo:10995944"
-      ]
+      ],
+      "provenance": "published_aggregate"
     }
   },
   "exostim_descriptive_by_ais_and_arm": {
-    "available": false,
-    "reason": "Populated SQLite database unavailable: data\\source-not-bundled.sqlite",
-    "subgroups": {}
-  },
-  "exostim_arm_json_reference": {
-    "present": false,
-    "source": null,
-    "provenance": null,
+    "available": true,
+    "source_status_filtered": true,
+    "source_refs": [
+      "doi:10.1186/s12984-025-01545-8",
+      "zenodo:10995944"
+    ],
+    "descriptive_only": true,
     "independent_prior_eligible": false,
     "overlaps_evaluation_cohort": true,
-    "arms": {}
+    "note": "Source-status-filtered descriptive subgroup summaries across measured EXOSTIM SCI participants. Excluded from active priors to prevent same-cohort leakage.",
+    "subgroups": {
+      "ais_C_sham": {
+        "ais_grade": "C",
+        "arm": "sham",
+        "patient_count": 10,
+        "outcomes": {
+          "lems": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 10,
+              "mean_change": 2.5,
+              "sd_change": 3.504,
+              "min_change": -2.0,
+              "max_change": 10.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 3.625,
+              "sd_change": 4.1726,
+              "min_change": -2.0,
+              "max_change": 10.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 1.625,
+              "sd_change": 3.0677,
+              "min_change": -3.0,
+              "max_change": 6.0
+            }
+          },
+          "scim_iii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 10,
+              "mean_change": 11.0,
+              "sd_change": 11.6428,
+              "min_change": -1.0,
+              "max_change": 38.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 10.125,
+              "sd_change": 12.3339,
+              "min_change": -5.0,
+              "max_change": 34.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 2.125,
+              "sd_change": 6.5343,
+              "min_change": -7.0,
+              "max_change": 13.0
+            }
+          },
+          "walk_6m_dist_m": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": 223.0,
+              "sd_change": null,
+              "min_change": 223.0,
+              "max_change": 223.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 0,
+              "mean_change": null,
+              "sd_change": null,
+              "min_change": null,
+              "max_change": null
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": 19.5,
+              "sd_change": 4.9497,
+              "min_change": 16.0,
+              "max_change": 23.0
+            }
+          },
+          "tug_sec": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": -10.0,
+              "sd_change": null,
+              "min_change": -10.0,
+              "max_change": -10.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 0,
+              "mean_change": null,
+              "sd_change": null,
+              "min_change": null,
+              "max_change": null
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": -22.9,
+              "sd_change": 4.3841,
+              "min_change": -26.0,
+              "max_change": -19.8
+            }
+          },
+          "wisci_ii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 10,
+              "mean_change": 1.6,
+              "sd_change": 2.7968,
+              "min_change": 0.0,
+              "max_change": 8.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 2.5,
+              "sd_change": 2.9761,
+              "min_change": 0.0,
+              "max_change": 8.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 0.5,
+              "sd_change": 1.4142,
+              "min_change": 0.0,
+              "max_change": 4.0
+            }
+          },
+          "mas_score": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 7,
+              "mean_change": -0.1429,
+              "sd_change": 0.4756,
+              "min_change": -1.0,
+              "max_change": 0.5
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": -0.4,
+              "sd_change": 0.9618,
+              "min_change": -1.5,
+              "max_change": 1.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": -0.2,
+              "sd_change": 1.0954,
+              "min_change": -2.0,
+              "max_change": 1.0
+            }
+          },
+          "walk_10m_speed_ms": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": 0.599,
+              "sd_change": null,
+              "min_change": 0.599,
+              "max_change": 0.599
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 0,
+              "mean_change": null,
+              "sd_change": null,
+              "min_change": null,
+              "max_change": null
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": 0.233,
+              "sd_change": 0.2531,
+              "min_change": 0.054,
+              "max_change": 0.412
+            }
+          }
+        }
+      },
+      "ais_C_tscs": {
+        "ais_grade": "C",
+        "arm": "tscs",
+        "patient_count": 8,
+        "outcomes": {
+          "lems": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 8,
+              "mean_change": 3.25,
+              "sd_change": 3.2842,
+              "min_change": 0.0,
+              "max_change": 10.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 6.75,
+              "sd_change": 4.3342,
+              "min_change": 2.0,
+              "max_change": 13.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 3.5,
+              "sd_change": 2.4495,
+              "min_change": 0.0,
+              "max_change": 7.0
+            }
+          },
+          "scim_iii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 8,
+              "mean_change": 7.75,
+              "sd_change": 5.8737,
+              "min_change": 0.0,
+              "max_change": 16.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 11.625,
+              "sd_change": 5.8782,
+              "min_change": 2.0,
+              "max_change": 19.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 3.875,
+              "sd_change": 4.1209,
+              "min_change": 0.0,
+              "max_change": 10.0
+            }
+          },
+          "walk_6m_dist_m": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 3,
+              "mean_change": 27.9033,
+              "sd_change": 7.0092,
+              "min_change": 19.81,
+              "max_change": 32.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 36.2367,
+              "sd_change": 17.1414,
+              "min_change": 16.5,
+              "max_change": 47.4
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 6,
+              "mean_change": 19.5833,
+              "sd_change": 24.1235,
+              "min_change": -15.5,
+              "max_change": 47.0
+            }
+          },
+          "tug_sec": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 3,
+              "mean_change": -56.0933,
+              "sd_change": 28.1552,
+              "min_change": -76.0,
+              "max_change": -23.88
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": -61.57,
+              "sd_change": 35.6954,
+              "min_change": -90.0,
+              "max_change": -21.51
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 6,
+              "mean_change": -8.67,
+              "sd_change": 6.5849,
+              "min_change": -15.6,
+              "max_change": 2.37
+            }
+          },
+          "wisci_ii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 8,
+              "mean_change": 2.375,
+              "sd_change": 3.5832,
+              "min_change": 0.0,
+              "max_change": 10.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 5.125,
+              "sd_change": 3.5632,
+              "min_change": 0.0,
+              "max_change": 10.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 8,
+              "mean_change": 2.75,
+              "sd_change": 3.2404,
+              "min_change": 0.0,
+              "max_change": 8.0
+            }
+          },
+          "mas_score": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 6,
+              "mean_change": 0.25,
+              "sd_change": 0.6124,
+              "min_change": 0.0,
+              "max_change": 1.5
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 0.0,
+              "sd_change": 0.0,
+              "min_change": 0.0,
+              "max_change": 0.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 6,
+              "mean_change": -0.0833,
+              "sd_change": 0.801,
+              "min_change": -1.5,
+              "max_change": 1.0
+            }
+          },
+          "walk_10m_speed_ms": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 2,
+              "mean_change": 0.102,
+              "sd_change": 0.0537,
+              "min_change": 0.064,
+              "max_change": 0.14
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": 0.098,
+              "sd_change": 0.0085,
+              "min_change": 0.092,
+              "max_change": 0.104
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 6,
+              "mean_change": 0.0518,
+              "sd_change": 0.0708,
+              "min_change": -0.036,
+              "max_change": 0.16
+            }
+          }
+        }
+      },
+      "ais_D_sham": {
+        "ais_grade": "D",
+        "arm": "sham",
+        "patient_count": 3,
+        "outcomes": {
+          "lems": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 3,
+              "mean_change": 3.0,
+              "sd_change": 3.6056,
+              "min_change": -1.0,
+              "max_change": 6.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 3.6667,
+              "sd_change": 4.1633,
+              "min_change": -1.0,
+              "max_change": 7.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 0.6667,
+              "sd_change": 0.5774,
+              "min_change": 0.0,
+              "max_change": 1.0
+            }
+          },
+          "scim_iii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 3,
+              "mean_change": 2.3333,
+              "sd_change": 4.0415,
+              "min_change": -2.0,
+              "max_change": 6.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 1.6667,
+              "sd_change": 3.2146,
+              "min_change": -2.0,
+              "max_change": 4.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": -0.6667,
+              "sd_change": 1.1547,
+              "min_change": -2.0,
+              "max_change": 0.0
+            }
+          },
+          "walk_6m_dist_m": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": 161.5,
+              "sd_change": null,
+              "min_change": 161.5,
+              "max_change": 161.5
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 1,
+              "mean_change": 251.0,
+              "sd_change": null,
+              "min_change": 251.0,
+              "max_change": 251.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": 45.075,
+              "sd_change": 62.8264,
+              "min_change": 0.65,
+              "max_change": 89.5
+            }
+          },
+          "tug_sec": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": -17.76,
+              "sd_change": null,
+              "min_change": -17.76,
+              "max_change": -17.76
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 1,
+              "mean_change": -19.66,
+              "sd_change": null,
+              "min_change": -19.66,
+              "max_change": -19.66
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": -1.85,
+              "sd_change": 0.0707,
+              "min_change": -1.9,
+              "max_change": -1.8
+            }
+          },
+          "wisci_ii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 3,
+              "mean_change": 0.6667,
+              "sd_change": 1.1547,
+              "min_change": 0.0,
+              "max_change": 2.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 1.6667,
+              "sd_change": 1.5275,
+              "min_change": 0.0,
+              "max_change": 3.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 1.0,
+              "sd_change": 1.7321,
+              "min_change": 0.0,
+              "max_change": 3.0
+            }
+          },
+          "mas_score": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 2,
+              "mean_change": 0.0,
+              "sd_change": 0.0,
+              "min_change": 0.0,
+              "max_change": 0.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": 0.0,
+              "sd_change": 0.0,
+              "min_change": 0.0,
+              "max_change": 0.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 0.0,
+              "sd_change": 0.0,
+              "min_change": 0.0,
+              "max_change": 0.0
+            }
+          },
+          "walk_10m_speed_ms": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": 0.378,
+              "sd_change": null,
+              "min_change": 0.378,
+              "max_change": 0.378
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 1,
+              "mean_change": 0.649,
+              "sd_change": null,
+              "min_change": 0.649,
+              "max_change": 0.649
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 2,
+              "mean_change": 0.126,
+              "sd_change": 0.2051,
+              "min_change": -0.019,
+              "max_change": 0.271
+            }
+          }
+        }
+      },
+      "ais_D_tscs": {
+        "ais_grade": "D",
+        "arm": "tscs",
+        "patient_count": 6,
+        "outcomes": {
+          "lems": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 6,
+              "mean_change": 5.3333,
+              "sd_change": 2.9439,
+              "min_change": 0.0,
+              "max_change": 9.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 8.2,
+              "sd_change": 4.2661,
+              "min_change": 1.0,
+              "max_change": 12.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 2.8,
+              "sd_change": 1.3038,
+              "min_change": 1.0,
+              "max_change": 4.0
+            }
+          },
+          "scim_iii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 6,
+              "mean_change": 11.1667,
+              "sd_change": 12.8595,
+              "min_change": 2.0,
+              "max_change": 34.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 15.4,
+              "sd_change": 12.4218,
+              "min_change": 3.0,
+              "max_change": 31.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 2.6,
+              "sd_change": 5.1284,
+              "min_change": -3.0,
+              "max_change": 9.0
+            }
+          },
+          "walk_6m_dist_m": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": 120.0,
+              "sd_change": null,
+              "min_change": 120.0,
+              "max_change": 120.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 1,
+              "mean_change": 221.0,
+              "sd_change": null,
+              "min_change": 221.0,
+              "max_change": 221.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 50.5,
+              "sd_change": 44.7018,
+              "min_change": 16.0,
+              "max_change": 101.0
+            }
+          },
+          "tug_sec": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": -14.0,
+              "sd_change": null,
+              "min_change": -14.0,
+              "max_change": -14.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 1,
+              "mean_change": -17.0,
+              "sd_change": null,
+              "min_change": -17.0,
+              "max_change": -17.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": -6.3433,
+              "sd_change": 2.8955,
+              "min_change": -8.03,
+              "max_change": -3.0
+            }
+          },
+          "wisci_ii": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 6,
+              "mean_change": 3.6667,
+              "sd_change": 3.7238,
+              "min_change": 0.0,
+              "max_change": 8.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 5.6,
+              "sd_change": 6.8044,
+              "min_change": 0.0,
+              "max_change": 16.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 5,
+              "mean_change": 2.4,
+              "sd_change": 5.9414,
+              "min_change": -5.0,
+              "max_change": 9.0
+            }
+          },
+          "mas_score": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 5,
+              "mean_change": -0.4,
+              "sd_change": 0.5477,
+              "min_change": -1.0,
+              "max_change": 0.0
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 4,
+              "mean_change": -0.25,
+              "sd_change": 0.9574,
+              "min_change": -1.0,
+              "max_change": 1.0
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 4,
+              "mean_change": 0.25,
+              "sd_change": 0.5,
+              "min_change": 0.0,
+              "max_change": 1.0
+            }
+          },
+          "walk_10m_speed_ms": {
+            "baseline_to_interim": {
+              "eligible_pairs_n": 1,
+              "mean_change": 0.458,
+              "sd_change": null,
+              "min_change": 0.458,
+              "max_change": 0.458
+            },
+            "baseline_to_followup": {
+              "eligible_pairs_n": 1,
+              "mean_change": 0.994,
+              "sd_change": null,
+              "min_change": 0.994,
+              "max_change": 0.994
+            },
+            "interim_to_followup": {
+              "eligible_pairs_n": 3,
+              "mean_change": 0.2427,
+              "sd_change": 0.2566,
+              "min_change": 0.06,
+              "max_change": 0.536
+            }
+          }
+        }
+      }
+    }
+  },
+  "exostim_arm_json_reference": {
+    "present": true,
+    "source": "EXOSTIM RCT (Zenodo 10995944, CC-BY-4.0)",
+    "provenance": "measured",
+    "independent_prior_eligible": false,
+    "overlaps_evaluation_cohort": true,
+    "arms": {
+      "tscs": {
+        "lems_post": {
+          "n": 14,
+          "mean_change": 4.143,
+          "sd_change": 3.207,
+          "min_change": 0.0,
+          "max_change": 10.0
+        },
+        "lems_fu": {
+          "n": 14,
+          "mean_change": 7.143,
+          "sd_change": 4.074,
+          "min_change": 1.0,
+          "max_change": 13.0
+        },
+        "speed_post": {
+          "n": 14,
+          "mean_change": 0.156,
+          "sd_change": 0.155,
+          "min_change": 0.0,
+          "max_change": 0.458
+        },
+        "speed_fu": {
+          "n": 14,
+          "mean_change": 0.267,
+          "sd_change": 0.259,
+          "min_change": 0.0,
+          "max_change": 0.994
+        },
+        "m6_post": {
+          "n": 14,
+          "mean_change": 39.336,
+          "sd_change": 39.861,
+          "min_change": 0.0,
+          "max_change": 120.0
+        },
+        "m6_fu": {
+          "n": 14,
+          "mean_change": 69.015,
+          "sd_change": 61.011,
+          "min_change": 0.0,
+          "max_change": 221.0
+        },
+        "wisci_post": {
+          "n": 14,
+          "mean_change": 2.929,
+          "sd_change": 3.562,
+          "min_change": 0,
+          "max_change": 10
+        },
+        "wisci_fu": {
+          "n": 14,
+          "mean_change": 5.357,
+          "sd_change": 4.601,
+          "min_change": 0,
+          "max_change": 16
+        },
+        "scim_post": {
+          "n": 14,
+          "mean_change": 9.214,
+          "sd_change": 9.234,
+          "min_change": 0.0,
+          "max_change": 34.0
+        },
+        "scim_fu": {
+          "n": 14,
+          "mean_change": 12.357,
+          "sd_change": 8.758,
+          "min_change": 2.0,
+          "max_change": 31.0
+        },
+        "mas_post": {
+          "n": 14,
+          "mean_change": -0.179,
+          "sd_change": 0.696,
+          "min_change": -1.5,
+          "max_change": 1.5
+        },
+        "mas_fu": {
+          "n": 14,
+          "mean_change": -0.071,
+          "sd_change": 0.584,
+          "min_change": -1.0,
+          "max_change": 1.0
+        }
+      },
+      "sham": {
+        "lems_post": {
+          "n": 13,
+          "mean_change": 2.615,
+          "sd_change": 3.38,
+          "min_change": -2.0,
+          "max_change": 10.0
+        },
+        "lems_fu": {
+          "n": 13,
+          "mean_change": 3.769,
+          "sd_change": 3.678,
+          "min_change": -2.0,
+          "max_change": 10.0
+        },
+        "speed_post": {
+          "n": 13,
+          "mean_change": 0.12,
+          "sd_change": 0.189,
+          "min_change": 0.0,
+          "max_change": 0.599
+        },
+        "speed_fu": {
+          "n": 13,
+          "mean_change": 0.185,
+          "sd_change": 0.263,
+          "min_change": 0.0,
+          "max_change": 0.649
+        },
+        "m6_post": {
+          "n": 13,
+          "mean_change": 43.065,
+          "sd_change": 72.15,
+          "min_change": 0.0,
+          "max_change": 223.0
+        },
+        "m6_fu": {
+          "n": 13,
+          "mean_change": 56.262,
+          "sd_change": 86.668,
+          "min_change": 0.0,
+          "max_change": 251.0
+        },
+        "wisci_post": {
+          "n": 13,
+          "mean_change": 1.385,
+          "sd_change": 2.501,
+          "min_change": 0,
+          "max_change": 8
+        },
+        "wisci_fu": {
+          "n": 13,
+          "mean_change": 1.923,
+          "sd_change": 2.532,
+          "min_change": 0,
+          "max_change": 8
+        },
+        "scim_post": {
+          "n": 13,
+          "mean_change": 9.0,
+          "sd_change": 10.901,
+          "min_change": -2.0,
+          "max_change": 38.0
+        },
+        "scim_fu": {
+          "n": 13,
+          "mean_change": 10.154,
+          "sd_change": 13.171,
+          "min_change": -5.0,
+          "max_change": 38.0
+        },
+        "mas_post": {
+          "n": 13,
+          "mean_change": -0.115,
+          "sd_change": 0.506,
+          "min_change": -1.0,
+          "max_change": 0.5
+        },
+        "mas_fu": {
+          "n": 13,
+          "mean_change": -0.269,
+          "sd_change": 0.753,
+          "min_change": -1.5,
+          "max_change": 1.0
+        }
+      }
+    }
   },
   "sci_literature_audit": {
-    "source_path": "data\\source-not-bundled-evidence.csv",
-    "present": false,
-    "total_rows": 0,
-    "sci_only_rows": 0,
-    "excluded_mixed_stroke_and_sci_rows": 0,
-    "excluded_other_rows": 0,
-    "sci_only_distinct_dois": [],
-    "note": "Evidence discovery CSV not present."
+    "source_path": "external_data/github_snapshot/data/processed/sci_active/sci_evidence_table.csv",
+    "present": true,
+    "total_rows": 144,
+    "sci_only_rows": 118,
+    "excluded_mixed_stroke_and_sci_rows": 14,
+    "excluded_other_rows": 12,
+    "sci_only_distinct_doi_count": 118,
+    "sci_only_distinct_dois": [
+      "10.1002/ana.78144",
+      "10.1002/cns.70932",
+      "10.1007/s10072-020-04954-w",
+      "10.1007/s10072-025-08012-1",
+      "10.1007/s10389-023-02115-9",
+      "10.1007/s10548-024-01072-0",
+      "10.1016/j.apmr.2021.10.002",
+      "10.1016/j.apmr.2024.07.013",
+      "10.1016/j.apmr.2025.04.015",
+      "10.1016/j.clinph.2025.03.027",
+      "10.1016/j.ctim.2026.103424",
+      "10.1016/j.gaitpost.2023.03.008",
+      "10.1016/j.jocn.2021.07.019",
+      "10.1016/j.jor.2024.10.036",
+      "10.1016/s1474-4422(26)00010-4",
+      "10.1038/s41393-021-00638-0",
+      "10.1038/s41393-022-00751-8",
+      "10.1038/s41393-024-01019-z",
+      "10.1038/s41393-025-01088-8",
+      "10.1038/s41393-025-01116-7",
+      "10.1038/s41393-026-01193-2",
+      "10.1038/s41393-026-01274-2",
+      "10.1038/s41598-022-23556-4",
+      "10.1038/s41598-022-23873-8",
+      "10.1038/s41598-026-79998-7",
+      "10.1055/s-0036-1593805",
+      "10.1080/09638288.2025.2599840",
+      "10.1080/17518423.2018.1487474",
+      "10.1089/neu.2023.0667",
+      "10.1097/brs.0000000000003789",
+      "10.1097/md.0000000000008679",
+      "10.1097/npt.0000000000000570",
+      "10.1097/phm.0000000000002320",
+      "10.1097/phm.0000000000002941",
+      "10.1109/tnsre.2022.3215652",
+      "10.1123/jsr.2017-0185",
+      "10.1136/bmjopen-2022-070675",
+      "10.1136/bmjopen-2026-116779",
+      "10.1155/2020/2102785",
+      "10.1177/02692155221133474",
+      "10.1177/02692155231164092",
+      "10.1177/02692155251388395",
+      "10.1177/02692155251411864",
+      "10.1177/09544119251337381",
+      "10.1177/15459683241248088",
+      "10.1177/15459683251352556",
+      "10.1177/15459683251395722",
+      "10.1177/15459683251399158",
+      "10.1177/15459683261454942",
+      "10.1177/21925682251343529",
+      "10.1186/s12883-019-1361-z",
+      "10.1186/s12883-026-05178-9",
+      "10.1186/s12916-026-04697-z",
+      "10.1186/s12938-026-01532-7",
+      "10.1186/s12984-017-0232-3",
+      "10.1186/s12984-017-0338-7",
+      "10.1186/s12984-021-00880-w",
+      "10.1186/s12984-022-01003-9",
+      "10.1186/s12984-023-01158-z",
+      "10.1186/s12984-024-01365-2",
+      "10.1186/s12984-024-01492-w",
+      "10.1186/s12984-025-01545-8",
+      "10.1186/s12984-025-01557-4",
+      "10.1186/s12984-025-01649-1",
+      "10.1186/s12984-025-01775-w",
+      "10.1186/s12984-026-01938-3",
+      "10.1186/s12984-026-01977-w",
+      "10.1186/s12984-026-02086-4",
+      "10.1186/s13018-022-03459-w",
+      "10.1186/s13018-025-06044-z",
+      "10.1186/s13063-024-08412-2",
+      "10.1186/s13063-026-09644-0",
+      "10.1186/s13063-026-09741-0",
+      "10.1186/s13063-026-09837-7",
+      "10.1186/s13063-026-10040-x",
+      "10.1186/s13643-025-02974-1",
+      "10.12659/msm.950018",
+      "10.1310/sci2202-135",
+      "10.1371/journal.pone.0267013",
+      "10.1371/journal.pone.0318039",
+      "10.1371/journal.pone.0345100",
+      "10.2196/22537",
+      "10.2196/80995",
+      "10.2196/87088",
+      "10.2340/16501977-2601",
+      "10.2340/16501977-2864",
+      "10.2340/jrm.v55.4375",
+      "10.2340/jrm.v57.42353",
+      "10.2340/jrm.v57.43423",
+      "10.23736/s1973-9087.26.09085-4",
+      "10.3109/17483107.2015.1080766",
+      "10.3389/fnbot.2026.1806512",
+      "10.3389/fneur.2022.772660",
+      "10.3389/fneur.2026.1700249",
+      "10.3389/fneur.2026.1743421",
+      "10.3389/fneur.2026.1885605",
+      "10.3389/fneur.2026.1954856",
+      "10.3389/fnins.2023.1252651",
+      "10.3389/fnins.2026.1773917",
+      "10.3389/fnins.2026.1781656",
+      "10.3389/fphys.2021.756200",
+      "10.3389/fresc.2022.1058663",
+      "10.3389/fresc.2023.1003360",
+      "10.3390/bioengineering13080925",
+      "10.3390/bioengineering13101138",
+      "10.3390/biomedicines14061214",
+      "10.3390/brainsci13050703",
+      "10.3390/ijerph18189517",
+      "10.3390/jcm12237230",
+      "10.3390/jcm13041105",
+      "10.3390/jcm9072065",
+      "10.3390/jcm9092861",
+      "10.3390/life16010179",
+      "10.46292/sci21-00065",
+      "10.46292/sci23-00048",
+      "10.46292/sci25-00057",
+      "10.5535/arm.230039",
+      "10.7717/peerj.20373"
+    ],
+    "usable_for_numeric_priors": false,
+    "note": "Literature discovery metadata only; mixed stroke_and_sci and non-SCI rows are excluded. Unverified title/snippet rows never generate priors."
   },
   "mcid_references": {
     "source_path": "knowledge/clinical_assessments_manual.json",
@@ -1717,5 +3055,12 @@
         "note": "Interpretive MCID/MDC threshold only; never a Bayesian prior or noise variance."
       }
     }
+  },
+  "prototype_prior_parameters": {
+    "configuration_path": "config/a2_prototype_assumptions.json",
+    "provenance": "prototype_assumption",
+    "eligible_as_published_evidence": false,
+    "clinical_validity_claimed": false,
+    "note": "Separate configurable engineering assumptions; not included in numeric_priors or forecast_model_prior_count."
   }
 }

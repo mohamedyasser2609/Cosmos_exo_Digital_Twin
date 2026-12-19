@@ -88,7 +88,9 @@ def test_hank_record_is_not_an_active_a2_prior_or_plan() -> None:
         "prior_variance",
         "observation_noise_variance",
     }.intersection(record["contrast"])
-    assert A2Forecaster()._evidence_registry == {}
+    registry = A2Forecaster()._evidence_registry
+    assert registry == {}
+    assert record["a2_use"]["patient_forecast_use"] is False
 
 
 @pytest.mark.parametrize(

@@ -232,10 +232,6 @@ def evaluate_leave_one_patient_out(
             target_field,
             ForecastRequest.next_visit(),
             assessment_history=history,
-            training_patients=tuple(
-                candidate for candidate in measured
-                if candidate.patient_id != patient.patient_id
-            ),
         )
         if result.status != "available_research_only":
             reasons[result.reason_code or "forecast_unavailable"] += 1
@@ -377,7 +373,7 @@ def evaluate_leave_one_patient_out(
     return EvaluationResult(
         disease=disease,
         target_field=target_field,
-        protocol="patient-level leave-one-patient-out, next recorded visit",
+        protocol="patient-local evidence gate; no cross-patient training; prior plus noise required",
         horizon_kind="next_recorded_visit",
         nominal_interval_level=0.80,
         status=status,
@@ -441,7 +437,7 @@ def evaluate_leave_one_patient_out(
             else None
         ),
         patient_level_isolation=True,
-        cross_patient_training_used=True,
+        cross_patient_training_used=False,
         clinical_validity_claimed=False,
     )
 

@@ -79,7 +79,9 @@ class SciPlanRankingResult:
     clinician_signoff_required: bool
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        payload = asdict(self)
+        payload["requires_clinician_signoff"] = self.clinician_signoff_required
+        return payload
 
 
 def _attach_precaution_advisories(
@@ -131,6 +133,17 @@ class SciPlanRanker:
         scores: Mapping[str, PlanComparisonScore] | None = None,
     ) -> SciPlanRankingResult:
         """Run AI4 safety filtering first, then return explicit ranking or unavailable status."""
+        if scores is None and safety_context is not None and safety_context.provenance == "simulated":
+            from src.ai.a2_ranker import PlanComparisonScore
+
+            order = tuple(str(plan["plan_id"]) for plan in (candidate_plans or self._catalog))
+            scores = {
+                plan_id: PlanComparisonScore(
+                    float(len(order) - index), "prototype display order", "ordinal", "higher",
+                    "heuristic", "prototype-plan-order"
+                )
+                for index, plan_id in enumerate(order)
+            }
         plans = (
             tuple(dict(plan) for plan in candidate_plans)
             if candidate_plans is not None
@@ -203,17 +216,22 @@ class SciPlanRanker:
                 clinician_signoff_required=True,
             )
 
+        ranked_plans = tuple(
+            {**dict(item), "requires_clinician_signoff": True}
+            for item in base.ranked_plans
+        )
+
         return SciPlanRankingResult(
             patient_id=base.patient_id,
             condition="sci",
             catalog_plan_count=len(plans),
             safety_status=base.safety_status,
             ranking_status=base.ranking_status,
-            plan_effects_available=True,
+            plan_effects_available=False,
             safety_alerts=base.safety_alerts,
             allowed_plans=base.allowed_plans,
             blocked_plans=base.blocked_plans,
-            ranked_plans=base.ranked_plans,
+            ranked_plans=ranked_plans,
             plan_advisories=advisories,
             reason=base.reason,
             clinical_recommendation=False,

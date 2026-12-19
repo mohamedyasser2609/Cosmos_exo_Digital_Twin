@@ -239,7 +239,17 @@ class A2Forecaster:
         self,
         evidence_registry: Mapping[str, ReviewedModelEvidence] | None = None,
     ) -> None:
-        self._evidence_registry = dict(evidence_registry or {})
+        if evidence_registry is None:
+            from src.ai.build_priors import (
+                load_active_reviewed_evidence,
+                load_prototype_forecast_evidence,
+            )
+
+            evidence_registry = {
+                **load_active_reviewed_evidence(),
+                **load_prototype_forecast_evidence(),
+            }
+        self._evidence_registry = dict(evidence_registry)
 
     def forecast_patient(
         self,
@@ -260,7 +270,7 @@ class A2Forecaster:
         synthetic_demo = (
             provenance == "simulated"
             and evidence is not None
-            and evidence.evidence_status == "synthetic_software_demo"
+            and evidence.evidence_status in {"synthetic_software_demo", "prototype_prior"}
         )
         if patient.profile.get("patient_id") != patient.patient_id:
             raise PatientIsolationError("Prepared profile does not match patient scope.")
@@ -318,15 +328,6 @@ class A2Forecaster:
                 input_provenance=provenance,
                 limitations=limitations,
             )
-        if synthetic_demo and training_patients is not None:
-            return self._unavailable(
-                patient.patient_id,
-                target_field,
-                request,
-                "synthetic_demo_cross_patient_training_not_supported",
-                input_provenance=provenance,
-                limitations=limitations,
-            )
         if target_field not in MODEL_FAMILIES:
             return self._unavailable(
                 patient.patient_id,
@@ -365,48 +366,8 @@ class A2Forecaster:
                 and STAGE_ORDER[row.record["assessment_stage"]] <= origin_order
             )
 
-        if training_patients is not None:
-            from src.ai.a2_empirical_models import predict_from_exostim_training_fold
-
-            ordered_history = ordered_eligible_assessments(
-                patient, target_field, source_rows
-            )
-            prediction = predict_from_exostim_training_fold(
-                patient,
-                target_field,
-                ordered_history,
-                training_patients,
-            )
-            return ForecastResult(
-                patient_id=patient.patient_id,
-                target_field=target_field,
-                horizon_kind=request.horizon_kind,
-                horizon_weeks=None,
-                status=prediction.status,
-                reason_code=prediction.reason_code,
-                point_estimate=prediction.point_estimate,
-                point_estimate_kind=prediction.point_estimate_kind,
-                prediction_interval=prediction.prediction_interval,
-                predictive_distribution=prediction.predictive_distribution,
-                model_family=prediction.model_family,
-                model_version="a2-exostim-fold-bayesian-v1",
-                input_provenance="measured",
-                evidence_refs=prediction.evidence_refs,
-                calibration_status=(
-                    prediction.prediction_interval.get(
-                        "calibration_status", "not_empirically_validated"
-                    )
-                    if prediction.prediction_interval
-                    else "not_evaluated"
-                ),
-                data_sufficiency={
-                    "eligible_history_observations": len(ordered_history),
-                    "same_arm_training_patients": prediction.training_patient_count,
-                    "matched_context_training_patients": prediction.contextual_training_count,
-                    "treatment_arm": prediction.treatment_arm,
-                },
-                limitations=prediction.limitations,
-            )
+        # training_patients is retained for API compatibility only. A2 never
+        # reads another patient's records; inference is strictly patient-local.
 
         if model_family not in _IMPLEMENTED_FAMILIES:
             return self._unavailable(
@@ -606,7 +567,7 @@ class A2Forecaster:
             return "no_independent_prior_and_noise_evidence_configured"
         if evidence.target_field != target_field or evidence.model_family != model_family:
             return "evidence_target_or_model_family_mismatch"
-        if evidence.evidence_status == "synthetic_software_demo":
+        if evidence.evidence_status in {"synthetic_software_demo", "prototype_prior"}:
             if evidence.horizon_definition != "next_recorded_visit":
                 return "evidence_horizon_mismatch"
             if not (
@@ -623,6 +584,18 @@ class A2Forecaster:
                 or evidence.parameter_unit != MEASUREMENT_RULES[target_field].unit
             ):
                 return "incomplete_synthetic_demo_provenance"
+            return None
+        if evidence.evidence_status == "prototype_prior":
+            if evidence.horizon_definition != "next_recorded_visit":
+                return "evidence_horizon_mismatch"
+            if not (
+                _finite_number(evidence.prior_mean)
+                and _finite_number(evidence.prior_variance)
+                and float(evidence.prior_variance) > 0
+                and _finite_number(evidence.observation_noise_variance)
+                and float(evidence.observation_noise_variance) > 0
+            ):
+                return "invalid_or_missing_prototype_parameter"
             return None
         if evidence.evidence_status != "reviewed":
             return "evidence_not_reviewed"

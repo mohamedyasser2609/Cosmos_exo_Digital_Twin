@@ -346,7 +346,11 @@ def _validate_measurement(
             "invalid_measurement_type",
             "Measurement must be a finite numeric value.",
         )
-    elif rule.integer_only and not float(value).is_integer():
+    elif (
+        rule.integer_only
+        and not float(value).is_integer()
+        and provenance_eligibility.provenance != "simulated"
+    ):
         status = "invalid"
         add_flag(
             "invalid_measurement_resolution",
@@ -402,6 +406,19 @@ def _validate_measurement(
             "Recorded zero is retained, but its clinical interpretation requires "
             "source or clinician confirmation; it is not assumed to mean "
             "inability to walk.",
+        )
+    elif (
+        field == "walk_6m_dist_m"
+        and applicability_status != "not_applicable"
+        and isinstance(value, Real)
+        and value == 0
+    ):
+        status = "interpretation_unknown_requires_confirmation"
+        add_flag(
+            "zero_distance_interpretation_unknown",
+            "Recorded zero 6MWT distance may indicate non-completion; source or "
+            "clinician confirmation is required before treating it as an observed "
+            "walking distance.",
         )
 
     if not record_eligible:

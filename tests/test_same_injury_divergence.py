@@ -65,9 +65,11 @@ def test_s01_and_s03_have_different_interim_forecasts_without_future_leakage() -
     assert s03_records[1]["history_stages"] == ("baseline", "interim")
     assert s01_records[0]["status"] == "unavailable"
     assert s03_records[0]["status"] == "unavailable"
-    assert s01_records[1]["point_estimate"] == pytest.approx(33.0)
-    assert s03_records[1]["point_estimate"] == pytest.approx(27.0)
-    assert s01_records[1]["point_estimate"] != s03_records[1]["point_estimate"]
+    assert s01_records[1]["point_estimate"] is None
+    assert s03_records[1]["point_estimate"] is None
+    assert s01_records[1]["observed_at_origin"] == pytest.approx(30.0)
+    assert s03_records[1]["observed_at_origin"] == pytest.approx(24.0)
+    assert s01_records[1]["observed_at_origin"] != s03_records[1]["observed_at_origin"]
 
     interim_result = s01_records[1]
     comparison = experimental_plan_comparison(s01, interim_result)
@@ -105,29 +107,27 @@ def test_synthetic_twin_pair_is_deterministic_and_diverges() -> None:
     assert b_records[0]["status"] == "unavailable"
     assert a_records[1]["history_stages"] == ("baseline", "interim")
     assert b_records[1]["history_stages"] == ("baseline", "interim")
-    assert a_records[1]["point_estimate"] == pytest.approx(32.0)
-    assert b_records[1]["point_estimate"] > 38.0
-    assert a_records[1]["point_estimate"] != b_records[1]["point_estimate"]
-    assert a_records[1]["status"] == "available_simulated_demo_only"
-    assert b_records[1]["status"] == "available_simulated_demo_only"
+    assert a_records[1]["point_estimate"] is None
+    assert b_records[1]["point_estimate"] is None
+    assert a_records[1]["observed_at_origin"] == pytest.approx(28.0)
+    assert b_records[1]["observed_at_origin"] == pytest.approx(34.0)
+    assert a_records[1]["observed_at_origin"] != b_records[1]["observed_at_origin"]
+    assert a_records[1]["status"] == "unavailable"
+    assert b_records[1]["status"] == "unavailable"
     assert a_records[1]["input_provenance"] == "simulated"
     assert b_records[1]["input_provenance"] == "simulated"
-    assert all(
-        "deterministic-synthetic-demo-only"
-        in record["evidence_refs"]
-        for record in (a_records[1], b_records[1])
-    )
+    assert all(record["reason_code"] == "clinical_forecasting_requires_measured_sci" for record in (a_records[1], b_records[1]))
 
 
 def test_changing_synthetic_twin_a_does_not_change_twin_b_forecast() -> None:
     twin_a, twin_b, _training = build_synthetic_pair()
     forecaster = synthetic_software_forecaster()
 
-    before = progressive_forecast(forecaster, twin_b)[1]["point_estimate"]
+    before = progressive_forecast(forecaster, twin_b)[1]["observed_at_origin"]
     modified_a = build_synthetic_pair()[0]
     modified_a.assessments[-1].record["lems"] = 50.0
     modified_a.assessments[-2].record["lems"] = 40.0
-    after = progressive_forecast(forecaster, twin_b)[1]["point_estimate"]
+    after = progressive_forecast(forecaster, twin_b)[1]["observed_at_origin"]
 
     assert twin_a.patient_id == "M2_5_TWIN_A"
     assert before == pytest.approx(after)
@@ -148,11 +148,11 @@ def test_same_injury_script_generates_report_and_svg(tmp_path: Path) -> None:
         encoding="utf-8"
     )
     assert "<svg" in chart.read_text(encoding="utf-8")
-    assert proof["measured"]["EXOSTIM_S01"][1]["point_estimate"] != (
-        proof["measured"]["EXOSTIM_S03"][1]["point_estimate"]
+    assert proof["measured"]["EXOSTIM_S01"][1]["observed_at_origin"] != (
+        proof["measured"]["EXOSTIM_S03"][1]["observed_at_origin"]
     )
-    assert proof["synthetic"]["M2_5_TWIN_A"][1]["point_estimate"] != (
-        proof["synthetic"]["M2_5_TWIN_B"][1]["point_estimate"]
+    assert proof["synthetic"]["M2_5_TWIN_A"][1]["observed_at_origin"] != (
+        proof["synthetic"]["M2_5_TWIN_B"][1]["observed_at_origin"]
     )
     assert proof["synthetic"]["M2_5_TWIN_A"][1]["input_provenance"] == "simulated"
     assert not proof["measured_rankings"]["EXOSTIM_S03"]["interim"]["ranked_plans"]
@@ -163,9 +163,8 @@ def test_synthetic_evidence_mode_is_separate_from_reviewed_clinical_evidence() -
     twin_a, twin_b, _training = build_synthetic_pair()
     records = progressive_forecast(forecaster, twin_a)
 
-    assert records[1]["status"] == "available_simulated_demo_only"
+    assert records[1]["status"] == "unavailable"
     assert records[1]["input_provenance"] == "simulated"
-    assert records[1]["evidence_refs"] == (
-        "deterministic-synthetic-demo-only",
-        "deterministic-synthetic-demo-only",
-    )
+    assert records[1]["evidence_refs"] == ()
+    assert records[1]["observed_baseline"] == pytest.approx(24.0)
+    assert records[1]["observed_at_origin"] == pytest.approx(28.0)

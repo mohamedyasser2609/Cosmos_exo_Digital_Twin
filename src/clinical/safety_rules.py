@@ -381,8 +381,10 @@ def filter_safe_plans(
 
 if __name__ == "__main__":
     # Quick CLI smoke demo on a real EXOSTIM SCI patient + fault-injected simulated telemetry
-    db_path = PROJECT_ROOT / "data" / "exo_digital_twin.db"
-    con = sqlite3.connect(db_path)
+    from src.ai.a2_data import DEFAULT_DB_PATH
+
+    db_path = DEFAULT_DB_PATH
+    con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     prof = dict(con.execute("SELECT * FROM v_sci_patients WHERE patient_id = 'EXOSTIM_S04'").fetchone())
     assess = dict(

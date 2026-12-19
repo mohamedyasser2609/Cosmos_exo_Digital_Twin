@@ -7,6 +7,7 @@ They do not establish clinical evidence or observation noise.
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,7 @@ from src.clinical.mcid import (
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE_REGISTRY = PROJECT_ROOT / "docs" / "evidence_registry.json"
 SCI_ASSESSMENTS = (
     PROJECT_ROOT
     / "external_data"
@@ -155,6 +157,18 @@ def test_6mwt_exact_mcid_is_meaningful() -> None:
     assert result.status == "meaningful_improvement"
 
 
+def test_6mwt_zero_is_ambiguous_until_noncompletion_status_is_confirmed() -> None:
+    result = compare_sci_mcid(
+        "6MWT", 0.0, 45.8, patient_id="SYNTH_6MWT_ZERO", unit="meters"
+    )
+    assert result.status == "ambiguous_zero"
+    assert result.meaningful_change is False
+    assert "non-completion" in result.limitation
+
+    with pytest.raises(ValueError, match="cannot be negative"):
+        compare_sci_mcid("6MWT", -1.0, 45.8, unit="meters")
+
+
 def test_day1_prior_band_requires_independent_supported_evidence() -> None:
     unavailable = build_day1_80_prior_band(
         4.0,
@@ -164,34 +178,61 @@ def test_day1_prior_band_requires_independent_supported_evidence() -> None:
     assert unavailable.status == "unavailable"
     assert unavailable.lower_80 is None
     assert unavailable.upper_80 is None
-    assert "independently supported" in unavailable.limitation
+    assert "registry record" in unavailable.limitation
 
-    # Synthetic only: this exercises the arithmetic formula and is not a
-    # clinical prior or observation-noise estimate.
+    # Caller-supplied DOI text and evidence labels must never open the gate.
     fixture = build_day1_80_prior_band(
         4.0,
         2.0,
         source_dois=("synthetic-test-only",),
         evidence_status="independently_supported",
+        outcome="lems",
     )
-    assert fixture.status == "available"
-    assert fixture.lower_80 == pytest.approx(1.44)
-    assert fixture.upper_80 == pytest.approx(6.56)
-    assert "observation noise" in fixture.limitation
+    assert fixture.status == "unavailable"
+    assert fixture.lower_80 is None
+    assert "cannot establish evidence eligibility" in fixture.limitation
 
 
-def test_day1_prior_band_rejects_missing_or_invalid_sd() -> None:
-    with pytest.raises(ValueError, match="finite"):
-        build_day1_80_prior_band(
-            4.0,
-            float("nan"),
-            source_dois=("doi:synthetic",),
-            evidence_status="independently_supported",
-        )
-    with pytest.raises(ValueError, match="non-negative"):
-        build_day1_80_prior_band(
-            4.0,
-            -1.0,
-            source_dois=("doi:synthetic",),
-            evidence_status="independently_supported",
-        )
+def test_day1_band_cannot_be_enabled_by_caller_supplied_parameters_or_registry(tmp_path: Path) -> None:
+    result = build_day1_80_prior_band(
+        999.0, 888.0, source_dois=("fake-doi",),
+        evidence_status="independently_supported", outcome="lems",
+        evidence_record_id="caller-created:lems",
+    )
+    assert result.status == "unavailable"
+    assert result.mean_gain is None
+    assert result.source_dois == ()
+
+
+def test_day1_prior_band_rejects_ineligible_registry_record() -> None:
+    result = build_day1_80_prior_band(
+        outcome="lems", evidence_record_id="exostim:tscs:lems:followup",
+    )
+    assert result.status == "unavailable"
+    assert result.mean_gain is None
+    assert "not an independent" in result.limitation
+
+
+@pytest.mark.parametrize("outcome", ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii"])
+def test_current_registry_has_no_eligible_independent_continuous_prior(outcome: str) -> None:
+    import json
+
+    registry = json.loads(EVIDENCE_REGISTRY.read_text(encoding="utf-8"))
+    eligible = [
+        row for row in registry["numeric_evidence_records"]
+        if row.get("outcome") == outcome
+        and row.get("forecast_prior_eligible") is True
+        and row.get("independent_of_evaluation") is True
+        and row.get("ordinal") is False
+    ]
+    assert eligible == []
+
+
+def test_day1_prior_band_rejects_ordinal_outcome_without_eligible_record() -> None:
+    ordinal = build_day1_80_prior_band(
+        3.0, 2.0, source_dois=("doi:synthetic",),
+        evidence_status="independently_supported", outcome="wisci_ii",
+    )
+    assert ordinal.status == "unavailable"
+    assert ordinal.lower_80 is None
+    assert "No registry record" in ordinal.limitation

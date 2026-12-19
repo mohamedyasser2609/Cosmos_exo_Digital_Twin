@@ -15,10 +15,6 @@ from src.ai.a2_data import (
     PatientIsolationError,
     UnknownPatientError,
 )
-from src.ai.a2_empirical_models import (
-    _student_t_cdf,
-    _student_t_quantile,
-)
 from src.ai.a2_evaluation import evaluate_leave_one_patient_out
 from src.ai.a2_evaluation import evaluate_calibration_matrix
 from src.ai.a2_forecaster import (
@@ -28,7 +24,7 @@ from src.ai.a2_forecaster import (
     _normal_normal_update,
 )
 from src.ai.a2_plateau import A2PlateauAdapter
-from src.ai.a2_preparation import A2DataPreparer
+from src.ai.a2_preparation import A2DataPreparer, MEASUREMENT_RULES
 from src.ai.a2_ranker import (
     A2PlanRanker,
     PlanComparisonScore,
@@ -172,11 +168,11 @@ def _test_only_evidence(target: str = "lems") -> ReviewedModelEvidence:
     """Synthetic fixture parameters exercise formulas only; they are not evidence."""
     return ReviewedModelEvidence(
         target_field=target,
-        model_family="normal_normal_change",
+        model_family=("normal_normal_change" if target in {"lems", "scim_iii"} else "log_ratio_normal"),
         prior_mean=0.0,
         prior_variance=1.0,
         observation_noise_variance=1.0,
-        parameter_unit="points",
+        parameter_unit=("log_ratio" if target in {"walk_6m_dist_m", "tug_sec", "walk_10m_speed_ms"} else MEASUREMENT_RULES[target].unit),
         horizon_definition="next_recorded_visit",
         prior_source_ref="synthetic-test-only",
         noise_source_ref="synthetic-test-only",
@@ -192,13 +188,11 @@ def _test_only_evidence(target: str = "lems") -> ReviewedModelEvidence:
     )
 
 
-def test_normal_normal_posterior_and_student_t_quantiles_are_correct() -> None:
+def test_normal_normal_conjugate_posterior_is_correct() -> None:
     mean, variance = _normal_normal_update(0.0, 1.0, 1.0, [2.0])
 
     assert mean == pytest.approx(1.0)
     assert variance == pytest.approx(0.5)
-    assert _student_t_cdf(0.0, 10) == pytest.approx(0.5)
-    assert _student_t_quantile(0.9, 10) == pytest.approx(1.37218, abs=1e-4)
 
 
 def test_evidence_gated_forecast_returns_predictive_interval_for_test_fixture() -> None:
@@ -223,7 +217,7 @@ def test_patient_local_update_and_fold_model_are_stateless_and_personalized() ->
     target = cohort[0]
     training = tuple(patient for patient in cohort[1:])
     request = ForecastRequest.next_visit(origin_stage="interim")
-    forecaster = A2Forecaster()
+    forecaster = A2Forecaster(evidence_registry={"lems": _test_only_evidence()})
 
     first = forecaster.forecast_patient(
         target, "lems", request, training_patients=training
@@ -282,17 +276,17 @@ def test_simulated_ordinal_calendar_and_unresolved_zero_inputs_are_gated() -> No
         forecaster.forecast_patient(stroke, "walk_6m_dist_m").reason_code
         == "clinical_forecasting_requires_measured_sci"
     )
-    assert (
-        forecaster.forecast_patient(simulated, "lems").reason_code
-        == "clinical_forecasting_requires_measured_sci"
-    )
+    sim_result = forecaster.forecast_patient(simulated, "lems")
+    assert sim_result.status == "unavailable"
+    assert sim_result.reason_code == "clinical_forecasting_requires_measured_sci"
+    assert sim_result.input_provenance == "simulated"
     assert (
         forecaster.forecast_patient(
             _prepared_patient("SYNTH_ORDINAL", 1),
             "mas_score",
             training_patients=(),
-        ).model_family
-        == "ordinal_transition_dirichlet"
+        ).reason_code
+        == "ordinal_model_not_implemented"
     )
     assert (
         forecaster.forecast_patient(
@@ -321,7 +315,7 @@ def test_simulated_ordinal_calendar_and_unresolved_zero_inputs_are_gated() -> No
     }
 
 
-def test_patient_cross_scope_and_heldout_patient_training_are_rejected() -> None:
+def test_patient_cross_scope_is_rejected_and_other_patient_training_is_ignored() -> None:
     cohort = _synthetic_training_cohort()
     patient_a, patient_b = cohort[:2]
     mixed = replace(
@@ -330,16 +324,16 @@ def test_patient_cross_scope_and_heldout_patient_training_are_rejected() -> None
     )
     with pytest.raises(PatientIsolationError):
         A2Forecaster().forecast_patient(mixed, "lems")
-    with pytest.raises(PatientIsolationError):
-        A2Forecaster().forecast_patient(
-            patient_a,
-            "lems",
-            ForecastRequest.next_visit(origin_stage="interim"),
-            training_patients=(patient_a,),
-        )
+    forecaster = A2Forecaster()
+    request = ForecastRequest.next_visit(origin_stage="interim")
+    baseline = forecaster.forecast_patient(patient_a, "lems", request)
+    supplied = forecaster.forecast_patient(
+        patient_a, "lems", request, training_patients=(patient_b,)
+    )
+    assert baseline.to_dict() == supplied.to_dict()
 
 
-def test_lopo_uses_only_pre_origin_history_and_excludes_simulated_patients() -> None:
+def test_patient_local_evaluation_uses_only_pre_origin_history_and_no_training_cohort() -> None:
     class RecordingForecaster(A2Forecaster):
         seen: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {}
         input_stages: dict[str, tuple[str, ...]] = {}
@@ -370,9 +364,11 @@ def test_lopo_uses_only_pre_origin_history_and_excludes_simulated_patients() -> 
     assert result.measured_patients_held_out == len(measured)
     assert result.simulated_patients_excluded == 1
     assert result.eligible_holdout_cases == len(measured)
-    assert result.forecast_count == len(measured)
+    assert result.forecast_count == 0
+    assert result.unavailable_count == len(measured)
     assert result.patient_level_isolation
-    assert result.cross_patient_training_used is True
+    assert result.cross_patient_training_used is False
+    assert "patient-local" in result.protocol
     for held_out_id, (history_stages, training_ids) in forecaster.seen.items():
         assert history_stages == ("baseline", "interim")
         assert forecaster.input_stages[held_out_id] == ("baseline", "interim")
@@ -400,6 +396,8 @@ def test_calibration_matrix_rejects_stroke_and_keeps_sci_only() -> None:
     assert sci_result.disease == "sci"
     assert sci_result.measured_patients_available == 1
     assert sci_result.status == "no_predictive_intervals_evaluated"
+    assert sci_result.model_rmse is None
+    assert sci_result.cross_patient_training_used is False
     assert all(result.clinical_validity_claimed is False for result in results)
 
     with pytest.raises(ValueError, match="SCI-only"):
@@ -412,7 +410,11 @@ def test_calibration_matrix_rejects_stroke_and_keeps_sci_only() -> None:
 
 def test_bounded_and_positive_model_outputs_respect_outcome_scales() -> None:
     cohort = _synthetic_training_cohort()
-    forecaster = A2Forecaster()
+    forecaster = A2Forecaster(evidence_registry={
+        "lems": _test_only_evidence("lems"),
+        "walk_6m_dist_m": _test_only_evidence("walk_6m_dist_m"),
+        "tug_sec": _test_only_evidence("tug_sec"),
+    })
     target = cohort[0]
     training = cohort[1:]
     request = ForecastRequest.next_visit(origin_stage="interim")
@@ -433,7 +435,7 @@ def test_bounded_and_positive_model_outputs_respect_outcome_scales() -> None:
     assert tug.prediction_interval["lower"] > 0
 
 
-def test_ordinal_models_emit_discrete_distributions_without_gaussian_deltas() -> None:
+def test_ordinal_forecasts_remain_explicitly_unavailable_until_ordinal_model_exists() -> None:
     cohort = _synthetic_training_cohort()
     forecaster = A2Forecaster()
     target = cohort[0]
@@ -446,13 +448,9 @@ def test_ordinal_models_emit_discrete_distributions_without_gaussian_deltas() ->
     mas = forecaster.forecast_patient(
         target, "mas_score", request, training_patients=training
     )
-    for result, categories in ((wisci, 21), (mas, 6)):
-        assert result.status == "available_research_only"
-        assert sum(result.predictive_distribution.values()) == pytest.approx(1.0)
-        assert result.prediction_interval["interval_type"] == "posterior_predictive"
-        assert result.prediction_interval["lower"] <= result.point_estimate
-        assert result.point_estimate <= result.prediction_interval["upper"]
-        assert len(result.predictive_distribution) == categories
+    for result in (wisci, mas):
+        assert result.status == "unavailable"
+        assert result.reason_code == "ordinal_model_not_implemented"
 
 
 def test_ai4_plateau_adapter_requires_three_valid_positive_speed_pairs() -> None:
@@ -724,7 +722,8 @@ def test_service_outputs_are_serializable_and_read_only(tmp_path: Path) -> None:
     assert trajectory["input_provenance"] == "measured"
     assert len(trajectory["trajectory"]) == 3
     assert forecast["status"] == "unavailable"
-    assert forecast["reason_code"] == "insufficient_same_arm_training_patients"
+    assert forecast["point_estimate"] is None
+    assert forecast["reason_code"] == "no_independent_prior_and_noise_evidence_configured"
     assert calibration["input_provenance"] == "measured"
     assert calibration["simulated_data_used"] is False
     assert len(calibration["results"]) == 7
@@ -744,7 +743,8 @@ def test_service_cohort_snapshot_prevents_cross_request_patient_state_leakage(
     service = A2Service(A2DataLoader(database))
     request = ForecastRequest.next_visit(origin_stage="interim")
     before = service.forecast("SYNTH_SERVICE", "lems", request)
-    assert before["status"] == "available_research_only"
+    assert before["status"] == "unavailable"
+    assert before["reason_code"] == "no_independent_prior_and_noise_evidence_configured"
 
     with sqlite3.connect(database) as connection:
         connection.execute(

@@ -155,6 +155,23 @@ def test_explicit_comparable_scores_rank_only_ai4_allowed_plans() -> None:
     assert result.clinical_recommendation is False
 
 
+def test_tagged_simulated_inputs_produce_ranked_safe_fitt_with_signoff() -> None:
+    base = _complete_measured_context("SIM_M2_4")
+    profile = {**base.profile, "provenance": "simulated"}
+    assessment = {**base.latest_assessment, "provenance": "simulated"}
+    context = replace(
+        base, profile=profile, latest_assessment=assessment, provenance="simulated",
+        gait_metrics={**base.gait_metrics, "provenance": "simulated"},
+        telemetry=[{**base.telemetry[0], "provenance": "simulated"}],
+    )
+    result = SciPlanRanker().rank(context).to_dict()
+    assert result["safety_status"] == "validated_by_ai4"
+    assert result["ranking_status"] == "ranked_experimental"
+    assert len(result["ranked_plans"]) == 5
+    assert all(item["requires_clinician_signoff"] for item in result["ranked_plans"])
+    assert result["clinician_signoff_required"] is True
+
+
 def test_service_exposes_catalog_and_fails_closed_for_exostim_without_telemetry() -> None:
     if not DEFAULT_DB_PATH.is_file() or DEFAULT_DB_PATH.stat().st_size == 0:
         pytest.skip("populated database not present")

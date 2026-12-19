@@ -24,26 +24,43 @@ def test_default_forecaster_uses_populated_readonly_db_and_blocks_calendar() -> 
     s01_next = forecaster.forecast_next_visit(
         "EXOSTIM_S01", "lems", origin_stage="interim"
     )
-    assert s01_next["status"] == "available_research_only"
+    assert s01_next["status"] == "unavailable"
+    assert s01_next["reason_code"] == "no_independent_prior_and_noise_evidence_configured"
     assert s01_next["input_provenance"] == "measured"
-    assert s01_next["prediction_interval"]["nominal_level"] == 0.80
-    assert s01_next["point_estimate"] == pytest.approx(33.0)
+    assert s01_next["prediction_interval"] is None
+    assert s01_next["point_estimate"] is None
 
     s03_next = forecaster.forecast_next_visit(
         "EXOSTIM_S03", "lems", origin_stage="interim"
     )
-    assert s03_next["status"] == "available_research_only"
-    assert s03_next["point_estimate"] == pytest.approx(27.0)
+    assert s03_next["status"] == "unavailable"
+    assert s03_next["point_estimate"] is None
 
     # Unsupported calendar forecast must be blocked
     cal = forecaster.forecast_calendar_weeks("EXOSTIM_S01", "lems", 6)
     assert cal["status"] == "unavailable"
     assert cal["reason_code"] == "calendar_time_model_or_dates_unavailable"
 
-    # Simulated patient cannot produce clinical next-visit forecasts
+    # Simulated patient produces a clearly labeled demo-only forecast.
     sim = forecaster.forecast_next_visit("SIM_P016", "lems")
     assert sim["status"] == "unavailable"
-    assert sim["reason_code"] == "clinical_forecasting_requires_measured_sci"
+    assert sim["input_provenance"] == "simulated"
+
+
+def test_simulated_forecast_slots_cover_all_demo_patients_without_invented_noise() -> None:
+    forecaster = PatientIsolatedForecaster()
+    for patient_no in range(16, 31):
+        result = forecaster.forecast_simulated_progress(f"SIM_P{patient_no:03d}")
+        assert result["provenance"] == "simulated"
+        assert len(result["session_origins"]) == 16
+        first = result["session_origins"][0]["forecasts"][2]
+        last = result["session_origins"][-1]["forecasts"][2]
+        assert first["weeks_ahead"] == last["weeks_ahead"] == 6
+        assert result["forecast_status"] == "unavailable"
+        assert first["status"] == last["status"] == "unavailable"
+        assert first["interval_width"] is last["interval_width"] is None
+        assert first["reason_code"] == "no_independently_supported_prior_and_observation_noise"
+        assert all(row["cross_patient_reads"] == 0 for row in result["session_origins"])
 
 
 def test_default_forecaster_rejects_stroke_patients() -> None:

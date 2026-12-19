@@ -230,13 +230,9 @@ def render_forecaster_calibration(
         "",
         f"- Measured cohort: `{len(patient_ids)} of 27` EXOSTIM patient IDs "
         "S01-S27.",
-        "- Protocol: measured-patient leave-one-patient-out, baseline/Post "
-        "history → held-out Follow-Up target.",
-        "- Training input: baseline and interim observations plus fold-local "
-        "observations from other measured patients.",
-        "- Held-out target: the patient’s Follow-Up observation.",
-        "- The held-out patient and Follow-Up target never enter fitting, prior "
-        "construction, preprocessing, or interval calculation.",
+        "- Protocol: patient-local forecast eligibility audit against each patient's eligible baseline/interim history and Follow-Up target.",
+        "- No independent prior plus observation-noise likelihood is configured, so the current run evaluates no numerical forecasts or intervals.",
+        "- No other patient's records are read for patient-level model fitting.",
         "- Source cell statuses are mapped from the original EXOSTIM workbook "
         "using subject ID, outcome column, and assessment stage. The workbook "
         "and SQLite database are read-only.",
@@ -341,8 +337,7 @@ def render_forecaster_calibration(
             "",
             "- Wilson intervals and coverage estimates are low precision when the "
             "number of held-out forecasts is small.",
-            "- Outcomes without sufficient source-eligible same-arm training "
-            "patients are reported as not estimable rather than assigned metrics.",
+            "- No outcome has a forecast interval in this run; all coverage, error, sharpness, and interval-score metrics are therefore not estimable.",
             "- These are exploratory software metrics; they do not establish "
             "clinical validation.",
             "- Non-completion sentinels are not treated as ordinary continuous "
@@ -363,9 +358,7 @@ def render_forecaster_calibration(
             "",
             "- The existing `A2Forecaster` rejects held-out-patient rows in the "
             "training cohort.",
-            "- The evaluator rebuilds each held-out patient with baseline/Post "
-            "history only and reads an observed Follow-Up value only after the "
-            "forecast.",
+            "- The evaluator checks each patient's baseline/interim history against eligible Follow-Up records, but does not score unavailable predictions.",
             "- No actual assessment dates are used or fabricated.",
             "- Synthetic records cannot provide a genuine Sessions 1-8 → 9-16 "
             "clinical-outcome evaluation from the recovered files.",

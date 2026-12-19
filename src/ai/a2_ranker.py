@@ -152,19 +152,22 @@ class A2PlanRanker:
             return "complete measured patient safety context is required"
         if not context.complete:
             return "AI4 safety context is incomplete"
-        if context.provenance != "measured":
-            return "plan comparison requires measured patient context"
+        if context.provenance not in {"measured", "simulated"}:
+            return "patient provenance must be measured or explicitly simulated"
+        provenance = context.provenance
         if (
             context.profile.get("patient_id") != context.patient_id
             or context.profile.get("condition") != "sci"
-            or context.profile.get("provenance") != "measured"
+            or context.profile.get("provenance") != provenance
             or context.latest_assessment.get("patient_id") != context.patient_id
-            or context.latest_assessment.get("provenance") != "measured"
+            or context.latest_assessment.get("provenance") != provenance
         ):
-            return "patient-scoped measured safety records are required"
+            return f"patient-scoped {provenance} safety records are required"
         gait = context.gait_metrics
         if not isinstance(gait, Mapping):
-            return "measured gait metrics are required for AI4 validation"
+            return f"{provenance} gait metrics are required for AI4 validation"
+        if provenance == "simulated" and gait.get("provenance") != "simulated":
+            return "simulated gait metrics must carry provenance='simulated'"
 
         def has_numeric_value(
             values: Mapping[str, Any], keys: Sequence[str]
@@ -212,6 +215,11 @@ class A2PlanRanker:
             telemetry_rows = tuple(telemetry)
         else:
             telemetry_rows = ()
+        if provenance == "simulated" and any(
+            not isinstance(row, Mapping) or row.get("provenance") != "simulated"
+            for row in telemetry_rows
+        ):
+            return "simulated telemetry must carry provenance='simulated'"
         required_telemetry_fields = {
             "motor_temp_c",
             "motor_current_a",
@@ -232,7 +240,7 @@ class A2PlanRanker:
         )
         if not telemetry_available:
             return (
-                "measured device telemetry with motor temperature, current, and "
+                f"{provenance} device telemetry with motor temperature, current, and "
                 "error code is required for AI4 validation"
             )
         return None

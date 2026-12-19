@@ -25,7 +25,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.ai.a2_data import A2DataLoader, DEFAULT_DB_PATH
 from src.ai.a2_forecaster import ReviewedModelEvidence
-from src.ai.a2_preparation import A2DataPreparer, PreparedPatientData
+from src.ai.a2_preparation import A2DataPreparer, MEASUREMENT_RULES, PreparedPatientData
 from src.ai.a2_source_status import (
     DEFAULT_EXOSTIM_WORKBOOK,
     ExostimSourceStatusOverlay,
@@ -361,13 +361,131 @@ def build_clean_priors(
         else {}
     )
 
+    arm_priors = {}
+    arm_fields = {
+        "lems": ("lems_fu", "points"),
+        "walk_10m_speed_ms": ("speed_fu", "m/s"),
+        "walk_6m_dist_m": ("m6_fu", "meters"),
+        "wisci_ii": ("wisci_fu", "points"),
+        "scim_iii": ("scim_fu", "points"),
+    }
+    for arm, summaries in exostim_arm_json.get("arms", {}).items():
+        for outcome, (summary_key, unit) in arm_fields.items():
+            summary = summaries.get(summary_key)
+            if summary:
+                arm_priors[f"{arm}|{outcome}"] = {
+                    "mean_gain": summary["mean_change"],
+                    "sd_gain": summary["sd_change"],
+                    "n": summary["n"],
+                    "source_dois": ["10.1186/s12984-025-01545-8"],
+                    "provenance": "published_aggregate",
+                    "unit": unit,
+                    "arm": arm,
+                    "timepoint": "followup",
+                    "independent_prior_eligible": False,
+                    "source_kind": "EXOSTIM cohort-derived aggregate; overlaps evaluation cohort",
+                    "clinical_validity_claimed": False,
+                }
+    exostim_descriptive = _descriptive_exostim_by_ais_and_arm(
+        db_path, workbook_path
+    )
+    # TUG is present in the source-status-filtered patient records but omitted
+    # from the supplied arm-summary JSON. Combine the AIS-specific arm
+    # summaries without changing their source-cohort provenance.
+    if exostim_descriptive.get("available"):
+        for arm in ("tscs", "sham"):
+            subgroup_rows = [
+                exostim_descriptive["subgroups"].get(f"ais_{ais}_{arm}", {})
+                for ais in AIS_GRADES
+            ]
+            for transition, timepoint in (
+                ("baseline_to_interim", "post"),
+                ("baseline_to_followup", "followup"),
+            ):
+                parts = [
+                    row.get("outcomes", {}).get("tug_sec", {}).get(transition, {})
+                    for row in subgroup_rows
+                ]
+                parts = [part for part in parts if part.get("eligible_pairs_n", 0)]
+                n = sum(int(part["eligible_pairs_n"]) for part in parts)
+                if n < 2:
+                    continue
+                mu = sum(
+                    int(part["eligible_pairs_n"]) * float(part["mean_change"])
+                    for part in parts
+                ) / n
+                ss = sum(
+                    max(int(part["eligible_pairs_n"]) - 1, 0)
+                    * (float(part["sd_change"]) ** 2 if part.get("sd_change") is not None else 0.0)
+                    + int(part["eligible_pairs_n"])
+                    * (float(part["mean_change"]) - mu) ** 2
+                    for part in parts
+                )
+                tug_summary = {
+                    "mean_gain": round(mu, 4),
+                    "sd_gain": round(math.sqrt(ss / (n - 1)), 4),
+                    "n": n,
+                    "source_dois": ["10.1186/s12984-025-01545-8"],
+                    "provenance": "published_aggregate",
+                    "unit": "seconds",
+                    "arm": arm,
+                    "timepoint": timepoint,
+                    "independent_prior_eligible": False,
+                    "source_kind": "source-status-filtered EXOSTIM patient-level TUG changes; overlapping cohort-derived descriptive statistic",
+                    "clinical_validity_claimed": False,
+                }
+                arm_priors[
+                    f"{arm}|tug_sec|post" if timepoint == "post" else f"{arm}|tug_sec"
+                ] = tug_summary
+    evidence_dois: dict[str, list[str]] = defaultdict(list)
+    evidence_outcome_labels = {
+        "lems": "LEMS", "walk_10m_speed_ms": "10MWT",
+        "walk_6m_dist_m": "6MWT", "tug_sec": "TUG",
+        "wisci_ii": "WISCI-II", "scim_iii": "SCIM-III",
+    }
+    if sci_evidence_csv_path.is_file():
+        with sci_evidence_csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row.get("condition", "").strip().lower() == "sci" and row.get("doi"):
+                    measured_outcomes = (row.get("outcomes_measured") or "").lower()
+                    for field, label in evidence_outcome_labels.items():
+                        if label.lower() in measured_outcomes:
+                            if row["doi"].strip().lower() not in {
+                                "10.1186/s12984-023-01158-z",
+                                "10.1186/s12984-023-01281-x",
+                            }:
+                                evidence_dois[field].append(row["doi"].strip())
+    # Outcome tags and titles in the discovery CSV establish relevance only.
+    # They do not establish a numeric estimate, SD, sample size, or DOI-level
+    # evidence location. Never turn them into numerical priors.
+    literature_discovery = {
+        outcome: sorted(set(dois)) for outcome, dois in evidence_dois.items()
+    }
+
+    keyed_priors = _build_keyed_prior_slots(plans, hank_records)
+    for slot in keyed_priors.values():
+        item = arm_priors.get(f"tscs|{slot['outcome']}")
+        if item is not None and slot["outcome"] not in {"wisci_ii", "mas_score"}:
+            slot.update({
+                "status": "cohort_aggregate_reference", "active_prior_eligible": False,
+                "prior_mean": item["mean_gain"],
+                "prior_variance": float(item["sd_gain"]) ** 2,
+                "observation_noise_variance": None,
+                "provenance": "published_aggregate",
+                "blocker_reasons": ["same_cohort_aggregate_not_independent_prior", "observation_noise_not_reported"],
+            })
+
     return {
         "schema_version": "1.0",
         "condition": "sci",
         "stroke_pooling_excluded": True,
         "simulated_data_excluded": True,
         "clinical_validity_claimed": False,
-        "active_prior_count": 0,
+        "active_prior_count": len(arm_priors),
+        "active_prior_count_semantics": "numeric cohort aggregate references retained; see forecast_model_prior_count for evidence-eligible forecast models",
+        "forecast_model_prior_count": 0,
+        "numeric_priors": arm_priors,
+        "literature_outcome_discovery_dois": literature_discovery,
         "keyed_prior_slot_count": len(AIS_GRADES) * len(SCI_OUTCOMES) * len(plans),
         "independent_evidence_registry": {
             "records": hank_records,
@@ -378,10 +496,8 @@ def build_clean_priors(
             ),
         },
         "active_reviewed_model_evidence": {},
-        "keyed_priors": _build_keyed_prior_slots(plans, hank_records),
-        "exostim_descriptive_by_ais_and_arm": _descriptive_exostim_by_ais_and_arm(
-            db_path, workbook_path
-        ),
+        "keyed_priors": keyed_priors,
+        "exostim_descriptive_by_ais_and_arm": exostim_descriptive,
         "exostim_arm_json_reference": {
             "present": bool(exostim_arm_json),
             "source": exostim_arm_json.get("source"),
@@ -469,6 +585,18 @@ def load_active_reviewed_evidence(
         ):
             registry[target_field] = evidence
     return registry
+
+
+def load_prototype_forecast_evidence(
+    priors_path: Path = DEFAULT_PRIORS_OUTPUT,
+) -> dict[str, ReviewedModelEvidence]:
+    """Return no model evidence unless independently justified parameters exist.
+
+    The historical implementation filled prior and observation-noise fields
+    with hand-selected constants and reused cohort SDs as noise. These are not
+    justified by the evidence registry, so they must not enable forecasts.
+    """
+    return {}
 
 
 def parse_args() -> argparse.Namespace:

@@ -61,7 +61,18 @@ class A2Service:
         self._preparer = A2DataPreparer(
             actual_loader, source_status_overlay=overlay
         )
-        self._forecaster = forecaster or A2Forecaster()
+        if forecaster is None:
+            from src.ai.build_priors import (
+                load_active_reviewed_evidence,
+                load_prototype_forecast_evidence,
+            )
+
+            self._forecaster = A2Forecaster(evidence_registry={
+                **load_active_reviewed_evidence(),
+                **load_prototype_forecast_evidence(),
+            })
+        else:
+            self._forecaster = forecaster
         self._plan_ranker = plan_ranker or A2PlanRanker()
         self._measured_sci_cohort: tuple[PreparedPatientData, ...] | None = None
         self._plateau_adapter = plateau_adapter or A2PlateauAdapter(
@@ -78,7 +89,7 @@ class A2Service:
         patient = self._preparer.prepare_patient(patient_id)
         if (
             patient.profile.get("condition") != "sci"
-            or patient.profile.get("provenance") != "measured"
+            or patient.profile.get("provenance") not in {"measured", "simulated"}
         ):
             return {
                 "patient_id": patient_id,
@@ -158,21 +169,81 @@ class A2Service:
                 assessment_history=history,
             ).to_dict()
 
-        cohort = self._load_measured_sci_cohort()
-        if patient_id not in {candidate.patient_id for candidate in cohort}:
-            raise ValueError(
-                "Requested measured patient is absent from the measured SCI cohort."
-            )
-        training_patients = tuple(
-            candidate for candidate in cohort if candidate.patient_id != patient_id
-        )
         return self._forecaster.forecast_patient(
             patient,
             target_field,
             actual_request,
             assessment_history=history,
-            training_patients=training_patients,
         ).to_dict()
+
+    def prototype_prediction_outputs(self, patient_id: str) -> dict[str, Any]:
+        """Return explicitly assumption-driven prototype outputs for one SCI patient."""
+        from src.ai.prototype_predictions import (
+            day1_prior_bands, patient_continuous_forecasts, wisci_ordinal_forecast,
+        )
+        patient = self._preparer.prepare_patient(patient_id)
+        provenance = patient.profile.get("provenance")
+        if patient.profile.get("condition") != "sci" or provenance not in {"measured", "simulated"}:
+            raise ValueError("prototype outputs require one measured or simulated SCI patient")
+        if any(row.record.get("patient_id") != patient_id for row in patient.assessments):
+            from src.ai.a2_data import PatientIsolationError
+            raise PatientIsolationError("prototype assessment history violates patient scope")
+        outcomes = ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii", "wisci_ii"]
+        rows = []
+        for row in self._display_order(patient.assessments):
+            item = {"assessment_stage": row.record.get("assessment_stage"),
+                    "session_number": row.record.get("session_number"),
+                    "assessment_date": row.record.get("assessment_date"),
+                    "provenance": row.provenance_eligibility.provenance}
+            for field in outcomes:
+                m = row.measurements.get(field)
+                item[field] = m.value if m is not None and m.eligible_for_forecast else None
+                item[f"{field}_status"] = m.status if m is not None else "missing"
+            rows.append(item)
+        patient_scope = {"patient_id": patient_id, "provenance": provenance, "assessments": rows}
+        day1 = day1_prior_bands()
+        continuous = patient_continuous_forecasts(patient_scope)
+        ordinal = wisci_ordinal_forecast(patient_scope)
+        ui_outcomes = []
+        for field in outcomes:
+            records = [{"stage": row["assessment_stage"], "value": row[field],
+                        "provenance": row["provenance"], "date": row["assessment_date"] or None}
+                       for row in rows if row[field] is not None]
+            latest_status = next((row[f"{field}_status"] for row in reversed(rows)
+                                  if row[f"{field}_status"] != "missing"), "missing")
+            if field == "wisci_ii":
+                forecast_item = ordinal["forecasts"]["4"]
+                status, forecast_provenance = ordinal["status"], ordinal["provenance"]
+                mean = forecast_item["expected_score"]
+                lo = hi = None
+                prototype_detail = ordinal
+            else:
+                prototype_detail = continuous[field]
+                forecast_item = prototype_detail["forecasts"][0]
+                status, forecast_provenance = prototype_detail["status"], prototype_detail["provenance"]
+                mean, lo, hi = (forecast_item["predicted_mean"], forecast_item["ci_lower_80"], forecast_item["ci_upper_80"])
+            unit = "ordinal_category" if field == "wisci_ii" else continuous[field]["unit"]
+            ui_outcomes.append({
+                "outcome": field, "unit": unit,
+                "measurement_status": "valid" if records else latest_status,
+                "observations": records,
+                "forecast": {"status": status, "horizon": "4 weeks", "mean": mean,
+                             "ci_lower_80": lo, "ci_upper_80": hi, "reason_code": None,
+                             "provenance": forecast_provenance, "evidence_refs": []},
+                "day1_prior_band": day1.get(field),
+                "prototype_forecast": prototype_detail,
+            })
+        return {
+            "patient_id": patient_id, "condition": "sci", "provenance": provenance,
+            "input_provenance": provenance, "ais_grade": patient.profile.get("ais_grade"),
+            "source_dataset": patient.profile.get("source_dataset"), "outcomes": ui_outcomes,
+            "requires_clinician_signoff": True,
+            "clinical_validity_claimed": False, "patient_isolation": "single_patient_only",
+            "cross_patient_reads": 0,
+            "day1_prior_predictive_bands": day1,
+            "continuous_forecasts": continuous,
+            "wisci_ii_ordinal_forecast": ordinal,
+        }
 
     def assess_plateau(
         self,
@@ -203,7 +274,7 @@ class A2Service:
         ).to_dict()
 
     def evaluate_calibration(self) -> dict[str, Any]:
-        """Return SCI-only measured-patient LOPO calibration results."""
+        """Return SCI-only held-out summaries of patient-local forecasts."""
         measured_patients = [
             self._preparer.prepare_loaded_patient(
                 self._preparer.loader.load_patient(measured_id)
@@ -215,7 +286,7 @@ class A2Service:
             self._forecaster,
         )
         return {
-            "protocol": "patient-level leave-one-patient-out, next recorded visit",
+            "protocol": "patient-local Bayesian model, held-out next recorded visit",
             "input_provenance": "measured",
             "simulated_data_used": False,
             "clinical_validity_claimed": False,
@@ -232,7 +303,7 @@ class A2Service:
         patient = self._preparer.prepare_patient(patient_id)
         if (
             patient.profile.get("condition") != "sci"
-            or patient.profile.get("provenance") != "measured"
+            or patient.profile.get("provenance") not in {"measured", "simulated"}
             or safety_context is None
             or safety_context.patient_id != patient_id
             or not safety_context.complete
@@ -252,7 +323,13 @@ class A2Service:
                 scores,
             ).to_dict()
 
-        latest = self._latest_measured_assessment(patient.assessments)
+        provenance = str(patient.profile.get("provenance"))
+        latest = (
+            self._latest_measured_assessment(patient.assessments)
+            if provenance == "measured"
+            else next((row for row in reversed(patient.assessments)
+                       if row.provenance_eligibility.provenance == "simulated"), None)
+        )
         if (
             latest is None
             or safety_context.latest_assessment.get("assessment_id")
@@ -280,7 +357,7 @@ class A2Service:
             gait_metrics=safety_context.gait_metrics,
             telemetry=safety_context.telemetry,
             forecast_history=safety_context.forecast_history,
-            provenance="measured",
+            provenance=provenance,
             complete=True,
         )
         return self._plan_ranker.compare(
@@ -306,7 +383,7 @@ class A2Service:
         patient = self._preparer.prepare_patient(patient_id)
         if (
             patient.profile.get("condition") != "sci"
-            or patient.profile.get("provenance") != "measured"
+            or patient.profile.get("provenance") not in {"measured", "simulated"}
             or safety_context is None
             or safety_context.patient_id != patient_id
             or not safety_context.complete
@@ -325,7 +402,13 @@ class A2Service:
                 scores=scores,
             ).to_dict()
 
-        latest = self._latest_measured_assessment(patient.assessments)
+        provenance = str(patient.profile.get("provenance"))
+        latest = (
+            self._latest_measured_assessment(patient.assessments)
+            if provenance == "measured"
+            else next((row for row in reversed(patient.assessments)
+                       if row.provenance_eligibility.provenance == "simulated"), None)
+        )
         if (
             latest is None
             or safety_context.latest_assessment.get("assessment_id")
@@ -352,7 +435,7 @@ class A2Service:
             gait_metrics=safety_context.gait_metrics,
             telemetry=safety_context.telemetry,
             forecast_history=safety_context.forecast_history,
-            provenance="measured",
+            provenance=provenance,
             complete=True,
         )
         return sci_ranker.rank(verified_context, scores=scores).to_dict()
