@@ -1,22 +1,24 @@
 # Cosmos file guide
 
-19 December 2026 · main e4b9b56 · inventory before guide generation
+Main 3cbecc3 · 1023 tracked files · A2 3e7c8bb · 62 branch changes
 
 ![Workflow](Cosmos-map.svg)
 
-The current folder contains the SCI data pipeline, safety rules and paper search. The numbered map shows dependencies. Steps 01 and 02 can proceed independently. Steps 05 and 06 are separate callable components. A dashboard, 3D replay, hardware scoring, generative copilot and sign-off API remain planned on main.
+Inventory based on main 3cbecc3 and A2 branch 3e7c8bb. The current main contains the data pipeline, gait features and Unity bridge, maintenance models, safety rules, diagnosis support, BM25 and clinical copilot, and a four-tab Streamlit cockpit. The separate A2 branch adds forecasting and plan-comparison functionality.
 
-Follow one patient through the project. Open data/patients/EXOSTIM_S01/profile.json, then compare assessments.csv with sessions.csv at PRE, POST and follow-up. Look up the same ID in v_sci_patients, v_sci_assessments and v_sci_sessions. The three trial checkpoints do not provide continuous joint angles. The 42 SCI profiles comprise 27 measured and 15 simulated cases, with 126 assessments and 321 session rows.
+Start with EXOSTIM_S01 profile, assessments and sessions, then load the SCI patient through src/ui/data_access.py. Inspect measured outcomes and provenance. The trial checkpoints do not contain continuous joint-angle logs. The 42 SCI profiles include 27 measured and 15 simulated cases.
 
-To check a case, follow tests/test_safety_rules.py into check_patient(). Supply the available profile, assessment and gait fields. Review missing measurements separately, then pass alerts to filter_safe_plans(). To find supporting material, follow tests/test_retriever.py into src.rag.search with condition='sci'. Compare the returned DOI and passage against metadata.csv and its XML. The caller must connect the two paths.
+Use src/gait/telemetry_features.py and unity_bridge.py for gait metrics and replay. The database frames belong to SIM_P001; its prototype telemetry is simulated. The named scenario CSVs provide independent simulated examples through src/maintenance/load_scenarios.py. Treat hardware thresholds and CWRU scores as demonstration and benchmark outputs.
 
-For a replay experiment, use SIM_P001_S01 through S12. Each has 200 simulated frames at 50 Hz. SIM_P001 is a stroke example. The planned SCI demo SIM_P016 has no frames in SQLite. Keep the source labels and generate a distinct SCI example before demonstrating that scenario.
+Clinical workflow: check_patient → filter_safe_plans; analyze_clinical_patterns uses available measurements and research evidence. RAG chunks and retriever support generate_clinical_report and ask_clinical_copilot. Review sources, missing patient signals and citation verification before clinical interpretation.
 
-Before rebuilding, replace the fixed root in all four scripts and work on copies. Generate synthetic data and prepare research metadata, then build evidence, ingest the base database, prepare the SCI views and rebuild retrieval. Ingestion deletes the target database. The evidence builder rewrites the archive. Some large datasets are absent, so a rebuild may change counts.
+Run the cockpit with streamlit run src/ui/app.py once dependencies are installed. It has four tabs and uses patient-scoped data access; the recovery tab displays MCID changes and prior bands. The separate A2 service requires integration for forecasting and ranking, and clinical sign-off persistence, shared API contracts and full end-to-end validation remain to be verified. The map indicates intended module dependencies, including components that are separately callable.
 
-Use the v0.2 paper collector as the current filter and preserve v0.1 query coverage in a staged comparison by UID and DOI. The 614 XMLs include two archived papers. The SQL view selects 2,030 records using title and query tags plus guidelines. The 1,769-row paper CSV uses titles and abstracts plus guidelines. Keep those filters explicit when comparing results.
+Before rebuilding, resolve the fixed roots in the four original scripts and use a staging copy. Prepare synthetic inputs and literature, build evidence, ingest base data, prepare SCI views, rebuild RAG. Ingestion deletes the target DB. The evidence builder rewrites the archive. Keep missing large sources and provenance explicit.
 
-A2 merge recommendation. Review d7ac2b2 separately from main e4b9b56. Start with docs/a2_integration_guide.md, then bring the source-status checks, safety integration and tests together. Its calibration report uses other patients within training folds. Keep that research evaluation separate from the promised single-patient workflow. Preserve blocked results for unsupported calendar forecasts and incomplete safety inputs. No branch was merged or executed.
+Use v0.2 paper collection as the current workflow, retaining useful v0.1 query coverage. The 614 XML files include two historical papers. The 2,030-row SQL research view and 1,769-row paper CSV use different filters.
+
+A2 comparison at 3e7c8bb: 62 changed or added paths relative to its merge base with main. Review integration guide, prototype assumptions, output coverage and tests. Preserve evidence gating and separate held-out cohort evaluation from single-patient runtime. Compare overlaps in safety rules and tests before merging A2.
 
 ## Orientation
 
@@ -40,7 +42,9 @@ Team plans and history. Compare milestones with code.
 
 - [docs/TEAM_TASKS_README.md](<../docs/TEAM_TASKS_README.md>) — Use the six tracks and acceptance criteria to assign work. Start integration with shared contracts and single-patient access.
 
-- [pyproject.toml](<../pyproject.toml>) — Points pytest at tests/ and adds the root to Python imports. It does not install dependencies.
+- [docs/demo_cases.md](<../docs/demo_cases.md>) — Audited SCI showcase patients and expected demo behavior. Use to select cases and acknowledge limitations.
+
+- [pyproject.toml](<../pyproject.toml>) — Pytest project configuration. Check the separate runtime dependencies before running tests.
 
 ### src/
 
@@ -2408,15 +2412,17 @@ Phase 1 spinal cord injury exports and arm summaries.
 
 - [knowledge/clinical_assessments_manual.json](<../knowledge/clinical_assessments_manual.json>) — Reference definitions and change thresholds for assessment scales. Check condition, unit and direction before comparing scores.
 
+- [scripts/audit_data_suitability.py](<../scripts/audit_data_suitability.py>) — Audits available clinical datasets and showcase cases. Run to regenerate the demo-case documentation.
+
 - [scripts/prepare_sci_active.py](<../scripts/prepare_sci_active.py>) — Adds EXOSTIM to the base DB, creates four SCI views and writes patient and evidence exports. Requires the workbook, metadata and evidence CSV.
 
-## Safety
+## Safety & diagnosis
 
 ### config/
 
 Thresholds loaded by the rule engine.
 
-- [config/device_limits.yaml](<../config/device_limits.yaml>) — Supplies hardware and clinical thresholds to load_limits(). Keep the simulated hardware limits labelled in demos.
+- [config/device_limits.yaml](<../config/device_limits.yaml>) — Updated clinical and simulated hardware limits consumed by gait analysis, rules and maintenance.
 
 ### knowledge/
 
@@ -2430,15 +2436,19 @@ Evaluate alerts and filter candidate plans.
 
 - [src/clinical/__init__.py](<../src/clinical/__init__.py>) — Marks src/clinical as a Python package. Use module imports from the project root.
 
-- [src/clinical/safety_rules.py](<../src/clinical/safety_rules.py>) — Call check_patient with profile, assessment and available signals. Pass alerts to filter_safe_plans before any ranking. Missing inputs need separate completeness checks.
+- [src/clinical/diagnosis_support.py](<../src/clinical/diagnosis_support.py>) — Maps gait and clinical patterns to decision-support hypotheses and retrieves supporting evidence. Use analyze_clinical_patterns or diagnose_patient_from_db.
 
-## Search
+- [src/clinical/safety_rules.py](<../src/clinical/safety_rules.py>) — Evaluate contraindications and warning flags using check_patient, then screen plans via filter_safe_plans. Includes updated hardware and clinical checks.
+
+## Search & copilot
 
 ### data/processed/rag/
 
 Index build record. Generated passages and caches are ignored by Git.
 
-- [data/processed/rag/index_manifest.json](<../data/processed/rag/index_manifest.json>) — Recorded build totals include 23,059 chunks and 9,848 SCI-eligible passages. Compare after rebuilding. The chunks and BM25 cache are absent in this snapshot.
+- [data/processed/rag/answer_cache.json](<../data/processed/rag/answer_cache.json>) — Cached copilot outputs for offline use. Inspect patient and question context before using a cached answer.
+
+- [data/processed/rag/index_manifest.json](<../data/processed/rag/index_manifest.json>) — Index manifest records 23,059 chunks and 9,848 SCI-eligible passages; local generated chunks/cache may need rebuilding.
 
 ### src/rag/
 
@@ -2448,7 +2458,9 @@ Convert articles into passages and search them offline.
 
 - [src/rag/chunk_papers.py](<../src/rag/chunk_papers.py>) — Checks catalog UIDs against SQLite, removes JATS boilerplate and splits text into tagged passages. Rebuild after catalog changes.
 
-- [src/rag/retriever.py](<../src/rag/retriever.py>) — Use search(query, k=5, condition='sci') to rank passages with BM25. Inspect DOI, section and text for relevance.
+- [src/rag/copilot.py](<../src/rag/copilot.py>) — Loads one patient chart, builds an evidence query and synthesizes reports or answers with citation verification and offline extractive/cache fallbacks. Call generate_clinical_report or ask_clinical_copilot.
+
+- [src/rag/retriever.py](<../src/rag/retriever.py>) — BM25 clinical passage search with SCI condition filtering and verified citations. Call search(query, k=5, condition="sci").
 
 ## Tests
 
@@ -2456,290 +2468,240 @@ Convert articles into passages and search them offline.
 
 Regression checks for the two implemented components.
 
+- [tests/test_bearing_classifier.py](<../tests/test_bearing_classifier.py>) — Regression tests for bearing classifier. Unit tests for M5-2 CWRU bearing vibration feature extractor and fault classifier. Entry points: test_no_file_leakage_between_train_and_test_in_either_split, test_extract_features_returns_12_finite_numbers, test_48khz_files_are_downsampled_to_12khz_before_windowing, test_all_four_classes_appear_in_training_set_of_both_splits, test_saved_model_loads_and_predicts.
+
+- [tests/test_copilot.py](<../tests/test_copilot.py>) — Regression tests for copilot. M1-4 · Unit & Integration Tests for Local Qwen2.5-7B Clinical Copilot & DOI Firewall. Entry points: test_citation_firewall_strips_hallucinated_dois_and_keeps_verified, test_copilot_mocked_ollama_strips_fake_doi_and_populates_cache, test_copilot_offline_extractive_fallback_when_ollama_stopped, test_auto_clinical_report_zero_doctor_input_and_distinct_patient_charts.
+
+- [tests/test_diagnosis_support.py](<../tests/test_diagnosis_support.py>) — Regression tests for diagnosis support. M1-3 · Unit & Integration Tests for Clinical Gait Anomaly & Diagnosis-Support Mapper. Entry points: test_normal_symmetric_lower_thoracic_sci_triggers_zero_anomalies, test_asymmetry_and_reduced_rom_return_db_verified_q1_q2_citations, test_fatigue_and_guarded_stance_patterns_detected, test_schema_agnostic_accepts_pydantic_style_and_dataclass_objects, test_real_exostim_db_diagnosis_and_single_patient_guard.
+
+- [tests/test_gait_features.py](<../tests/test_gait_features.py>) — Regression tests for gait features. M3-1 · Unit & Integration Tests for 50 Hz Gait DSP & Feature Extraction (AI 1). Entry points: test_butterworth_filter_attenuates_high_freq_noise, test_normal_50hz_gait_cadence_and_stance_accuracy, test_knee_peak_fallback_when_foot_pressure_absent, test_asymmetry_over_15_pct_triggers_ai4_flag, test_fatigue_drop_over_15_pct_triggers_ai4_flag.
+
+- [tests/test_member4_week1.py](<../tests/test_member4_week1.py>) — Regression tests for member4 week1. Tests for Member 4 (Hany) Week 1 deliverables: Entry points: test_m4_1_audit_covers_42_sci_and_all_4_showcase_cases, test_m4_2_patient_selector_isolates_sci_and_rejects_multi_patient_queries, test_m4_2_showcase_bundles_load_cleanly, test_m4_2_exostim_s01_meets_mcid_and_thresholds_not_hardcoded, test_m4_2_ui_has_zero_external_cdn_links.
+
+- [tests/test_motor_health.py](<../tests/test_motor_health.py>) — Regression tests for motor health. Unit tests for M5-3 actuator thermal, current, and wear Joint Health Scorer. Entry points: test_scores_within_0_100_and_input_dataframe_unchanged, test_normal_asymmetry_and_fatigue_score_85_to_100, test_thermal_scenario_scores_below_40_critical, test_unsafe_error_code_triggers_critical, test_per_joint_inputs_override_shared_telemetry.
+
 - [tests/test_retriever.py](<../tests/test_retriever.py>) — Run after indexing to check XML cleaning, DOI membership, condition filters, relevance and query timing.
 
 - [tests/test_safety_rules.py](<../tests/test_safety_rules.py>) — Run after rule changes to check blockers, warnings, plan filtering and a real database example.
 
+- [tests/test_simulate_scenarios.py](<../tests/test_simulate_scenarios.py>) — Regression tests for simulate scenarios. Unit tests for M5-1 simulated exoskeleton telemetry scenarios. Entry points: test_scenario_shape_and_columns, test_scenario_provenance_is_simulated, test_four_session_ids_are_unique, test_normal_walk_has_no_alerts_and_low_metrics, test_asymmetry_exceeds_limit_and_is_near_22_pct.
+
+- [tests/test_stress_edge_cases.py](<../tests/test_stress_edge_cases.py>) — Regression tests for stress edge cases. Comprehensive Adversarial & Edge-Case Stress-Test Suite (M1-1 through M1-4). Entry points: test_citation_firewall_handles_multi_doi_brackets_and_dot_typos, test_compound_and_boundary_sci_levels, test_all_five_contraindications_plus_hw_fault_blocks_every_exo_plan, test_full_42_sci_patient_sweep_zero_crashes_and_100pct_verified_dois, test_temporal_isolation_baseline_interim_followup_no_future_leakage.
+
+- [tests/test_tab_hardware.py](<../tests/test_tab_hardware.py>) — Regression tests for tab hardware. Headless Streamlit AppTest checks for M5-4 Tab 4 Hardware Health UI. Entry points: test_gauges_render_four_gauges_for_each_scenario, test_thermal_scenario_shows_critical_and_normal_shows_healthy, test_cwru_card_shows_both_macro_f1_numbers_and_all_three_caveats, test_cwru_card_handles_missing_metrics_file_without_crashing, test_tab_hardware_no_patient_telemetry_shows_notice_and_simulated_badge.
+
+- [tests/test_unity_bridge.py](<../tests/test_unity_bridge.py>) — Regression tests for unity bridge. Tests for the AI 1 + AI 4 -> Unity 50 Hz replay bridge. Entry points: test_demo_bundle_contains_all_four_clinical_hardware_scenarios, test_export_unity_bundle_writes_valid_json_files.
+
 ## A2 branch
 
-- docs/a2_comprehensive_evidence_gap_audit.md — A2 Comprehensive Evidence and Data Gap Audit · This is a read-only, SCI-only audit of M2-1 through M2-6. The populated snapshot database was opened in SQLite read-only mode; the empty root database and source records were not modified. Existing evaluat
+- config/a2_prototype_assumptions.json — A2-only file. Structured A2 configuration, evidence or demo output. Inspect schema and provenance before consuming.
 
-- docs/a2_demo_report.md — A2 Executable Demonstration Report (Measured SCI Only) · The demo writes `docs/a2_demo_output.json` and refreshes this report when run.
+- docs/a2_comprehensive_evidence_gap_audit.md — A2-only file. A2 Comprehensive Evidence and Data Gap Audit · This is a read-only, SCI-only audit of M2-1 through M2-6. The populated snapshot database was opened in SQLite read-only mode; the empty root database and source records were not modified. Existing evaluat
 
-- docs/a2_integration_guide.md — A2 Integration Guide (SCI-Only) · This guide documents the public A2 interfaces (`M2-1` through `M2-6`), their JSON-serializable input/output schemas, AI4 safety integration, AI5 clinical-reporting compatibility, and remaining external dep
+- docs/a2_demo_output.json — A2-only file. Structured A2 configuration, evidence or demo output. Inspect schema and provenance before consuming.
 
-- docs/forecaster_calibration.md — M2-6 SCI Forecaster Calibration · This report describes only the measured SCI EXOSTIM cohort. Synthetic records are excluded from every measured clinical metric.
+- docs/a2_demo_report.md — A2-only file. A2 Executable Demonstration Report (Measured SCI Only) · The demo writes `docs/a2_demo_output.json` and refreshes this report when run.
 
-- docs/same_injury_divergence.svg — Compare individual trajectories alongside same_injury_proof.md.
+- docs/a2_integration_guide.md — A2-only file. A2 Integration Guide (SCI-Only) · This guide documents the public A2 interfaces (`M2-1` through `M2-6`), their JSON-serializable input/output schemas, AI4 safety integration, AI5 clinical-reporting compatibility, and remaining external dep
 
-- docs/same_injury_proof.md — M2-5 Same-Injury Divergence Proof · Review the findings before enabling forecasts.
+- docs/evidence_registry.json — A2-only file. Structured A2 configuration, evidence or demo output. Inspect schema and provenance before consuming.
 
-- knowledge/a2_sci_only_scope.md — A2 SCI-Only Scope · A2 is restricted to measured spinal cord injury (SCI) records.
+- docs/forecaster_calibration.md — A2-only file. M2-6 SCI Forecaster Calibration · This report describes only the measured SCI EXOSTIM cohort. Synthetic records are excluded from every measured clinical metric.
 
-- knowledge/a2_step3_1_data_and_prior_blockers.md — A2 Step 3.1: Forecasting Data and Prior Blockers · This is a data/prior feasibility review only. No forecasting model, prediction, clinical recommendation, plan ranking, data transformation, or patient-level analysis was performed.
+- docs/outcome_coverage_report.md — A2-only file. A2 Outcome Coverage and Evidence Findings — Review this report when integrating A2.
 
-- knowledge/a2_step3_2_real_sci_outcome_analysis.md — A2 Step 3.2 — Real SCI Visit-Ordered Outcome Analysis · This is a descriptive analysis only. It does not fit a model, estimate future outcomes, impute values, rank plans, or make treatment recommendations.
+- docs/patient_output_coverage.csv — A2-only file. Derived A2 output coverage table. Check included patient and outcome coverage before evaluation.
 
-- knowledge/a2_step3_3_bayesian_evidence_assessment.md — A2 Step 3.3 — Outcome-Specific Bayesian Evidence Assessment · The continuous-scale candidates for a future *research-only* prototype are LEMS, SCIM-III, 6MWT, and TUG. They remain blocked pending parameter and time-axis evidence. WISCI-II and MAS are ordinal outcomes
+- docs/prototype_model_assumptions.md — A2-only file. A2 prototype prediction assumptions — Review this report when integrating A2.
 
-- knowledge/a2_step3_4_forecasting_readiness_model_specification.md — A2 Step 3.4 — Forecasting Readiness & Model Specification · This is a documentation-only specification. **NO-GO for model implementation or forecast output for every outcome at present.** The measured cohort supports descriptive comparisons by ordered visit, but no
+- docs/prototype_output_coverage.csv — A2-only file. Derived A2 output coverage table. Check included patient and outcome coverage before evaluation.
 
-- knowledge/a2_step3_forecasting_feasibility.md — A2 Step 3: Bayesian Forecasting Design and Feasibility · Design and feasibility only. No forecasting model, prediction, clinical recommendation, or plan ranking is implemented by this report.
+- docs/same_injury_divergence.svg — A2-only file. Compare individual trajectories alongside same_injury_proof.md.
 
-- knowledge/fitt_plans_sci.json — Candidate therapy catalog. Apply AI4 screening before displaying options.
+- docs/same_injury_proof.md — A2-only file. M2-5 Same-Injury Divergence Proof · Review the findings before enabling forecasts.
 
-- knowledge/priors_clean.json — Inspect unavailable prior slots and descriptive evidence before forecasting.
+- knowledge/a2_sci_only_scope.md — A2-only file. A2 SCI-Only Scope · A2 is restricted to measured spinal cord injury (SCI) records.
 
-- knowledge/research_evidence/hank_wisci_ii_treatment_contrast.json — Review the independent HANK treatment contrast and its limitations before use.
+- knowledge/a2_step3_1_data_and_prior_blockers.md — A2-only file. A2 Step 3.1: Forecasting Data and Prior Blockers · This is a data/prior feasibility review only. No forecasting model, prediction, clinical recommendation, plan ranking, data transformation, or patient-level analysis was performed.
 
-- requirements-a2.txt — Install the branch runtime dependencies for A2 testing.
+- knowledge/a2_step3_2_real_sci_outcome_analysis.md — A2-only file. A2 Step 3.2 — Real SCI Visit-Ordered Outcome Analysis · This is a descriptive analysis only. It does not fit a model, estimate future outcomes, impute values, rank plans, or make treatment recommendations.
 
-- scripts/evaluate_forecaster.py — Review evaluate forecaster before integration. Generate the M2-6 SCI forecaster calibration report. exostim_s01_through_s27_ids, load_measured_sci_patients, audit_synthetic_sessions, format_float
+- knowledge/a2_step3_3_bayesian_evidence_assessment.md — A2-only file. A2 Step 3.3 — Outcome-Specific Bayesian Evidence Assessment · The continuous-scale candidates for a future *research-only* prototype are LEMS, SCIM-III, 6MWT, and TUG. They remain blocked pending parameter and time-axis evidence. WISCI-II and MAS are ordinal outcomes
 
-- scripts/prove_same_injury_divergence.py — Review prove same injury divergence before integration. M2-5 same-injury forecast and plan-comparison divergence proof. load_measured_pair, build_synthetic_pair, synthetic_software_forecaster, progressive_forecast
+- knowledge/a2_step3_4_forecasting_readiness_model_specification.md — A2-only file. A2 Step 3.4 — Forecasting Readiness & Model Specification · This is a documentation-only specification. **NO-GO for model implementation or forecast output for every outcome at present.** The measured cohort supports descriptive comparisons by ordered visit, but no
 
-- scripts/run_a2_demo.py — Review run a2 demo before integration. Executable end-to-end A2 (SCI-only) demonstration on the measured database. run_demo, render_demo_markdown, parse_args, main
+- knowledge/a2_step3_forecasting_feasibility.md — A2-only file. A2 Step 3: Bayesian Forecasting Design and Feasibility · Design and feasibility only. No forecasting model, prediction, clinical recommendation, or plan ranking is implemented by this report.
 
-- src/ai/a2_analysis.py — Review a2 analysis before integration. Descriptive, patient-isolated analysis of measured SCI assessment visits. A2AnalysisError, VisitChangeSummary, OutcomeSummary, A2DescriptiveAnalysis
+- knowledge/fitt_plans_sci.json — A2-only file. Candidate therapy catalog. Apply AI4 screening before displaying options.
 
-- src/ai/a2_data.py — Review a2 data before integration. SCI-only, patient-isolated, read-only access to the active SCI data views. A2DataError, DatabaseNotFoundError, DatabaseReadError, MissingViewsError
+- knowledge/priors_clean.json — A2-only file. Inspect unavailable prior slots and descriptive evidence before forecasting.
 
-- src/ai/a2_empirical_models.py — Review a2 empirical models before integration. Fold-local Bayesian outcome models built only from measured training patients. FoldPrediction, predict_from_exostim_training_fold
+- knowledge/research_evidence/hank_wisci_ii_treatment_contrast.json — A2-only file. Review the independent HANK treatment contrast and its limitations before use.
 
-- src/ai/a2_evaluation.py — Review a2 evaluation before integration. SCI-only patient-level next-recorded-visit evaluation. EvaluationResult, evaluate_leave_one_patient_out, evaluate_calibration_matrix
+- requirements-a2.txt — A2-only file. Install the branch runtime dependencies for A2 testing.
 
-- src/ai/a2_forecaster.py — Review a2 forecaster before integration. SCI-only evidence-gated, patient-local research forecasting primitives for A2. ForecastRequest, ReviewedModelEvidence, ForecastResult, ordered_eligible_assessments
+- schema/a2_patient_progress.schema.json — A2-only file. Structured A2 configuration, evidence or demo output. Inspect schema and provenance before consuming.
 
-- src/ai/a2_hank_evidence.py — Review a2 hank evidence before integration. Calculations for the isolated, research-only HANK WISCI-II evidence record. WelchMeanChangeContrast, calculate_welch_mean_change_contrast
+- scripts/build_a2_evidence_inventory.py — A2-only file. A2 Python source. Contains a syntax issue in the current branch; review before execution.
 
-- src/ai/a2_plateau.py — Review a2 plateau before integration. A2 adapter for AI4-owned plateau alerts. PlateauResult, A2PlateauAdapter
+- scripts/evaluate_forecaster.py — A2-only file. Review evaluate forecaster before integration. Generate the M2-6 SCI forecaster calibration report. exostim_s01_through_s27_ids, load_measured_sci_patients, audit_synthetic_sessions, format_float
 
-- src/ai/a2_preparation.py — Review a2 preparation before integration. Patient-local assessment and session validation for future A2 forecasting. MeasurementRule, PreparationFlag, MeasurementStatus, ProvenanceEligibility
+- scripts/prove_same_injury_divergence.py — A2-only file. Review prove same injury divergence before integration. M2-5 same-injury forecast and plan-comparison divergence proof. load_measured_pair, build_synthetic_pair, synthetic_software_forecaster, progressive_forecast
 
-- src/ai/a2_ranker.py — Review a2 ranker before integration. AI4-first plan comparison; no treatment-efficacy model is bundled. SafetyContext, PlanComparisonScore, PlanComparisonResult, A2PlanRanker
+- scripts/run_a2_demo.py — A2-only file. Review run a2 demo before integration. Executable end-to-end A2 (SCI-only) demonstration on the measured database. run_demo, render_demo_markdown, parse_args, main
 
-- src/ai/a2_service.py — Review a2 service before integration. Serializable, patient-scoped A2 service contract for API/dashboard callers. A2Service
+- src/ai/a2_analysis.py — A2-only file. Review a2 analysis before integration. Descriptive, patient-isolated analysis of measured SCI assessment visits. A2AnalysisError, VisitChangeSummary, OutcomeSummary, A2DescriptiveAnalysis
 
-- src/ai/a2_source_status.py — Review a2 source status before integration. Read-only mapping of EXOSTIM workbook outcome-status markers. SourceStatusMappingError, SourceMeasurementStatus, ExostimSourceStatusOverlay
+- src/ai/a2_data.py — A2-only file. Review a2 data before integration. SCI-only, patient-isolated, read-only access to the active SCI data views. A2DataError, DatabaseNotFoundError, DatabaseReadError, MissingViewsError
 
-- src/ai/build_priors.py — Review build priors before integration. M2-1: SCI-only evidence registry and clean prior-generation pipeline. make_prior_key, build_clean_priors, write_clean_priors, load_clean_priors
+- src/ai/a2_empirical_models.py — A2-only file. Review a2 empirical models before integration. Fold-local Bayesian outcome models built only from measured training patients. FoldPrediction, predict_from_exostim_training_fold
 
-- src/ai/forecaster.py — Review forecaster before integration. M2-3: SCI-only, patient-isolated forecasting interface. LogTimeForecastResult, fit_single_patient_log_time, PatientIsolatedForecaster
+- src/ai/a2_evaluation.py — A2-only file. Review a2 evaluation before integration. SCI-only patient-level next-recorded-visit evaluation. EvaluationResult, evaluate_leave_one_patient_out, evaluate_calibration_matrix
 
-- src/ai/plan_ranker.py — Review plan ranker before integration. M2-4: Five-plan SCI FITT catalog and AI4-first plan-ranking interface. load_sci_fitt_catalog, SciPlanRankingResult, SciPlanRanker
+- src/ai/a2_forecaster.py — A2-only file. Review a2 forecaster before integration. SCI-only evidence-gated, patient-local research forecasting primitives for A2. ForecastRequest, ReviewedModelEvidence, ForecastResult, ordered_eligible_assessments
 
-- src/clinical/mcid.py — Review mcid before integration. SCI-only minimum clinically important difference comparisons. MCIDResult, PriorBand, convert_10mwt_seconds_to_speed, compare_sci_mcid
+- src/ai/a2_hank_evidence.py — A2-only file. Review a2 hank evidence before integration. Calculations for the isolated, research-only HANK WISCI-II evidence record. WelchMeanChangeContrast, calculate_welch_mean_change_contrast
 
-- tests/test_a2_analysis.py — Run to verify a2 analysis.  synthetic_analysis_database, analysis, test_analysis_isolates_patients_and_excludes_simulated_records, test_outcome_direction_and_ordinal_scales_are_respected
+- src/ai/a2_plateau.py — A2-only file. Review a2 plateau before integration. A2 adapter for AI4-owned plateau alerts. PlateauResult, A2PlateauAdapter
 
-- tests/test_a2_data.py — Run to verify a2 data.  patient_database, test_loader_returns_only_requested_patient_and_preserves_provenance, test_all_patient_queries_are_read_only, test_missing_database_raises_clear_error_without_creating_file
+- src/ai/a2_preparation.py — A2-only file. Review a2 preparation before integration. Patient-local assessment and session validation for future A2 forecasting. MeasurementRule, PreparationFlag, MeasurementStatus, ProvenanceEligibility
 
-- tests/test_a2_demo.py — Run to verify a2 demo. Tests for the executable A2 measured-SCI demonstration. test_executable_a2_demo_runs_on_measured_db_and_produces_outputs
+- src/ai/a2_ranker.py — A2-only file. Review a2 ranker before integration. AI4-first plan comparison; no treatment-efficacy model is bundled. SafetyContext, PlanComparisonScore, PlanComparisonResult, A2PlanRanker
 
-- tests/test_a2_hank_evidence.py — Run to verify a2 hank evidence.  test_hank_change_contrast_calculations_match_record, test_hank_record_preserves_source_and_protocol_provenance, test_hank_record_is_not_an_active_a2_prior_or_plan, test_welch_calculation_rejects_invalid_inputs
+- src/ai/a2_service.py — A2-only file. Review a2 service before integration. Serializable, patient-scoped A2 service contract for API/dashboard callers. A2Service
 
-- tests/test_a2_integration.py — Run to verify a2 integration. Cross-module integration tests for A2 (M2-1..M2-6), AI4 safety, and AI5 schema readiness. test_end_to_end_a2_interfaces_produce_serializable_ai5_ready_payloads, test_a2_service_integrates_with_ai4_using_real_db_patient_and_telemetry, test_a2_ai4_contraindication_on_high_sci_db_profile_blocks_exoskeleton, test_a2_ai4_plateau_adapter_integrates_via_service
+- src/ai/a2_source_status.py — A2-only file. Review a2 source status before integration. Read-only mapping of EXOSTIM workbook outcome-status markers. SourceStatusMappingError, SourceMeasurementStatus, ExostimSourceStatusOverlay
 
-- tests/test_a2_measured_calibration.py — Run to verify a2 measured calibration. Optional read-only SCI-only calibration against the recovered database. test_measured_sci_calibration_is_patient_held_out_and_no_stroke_execution
+- src/ai/build_priors.py — A2-only file. Review build priors before integration. M2-1: SCI-only evidence registry and clean prior-generation pipeline. make_prior_key, build_clean_priors, write_clean_priors, load_clean_priors
 
-- tests/test_a2_preparation.py — Run to verify a2 preparation.  synthetic_database, preparer, test_preparation_keeps_each_patient_isolated, test_missing_invalid_and_zero_measurements_have_explicit_status
+- src/ai/forecaster.py — A2-only file. Review forecaster before integration. M2-3: SCI-only, patient-isolated forecasting interface. LogTimeForecastResult, fit_single_patient_log_time, PatientIsolatedForecaster
 
-- tests/test_a2_prototype.py — Run to verify a2 prototype. Synthetic-only behavior tests; all records and model values here are fixtures. test_normal_normal_posterior_and_student_t_quantiles_are_correct, test_evidence_gated_forecast_returns_predictive_interval_for_test_fixture, test_patient_local_update_and_fold_model_are_stateless_and_personalized, test_other_patient_history_does_not_change_forecast_with_fixed_evidence
+- src/ai/plan_ranker.py — A2-only file. Review plan ranker before integration. M2-4: Five-plan SCI FITT catalog and AI4-first plan-ranking interface. load_sci_fitt_catalog, SciPlanRankingResult, SciPlanRanker
 
-- tests/test_a2_source_status.py — Run to verify a2 source status.  exostim_overlay, test_workbook_status_overlay_maps_patient_stage_and_outcome, test_preparation_preserves_source_status_and_excludes_ineligible_values, test_carried_forward_status_is_preserved_when_processed_value_differs
+- src/ai/prototype_predictions.py — A2-only file. Explicit, configurable prototype prediction outputs for academic demos. Entry points: load_config, day1_prior_bands, patient_continuous_forecasts, wisci_ordinal_forecast.
 
-- tests/test_build_priors.py — Run to verify build priors. Tests for M2-1 SCI-only clean evidence registry and priors pipeline. test_priors_clean_json_exists_and_contains_safe_offline_registry, test_priors_clean_excludes_stroke_and_simulated_and_never_fabricates, test_priors_clean_retains_independent_hank_record_separately, test_keyed_priors_cover_sci_ais_outcome_plan_and_stay_unavailable
+- src/clinical/mcid.py — A2-only file. Review mcid before integration. SCI-only minimum clinically important difference comparisons. MCIDResult, PriorBand, convert_10mwt_seconds_to_speed, compare_sci_mcid
 
-- tests/test_evaluate_forecaster.py — Run to verify evaluate forecaster. Tests for the M2-6 read-only SCI forecaster evaluation protocol. test_exostim_range_filter_is_scoped_and_ordered, test_synthetic_session_evaluation_is_explicitly_blocked, test_missing_synthetic_sources_are_reported_as_blocked, test_measured_evaluation_loads_only_s01_through_s27
+- src/clinical/safety_rules.py — Also on main; A2 has a separate version. M1-1 · Clinical Contraindication & Configurable Safety-Flag Engine (AI 4). Entry points: load_safety_catalog, load_limits, is_lesion_at_or_above_t6, check_patient, filter_safe_plans.
 
-- tests/test_forecaster_m2_3.py — Run to verify forecaster m2 3. Tests for M2-3 patient-isolated forecasting interface. test_default_forecaster_uses_populated_readonly_db_and_blocks_calendar, test_default_forecaster_rejects_stroke_patients, test_single_patient_log_time_blocks_measured_without_independent_evidence, test_single_patient_log_time_bounds_shrink_over_sessions_1_to_12_without_cross_reads
+- tests/test_a2_analysis.py — A2-only file. Run to verify a2 analysis.  synthetic_analysis_database, analysis, test_analysis_isolates_patients_and_excludes_simulated_records, test_outcome_direction_and_ordinal_scales_are_respected
 
-- tests/test_mcid.py — Run to verify mcid. Focused tests for M2-2 SCI MCID comparisons. test_sci_mcid_constants_are_science_only_and_scoped, test_exostim_s01_lems_24_to_34_is_meaningful, test_exostim_s11_lems_4_to_4_is_no_change_not_claimed_clinical_plateau, test_delta_below_or_equal_mcid_is_not_meaningful
+- tests/test_a2_data.py — A2-only file. Run to verify a2 data.  patient_database, test_loader_returns_only_requested_patient_and_preserves_provenance, test_all_patient_queries_are_read_only, test_missing_database_raises_clear_error_without_creating_file
 
-- tests/test_plan_ranker_m2_4.py — Run to verify plan ranker m2 4. Tests for M2-4 five-plan SCI FITT catalog and AI4-first plan ranker. test_five_plan_sci_fitt_catalog_structure_and_no_invented_effects, test_missing_safety_inputs_fail_closed_before_ranking, test_contraindication_blocks_exoskeleton_plans_first, test_fatigue_and_spasticity_flags_attach_advisories_without_inventing_effects
+- tests/test_a2_demo.py — A2-only file. Run to verify a2 demo. Tests for the executable A2 measured-SCI demonstration. test_executable_a2_demo_runs_on_measured_db_and_produces_outputs
 
-- tests/test_same_injury_divergence.py — Run to verify same injury divergence. Tests for M2-5 same-injury divergence proof. test_s01_and_s03_have_different_interim_forecasts_without_future_leakage, test_synthetic_twin_pair_is_deterministic_and_diverges, test_changing_synthetic_twin_a_does_not_change_twin_b_forecast, test_same_injury_script_generates_report_and_svg
+- tests/test_a2_hank_evidence.py — A2-only file. Run to verify a2 hank evidence.  test_hank_change_contrast_calculations_match_record, test_hank_record_preserves_source_and_protocol_provenance, test_hank_record_is_not_an_active_a2_prior_or_plan, test_welch_calculation_rejects_invalid_inputs
 
-## Git & tools
+- tests/test_a2_integration.py — A2-only file. Run to verify a2 integration. Cross-module integration tests for A2 (M2-1..M2-6), AI4 safety, and AI5 schema readiness. test_end_to_end_a2_interfaces_produce_serializable_ai5_ready_payloads, test_a2_service_integrates_with_ai4_using_real_db_patient_and_telemetry, test_a2_ai4_contraindication_on_high_sci_db_profile_blocks_exoskeleton, test_a2_ai4_plateau_adapter_integrates_via_service
 
-### .agents/
+- tests/test_a2_measured_calibration.py — A2-only file. Run to verify a2 measured calibration. Optional read-only SCI-only calibration against the recovered database. test_measured_sci_calibration_is_patient_held_out_and_no_stroke_execution
 
-Empty local tooling directory. No project inputs present.
+- tests/test_a2_preparation.py — A2-only file. Run to verify a2 preparation.  synthetic_database, preparer, test_preparation_keeps_each_patient_isolated, test_missing_invalid_and_zero_measurements_have_explicit_status
 
-### .aws/
+- tests/test_a2_prototype.py — A2-only file. Run to verify a2 prototype. Synthetic-only behavior tests; all records and model values here are fixtures. test_normal_normal_posterior_and_student_t_quantiles_are_correct, test_evidence_gated_forecast_returns_predictive_interval_for_test_fixture, test_patient_local_update_and_fold_model_are_stateless_and_personalized, test_other_patient_history_does_not_change_forecast_with_fixed_evidence
 
-Empty local tooling directory. No project inputs present.
+- tests/test_a2_source_status.py — A2-only file. Run to verify a2 source status.  exostim_overlay, test_workbook_status_overlay_maps_patient_stage_and_outcome, test_preparation_preserves_source_status_and_excludes_ineligible_values, test_carried_forward_status_is_preserved_when_processed_value_differs
 
-### .codex/
+- tests/test_build_priors.py — A2-only file. Run to verify build priors. Tests for M2-1 SCI-only clean evidence registry and priors pipeline. test_priors_clean_json_exists_and_contains_safe_offline_registry, test_priors_clean_excludes_stroke_and_simulated_and_never_fabricates, test_priors_clean_retains_independent_hank_record_separately, test_keyed_priors_cover_sci_ais_outcome_plan_and_stay_unavailable
 
-Empty local tooling directory. No project inputs present.
+- tests/test_evaluate_forecaster.py — A2-only file. Run to verify evaluate forecaster. Tests for the M2-6 read-only SCI forecaster evaluation protocol. test_exostim_range_filter_is_scoped_and_ordered, test_synthetic_session_evaluation_is_explicitly_blocked, test_missing_synthetic_sources_are_reported_as_blocked, test_measured_evaluation_loads_only_s01_through_s27
 
-### .git/
+- tests/test_forecaster_m2_3.py — A2-only file. Run to verify forecaster m2 3. Tests for M2-3 patient-isolated forecasting interface. test_default_forecaster_uses_populated_readonly_db_and_blocks_calendar, test_default_forecaster_rejects_stroke_patients, test_single_patient_log_time_blocks_measured_without_independent_evidence, test_single_patient_log_time_bounds_shrink_over_sessions_1_to_12_without_cross_reads
 
-Git bookkeeping for .git. Managed by Git outside the runtime workflow.
+- tests/test_mcid.py — A2-only file. Run to verify mcid. Focused tests for M2-2 SCI MCID comparisons. test_sci_mcid_constants_are_science_only_and_scoped, test_exostim_s01_lems_24_to_34_is_meaningful, test_exostim_s11_lems_4_to_4_is_no_change_not_claimed_clinical_plateau, test_delta_below_or_equal_mcid_is_not_meaningful
 
-- .git/FETCH_HEAD — Last fetched references. Check when comparing remote snapshots.
+- tests/test_plan_ranker_m2_4.py — A2-only file. Run to verify plan ranker m2 4. Tests for M2-4 five-plan SCI FITT catalog and AI4-first plan ranker. test_five_plan_sci_fitt_catalog_structure_and_no_invented_effects, test_missing_safety_inputs_fail_closed_before_ranking, test_contraindication_blocks_exoskeleton_plans_first, test_fatigue_and_spasticity_flags_attach_advisories_without_inventing_effects
 
-- .git/HEAD — Current checkout pointer. Inspect with git status.
+- tests/test_prototype_predictions.py — A2-only file. Entry points: test_day1_80_bands_use_configured_normal_predictive_spread, test_patient_forecasts_are_patient_local_at_4_and_8_weeks, test_insufficient_history_uses_explicit_assumed_anchor_without_inventing_history, test_forecast_is_patient_local_deterministic_and_respects_score_limits, test_wisci_ordinal_probabilities_sum_to_one_and_respect_boundaries.
 
-### .git/branches/
+- tests/test_safety_rules.py — Also on main; A2 has a separate version. Unit tests for M1-1: Clinical Contraindication & Configurable Safety-Flag Engine. Entry points: test_clean_patient_triggers_zero_alerts, test_contra_01_osteoporosis_blocks_exoskeleton, test_contra_02_cardiovascular_instability_blocks, test_contra_03_pressure_injury_blocks, test_contra_04_fixed_contracture_blocks.
 
-Git bookkeeping for .git/branches. Managed by Git outside the runtime workflow.
+- tests/test_same_injury_divergence.py — A2-only file. Run to verify same injury divergence. Tests for M2-5 same-injury divergence proof. test_s01_and_s03_have_different_interim_forecasts_without_future_leakage, test_synthetic_twin_pair_is_deterministic_and_diverges, test_changing_synthetic_twin_a_does_not_change_twin_b_forecast, test_same_injury_script_generates_report_and_svg
 
-- .git/config — Local Git settings. Managed through git config.
+## Maintenance
 
-- .git/description — Repository label for Git tools.
+### data/simulated/scenarios/
 
-### .git/hooks/
+Four generated 50 Hz demo scenario traces and plots.
 
-Git bookkeeping for .git/hooks. Managed by Git outside the runtime workflow.
+- [data/simulated/scenarios/asymmetry.csv](<../data/simulated/scenarios/asymmetry.csv>) — Asymmetry simulated scenario telemetry CSV. Load through load_scenarios.py for demo evaluation.
 
-- .git/hooks/applypatch-msg.sample — Inactive example for the applypatch-msg Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/asymmetry.png](<../data/simulated/scenarios/asymmetry.png>) — Asymmetry simulated scenario trace plot. Review for expected signal and fault behavior.
 
-- .git/hooks/commit-msg.sample — Inactive example for the commit-msg Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/fatigue.csv](<../data/simulated/scenarios/fatigue.csv>) — Fatigue simulated scenario telemetry CSV. Load through load_scenarios.py for demo evaluation.
 
-- .git/hooks/fsmonitor-watchman.sample — Inactive example for the fsmonitor-watchman Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/fatigue.png](<../data/simulated/scenarios/fatigue.png>) — Fatigue simulated scenario trace plot. Review for expected signal and fault behavior.
 
-- .git/hooks/post-update.sample — Inactive example for the post-update Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/normal.csv](<../data/simulated/scenarios/normal.csv>) — Normal simulated scenario telemetry CSV. Load through load_scenarios.py for demo evaluation.
 
-- .git/hooks/pre-applypatch.sample — Inactive example for the pre-applypatch Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/normal.png](<../data/simulated/scenarios/normal.png>) — Normal simulated scenario trace plot. Review for expected signal and fault behavior.
 
-- .git/hooks/pre-commit.sample — Inactive example for the pre-commit Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/thermal.csv](<../data/simulated/scenarios/thermal.csv>) — Thermal simulated scenario telemetry CSV. Load through load_scenarios.py for demo evaluation.
 
-- .git/hooks/pre-merge-commit.sample — Inactive example for the pre-merge-commit Git hook. Review only when configuring repository automation.
+- [data/simulated/scenarios/thermal.png](<../data/simulated/scenarios/thermal.png>) — Thermal simulated scenario trace plot. Review for expected signal and fault behavior.
 
-- .git/hooks/pre-push.sample — Inactive example for the pre-push Git hook. Review only when configuring repository automation.
+### models/
 
-- .git/hooks/pre-rebase.sample — Inactive example for the pre-rebase Git hook. Review only when configuring repository automation.
+Recorded benchmark metrics and local model destinations.
 
-- .git/hooks/pre-receive.sample — Inactive example for the pre-receive Git hook. Review only when configuring repository automation.
+- [models/cwru_metrics.json](<../models/cwru_metrics.json>) — Recorded bearing-classification benchmark metrics, confusion matrices and split details. The file-split macro F1 is 0.9039. This is CWRU performance only.
 
-- .git/hooks/prepare-commit-msg.sample — Inactive example for the prepare-commit-msg Git hook. Review only when configuring repository automation.
+### src/maintenance/
 
-- .git/hooks/push-to-checkout.sample — Inactive example for the push-to-checkout Git hook. Review only when configuring repository automation.
+Scenario generation, bearing classification and actuator health.
 
-- .git/hooks/sendemail-validate.sample — Inactive example for the sendemail-validate Git hook. Review only when configuring repository automation.
+- [src/maintenance/__init__.py](<../src/maintenance/__init__.py>) — Package exports and import setup.
 
-- .git/hooks/update.sample — Inactive example for the update Git hook. Review only when configuring repository automation.
+- [src/maintenance/bearing_classifier.py](<../src/maintenance/bearing_classifier.py>) — Reads CWRU recordings, extracts time/frequency features and evaluates file-separated models. Raw CWRU dataset and trained model may require separate setup.
 
-- .git/index — Staging area. Review with git diff --cached.
+- [src/maintenance/load_scenarios.py](<../src/maintenance/load_scenarios.py>) — Loads named simulated scenarios into SQLite and evaluates them through safety rules. Use a staging database when importing.
 
-### .git/info/
+- [src/maintenance/motor_health.py](<../src/maintenance/motor_health.py>) — Fits and loads motor anomaly model and scores actuator health using telemetry and configurable limits.
 
-Git bookkeeping for .git/info. Managed by Git outside the runtime workflow.
+- [src/maintenance/simulate_scenarios.py](<../src/maintenance/simulate_scenarios.py>) — Generates normal, asymmetry, fatigue and thermal demo scenarios and plots. Use them to exercise alerts and hardware views.
 
-- .git/info/exclude — Local ignore patterns in addition to .gitignore.
+## Dashboard
 
-### .git/logs/
+### .streamlit/
 
-Git bookkeeping for .git/logs. Managed by Git outside the runtime workflow.
+Streamlit application settings.
 
-- .git/logs/HEAD — Local reference history. Use git reflog to review movements of HEAD.
+- [.streamlit/config.toml](<../.streamlit/config.toml>) — Streamlit UI configuration. Controls the local dashboard theme and settings.
 
-### .git/logs/refs/
+- [scripts/preview_tab_hardware.py](<../scripts/preview_tab_hardware.py>) — Standalone Streamlit preview for the hardware-health panel and simulated scenarios.
 
-Git bookkeeping for .git/logs/refs. Managed by Git outside the runtime workflow.
+### src/ui/
 
-### .git/logs/refs/heads/
+Streamlit clinical cockpit and data access.
 
-Git bookkeeping for .git/logs/refs/heads. Managed by Git outside the runtime workflow.
+- [src/ui/__init__.py](<../src/ui/__init__.py>) — Streamlit Clinical Cockpit UI package (Member 4 — Hany). Package exports and import setup.
 
-- .git/logs/refs/heads/main — Local reference history. Use git reflog to review movements of main.
+- [src/ui/app.py](<../src/ui/app.py>) — Four-tab Streamlit cockpit for selecting SCI patients, overview and safety, gait, recovery and hardware. Run streamlit run src/ui/app.py. Forecast tab shows assessment deltas and published prior bands.
 
-### .git/logs/refs/remotes/
+- [src/ui/data_access.py](<../src/ui/data_access.py>) — Validates single patient IDs, reads SCI views and prototype telemetry, loads priors and derives MCID and Day-1 prior bands for the UI.
 
-Git bookkeeping for .git/logs/refs/remotes. Managed by Git outside the runtime workflow.
+- [src/ui/tab_hardware.py](<../src/ui/tab_hardware.py>) — Reusable Streamlit hardware panel for joint gauges, scenario plots and CWRU metrics. Preview independently before integrating.
 
-### .git/logs/refs/remotes/origin/
+## Gait & 3D
 
-Git bookkeeping for .git/logs/refs/remotes/origin. Managed by Git outside the runtime workflow.
+### src/gait/
 
-- .git/logs/refs/remotes/origin/HEAD — Local reference history. Use git reflog to review movements of HEAD.
+Gait features and Unity bridge.
 
-### .git/logs/refs/remotes/origin/feature/
+- [src/gait/__init__.py](<../src/gait/__init__.py>) — Gait signal processing, telemetry feature extraction, and log validation (AI 1). Package exports and import setup.
 
-Git bookkeeping for .git/logs/refs/remotes/origin/feature. Managed by Git outside the runtime workflow.
+- [src/gait/telemetry_features.py](<../src/gait/telemetry_features.py>) — Filters telemetry, segments gait cycles, computes symmetry, cadence, ROM and fatigue. Use the feature functions with sampled gait frames.
 
-- .git/logs/refs/remotes/origin/feature/a2-patient-progress — Local reference history. Use git reflog to review movements of a2-patient-progress.
+- [src/gait/unity_bridge.py](<../src/gait/unity_bridge.py>) — Builds Unity-compatible payloads from a specified patient/session or a simulated demo. Exports a bundle or serves it locally.
 
-- .git/logs/refs/remotes/origin/main — Local reference history. Use git reflog to review movements of main.
+### src/ui/components/
 
-### .git/objects/
+3D playback assets.
 
-Git bookkeeping for .git/objects. Managed by Git outside the runtime workflow.
+- [src/ui/components/exo_replay_3d.html](<../src/ui/components/exo_replay_3d.html>) — Local procedural 3D exoskeleton viewer. Use for gait replay and joint-angle visualization.
 
-### .git/objects/info/
+### src/ui/components/vendor/
 
-Git bookkeeping for .git/objects/info. Managed by Git outside the runtime workflow.
+Bundled browser libraries.
 
-### .git/objects/pack/
-
-Git bookkeeping for .git/objects/pack. Managed by Git outside the runtime workflow.
-
-- .git/objects/pack/pack-480c9c89220adda547aaf5f484251719ca71a99e.idx — Index into the corresponding Git pack. Git uses it to locate objects.
-
-- .git/objects/pack/pack-480c9c89220adda547aaf5f484251719ca71a99e.pack — Compressed version history. Access through git show.
-
-- .git/objects/pack/pack-480c9c89220adda547aaf5f484251719ca71a99e.rev — Reverse index for the Git object pack. Used internally during history operations.
-
-- .git/objects/pack/pack-a16d4c7862c30f7c45d35c8b3235559e2f50a6b0.idx — Index into the corresponding Git pack. Git uses it to locate objects.
-
-- .git/objects/pack/pack-a16d4c7862c30f7c45d35c8b3235559e2f50a6b0.pack — Compressed version history. Access through git show.
-
-- .git/objects/pack/pack-a16d4c7862c30f7c45d35c8b3235559e2f50a6b0.rev — Reverse index for the Git object pack. Used internally during history operations.
-
-- .git/packed-refs — Compact branch and tag pointers. Inspect via git show-ref.
-
-### .git/refs/
-
-Git bookkeeping for .git/refs. Managed by Git outside the runtime workflow.
-
-### .git/refs/codex/
-
-Git bookkeeping for .git/refs/codex. Managed by Git outside the runtime workflow.
-
-### .git/refs/codex/turn-diffs/
-
-Git bookkeeping for .git/refs/codex/turn-diffs. Managed by Git outside the runtime workflow.
-
-### .git/refs/codex/turn-diffs/captures/
-
-Git bookkeeping for .git/refs/codex/turn-diffs/captures. Managed by Git outside the runtime workflow.
-
-### .git/refs/codex/turn-diffs/captures/1797635781972/
-
-Git bookkeeping for .git/refs/codex/turn-diffs/captures/1797635781972. Managed by Git outside the runtime workflow.
-
-### .git/refs/codex/turn-diffs/captures/1797635781972/7f75be63-0f5e-4f92-a497-f5794b634821/
-
-Git bookkeeping for .git/refs/codex/turn-diffs/captures/1797635781972/7f75be63-0f5e-4f92-a497-f5794b634821. Managed by Git outside the runtime workflow.
-
-- .git/refs/codex/turn-diffs/captures/1797635781972/7f75be63-0f5e-4f92-a497-f5794b634821/base — Saved revision pointer. Inspect with Git when comparing versions.
-
-### .git/refs/heads/
-
-Git bookkeeping for .git/refs/heads. Managed by Git outside the runtime workflow.
-
-- .git/refs/heads/main — Saved revision pointer. Inspect with Git when comparing versions.
-
-### .git/refs/remotes/
-
-Git bookkeeping for .git/refs/remotes. Managed by Git outside the runtime workflow.
-
-### .git/refs/remotes/origin/
-
-Git bookkeeping for .git/refs/remotes/origin. Managed by Git outside the runtime workflow.
-
-- .git/refs/remotes/origin/HEAD — Saved revision pointer. Inspect with Git when comparing versions.
-
-### .git/refs/remotes/origin/feature/
-
-Git bookkeeping for .git/refs/remotes/origin/feature. Managed by Git outside the runtime workflow.
-
-- .git/refs/remotes/origin/feature/a2-patient-progress — Saved revision pointer. Inspect with Git when comparing versions.
-
-- .git/refs/remotes/origin/main — Saved revision pointer. Inspect with Git when comparing versions.
-
-### .git/refs/tags/
-
-Git bookkeeping for .git/refs/tags. Managed by Git outside the runtime workflow.
+- [src/ui/components/vendor/three.min.js](<../src/ui/components/vendor/three.min.js>) — Bundled Three.js dependency used by the 3D replay offline.
