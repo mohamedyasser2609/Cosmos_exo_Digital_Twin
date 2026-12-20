@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmos Bionics — 3D Exoskeleton Digital Twin (M3-2)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: rgba(15, 23, 42, 0.88);
+      --border: rgba(56, 189, 248, 0.25);
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --amber: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      background: radial-gradient(circle at 50% 25%, #16233d 0%, var(--bg) 75%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    #viewport {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #viewport:active { cursor: grabbing; }
+
+    .hud-top-left {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+      max-width: 340px;
+      pointer-events: none;
+    }
+    .hud-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--cyan-bright);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .hud-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .hud-readout {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .readout-item span { color: var(--muted); font-size: 11px; }
+    .readout-item strong { color: #f8fafc; margin-left: 4px; }
+
+    .controls-panel {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 280px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .controls-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan-bright);
+      margin-bottom: 4px;
+    }
+    .controls-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .slider-row {
+      margin-bottom: 10px;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .slider-label span:last-child {
+      color: var(--cyan-bright);
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    button {
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--text);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button:hover {
+      background: rgba(6, 182, 212, 0.28);
+    }
+    .hint-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.72);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      pointer-events: none;
+    }
+    #error-banner {
+      display: none;
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(127, 29, 29, 0.92);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      padding: 16px 20px;
+      border-radius: 10px;
+      max-width: 420px;
+      font-size: 13px;
+      line-height: 1.5;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <div class="hud-top-left">
+    <div class="hud-title">
+      Cosmos Exo 3D Twin
+      <span class="pill">Simulated / Test Rig</span>
+    </div>
+    <div class="hud-sub">
+      Robot actuator angles (distinct from anatomical joint kinematics). Clinical decision-support visual only.
+    </div>
+    <div class="hud-readout">
+      <div class="readout-item"><span>L Hip:</span><strong id="hud-hip-l">5.0°</strong></div>
+      <div class="readout-item"><span>R Hip:</span><strong id="hud-hip-r">5.0°</strong></div>
+      <div class="readout-item"><span>L Knee:</span><strong id="hud-knee-l">0.0°</strong></div>
+      <div class="readout-item"><span>R Knee:</span><strong id="hud-knee-r">0.0°</strong></div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="controls-header">Joint Angle Test Sliders</div>
+    <div class="controls-note">Robot actuator targets (deg)</div>
+
+    <div class="slider-row">
+      <div class="slider-label"><span>Left Hip Flexion</span><span id="val-hip-l">5.0°</span></div>
+      <input id="slider-hip-l" type="range" min="-25" max="45" step="0.5" value="5" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-label"><span>Right Hip Flexion</span><span id="val-hip-r">5.0°</span></div>
+      <input id="slider-hip-r" type="range" min="-25" max="45" step="0.5" value="5" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-label"><span>Left Knee Flexion</span><span id="val-knee-l">0.0°</span></div>
+      <input id="slider-knee-l" type="range" min="0" max="85" step="0.5" value="0" />
+    </div>
+    <div class="slider-row">
+      <div class="slider-label"><span>Right Knee Flexion</span><span id="val-knee-r">0.0°</span></div>
+      <input id="slider-knee-r" type="range" min="0" max="85" step="0.5" value="0" />
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-neutral" type="button">Neutral Stand</button>
+      <button id="btn-reset-cam" type="button">Reset Camera</button>
+      <button id="btn-swing-l" type="button">Left Swing</button>
+      <button id="btn-swing-r" type="button">Right Swing</button>
+    </div>
+  </div>
+
+  <div class="hint-bar">Drag to orbit · Scroll to zoom · Cyan = Nominal Actuator State</div>
+
+  <div id="error-banner">
+    <strong>Three.js failed to load offline.</strong><br />
+    Ensure <code>src/ui/components/vendor/three.min.js</code> is present.
+  </div>
+
+  <script src="./vendor/three.min.js"></script>
+  <script>
+    (function () {
+      if (typeof THREE === "undefined") {
+        document.getElementById("error-banner").style.display = "block";
+        return;
+      }
+
+      const container = document.getElementById("viewport");
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x0b1120, 4.0, 12.0);
+
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.05, 50);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0xcbd5e1, 0.7);
+      scene.add(ambient);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.05);
+      keyLight.position.set(2.4, 3.8, 2.8);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 0.5;
+      keyLight.shadow.camera.far = 10;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x22d3ee, 0.45);
+      rimLight.position.set(-2.5, 2.0, -2.2);
+      scene.add(rimLight);
+
+      // Floor + grid
+      const grid = new THREE.GridHelper(6, 24, 0x1e3a5f, 0x162238);
+      scene.add(grid);
+
+      const floorGeo = new THREE.PlaneGeometry(8, 8);
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        roughness: 0.9,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.65,
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.002;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // Materials
+      const humanMat = new THREE.MeshStandardMaterial({
+        color: 0x475569,
+        roughness: 0.65,
+        metalness: 0.1,
+      });
+      const jointHumanMat = new THREE.MeshStandardMaterial({
+        color: 0x64748b,
+        roughness: 0.5,
+        metalness: 0.15,
+      });
+      const exoFrameMat = new THREE.MeshStandardMaterial({
+        color: 0x94a3b8,
+        roughness: 0.32,
+        metalness: 0.78,
+      });
+      const cuffMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.55,
+        metalness: 0.25,
+      });
+      const motorBodyMat = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        roughness: 0.35,
+        metalness: 0.8,
+      });
+
+      // Individual motor status ring materials so M3-4 can color joints independently
+      const statusColors = {
+        hipL: new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.5 }),
+        hipR: new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.5 }),
+        kneeL: new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.5 }),
+        kneeR: new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.5 }),
+      };
+
+      // Anthropometric segment lengths (m)
+      const HIP_Y = 0.96;
+      const HIP_X = 0.105;
+      const EXO_OFFSET_X = 0.068;
+      const THIGH_LEN = 0.43;
+      const SHIN_LEN = 0.42;
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // Pelvis & Lower Torso Mannequin
+      const pelvisMesh = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.17), humanMat);
+      pelvisMesh.position.set(0, HIP_Y + 0.05, 0);
+      pelvisMesh.castShadow = true;
+      root.add(pelvisMesh);
+
+      const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.125, 0.34, 20), humanMat);
+      torsoMesh.position.set(0, HIP_Y + 0.28, 0);
+      torsoMesh.castShadow = true;
+      root.add(torsoMesh);
+
+      // Exoskeleton Pelvic Waist Harness & Rear Battery/Controller Pack
+      const waistBrace = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.07, 0.21), exoFrameMat);
+      waistBrace.position.set(0, HIP_Y + 0.06, -0.005);
+      waistBrace.castShadow = true;
+      root.add(waistBrace);
+
+      const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.24, 0.11), motorBodyMat);
+      backpack.position.set(0, HIP_Y + 0.18, -0.14);
+      backpack.castShadow = true;
+      root.add(backpack);
+
+      const packLed = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.02, 0.015), statusColors.hipL);
+      packLed.position.set(0, HIP_Y + 0.24, -0.198);
+      root.add(packLed);
+
+      function buildMotorAssembly(ringMaterial) {
+        const g = new THREE.Group();
+        const housing = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.042, 24), motorBodyMat);
+        housing.rotation.z = Math.PI / 2;
+        housing.castShadow = true;
+        g.add(housing);
+
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, 0.012, 24), ringMaterial);
+        ring.rotation.z = Math.PI / 2;
+        g.add(ring);
+
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.048, 16), exoFrameMat);
+        cap.rotation.z = Math.PI / 2;
+        g.add(cap);
+        return g;
+      }
+
+      function buildLeg(sideSign, hipRingMat, kneeRingMat) {
+        // sideSign: -1 for Left (-X), +1 for Right (+X)
+        const hipPivot = new THREE.Group();
+        hipPivot.position.set(sideSign * HIP_X, HIP_Y, 0);
+        root.add(hipPivot);
+
+        // Human hip sphere
+        const hipBall = new THREE.Mesh(new THREE.SphereGeometry(0.062, 18, 14), jointHumanMat);
+        hipPivot.add(hipBall);
+
+        // Exoskeleton hip actuator cylinder (lateral)
+        const hipMotor = buildMotorAssembly(hipRingMat);
+        hipMotor.position.set(sideSign * EXO_OFFSET_X, 0, 0);
+        hipPivot.add(hipMotor);
+
+        // Human thigh
+        const thighMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.046, THIGH_LEN, 18), humanMat);
+        thighMesh.position.set(0, -THIGH_LEN / 2, 0);
+        thighMesh.castShadow = true;
+        hipPivot.add(thighMesh);
+
+        // Exo lateral thigh strut + thigh cuff
+        const thighStrut = new THREE.Mesh(new THREE.BoxGeometry(0.022, THIGH_LEN, 0.032), exoFrameMat);
+        thighStrut.position.set(sideSign * EXO_OFFSET_X, -THIGH_LEN / 2, 0);
+        thighStrut.castShadow = true;
+        hipPivot.add(thighStrut);
+
+        const thighCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.064, 0.055, 20, 1, true), cuffMat);
+        thighCuff.position.set(0, -THIGH_LEN * 0.52, 0);
+        hipPivot.add(thighCuff);
+
+        const thighStrapLink = new THREE.Mesh(new THREE.BoxGeometry(EXO_OFFSET_X, 0.024, 0.026), exoFrameMat);
+        thighStrapLink.position.set(sideSign * (EXO_OFFSET_X / 2), -THIGH_LEN * 0.52, 0);
+        hipPivot.add(thighStrapLink);
+
+        // Knee pivot at bottom of thigh
+        const kneePivot = new THREE.Group();
+        kneePivot.position.set(0, -THIGH_LEN, 0);
+        hipPivot.add(kneePivot);
+
+        const kneeBall = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 14), jointHumanMat);
+        kneePivot.add(kneeBall);
+
+        const kneeMotor = buildMotorAssembly(kneeRingMat);
+        kneeMotor.position.set(sideSign * EXO_OFFSET_X, 0, 0);
+        kneePivot.add(kneeMotor);
+
+        // Human shin
+        const shinMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.034, SHIN_LEN, 18), humanMat);
+        shinMesh.position.set(0, -SHIN_LEN / 2, 0);
+        shinMesh.castShadow = true;
+        kneePivot.add(shinMesh);
+
+        // Exo lateral shank strut + shin cuff
+        const shankStrut = new THREE.Mesh(new THREE.BoxGeometry(0.020, SHIN_LEN, 0.028), exoFrameMat);
+        shankStrut.position.set(sideSign * EXO_OFFSET_X, -SHIN_LEN / 2, 0);
+        shankStrut.castShadow = true;
+        kneePivot.add(shankStrut);
+
+        const shinCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.048, 0.05, 20, 1, true), cuffMat);
+        shinCuff.position.set(0, -SHIN_LEN * 0.45, 0);
+        kneePivot.add(shinCuff);
+
+        const shinStrapLink = new THREE.Mesh(new THREE.BoxGeometry(EXO_OFFSET_X, 0.022, 0.024), exoFrameMat);
+        shinStrapLink.position.set(sideSign * (EXO_OFFSET_X / 2), -SHIN_LEN * 0.45, 0);
+        kneePivot.add(shinStrapLink);
+
+        // Ankle & Foot + Exo Footplate
+        const ankleBall = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 12), jointHumanMat);
+        ankleBall.position.set(0, -SHIN_LEN, 0);
+        kneePivot.add(ankleBall);
+
+        const footMesh = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.055, 0.21), humanMat);
+        footMesh.position.set(0, -SHIN_LEN - 0.03, 0.055);
+        footMesh.castShadow = true;
+        kneePivot.add(footMesh);
+
+        const footPlate = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.016, 0.225), exoFrameMat);
+        footPlate.position.set(0, -SHIN_LEN - 0.062, 0.055);
+        footPlate.castShadow = true;
+        kneePivot.add(footPlate);
+
+        const ankleLink = new THREE.Mesh(new THREE.BoxGeometry(EXO_OFFSET_X, 0.018, 0.022), exoFrameMat);
+        ankleLink.position.set(sideSign * (EXO_OFFSET_X / 2), -SHIN_LEN - 0.04, 0);
+        kneePivot.add(ankleLink);
+
+        return { hipPivot, kneePivot };
+      }
+
+      const leftLeg = buildLeg(-1, statusColors.hipL, statusColors.kneeL);
+      const rightLeg = buildLeg(1, statusColors.hipR, statusColors.kneeR);
+
+      // Pose update API (reusable by sliders & M3-3 50 Hz frame playback)
+      const sliders = {
+        hip_l: document.getElementById("slider-hip-l"),
+        hip_r: document.getElementById("slider-hip-r"),
+        knee_l: document.getElementById("slider-knee-l"),
+        knee_r: document.getElementById("slider-knee-r"),
+      };
+
+      function setExoPose(pose) {
+        const hipL = Number(pose.hip_l ?? 0);
+        const hipR = Number(pose.hip_r ?? 0);
+        const kneeL = Number(pose.knee_l ?? 0);
+        const kneeR = Number(pose.knee_r ?? 0);
+
+        // Positive hip flexion moves thigh forward (+Z) -> negative X rotation
+        leftLeg.hipPivot.rotation.x = -THREE.MathUtils.degToRad(hipL);
+        rightLeg.hipPivot.rotation.x = -THREE.MathUtils.degToRad(hipR);
+        // Positive knee flexion moves shin backward (-Z) -> positive X rotation
+        leftLeg.kneePivot.rotation.x = THREE.MathUtils.degToRad(kneeL);
+        rightLeg.kneePivot.rotation.x = THREE.MathUtils.degToRad(kneeR);
+
+        sliders.hip_l.value = hipL;
+        sliders.hip_r.value = hipR;
+        sliders.knee_l.value = kneeL;
+        sliders.knee_r.value = kneeR;
+
+        document.getElementById("val-hip-l").textContent = hipL.toFixed(1) + "°";
+        document.getElementById("val-hip-r").textContent = hipR.toFixed(1) + "°";
+        document.getElementById("val-knee-l").textContent = kneeL.toFixed(1) + "°";
+        document.getElementById("val-knee-r").textContent = kneeR.toFixed(1) + "°";
+
+        document.getElementById("hud-hip-l").textContent = hipL.toFixed(1) + "°";
+        document.getElementById("hud-hip-r").textContent = hipR.toFixed(1) + "°";
+        document.getElementById("hud-knee-l").textContent = kneeL.toFixed(1) + "°";
+        document.getElementById("hud-knee-r").textContent = kneeR.toFixed(1) + "°";
+      }
+
+      window.setExoPose = setExoPose;
+
+      function syncFromSliders() {
+        setExoPose({
+          hip_l: parseFloat(sliders.hip_l.value),
+          hip_r: parseFloat(sliders.hip_r.value),
+          knee_l: parseFloat(sliders.knee_l.value),
+          knee_r: parseFloat(sliders.knee_r.value),
+        });
+      }
+
+      Object.values(sliders).forEach((el) => el.addEventListener("input", syncFromSliders));
+
+      document.getElementById("btn-neutral").addEventListener("click", () => {
+        setExoPose({ hip_l: 5, hip_r: 5, knee_l: 0, knee_r: 0 });
+      });
+      document.getElementById("btn-swing-l").addEventListener("click", () => {
+        setExoPose({ hip_l: 24, hip_r: -12, knee_l: 52, knee_r: 8 });
+      });
+      document.getElementById("btn-swing-r").addEventListener("click", () => {
+        setExoPose({ hip_l: -12, hip_r: 24, knee_l: 8, knee_r: 52 });
+      });
+
+      // Lightweight offline pointer orbit + zoom camera
+      const orbit = {
+        theta: 0.92,
+        phi: 1.24,
+        radius: 2.35,
+        target: new THREE.Vector3(0, 0.72, 0),
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+      };
+
+      function updateCamera() {
+        const sinPhi = Math.sin(orbit.phi);
+        camera.position.x = orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta);
+        camera.position.y = orbit.target.y + orbit.radius * Math.cos(orbit.phi);
+        camera.position.z = orbit.target.z + orbit.radius * sinPhi * Math.cos(orbit.theta);
+        camera.lookAt(orbit.target);
+      }
+
+      document.getElementById("btn-reset-cam").addEventListener("click", () => {
+        orbit.theta = 0.92;
+        orbit.phi = 1.24;
+        orbit.radius = 2.35;
+        updateCamera();
+      });
+
+      renderer.domElement.addEventListener("pointerdown", (e) => {
+        orbit.dragging = true;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => { orbit.dragging = false; });
+      window.addEventListener("pointermove", (e) => {
+        if (!orbit.dragging) return;
+        const dx = e.clientX - orbit.lastX;
+        const dy = e.clientY - orbit.lastY;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        orbit.theta -= dx * 0.008;
+        orbit.phi = Math.max(0.25, Math.min(Math.PI * 0.48, orbit.phi - dy * 0.008));
+        updateCamera();
+      });
+      renderer.domElement.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          orbit.radius = Math.max(1.2, Math.min(5.0, orbit.radius + e.deltaY * 0.0018));
+          updateCamera();
+        },
+        { passive: false }
+      );
+
+      window.addEventListener("resize", () => {
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      setExoPose({ hip_l: 5, hip_r: 5, knee_l: 0, knee_r: 0 });
+      updateCamera();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>

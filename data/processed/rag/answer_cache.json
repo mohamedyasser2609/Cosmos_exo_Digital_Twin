@@ -1,0 +1,558 @@
+{
+  "7eb0bbf1247b2de9c918e72d": {
+    "report_mode": "auto_report",
+    "cache_key": "7eb0bbf1247b2de9c918e72d",
+    "generated_at_utc": "2026-12-15T13:27:32.277831+00:00",
+    "patient_id": "EXOSTIM_S03",
+    "condition": "sci",
+    "question": null,
+    "model": "qwen2.5:7b",
+    "generation_mode": "ollama_llm",
+    "patient_chart": {
+      "patient_id": "EXOSTIM_S03",
+      "profile": {
+        "patient_id": "EXOSTIM_S03",
+        "condition": "sci",
+        "age": 43,
+        "sex": "M",
+        "injury_level": "D10",
+        "ais_grade": "D",
+        "time_since_onset_days": 85,
+        "provenance": "measured",
+        "notes": "Real EXOSTIM SCI RCT subject #3; arm=tscs (exo+tscs); aetiology=Vascular"
+      },
+      "assessments_count": 3,
+      "assessment_history": [
+        {
+          "session_number": 1,
+          "assessment_stage": "baseline",
+          "lems": 19.0,
+          "mas_score": 0.0,
+          "walk_10m_speed_ms": 0.0,
+          "walk_6m_dist_m": 0.0,
+          "tug_sec": 152.4,
+          "wisci_ii": 3,
+          "scim_iii": 70.0,
+          "assistance_level": "exo_tscs_rct"
+        },
+        {
+          "session_number": 2,
+          "assessment_stage": "interim",
+          "lems": 24.0,
+          "mas_score": 0.0,
+          "walk_10m_speed_ms": 0.111,
+          "walk_6m_dist_m": 19.0,
+          "tug_sec": 85.2,
+          "wisci_ii": 9,
+          "scim_iii": 73.0,
+          "assistance_level": "exo_tscs_rct"
+        },
+        {
+          "session_number": 3,
+          "assessment_stage": "followup",
+          "lems": 24.0,
+          "mas_score": 0.0,
+          "walk_10m_speed_ms": 0.111,
+          "walk_6m_dist_m": 19.0,
+          "tug_sec": 85.2,
+          "wisci_ii": 9,
+          "scim_iii": 73.0,
+          "assistance_level": "exo_tscs_rct"
+        }
+      ],
+      "observed_deltas": {
+        "lems": {
+          "baseline_stage": "baseline",
+          "baseline": 19.0,
+          "latest_stage": "followup",
+          "latest": 24.0,
+          "change": 5.0
+        },
+        "mas_score": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 0.0,
+          "change": 0.0
+        },
+        "walk_10m_speed_ms": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 0.111,
+          "change": 0.111
+        },
+        "walk_6m_dist_m": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 19.0,
+          "change": 19.0
+        },
+        "tug_sec": {
+          "baseline_stage": "baseline",
+          "baseline": 152.4,
+          "latest_stage": "followup",
+          "latest": 85.2,
+          "change": -67.2
+        },
+        "wisci_ii": {
+          "baseline_stage": "baseline",
+          "baseline": 3,
+          "latest_stage": "followup",
+          "latest": 9,
+          "change": 6.0
+        },
+        "scim_iii": {
+          "baseline_stage": "baseline",
+          "baseline": 70.0,
+          "latest_stage": "followup",
+          "latest": 73.0,
+          "change": 3.0
+        }
+      },
+      "sessions_count": 3,
+      "latest_session": {
+        "session_id": "EXOSTIM_S03_FU",
+        "session_number": 3,
+        "duration_min": 60.0,
+        "therapy_type": "exoskeleton_gait_plus_tscs",
+        "dosage_intensity": "clinical_rct_protocol",
+        "exo_mode": "overground_exoskeleton_rct",
+        "mean_speed_ms": 0.111,
+        "adverse_events": "none_reported",
+        "clinician_notes": "EXOSTIM RCT FU evaluation (tscs arm)",
+        "source_dataset": "zenodo_10995944_exostim_sci_rct",
+        "provenance": "measured"
+      }
+    },
+    "is_safe_for_exoskeleton": true,
+    "safety_alerts": [],
+    "clinical_findings": [],
+    "report_markdown": "### 1. Patient Profile & Observed Progress\nPatient EXOSTIM_S03, 43-year-old male with a D10 spinal cord injury (SCI) and a D AIS grade, has been assessed over three sessions. The patient's LEMS score improved from 19.0 to 24.0, and the 10MWT distance increased from 0.0 m to 19.0 m. The TUG test time reduced from 152.4 seconds to 85.2 seconds, and the WISCI-II score increased from 3 to 9. The SCIM-III score improved from 70.0 to 73.0. The patient's MAS score remained at 0.0 throughout the assessments.\n\n### 2. Safety & Contraindication Status\nThe patient is safe for exoskeleton-assisted therapy, with no reported adverse events. The safety alert list is empty, and there are no clinical findings indicating contraindications for the current therapy regimen.\n\n### 3. Clinical Analysis & Evidence Synthesis\nThe patient's improvements in LEMS, 10MWT, TUG, and WISCI-II scores are consistent with the findings reported in previous studies. [DOI: 10.1186/s12984-025-01545-8] highlights the positive outcomes of combining tSCS with robotic-assisted gait training, noting improvements in motor scores and gait ability. [DOI: 10.5535/arm.2017.41.1.34] also supports the efficacy of robotic-assisted gait training, showing improvements in gait speed and other gait-related metrics. The improvements in the patient's walking ability and lower limb motor responses are in line with these findings.\n\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring\nGiven the patient's progress, the recommended therapy focus remains on exoskeleton-assisted gait training combined with tSCS. The next session should monitor the patient's LEMS, 10MWT, TUG, and WISCI-II scores to assess further improvements. The SCIM-III score should also be closely monitored for any additional functional gains. The therapy should continue to be administered according to the clinical RCT protocol, and the patient's safety should be continuously evaluated. The physiotherapist should Approve, Modify, or Reject any proposed changes to the therapy regimen based on the patient's ongoing progress and safety.",
+    "answer_markdown": "### 1. Patient Profile & Observed Progress\nPatient EXOSTIM_S03, 43-year-old male with a D10 spinal cord injury (SCI) and a D AIS grade, has been assessed over three sessions. The patient's LEMS score improved from 19.0 to 24.0, and the 10MWT distance increased from 0.0 m to 19.0 m. The TUG test time reduced from 152.4 seconds to 85.2 seconds, and the WISCI-II score increased from 3 to 9. The SCIM-III score improved from 70.0 to 73.0. The patient's MAS score remained at 0.0 throughout the assessments.\n\n### 2. Safety & Contraindication Status\nThe patient is safe for exoskeleton-assisted therapy, with no reported adverse events. The safety alert list is empty, and there are no clinical findings indicating contraindications for the current therapy regimen.\n\n### 3. Clinical Analysis & Evidence Synthesis\nThe patient's improvements in LEMS, 10MWT, TUG, and WISCI-II scores are consistent with the findings reported in previous studies. [DOI: 10.1186/s12984-025-01545-8] highlights the positive outcomes of combining tSCS with robotic-assisted gait training, noting improvements in motor scores and gait ability. [DOI: 10.5535/arm.2017.41.1.34] also supports the efficacy of robotic-assisted gait training, showing improvements in gait speed and other gait-related metrics. The improvements in the patient's walking ability and lower limb motor responses are in line with these findings.\n\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring\nGiven the patient's progress, the recommended therapy focus remains on exoskeleton-assisted gait training combined with tSCS. The next session should monitor the patient's LEMS, 10MWT, TUG, and WISCI-II scores to assess further improvements. The SCIM-III score should also be closely monitored for any additional functional gains. The therapy should continue to be administered according to the clinical RCT protocol, and the patient's safety should be continuously evaluated. The physiotherapist should Approve, Modify, or Reject any proposed changes to the therapy regimen based on the patient's ongoing progress and safety.",
+    "cited_dois": [
+      "10.1186/s12984-025-01545-8",
+      "10.5535/arm.2017.41.1.34"
+    ],
+    "citations": [
+      {
+        "doi": "10.1186/s12984-025-01545-8",
+        "title": "Transcutaneous spinal cord stimulation combined with robotic-assisted body weight-supported treadmill training enhances motor score and gait recovery in incomplete spinal cord injury: a double-blind randomized controlled clinical trial.",
+        "journal": "Journal of neuroengineering and rehabilitation",
+        "year": 2025,
+        "journal_quartile": "Q1",
+        "section": "Discussion",
+        "citation_label": "[DOI: 10.1186/s12984-025-01545-8 | Q1 | 2025]"
+      },
+      {
+        "doi": "10.5535/arm.2017.41.1.34",
+        "title": "Improved Gait Speed After Robot-Assisted Gait Training in Patients With Motor Incomplete Spinal Cord Injury: A Preliminary Study",
+        "journal": "Annals of Rehabilitation Medicine",
+        "year": 2017,
+        "journal_quartile": "Q1",
+        "section": "Abstract",
+        "citation_label": "[DOI: 10.5535/arm.2017.41.1.34 | Q1 | 2017]"
+      }
+    ],
+    "stripped_unverified_dois": [],
+    "retrieved_passage_count": 5,
+    "latency_ms": 11902.6,
+    "ollama_fallback_reason": null,
+    "provenance": "published_aggregate_plus_clinical_rules",
+    "decision_support_only": true,
+    "requires_clinician_signoff": true,
+    "disclaimer": "Clinical decision support only — not an autonomous medical diagnosis. All hypotheses and therapy adjustments require licensed physiotherapist evaluation and sign-off."
+  },
+  "f2016529e1210da58257d0d2": {
+    "report_mode": "auto_report",
+    "cache_key": "f2016529e1210da58257d0d2",
+    "generated_at_utc": "2026-12-15T13:28:43.783071+00:00",
+    "patient_id": "EXOSTIM_S01",
+    "condition": "sci",
+    "question": null,
+    "model": "qwen2.5:7b",
+    "generation_mode": "ollama_llm",
+    "patient_chart": {
+      "patient_id": "EXOSTIM_S01",
+      "profile": {
+        "patient_id": "EXOSTIM_S01",
+        "condition": "sci",
+        "age": 57,
+        "sex": "M",
+        "injury_level": "T9",
+        "ais_grade": "D",
+        "time_since_onset_days": 56,
+        "provenance": "measured",
+        "notes": "Real EXOSTIM SCI RCT subject #1; arm=tscs (exo+tscs); aetiology=Post-surgical"
+      },
+      "assessments_count": 3,
+      "assessment_history": [
+        {
+          "session_number": 1,
+          "assessment_stage": "baseline",
+          "lems": 24.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.0,
+          "walk_6m_dist_m": 0.0,
+          "tug_sec": 152.4,
+          "wisci_ii": 0,
+          "scim_iii": 67.0,
+          "assistance_level": "exo_tscs_rct"
+        },
+        {
+          "session_number": 2,
+          "assessment_stage": "interim",
+          "lems": 30.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.323,
+          "walk_6m_dist_m": 83.5,
+          "tug_sec": 38.0,
+          "wisci_ii": 8,
+          "scim_iii": 69.0,
+          "assistance_level": "exo_tscs_rct"
+        },
+        {
+          "session_number": 3,
+          "assessment_stage": "followup",
+          "lems": 34.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.455,
+          "walk_6m_dist_m": 118.0,
+          "tug_sec": 30.0,
+          "wisci_ii": 16,
+          "scim_iii": 78.0,
+          "assistance_level": "exo_tscs_rct"
+        }
+      ],
+      "observed_deltas": {
+        "lems": {
+          "baseline_stage": "baseline",
+          "baseline": 24.0,
+          "latest_stage": "followup",
+          "latest": 34.0,
+          "change": 10.0
+        },
+        "mas_score": {
+          "baseline_stage": "baseline",
+          "baseline": 1.0,
+          "latest_stage": "followup",
+          "latest": 1.0,
+          "change": 0.0
+        },
+        "walk_10m_speed_ms": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 0.455,
+          "change": 0.455
+        },
+        "walk_6m_dist_m": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 118.0,
+          "change": 118.0
+        },
+        "tug_sec": {
+          "baseline_stage": "baseline",
+          "baseline": 152.4,
+          "latest_stage": "followup",
+          "latest": 30.0,
+          "change": -122.4
+        },
+        "wisci_ii": {
+          "baseline_stage": "baseline",
+          "baseline": 0,
+          "latest_stage": "followup",
+          "latest": 16,
+          "change": 16.0
+        },
+        "scim_iii": {
+          "baseline_stage": "baseline",
+          "baseline": 67.0,
+          "latest_stage": "followup",
+          "latest": 78.0,
+          "change": 11.0
+        }
+      },
+      "sessions_count": 3,
+      "latest_session": {
+        "session_id": "EXOSTIM_S01_FU",
+        "session_number": 3,
+        "duration_min": 60.0,
+        "therapy_type": "exoskeleton_gait_plus_tscs",
+        "dosage_intensity": "clinical_rct_protocol",
+        "exo_mode": "overground_exoskeleton_rct",
+        "mean_speed_ms": 0.455,
+        "adverse_events": "none_reported",
+        "clinician_notes": "EXOSTIM RCT FU evaluation (tscs arm)",
+        "source_dataset": "zenodo_10995944_exostim_sci_rct",
+        "provenance": "measured"
+      }
+    },
+    "is_safe_for_exoskeleton": true,
+    "safety_alerts": [],
+    "clinical_findings": [],
+    "report_markdown": "### 1. Patient Profile & Observed Progress\nPatient EXOSTIM_S01, a 57-year-old male with a T9 spinal cord injury (SCI) and AIS grade D, has shown significant improvement in gait and functional independence over three sessions. Baseline LEMS was 24.0, which improved to 34.0 at follow-up, a change of 10.0. Walk 10m speed increased from 0.0 to 0.455 m/s, and 6m walk distance increased from 0.0 to 118.0 m. TUG time reduced from 152.4 to 30.0 seconds, and WISCI-II score increased from 0 to 16. SCIM-III score improved from 67.0 to 78.0.\n\n### 2. Safety & Contraindication Status\nThe patient is safe for exoskeleton-assisted therapy, with no reported adverse events. The safety alert system did not flag any contraindications for the current therapy regimen.\n\n### 3. Clinical Analysis & Evidence Synthesis\nThe patient's improvement in LEMS, 10MWT, and WISCI-II scores aligns with previous studies [DOI: 10.1186/s12984-025-01545-8] that report enhanced motor scores and gait recovery with tSCS combined with robotic-assisted gait training. The increase in 10MWT and WISCI-II scores suggests a clinically relevant improvement in gait ability, consistent with the findings in [DOI: 10.5535/arm.2017.41.1.34]. The reduction in TUG time and increase in 6MWT distance indicate improved functional ambulation and lower limb strength, supporting the positive outcomes observed in [DOI: 10.3390/biomedicines14061214].\n\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring\nGiven the patient's progress, the recommended therapy focus remains on exoskeleton-assisted gait training combined with tSCS. The next session should monitor the patient's LEMS, 10MWT, and WISCI-II scores to assess further improvements. Clinicians should continue to evaluate the patient's gait speed and functional ambulation, as these metrics are critical indicators of recovery. The therapy should be adjusted based on the patient's ongoing progress and any new clinical findings.",
+    "answer_markdown": "### 1. Patient Profile & Observed Progress\nPatient EXOSTIM_S01, a 57-year-old male with a T9 spinal cord injury (SCI) and AIS grade D, has shown significant improvement in gait and functional independence over three sessions. Baseline LEMS was 24.0, which improved to 34.0 at follow-up, a change of 10.0. Walk 10m speed increased from 0.0 to 0.455 m/s, and 6m walk distance increased from 0.0 to 118.0 m. TUG time reduced from 152.4 to 30.0 seconds, and WISCI-II score increased from 0 to 16. SCIM-III score improved from 67.0 to 78.0.\n\n### 2. Safety & Contraindication Status\nThe patient is safe for exoskeleton-assisted therapy, with no reported adverse events. The safety alert system did not flag any contraindications for the current therapy regimen.\n\n### 3. Clinical Analysis & Evidence Synthesis\nThe patient's improvement in LEMS, 10MWT, and WISCI-II scores aligns with previous studies [DOI: 10.1186/s12984-025-01545-8] that report enhanced motor scores and gait recovery with tSCS combined with robotic-assisted gait training. The increase in 10MWT and WISCI-II scores suggests a clinically relevant improvement in gait ability, consistent with the findings in [DOI: 10.5535/arm.2017.41.1.34]. The reduction in TUG time and increase in 6MWT distance indicate improved functional ambulation and lower limb strength, supporting the positive outcomes observed in [DOI: 10.3390/biomedicines14061214].\n\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring\nGiven the patient's progress, the recommended therapy focus remains on exoskeleton-assisted gait training combined with tSCS. The next session should monitor the patient's LEMS, 10MWT, and WISCI-II scores to assess further improvements. Clinicians should continue to evaluate the patient's gait speed and functional ambulation, as these metrics are critical indicators of recovery. The therapy should be adjusted based on the patient's ongoing progress and any new clinical findings.",
+    "cited_dois": [
+      "10.1186/s12984-025-01545-8",
+      "10.5535/arm.2017.41.1.34",
+      "10.3390/biomedicines14061214"
+    ],
+    "citations": [
+      {
+        "doi": "10.1186/s12984-025-01545-8",
+        "title": "Transcutaneous spinal cord stimulation combined with robotic-assisted body weight-supported treadmill training enhances motor score and gait recovery in incomplete spinal cord injury: a double-blind randomized controlled clinical trial.",
+        "journal": "Journal of neuroengineering and rehabilitation",
+        "year": 2025,
+        "journal_quartile": "Q1",
+        "section": "Discussion",
+        "citation_label": "[DOI: 10.1186/s12984-025-01545-8 | Q1 | 2025]"
+      },
+      {
+        "doi": "10.5535/arm.2017.41.1.34",
+        "title": "Improved Gait Speed After Robot-Assisted Gait Training in Patients With Motor Incomplete Spinal Cord Injury: A Preliminary Study",
+        "journal": "Annals of Rehabilitation Medicine",
+        "year": 2017,
+        "journal_quartile": "Q1",
+        "section": "Abstract",
+        "citation_label": "[DOI: 10.5535/arm.2017.41.1.34 | Q1 | 2017]"
+      },
+      {
+        "doi": "10.3390/biomedicines14061214",
+        "title": "Changes in Motor, Functional Independence, and Gait Recovery After Incomplete Spinal Cord Injury with Transcutaneous Spinal Cord Stimulation: A Randomized Controlled Trial with a Partial Crossover Design.",
+        "journal": "Biomedicines",
+        "year": 2026,
+        "journal_quartile": "Q1",
+        "section": "Abstract",
+        "citation_label": "[DOI: 10.3390/biomedicines14061214 | Q1 | 2026]"
+      }
+    ],
+    "stripped_unverified_dois": [],
+    "retrieved_passage_count": 5,
+    "latency_ms": 9853.5,
+    "ollama_fallback_reason": null,
+    "provenance": "published_aggregate_plus_clinical_rules",
+    "decision_support_only": true,
+    "requires_clinician_signoff": true,
+    "disclaimer": "Clinical decision support only — not an autonomous medical diagnosis. All hypotheses and therapy adjustments require licensed physiotherapist evaluation and sign-off."
+  },
+  "0a77c70bbbc74ac35dfc43cc": {
+    "report_mode": "auto_report",
+    "cache_key": "0a77c70bbbc74ac35dfc43cc",
+    "generated_at_utc": "2026-12-15T13:28:56.315861+00:00",
+    "patient_id": "EXOSTIM_S15",
+    "condition": "sci",
+    "question": null,
+    "model": "qwen2.5:7b",
+    "generation_mode": "ollama_llm",
+    "patient_chart": {
+      "patient_id": "EXOSTIM_S15",
+      "profile": {
+        "patient_id": "EXOSTIM_S15",
+        "condition": "sci",
+        "age": 66,
+        "sex": "F",
+        "injury_level": "C4",
+        "ais_grade": "C",
+        "time_since_onset_days": 161,
+        "provenance": "measured",
+        "notes": "Real EXOSTIM SCI RCT subject #15; arm=sham (exo+sham); aetiology=Traumatic"
+      },
+      "assessments_count": 3,
+      "assessment_history": [
+        {
+          "session_number": 1,
+          "assessment_stage": "baseline",
+          "lems": 24.0,
+          "mas_score": 2.5,
+          "walk_10m_speed_ms": 0.0,
+          "walk_6m_dist_m": 0.0,
+          "tug_sec": 152.4,
+          "wisci_ii": 0,
+          "scim_iii": 22.0,
+          "assistance_level": "exo_sham_rct"
+        },
+        {
+          "session_number": 2,
+          "assessment_stage": "interim",
+          "lems": 28.0,
+          "mas_score": 3.0,
+          "walk_10m_speed_ms": 0.0,
+          "walk_6m_dist_m": 0.0,
+          "tug_sec": 152.4,
+          "wisci_ii": 4,
+          "scim_iii": 21.0,
+          "assistance_level": "exo_sham_rct"
+        },
+        {
+          "session_number": 3,
+          "assessment_stage": "followup",
+          "lems": 34.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.0,
+          "walk_6m_dist_m": 0.0,
+          "tug_sec": 152.4,
+          "wisci_ii": 4,
+          "scim_iii": 23.0,
+          "assistance_level": "exo_sham_rct"
+        }
+      ],
+      "observed_deltas": {
+        "lems": {
+          "baseline_stage": "baseline",
+          "baseline": 24.0,
+          "latest_stage": "followup",
+          "latest": 34.0,
+          "change": 10.0
+        },
+        "mas_score": {
+          "baseline_stage": "baseline",
+          "baseline": 2.5,
+          "latest_stage": "followup",
+          "latest": 1.0,
+          "change": -1.5
+        },
+        "walk_10m_speed_ms": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 0.0,
+          "change": 0.0
+        },
+        "walk_6m_dist_m": {
+          "baseline_stage": "baseline",
+          "baseline": 0.0,
+          "latest_stage": "followup",
+          "latest": 0.0,
+          "change": 0.0
+        },
+        "tug_sec": {
+          "baseline_stage": "baseline",
+          "baseline": 152.4,
+          "latest_stage": "followup",
+          "latest": 152.4,
+          "change": 0.0
+        },
+        "wisci_ii": {
+          "baseline_stage": "baseline",
+          "baseline": 0,
+          "latest_stage": "followup",
+          "latest": 4,
+          "change": 4.0
+        },
+        "scim_iii": {
+          "baseline_stage": "baseline",
+          "baseline": 22.0,
+          "latest_stage": "followup",
+          "latest": 23.0,
+          "change": 1.0
+        }
+      },
+      "sessions_count": 3,
+      "latest_session": {
+        "session_id": "EXOSTIM_S15_FU",
+        "session_number": 3,
+        "duration_min": 60.0,
+        "therapy_type": "exoskeleton_gait_plus_sham",
+        "dosage_intensity": "clinical_rct_protocol",
+        "exo_mode": "overground_exoskeleton_rct",
+        "mean_speed_ms": 0.0,
+        "adverse_events": "none_reported",
+        "clinician_notes": "EXOSTIM RCT FU evaluation (sham arm)",
+        "source_dataset": "zenodo_10995944_exostim_sci_rct",
+        "provenance": "measured"
+      }
+    },
+    "is_safe_for_exoskeleton": true,
+    "safety_alerts": [],
+    "clinical_findings": [
+      {
+        "pattern_id": "PATTERN_HIGH_SCI_AUTONOMIC_VIGILANCE",
+        "title": "High-Level SCI (C4) Upright Autonomic & Orthostatic Monitoring",
+        "severity": "advisory",
+        "observed_metric": "injury_level",
+        "observed_value": "C4",
+        "threshold_reference": "Lesion at or above T6 (C1-C8, T1-T6 / D1-D6)",
+        "clinical_hypotheses": [
+          "Impaired supraspinal sympathetic splanchnic vascular regulation predisposing to orthostatic hypotension upon standing or autonomic dysreflexia from noxious stimuli below lesion."
+        ],
+        "physiotherapy_focus_options": [
+          "Record seated baseline blood pressure and re-check after upright standing before stepping.",
+          "Pause immediately and sit patient upright if SBP rises >= 20 mmHg, pounding headache, flushing, or dizziness develops."
+        ],
+        "supporting_evidence": [
+          {
+            "doi": "10.3390/jcm13041090",
+            "pmid": "38398403",
+            "pmcid": "PMC10889415",
+            "title": "Epidural Spinal Cord Stimulation for Spinal Cord Injury in Humans: A Systematic Review.",
+            "journal": "Journal of clinical medicine",
+            "year": 2024,
+            "journal_quartile": "Q2",
+            "evidence_level": "meta-analysis/systematic review",
+            "section": "2. Epidural Spinal Cord Stimulation > 2.4. Mechanisms of eSCS in Autonomic Control",
+            "source_type": "fulltext_xml",
+            "citation_label": "[DOI: 10.3390/jcm13041090 | Q2 | 2024]",
+            "provenance": "published_aggregate",
+            "snippet": "Hemodynamic instability due to SCI manifests as orthostatic hypotension and syncope, or autonomic dysreflexia with acute sustained systolic blood pressure often exceeding 300 mmHg. The lack of reflex autonomic regulation is secondary to interruption of supraspinal control of sympathetic ganglia along the thoracolumbar sympathetic chain . In a recent study, S..."
+          },
+          {
+            "doi": "10.1136/bmjopen-2022-070544",
+            "pmid": "37451734",
+            "pmcid": "PMC10351300",
+            "title": "Motor and autonomic concomitant health improvements with neuromodulation and exercise (MACHINE) training: a randomised controlled trial in individuals with spinal cord injury.",
+            "journal": "BMJ open",
+            "year": 2023,
+            "journal_quartile": "Q1",
+            "evidence_level": "RCT",
+            "section": "Methods and analysis > Secondary outcome measures > Cardiovascular parameters > Severity of CV dysfunction",
+            "source_type": "fulltext_xml",
+            "citation_label": "[DOI: 10.1136/bmjopen-2022-070544 | Q1 | 2023]",
+            "provenance": "published_aggregate",
+            "snippet": "The Autonomic Dysfunction Following SCI (ADFSCI) questionnaire will be used to assess self-reported frequency and severity of BP dysregulation. The participant will complete 18 items from the third and fourth part of the ADFSCI only, which evaluates autonomic dysreflexia and orthostatic hypotension. The autonomic dysreflexia and hypotension parts of the ques..."
+          }
+        ],
+        "provenance": "clinical_rule_plus_q1_q2_rag",
+        "decision_support_only": true,
+        "requires_clinician_signoff": true
+      }
+    ],
+    "report_markdown": "### 1. Patient Profile & Observed Progress\nPatient EXOSTIM_S15, 66-year-old female with a C4 spinal cord injury (SCI) and AIS grade C, has shown moderate improvement in some metrics. At baseline, her Lower Extremity Motor Score (LEMS) was 24.0, which increased to 34.0 at follow-up (Δ10.0). The Walking Index for Spinal Cord Injury (WISCI-II) improved from 0 to 4 (Δ4.0), and the Spinal Cord Independence Measure-III (SCIM-III) score rose from 22.0 to 23.0 (Δ1.0). However, the MAS score decreased from 2.5 to 1.0 (Δ-1.5), and the 10MWT and 6MWT distances remained unchanged at 0.0 meters. The 10MWT speed and 10MWT distance did not change, and the TUG test time remained at 152.4 seconds.\n\n### 2. Safety & Contraindication Status\nThe patient is safe for exoskeleton-assisted therapy, with no contraindications identified. However, the high-level SCI (C4) requires monitoring for autonomic dysreflexia and orthostatic hypotension. The patient should have her seated baseline blood pressure recorded and re-checked after standing. Immediate cessation and sitting upright are advised if systolic blood pressure rises by 20 mmHg or if symptoms such as a pounding headache, flushing, or dizziness develop.\n\n### 3. Clinical Analysis & Evidence Synthesis\nThe patient's improvement in LEMS and WISCI-II scores aligns with evidence suggesting that robotic-assisted gait training can enhance motor function and gait ability in incomplete SCI [DOI: 10.5535/arm.2017.41.1.34]. The increase in LEMS and WISCI-II scores indicates a positive response to the exoskeleton-assisted therapy, which is consistent with previous studies showing that these metrics are predictive of walking recovery [DOI: 10.1186/s12984-025-01545-8]. The stability in 10MWT and 6MWT distances suggests that the patient's endurance and gait speed are not significantly affected by the therapy, but further monitoring is recommended to ensure safety and efficacy.\n\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring\nGiven the patient's progress, the focus should remain on exoskeleton-assisted gait training. The next session should include:\n- Continued monitoring of autonomic function and orthostatic stability.\n- Assessment of the patient's pain and fatigue levels.\n- Evaluation of the patient's gait speed and endurance using the 10MWT and 6MWT.\n- Monitoring of the MAS score to ensure no further decline.\n- Documentation of any adverse events, particularly skin lesions, falls, or pain.\n\nThe physiotherapist should Approve, Modify, or Reject these recommendations based on the patient's current condition and the findings from the next session.",
+    "answer_markdown": "### 1. Patient Profile & Observed Progress\nPatient EXOSTIM_S15, 66-year-old female with a C4 spinal cord injury (SCI) and AIS grade C, has shown moderate improvement in some metrics. At baseline, her Lower Extremity Motor Score (LEMS) was 24.0, which increased to 34.0 at follow-up (Δ10.0). The Walking Index for Spinal Cord Injury (WISCI-II) improved from 0 to 4 (Δ4.0), and the Spinal Cord Independence Measure-III (SCIM-III) score rose from 22.0 to 23.0 (Δ1.0). However, the MAS score decreased from 2.5 to 1.0 (Δ-1.5), and the 10MWT and 6MWT distances remained unchanged at 0.0 meters. The 10MWT speed and 10MWT distance did not change, and the TUG test time remained at 152.4 seconds.\n\n### 2. Safety & Contraindication Status\nThe patient is safe for exoskeleton-assisted therapy, with no contraindications identified. However, the high-level SCI (C4) requires monitoring for autonomic dysreflexia and orthostatic hypotension. The patient should have her seated baseline blood pressure recorded and re-checked after standing. Immediate cessation and sitting upright are advised if systolic blood pressure rises by 20 mmHg or if symptoms such as a pounding headache, flushing, or dizziness develop.\n\n### 3. Clinical Analysis & Evidence Synthesis\nThe patient's improvement in LEMS and WISCI-II scores aligns with evidence suggesting that robotic-assisted gait training can enhance motor function and gait ability in incomplete SCI [DOI: 10.5535/arm.2017.41.1.34]. The increase in LEMS and WISCI-II scores indicates a positive response to the exoskeleton-assisted therapy, which is consistent with previous studies showing that these metrics are predictive of walking recovery [DOI: 10.1186/s12984-025-01545-8]. The stability in 10MWT and 6MWT distances suggests that the patient's endurance and gait speed are not significantly affected by the therapy, but further monitoring is recommended to ensure safety and efficacy.\n\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring\nGiven the patient's progress, the focus should remain on exoskeleton-assisted gait training. The next session should include:\n- Continued monitoring of autonomic function and orthostatic stability.\n- Assessment of the patient's pain and fatigue levels.\n- Evaluation of the patient's gait speed and endurance using the 10MWT and 6MWT.\n- Monitoring of the MAS score to ensure no further decline.\n- Documentation of any adverse events, particularly skin lesions, falls, or pain.\n\nThe physiotherapist should Approve, Modify, or Reject these recommendations based on the patient's current condition and the findings from the next session.",
+    "cited_dois": [
+      "10.5535/arm.2017.41.1.34",
+      "10.1186/s12984-025-01545-8"
+    ],
+    "citations": [
+      {
+        "doi": "10.5535/arm.2017.41.1.34",
+        "title": "Improved Gait Speed After Robot-Assisted Gait Training in Patients With Motor Incomplete Spinal Cord Injury: A Preliminary Study",
+        "journal": "Annals of Rehabilitation Medicine",
+        "year": 2017,
+        "journal_quartile": "Q1",
+        "section": "Abstract",
+        "citation_label": "[DOI: 10.5535/arm.2017.41.1.34 | Q1 | 2017]"
+      },
+      {
+        "doi": "10.1186/s12984-025-01545-8",
+        "title": "Transcutaneous spinal cord stimulation combined with robotic-assisted body weight-supported treadmill training enhances motor score and gait recovery in incomplete spinal cord injury: a double-blind randomized controlled clinical trial.",
+        "journal": "Journal of neuroengineering and rehabilitation",
+        "year": 2025,
+        "journal_quartile": "Q1",
+        "section": "Discussion",
+        "citation_label": "[DOI: 10.1186/s12984-025-01545-8 | Q1 | 2025]"
+      }
+    ],
+    "stripped_unverified_dois": [],
+    "retrieved_passage_count": 7,
+    "latency_ms": 11424.7,
+    "ollama_fallback_reason": null,
+    "provenance": "published_aggregate_plus_clinical_rules",
+    "decision_support_only": true,
+    "requires_clinician_signoff": true,
+    "disclaimer": "Clinical decision support only — not an autonomous medical diagnosis. All hypotheses and therapy adjustments require licensed physiotherapist evaluation and sign-off."
+  }
+}

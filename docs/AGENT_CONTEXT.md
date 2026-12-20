@@ -160,9 +160,9 @@ hits = search(
 
 ### Track 1 — M + P + F (`mohamed yasser`, `Pete`, `Farha Khalil`) · Safety Rules, RAG & LLM Copilot (`AI 4` & `AI 5`)
 - **`M1-1` (W1) ✅ DONE:** `config/device_limits.yaml`, `src/clinical/safety_rules.py`, `tests/test_safety_rules.py` (`13/13` tests passing).
-- **`M1-2` (W1) ✅ DONE:** `src/rag/chunk_papers.py`, `src/rag/retriever.py`, `tests/test_retriever.py` (`7/7` tests passing, `~82 ms` search).
-- **`M1-3` (W2) — NEXT:** `src/clinical/diagnosis_support.py` + `tests/test_diagnosis_support.py` — Map Omar's gait anomalies (`symmetry_index > 15%`, reduced hip/knee ROM, low clearance, `fatigue_drop_pct > 15%`, `MAS >= 3`) to likely clinical physiotherapy hypotheses + top 2–3 cited Q1/Q2 SCI passages via `src.rag.search(..., condition="sci")`, tagged `decision_support_only = True`.
-- **`M1-4` (W2):** `src/rag/copilot.py` — Prompt local Ollama `qwen2.5:7b` strictly with validated `AI 1–4` outputs + top-5 BM25 passages; regex-verify every cited `[DOI]` against retrieved chunks (strip unretrieved DOIs = `0%` hallucination); cache responses in `data/processed/rag/answer_cache.json` so offline mode works even without Ollama running.
+- **`M1-2` (W1) ✅ DONE:** `src/rag/chunk_papers.py`, `src/rag/retriever.py`, `tests/test_retriever.py` (`7/7` tests passing, `~35-82 ms` search).
+- **`M1-3` (W2) ✅ DONE:** `src/clinical/diagnosis_support.py`, `tests/test_diagnosis_support.py` (`5/5` tests passing; schema-agnostic mapper across 7 SCI patterns + cited Q1/Q2 DOIs).
+- **`M1-4` (W2) ✅ DONE:** `src/rag/copilot.py`, `tests/test_copilot.py` (`3/3` tests passing; local Ollama `qwen2.5:7b` + deterministic DOI citation firewall + `answer_cache.json` + offline extractive fallback).
 - **`M1-5` (W3):** `scripts/audit_citations.py` → `docs/citation_audit.md` — Run 20 SCI clinical questions; assert `100%` of cited DOIs exist in `exo_digital_twin.db` and Recall@5 `>= 85%`.
 - **`M1-6` (W3):** `docs/safety_and_privacy.md` — 1-page governance brief for Dr. Mina.
 
