@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmos Bionics · SCI Rehabilitation Digital Twin</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Clinical Navigation & Isolated Patient Rail -->
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">CB</div>
+        <div>
+          <div class="brand-title">Cosmos Bionics</div>
+          <div class="brand-sub">Rehab Digital Twin · Phase 1 SCI</div>
+        </div>
+      </div>
+
+      <div class="status-pills-row">
+        <span class="pill pill-purple">PHASE 1 · SCI</span>
+        <span class="pill pill-green" id="sys-status-pill">OFFLINE · N=1</span>
+      </div>
+
+      <nav class="nav-menu" aria-label="Workspace views">
+        <button class="nav-btn active" data-view="cockpit">
+          <span class="nav-dot"></span>Clinical Cockpit
+        </button>
+        <button class="nav-btn" data-view="hardware">
+          <span class="nav-dot"></span>Hardware &amp; 50 Hz Telemetry
+        </button>
+        <button class="nav-btn" data-view="evidence">
+          <span class="nav-dot"></span>Evidence &amp; Doctor Q&amp;A
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-header-row">
+          <span class="section-label">Patient Cohort (Isolated)</span>
+          <span class="count-chip" id="patient-count-chip">42</span>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="showcase-only-toggle" checked />
+          <span>4 Showcase SCI Cases Only</span>
+        </label>
+
+        <input
+          type="search"
+          id="patient-search"
+          class="search-input"
+          placeholder="Filter by ID, AIS, or level..."
+        />
+
+        <div id="patient-list" class="patient-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="guardrail-box">
+          <strong>0.000% Cross-Patient Mixing</strong>
+          <span>Forecasts &amp; safety checks isolate strictly to the selected patient record.</span>
+        </div>
+        <div class="guardrail-box guardrail-warn">
+          <strong>Decision Support Only</strong>
+          <span>All plans require licensed physiotherapist sign-off.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-canvas">
+      <!-- Sticky Patient Command Header -->
+      <header class="patient-hero" id="patient-hero">
+        <div class="hero-left">
+          <div class="hero-title-row">
+            <h1 id="hero-patient-id">Loading patient...</h1>
+            <span class="pill" id="hero-provenance-pill">—</span>
+            <span class="pill" id="hero-t6-pill">—</span>
+          </div>
+          <div class="hero-meta" id="hero-meta">Initializing patient-isolated database...</div>
+        </div>
+        <div class="hero-right">
+          <div class="clearance-badge clearance-clear" id="hero-clearance">
+            <span class="clearance-dot"></span>
+            <span id="hero-clearance-text">CHECKING SAFETY</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CLINICAL COCKPIT (BENTO GRID — NO TABS) -->
+      <section class="view-panel active" id="view-cockpit">
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <!-- Row 2: Recovery Trajectory (60%) + 3D Twin (40%) -->
+        <div class="bento-row bento-60-40">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Outcome Trajectory &amp; Day-1 80% Prior Range</h2>
+                <p class="card-sub">Observed assessments vs. MCID target and published SCI expectation</p>
+              </div>
+              <div class="metric-tabs" id="chart-metric-pills"></div>
+            </div>
+            <div id="trajectory-chart-wrap" class="chart-wrap"></div>
+            <div id="mcid-summary-strip" class="mcid-strip"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>3D Exoskeleton Replay <span class="pill pill-amber">SIMULATED RIG</span></h2>
+                <p class="card-sub" id="twin-sub-label">50 Hz filtered joint kinematics · Unity stream ready (`127.0.0.1:8765`)</p>
+              </div>
+              <select id="cockpit-scenario-select" class="compact-select">
+                <option value="normal">Normal Walk (50 Hz)</option>
+                <option value="asymmetry">Asymmetry &gt; 15%</option>
+                <option value="fatigue">Late-Bout Fatigue</option>
+                <option value="thermal">Motor Thermal &gt; 65 °C</option>
+              </select>
+            </div>
+
+            <div class="twin-viewport-wrap">
+              <div id="twin-canvas-host" class="twin-canvas-host"></div>
+              <div class="twin-hud">
+                <span id="hud-alert-pill" class="pill pill-cyan">NOMINAL</span>
+                <span id="hud-angles">Hip L/R: — · Knee L/R: —</span>
+              </div>
+            </div>
+
+            <div class="twin-controls">
+              <button id="twin-play-btn" class="btn btn-primary btn-sm">Pause</button>
+              <input type="range" id="twin-scrubber" min="0" max="100" value="0" />
+              <select id="twin-speed-select" class="compact-select">
+                <option value="0.25">0.25x</option>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x</option>
+              </select>
+            </div>
+
+            <div class="gait-mini-grid" id="cockpit-gait-kpis"></div>
+          </article>
+        </div>
+
+        <!-- Row 3: Safety & Therapy Plans (50%) + AI-5 Clinical Brief & Sign-Off (50%) -->
+        <div class="bento-row bento-50-50">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Safety Screen &amp; Therapy Eligibility</h2>
+                <p class="card-sub">Deterministic contraindication screening &amp; clinical pattern evidence</p>
+              </div>
+              <button id="refresh-diagnosis-btn" class="btn btn-ghost btn-sm">Refresh Analysis</button>
+            </div>
+
+            <div id="safety-alerts-box" class="stack-gap"></div>
+            <div id="clinical-findings-box" class="stack-gap"></div>
+
+            <div class="sub-block">
+              <div class="sub-title">Candidate SCI Exoskeleton Plans (Safety-Filtered)</div>
+              <div id="plan-gate-box" class="plan-grid"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Automated Clinical Brief &amp; Sign-Off</h2>
+                <p class="card-sub" id="report-meta-sub">Zero-input synthesis grounded in verified Q1/Q2 DOIs</p>
+              </div>
+              <div class="btn-group">
+                <button id="run-cached-report-btn" class="btn btn-ghost btn-sm">Cached</button>
+                <button id="run-live-report-btn" class="btn btn-primary btn-sm">Run Live Qwen2.5</button>
+              </div>
+            </div>
+
+            <div id="ai5-report-body" class="report-body">
+              <div class="muted-state">Select a patient to load automated clinical synthesis...</div>
+            </div>
+
+            <div id="ai5-citations-strip" class="citations-row"></div>
+
+            <div class="signoff-card">
+              <div class="sub-title">Clinician Sign-Off (Saved to SQLite)</div>
+              <div class="signoff-form">
+                <div class="signoff-row">
+                  <select id="signoff-status" class="compact-select">
+                    <option value="approved">Approve Recommended Plan</option>
+                    <option value="modified">Approve With Modifications</option>
+                    <option value="rejected">Hold / Reject Exoskeleton Plan</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="signoff-plan"
+                    class="text-input"
+                    value="Standard Overground Exo Training (3x/wk)"
+                    placeholder="Selected / Modified FITT plan"
+                  />
+                </div>
+                <textarea
+                  id="signoff-notes"
+                  class="text-area"
+                  rows="2"
+                  placeholder="Optional physiotherapist clinical notes, strap adjustments, or BP checks..."
+                ></textarea>
+                <div class="signoff-actions">
+                  <button id="save-signoff-btn" class="btn btn-primary">Record Clinician Sign-Off</button>
+                  <span id="signoff-feedback" class="feedback-msg"></span>
+                </div>
+              </div>
+              <div id="signoff-history" class="signoff-history"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: HARDWARE & 50 HZ TELEMETRY -->
+      <section class="view-panel" id="view-hardware">
+        <div class="bento-row bento-50-50">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Actuator Health Gauges <span class="pill pill-amber">SIMULATED DEMO LIMIT (65 °C / 12 A)</span></h2>
+                <p class="card-sub">Isolation Forest wear scoring + thermal/current margin monitoring</p>
+              </div>
+              <select id="hw-scenario-select" class="compact-select">
+                <option value="normal">Normal Walking (50 Hz)</option>
+                <option value="asymmetry">Gait Asymmetry &gt; 15%</option>
+                <option value="fatigue">Late-Bout Fatigue</option>
+                <option value="thermal">Motor Thermal &gt; 65 °C</option>
+                <option value="overcurrent_fault">Actuator Overcurrent &gt; 12 A</option>
+              </select>
+            </div>
+            <div id="hw-gauges-grid" class="hw-gauges-grid"></div>
+            <div id="hw-waveform-wrap" class="chart-wrap"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Bearing Fault Benchmark (CWRU · 161 Files)</h2>
+                <p class="card-sub">Transferable vibration ML benchmark — not Cosmos OEM actuator validation</p>
+              </div>
+              <span class="pill pill-purple">RANDOM FOREST · FILE-SPLIT</span>
+            </div>
+            <div id="cwru-benchmark-box" class="stack-gap"></div>
+
+            <div class="sub-block">
+              <div class="sub-title">Recent Simulated Maintenance &amp; Degradation Log</div>
+              <div id="maint-events-table" class="table-scroll"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: EVIDENCE & DOCTOR Q&A -->
+      <section class="view-panel" id="view-evidence">
+        <div class="bento-row bento-50-50">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Offline Q1/Q2 SCI Literature Explorer</h2>
+                <p class="card-sub">BM25 search across 9,848 verified SCI &amp; exoskeleton chunks (100% DB DOIs)</p>
+              </div>
+            </div>
+            <div class="search-bar-row">
+              <input
+                type="text"
+                id="rag-query-input"
+                class="text-input"
+                value="autonomic dysreflexia T6 blood pressure spinal cord injury exoskeleton"
+                placeholder="Search clinical SCI rehabilitation literature..."
+              />
+              <button id="rag-search-btn" class="btn btn-primary">Search</button>
+            </div>
+            <div id="rag-results-box" class="stack-gap"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Optional Clinician Q&amp;A Copilot</h2>
+                <p class="card-sub">Grounded strictly on the active patient's isolated chart + verified DOIs</p>
+              </div>
+            </div>
+            <div class="search-bar-row">
+              <input
+                type="text"
+                id="qa-question-input"
+                class="text-input"
+                value="What exoskeleton cadence and blood pressure precautions apply to this patient?"
+                placeholder="Ask a follow-up clinical question..."
+              />
+              <button id="qa-ask-btn" class="btn btn-primary">Ask Copilot</button>
+            </div>
+            <div id="qa-answer-box" class="report-body">
+              <div class="muted-state">Optional Q&amp;A is ready whenever you want to query this patient's record.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/vendor/three.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
