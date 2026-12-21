@@ -164,7 +164,13 @@ def load_single_sci_patient_bundle(
         gait_rows = [
             dict(r)
             for r in con.execute(
-                "SELECT * FROM gait_measurements WHERE patient_id = ? ORDER BY gait_id ASC",
+                """
+                SELECT gm.*
+                FROM gait_measurements gm
+                LEFT JOIN rehabilitation_sessions rs ON gm.session_id = rs.session_id
+                WHERE gm.patient_id = ?
+                ORDER BY COALESCE(rs.session_number, 0) ASC, gm.rowid ASC
+                """,
                 (pid,),
             ).fetchall()
         ]

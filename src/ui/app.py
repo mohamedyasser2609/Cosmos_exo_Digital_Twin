@@ -3,7 +3,7 @@ M4-2 · 4-Tab Streamlit Clinical Cockpit for Cosmos Bionics Digital Twin (Phase 
 
 Tabs:
   1. Overview & Safety
-  2. 3D Gait & Biomechanics
+  2. Gait & Biomechanics
   3. Recovery Forecast & Therapy Plans
   4. Exoskeleton Hardware Health
 
@@ -36,6 +36,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.ui.clinical_sections import (
+    _render_tab_diagnosis,
+    _render_tab_rag_search,
+    _render_tab_copilot,
+)
+from src.ui.tab_hardware import render_tab_hardware
 from src.ui.data_access import (
     SHOWCASE_PATIENT_LABELS,
     compute_day1_prior_bands,
@@ -78,24 +84,41 @@ def _inject_local_css() -> None:
         """
         <style>
         .cosmos-banner {
+            color: #E2E8F0;
             padding: 14px 18px;
             border-radius: 10px;
-            border: 1px solid #CBD5E1;
-            background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            border: 1px solid #334155;
+            background: linear-gradient(135deg, #172334 0%, #1B293C 100%);
             margin-bottom: 14px;
         }
         .cosmos-card {
+            color: #E2E8F0;
             padding: 12px 16px;
             border-radius: 8px;
-            border: 1px solid #E2E8F0;
-            background-color: #FFFFFF;
+            border: 1px solid #334155;
+            background-color: #182334;
             margin-bottom: 10px;
+        }
+        [data-testid="stMetric"] {
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: rgba(148, 163, 184, 0.08);
+        }
+        .stTabs [data-baseweb="tab-list"] { gap: 8px; }
+        .cosmos-banner h2 { color: #F1F5F9; }
+        .cosmos-banner code, .cosmos-disclaimer code {
+            color: #C5E3FF;
+            background: #26364A;
+            border-radius: 4px;
+            padding: 1px 4px;
         }
         .cosmos-disclaimer {
             padding: 10px 14px;
             border-radius: 8px;
             border-left: 4px solid #0284C7;
-            background-color: #F0F9FF;
+            background-color: #172B3D;
+            color: #DCEAF7;
             font-size: 0.9rem;
             margin-bottom: 12px;
         }
@@ -181,7 +204,7 @@ def _render_patient_header(bundle: dict[str, Any]) -> None:
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <div>
                     <h2 style="margin:0;padding:0;">{html.escape(bundle['patient_id'])} · Spinal Cord Injury (SCI)</h2>
-                    <div style="color:#334155;font-size:0.92rem;margin-top:4px;">
+                    <div style="color:#B8C7DA;font-size:0.92rem;margin-top:4px;">
                         Level: <strong>{html.escape(str(prof.get('injury_level') or '—'))}</strong> &nbsp;|&nbsp;
                         AIS: <strong>{html.escape(str(prof.get('ais_grade') or '—'))}</strong> &nbsp;|&nbsp;
                         Age/Sex: <strong>{html.escape(str(prof.get('age') or '—'))} / {html.escape(str(prof.get('sex') or '—'))}</strong> &nbsp;|&nbsp;
@@ -304,7 +327,7 @@ def _render_tab_overview_safety(bundle: dict[str, Any]) -> None:
 
 
 def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> None:
-    st.subheader("3D Exoskeleton Twin & 50 Hz Biomechanics (`AI 1`)")
+    st.subheader("50 Hz Gait & Biomechanics (`AI 1`)")
     st.info(
         "**Biomechanical Honesty Rule:** Actuator angles (`robot_hip_angle_*_deg`, `robot_knee_angle_*_deg`) and "
         "`measured_motor_torque_nm` represent **exoskeleton telemetry** — never conflated with "
@@ -318,6 +341,11 @@ def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> 
             unsafe_allow_html=True,
         )
         df_t = pd.DataFrame(patient_telem)
+        if "session_id" in df_t.columns:
+            session_ids = df_t["session_id"].dropna().unique().tolist()
+            if session_ids:
+                selected_session = st.selectbox("Replay session", session_ids, key="gait_patient_session")
+                df_t = df_t[df_t["session_id"] == selected_session].copy()
     else:
         st.warning(
             f"**No 50 Hz exoskeleton sensor log is attached directly to `{bundle['patient_id']}` yet.** "
@@ -369,8 +397,7 @@ def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> 
     )
     st.plotly_chart(fig_angles, use_container_width=True)
 
-    col_fp, col_3d = st.columns([3, 2])
-    with col_fp:
+    with st.container():
         fig_fp = go.Figure()
         fig_fp.add_trace(
             go.Scatter(
@@ -399,25 +426,7 @@ def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> 
         )
         st.plotly_chart(fig_fp, use_container_width=True)
 
-    with col_3d:
-        st.markdown(
-            """
-            <div class="cosmos-card">
-                <h4 style="margin-top:0;">Offline 3D Human+Exo Viewer Slot (<code>M3-2 / M3-5</code>)</h4>
-                <p style="font-size:0.9rem;color:#334155;">
-                    Omar's procedural <code>Three.js</code> articulated lower-limb + exoskeleton rig
-                    (<code>src/ui/components/viewer_3d.py</code> with local <code>three.min.js</code>)
-                    will embed directly here in Week 2–3 with amber/red joint glow alerts.
-                </p>
-                <ul style="font-size:0.85rem;color:#475569;">
-                    <li>Normal: Steel-Cyan</li>
-                    <li>Asymmetry &gt; 15%: <strong>Amber (#F59E0B)</strong></li>
-                    <li>Motor Temp &gt; 65 °C / Fault: <strong>Pulsing Red (#EF4444)</strong></li>
-                </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+
 
 
 def _render_tab_forecast_plans(bundle: dict[str, Any], priors: dict[str, Any]) -> None:
@@ -617,7 +626,7 @@ def _render_tab_hardware_health(
                 <strong>CWRU Bearing Vibration Fault-Detection Benchmark (161 <code>.mat</code> Files)</strong>
                 {provenance_badge_html('measured', 'TRANSFERABLE BENCHMARK · NOT COSMOS OEM')}
             </div>
-            <p style="font-size:0.9rem;color:#334155;margin-top:8px;margin-bottom:0;">
+            <p style="font-size:0.9rem;color:#B8C7DA;margin-top:8px;margin-bottom:0;">
                 The CWRU bearing Random Forest classifier (Track 5 <code>M5-2</code>, strict file-level 80/20 split)
                 and Isolation Forest joint health gauges (<code>M5-3</code>, <code>M5-4</code>) plug into this tab as a
                 <strong>transferable bearing vibration benchmark</strong> — never represented as OEM validation of Cosmos Bionics actuators.
@@ -650,12 +659,15 @@ def main() -> None:
 
     _render_patient_header(bundle)
 
-    tab1, tab2, tab3, tab4 = st.tabs(
+    use_cache = st.sidebar.checkbox("Use cached clinical reports", value=True)
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
         [
             "1. Overview & Safety",
-            "2. 3D Gait & Biomechanics",
+            "2. Gait & Biomechanics",
             "3. Recovery Forecast & Therapy Plans",
-            "4. Exoskeleton Hardware Health",
+            "4. Hardware Health",
+            "5. Clinical Insights",
+            "6. Clinical Report",
         ]
     )
 
@@ -666,7 +678,13 @@ def main() -> None:
     with tab3:
         _render_tab_forecast_plans(bundle, priors)
     with tab4:
-        _render_tab_hardware_health(bundle, limits, proto_telem, maint_events)
+        render_tab_hardware(bundle, limits, proto_telem, maint_events)
+    with tab5:
+        _render_tab_diagnosis(selected_id, None)
+        st.divider()
+        _render_tab_rag_search()
+    with tab6:
+        _render_tab_copilot(selected_id, None, use_cache)
 
 
 if __name__ == "__main__":
