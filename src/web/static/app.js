@@ -7,9 +7,6 @@ const state = {
   diagnosis: null,
   activeMetric: "lems",
   replayData: null,
-  replayIndex: 0,
-  replayPlaying: true,
-  replaySpeed: 1.0,
   hwData: null,
 };
 
@@ -63,7 +60,6 @@ function setupNavigation() {
       const target = btn.dataset.view;
       document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
       document.getElementById(`view-${target}`).classList.add("active");
-      if (target === "cockpit") resizeThree();
       if (target === "hardware" && !state.hwData) loadHardwareView();
     });
   });
@@ -305,169 +301,63 @@ function renderTrajectoryChart() {
     .join("");
 }
 
-/* ---------- Three.js Offline 3D Exoskeleton Twin ---------- */
-let threeCtx = null;
-
-function initThreeRig() {
-  const host = document.getElementById("twin-canvas-host");
-  if (!window.THREE || !host) {
-    host.innerHTML = `<div class="muted-state" style="padding:20px;">3D vendor library unavailable offline.</div>`;
+/* ---------- 50 Hz Gait Biomechanics Waveform (Unity handles 3D separately) ---------- */
+function renderGaitWaveform(data) {
+  const wrap = document.getElementById("gait-waveform-wrap");
+  const frames = (data && data.frames) || [];
+  if (!frames.length) {
+    wrap.innerHTML = `<div class="muted-state" style="padding:32px;text-align:center;">No 50 Hz frames available.</div>`;
     return;
   }
-  const THREE = window.THREE;
-  const w = host.clientWidth || 440;
-  const h = host.clientHeight || 250;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 50);
-  camera.position.set(1.8, 1.05, 2.3);
-  camera.lookAt(0, 0.72, 0);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  host.innerHTML = "";
-  host.appendChild(renderer.domElement);
-
-  scene.add(new THREE.AmbientLight(0xdbeafe, 0.75));
-  const dir = new THREE.DirectionalLight(0xffffff, 1.0);
-  dir.position.set(2.5, 4, 3);
-  scene.add(dir);
-
-  const grid = new THREE.GridHelper(4, 16, 0x334155, 0x1e293b);
-  scene.add(grid);
-
-  const boneMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.55 });
-  const exoMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.35 });
-  const motorMatL = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 });
-  const motorMatR = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 });
-
-  const pelvis = new THREE.Group();
-  pelvis.position.set(0, 0.98, 0);
-  scene.add(pelvis);
-
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.42, 0.16), boneMat);
-  torso.position.y = 0.28;
-  pelvis.add(torso);
-  const harness = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.12, 0.21), exoMat);
-  pelvis.add(harness);
-
-  function buildLeg(xOffset, ringMat) {
-    const hip = new THREE.Group();
-    hip.position.set(xOffset, -0.02, 0);
-    pelvis.add(hip);
-
-    const hipMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.07, 18), ringMat);
-    hipMotor.rotation.z = Math.PI / 2;
-    hip.add(hipMotor);
-
-    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.42, 12), boneMat);
-    thigh.position.y = -0.21;
-    hip.add(thigh);
-    const strutT = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.40, 0.035), exoMat);
-    strutT.position.set(Math.sign(xOffset) * 0.065, -0.21, 0);
-    hip.add(strutT);
-
-    const knee = new THREE.Group();
-    knee.position.set(0, -0.43, 0);
-    hip.add(knee);
-
-    const kneeMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.065, 18), ringMat);
-    kneeMotor.rotation.z = Math.PI / 2;
-    knee.add(kneeMotor);
-
-    const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.032, 0.42, 12), boneMat);
-    shank.position.y = -0.21;
-    knee.add(shank);
-    const strutS = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.40, 0.032), exoMat);
-    strutS.position.set(Math.sign(xOffset) * 0.06, -0.21, 0);
-    knee.add(strutS);
-
-    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.04, 0.21), exoMat);
-    foot.position.set(0, -0.44, 0.05);
-    knee.add(foot);
-    return { hip, knee };
-  }
-
-  const legL = buildLeg(-0.14, motorMatL);
-  const legR = buildLeg(0.14, motorMatR);
-
-  // Orbit drag
-  let dragging = false, prevX = 0, yaw = 0.65;
-  renderer.domElement.addEventListener("pointerdown", (e) => { dragging = true; prevX = e.clientX; });
-  window.addEventListener("pointerup", () => { dragging = false; });
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    yaw += (e.clientX - prevX) * 0.01;
-    prevX = e.clientX;
-    camera.position.x = Math.sin(yaw) * 2.5;
-    camera.position.z = Math.cos(yaw) * 2.5;
-    camera.lookAt(0, 0.72, 0);
-  });
-
-  threeCtx = { renderer, scene, camera, legL, legR, motorMatL, motorMatR, host };
-  let lastTs = performance.now();
-  function animate(now) {
-    requestAnimationFrame(animate);
-    const dt = (now - lastTs) / 1000.0;
-    lastTs = now;
-    if (state.replayData && state.replayData.frames?.length && state.replayPlaying) {
-      state.replayIndex = (state.replayIndex + dt * (state.replayData.sampling_hz || 50) * state.replaySpeed) % state.replayData.frames.length;
-      applyReplayFrame(Math.floor(state.replayIndex));
-    }
-    renderer.render(scene, camera);
-  }
-  requestAnimationFrame(animate);
-}
-
-function resizeThree() {
-  if (!threeCtx || !threeCtx.host) return;
-  const w = threeCtx.host.clientWidth || 440;
-  const h = threeCtx.host.clientHeight || 250;
-  threeCtx.camera.aspect = w / h;
-  threeCtx.camera.updateProjectionMatrix();
-  threeCtx.renderer.setSize(w, h);
-}
-
-function applyReplayFrame(idx) {
-  if (!threeCtx || !state.replayData?.frames?.length) return;
-  const frames = state.replayData.frames;
-  const f = frames[Math.max(0, Math.min(idx, frames.length - 1))];
-  const deg2rad = Math.PI / 180.0;
-
-  threeCtx.legL.hip.rotation.x = -Number(f.hip_l || 0) * deg2rad;
-  threeCtx.legR.hip.rotation.x = -Number(f.hip_r || 0) * deg2rad;
-  threeCtx.legL.knee.rotation.x = Number(f.knee_l || 0) * deg2rad;
-  threeCtx.legR.knee.rotation.x = Number(f.knee_r || 0) * deg2rad;
-
-  // Dynamic alert ring colors (Cyan nominal / Amber warning / Red critical)
-  let colorHex = 0x38bdf8;
+  const peakFrame = frames.reduce((best, f) =>
+    f.alert_level === "critical" || (f.alert_level === "warning" && best.alert_level === "nominal") ? f : best,
+    frames[0]
+  );
   let badgeCls = "pill-cyan";
-  if (f.alert_level === "critical") { colorHex = 0xef4444; badgeCls = "pill-red"; }
-  else if (f.alert_level === "warning") { colorHex = 0xf59e0b; badgeCls = "pill-amber"; }
+  if (peakFrame.alert_level === "critical") badgeCls = "pill-red";
+  else if (peakFrame.alert_level === "warning") badgeCls = "pill-amber";
 
-  threeCtx.motorMatL.color.setHex(colorHex);
-  threeCtx.motorMatL.emissive.setHex(colorHex);
-  threeCtx.motorMatR.color.setHex(colorHex);
-  threeCtx.motorMatR.emissive.setHex(colorHex);
+  const pill = document.getElementById("gait-alert-pill");
+  pill.className = `pill ${badgeCls}`;
+  pill.textContent = `${String(peakFrame.alert_level || "nominal").toUpperCase()} · PEAK ${fmt(Math.max(...frames.map((f) => Number(f.motor_temp_c || 0))), 1)} °C`;
+  document.getElementById("gait-stream-meta").textContent =
+    `${frames.length} samples @ ${data.sampling_hz || 50} Hz · Domain: ${data.angle_domain || "robot_actuator"}`;
 
-  const scrubber = document.getElementById("twin-scrubber");
-  scrubber.max = String(Math.max(frames.length - 1, 1));
-  scrubber.value = String(idx);
+  const W = 520, H = 195, ML = 42, MR = 16, MT = 18, MB = 26;
+  const cw = W - ML - MR, ch = H - MT - MB;
+  const allVals = frames.flatMap((f) => [Number(f.knee_l || 0), Number(f.knee_r || 0), Number(f.hip_l || 0)]);
+  const minV = Math.min(...allVals, -10);
+  const maxV = Math.max(...allVals, 60);
+  const step = Math.max(1, Math.floor(frames.length / 120));
+  const xOf = (i) => ML + (i / Math.max(frames.length - 1, 1)) * cw;
+  const yOf = (v) => MT + ch - ((v - minV) / Math.max(maxV - minV, 1e-6)) * ch;
 
-  const hudPill = document.getElementById("hud-alert-pill");
-  hudPill.className = `pill ${badgeCls}`;
-  hudPill.textContent = `${String(f.alert_level || "nominal").toUpperCase()} · ${fmt(f.motor_temp_c, 1)} °C`;
-  document.getElementById("hud-angles").textContent =
-    `Hip L/R ${fmt(f.hip_l, 0)}°/${fmt(f.hip_r, 0)}° · Knee L/R ${fmt(f.knee_l, 0)}°/${fmt(f.knee_r, 0)}°`;
+  const ptsKneeL = [], ptsKneeR = [], ptsHipL = [];
+  for (let i = 0; i < frames.length; i += step) {
+    ptsKneeL.push(`${xOf(i)},${yOf(Number(frames[i].knee_l || 0))}`);
+    ptsKneeR.push(`${xOf(i)},${yOf(Number(frames[i].knee_r || 0))}`);
+    ptsHipL.push(`${xOf(i)},${yOf(Number(frames[i].hip_l || 0))}`);
+  }
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="195">
+      <line x1="${ML}" y1="${yOf(0)}" x2="${W - MR}" y2="${yOf(0)}" stroke="rgba(148,163,184,0.2)" stroke-dasharray="3,4"/>
+      <polyline points="${ptsKneeL.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.1"/>
+      <polyline points="${ptsKneeR.join(" ")}" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <polyline points="${ptsHipL.join(" ")}" fill="none" stroke="#a78bfa" stroke-width="1.6"/>
+      <text x="${ML}" y="12" fill="#38bdf8" font-size="10">Left Knee °</text>
+      <text x="${ML + 74}" y="12" fill="#f59e0b" font-size="10">Right Knee °</text>
+      <text x="${ML + 154}" y="12" fill="#a78bfa" font-size="10">Left Hip °</text>
+      <text x="${ML}" y="${H - 6}" fill="#64748b" font-size="10">Time (50 Hz Robot Actuator Angles)</text>
+    </svg>`;
 }
 
 async function loadScenarioReplay(scenarioKey) {
   try {
     const data = await apiJson(`/api/telemetry/replay/${encodeURIComponent(scenarioKey)}`);
     state.replayData = data;
-    state.replayIndex = 0;
-    applyReplayFrame(0);
+    renderGaitWaveform(data);
     const gs = data.gait_summary || {};
     document.getElementById("cockpit-gait-kpis").innerHTML = `
       <div class="mini-stat"><div class="mini-stat-label">Cadence</div><div class="mini-stat-val">${fmt(gs.cadence_steps_min, 1)} /min</div></div>
@@ -476,7 +366,7 @@ async function loadScenarioReplay(scenarioKey) {
       <div class="mini-stat"><div class="mini-stat-label">Knee ROM</div><div class="mini-stat-val">${fmt(gs.knee_rom_deg, 1)}°</div></div>
     `;
   } catch (err) {
-    document.getElementById("hud-angles").textContent = `Replay error: ${err.message}`;
+    document.getElementById("gait-stream-meta").textContent = `Telemetry error: ${err.message}`;
   }
 }
 
@@ -744,32 +634,17 @@ async function runQaCopilot() {
 /* ---------- Boot ---------- */
 async function boot() {
   setupNavigation();
-  initThreeRig();
 
   document.getElementById("showcase-only-toggle").addEventListener("change", renderPatientList);
   document.getElementById("patient-search").addEventListener("input", renderPatientList);
   document.getElementById("cockpit-scenario-select").addEventListener("change", (e) => loadScenarioReplay(e.target.value));
   document.getElementById("hw-scenario-select").addEventListener("change", (e) => loadHardwareScenario(e.target.value));
-  document.getElementById("twin-play-btn").addEventListener("click", (e) => {
-    state.replayPlaying = !state.replayPlaying;
-    e.target.textContent = state.replayPlaying ? "Pause" : "Play";
-  });
-  document.getElementById("twin-scrubber").addEventListener("input", (e) => {
-    state.replayPlaying = false;
-    document.getElementById("twin-play-btn").textContent = "Play";
-    state.replayIndex = Number(e.target.value);
-    applyReplayFrame(state.replayIndex);
-  });
-  document.getElementById("twin-speed-select").addEventListener("change", (e) => {
-    state.replaySpeed = Number(e.target.value);
-  });
   document.getElementById("refresh-diagnosis-btn").addEventListener("click", () => selectPatient(state.selectedId));
   document.getElementById("run-cached-report-btn").addEventListener("click", () => loadClinicalReport(true));
   document.getElementById("run-live-report-btn").addEventListener("click", () => loadClinicalReport(false));
   document.getElementById("save-signoff-btn").addEventListener("click", saveSignoff);
   document.getElementById("rag-search-btn").addEventListener("click", runRagSearch);
   document.getElementById("qa-ask-btn").addEventListener("click", runQaCopilot);
-  window.addEventListener("resize", resizeThree);
 
   const pData = await apiJson("/api/patients");
   state.patients = pData.patients || [];

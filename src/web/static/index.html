@@ -110,8 +110,8 @@
           <article class="card">
             <div class="card-header">
               <div>
-                <h2>3D Exoskeleton Replay <span class="pill pill-amber">SIMULATED RIG</span></h2>
-                <p class="card-sub" id="twin-sub-label">50 Hz filtered joint kinematics · Unity stream ready (`127.0.0.1:8765`)</p>
+                <h2>50 Hz Gait Biomechanics <span class="pill pill-amber">SIMULATED SCENARIO</span></h2>
+                <p class="card-sub">Filtered robot joint angles &amp; Unity 3D stream payload (<code>127.0.0.1:8765</code>)</p>
               </div>
               <select id="cockpit-scenario-select" class="compact-select">
                 <option value="normal">Normal Walk (50 Hz)</option>
@@ -121,23 +121,12 @@
               </select>
             </div>
 
-            <div class="twin-viewport-wrap">
-              <div id="twin-canvas-host" class="twin-canvas-host"></div>
-              <div class="twin-hud">
-                <span id="hud-alert-pill" class="pill pill-cyan">NOMINAL</span>
-                <span id="hud-angles">Hip L/R: — · Knee L/R: —</span>
-              </div>
+            <div class="status-strip-row">
+              <span id="gait-alert-pill" class="pill pill-cyan">NOMINAL</span>
+              <span id="gait-stream-meta" class="muted-state">Loading 50 Hz DSP summary...</span>
             </div>
 
-            <div class="twin-controls">
-              <button id="twin-play-btn" class="btn btn-primary btn-sm">Pause</button>
-              <input type="range" id="twin-scrubber" min="0" max="100" value="0" />
-              <select id="twin-speed-select" class="compact-select">
-                <option value="0.25">0.25x</option>
-                <option value="0.5">0.5x</option>
-                <option value="1" selected>1.0x</option>
-              </select>
-            </div>
+            <div id="gait-waveform-wrap" class="chart-wrap"></div>
 
             <div class="gait-mini-grid" id="cockpit-gait-kpis"></div>
           </article>
@@ -303,7 +292,6 @@
     </main>
   </div>
 
-  <script src="/vendor/three.min.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

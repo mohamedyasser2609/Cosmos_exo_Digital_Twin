@@ -23,19 +23,20 @@ def test_static_frontend_has_zero_external_cdn_links() -> None:
         assert "https://" not in txt, f"External HTTPS link found in {fname}"
 
 
-def test_web_app_serves_html_and_vendor_threejs() -> None:
+def test_web_app_serves_html_without_3d_viewer() -> None:
     client = TestClient(create_app())
     r_idx = client.get("/")
     assert r_idx.status_code == 200
     assert "Cosmos Bionics" in r_idx.text
-    assert "/vendor/three.min.js" in r_idx.text
+    assert "three.min.js" not in r_idx.text
+    assert "THREE" not in (STATIC_DIR / "app.js").read_text(encoding="utf-8")
 
     r_css = client.get("/static/app.css")
     assert r_css.status_code == 200
     r_js = client.get("/static/app.js")
     assert r_js.status_code == 200
-    r_three = client.get("/vendor/three.min.js")
-    assert r_three.status_code == 200
+    r_vendor = client.get("/vendor/three.min.js")
+    assert r_vendor.status_code == 404
 
 
 def test_patients_and_strict_single_patient_isolation() -> None:

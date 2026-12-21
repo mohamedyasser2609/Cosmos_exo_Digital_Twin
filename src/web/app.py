@@ -48,7 +48,6 @@ from src.ui.data_access import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
-VENDOR_DIR = PROJECT_ROOT / "src" / "ui" / "components" / "vendor"
 SCENARIOS_DIR = PROJECT_ROOT / "data" / "simulated" / "scenarios"
 CWRU_METRICS_PATH = PROJECT_ROOT / "models" / "cwru_metrics.json"
 
@@ -84,8 +83,6 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
 
     if STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-    if VENDOR_DIR.is_dir():
-        app.mount("/vendor", StaticFiles(directory=str(VENDOR_DIR)), name="vendor")
 
     def _db() -> Path:
         return Path(app.state.db_path)

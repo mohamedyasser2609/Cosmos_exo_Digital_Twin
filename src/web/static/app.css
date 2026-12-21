@@ -549,47 +549,13 @@ body {
   font-size: 12px;
 }
 
-/* 3D Viewport */
-.twin-viewport-wrap {
-  position: relative;
-  height: 250px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #162238 0%, #070b14 100%);
-}
-
-.twin-canvas-host {
-  width: 100%;
-  height: 100%;
-}
-
-.twin-hud {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 8px;
+/* 50 Hz Gait Waveform Status Strip */
+.status-strip-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  background: rgba(7, 11, 20, 0.78);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 4px 9px;
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.twin-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.twin-controls input[type="range"] {
-  flex: 1;
-  accent-color: var(--accent-cyan);
+  flex-wrap: wrap;
 }
 
 .gait-mini-grid {
