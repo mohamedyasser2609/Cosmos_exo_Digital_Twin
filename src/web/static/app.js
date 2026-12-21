@@ -427,14 +427,18 @@ function renderSafetyAndFindings() {
   document.getElementById("plan-gate-box").innerHTML = allowedHtml + blockedHtml;
 }
 
+function renderInlineMd(text) {
+  return esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+
 function renderMarkdownSimple(md) {
   const lines = String(md || "").split("\n");
   return lines
     .map((line) => {
-      if (line.startsWith("### ")) return `<h3>${esc(line.slice(4))}</h3>`;
-      if (line.startsWith("- ")) return `<div>• ${esc(line.slice(2))}</div>`;
+      if (line.startsWith("### ")) return `<h3>${renderInlineMd(line.slice(4))}</h3>`;
+      if (line.startsWith("- ")) return `<div>• ${renderInlineMd(line.slice(2))}</div>`;
       if (!line.trim()) return `<div style="height:6px"></div>`;
-      return `<div>${esc(line)}</div>`;
+      return `<div>${renderInlineMd(line)}</div>`;
     })
     .join("");
 }
@@ -447,7 +451,7 @@ async function loadClinicalReport(useCache = true) {
     const res = await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/report`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ use_cache }),
+      body: JSON.stringify({ use_cache: useCache }),
     });
     sub.textContent = `Mode: ${res.generation_mode} · Model: ${res.model} · ${res.latency_ms} ms · ${res.cited_dois.length} verified Q1/Q2 DOIs`;
     body.innerHTML = renderMarkdownSimple(res.report_markdown);

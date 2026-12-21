@@ -135,3 +135,15 @@ def test_offline_rag_and_diagnosis_endpoints() -> None:
     rag = r_rag.json()
     assert rag["count"] == 3
     assert all(h["doi"] for h in rag["hits"])
+
+    # Verify automated report endpoint + static JS payload uses valid useCache key
+    js_src = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+    assert "{ use_cache: useCache }" in js_src
+    assert "{ use_cache }" not in js_src
+
+    r_rep = client.post("/api/patients/EXOSTIM_S01/report", json={"use_cache": True})
+    assert r_rep.status_code == 200
+    rep = r_rep.json()
+    assert rep["patient_id"] == "EXOSTIM_S01"
+    assert rep["report_markdown"]
+    assert len(rep["cited_dois"]) >= 1
