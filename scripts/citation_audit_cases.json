@@ -1,0 +1,142 @@
+[
+  {
+    "id": "SCI01",
+    "query": "Does exoskeleton robotic training improve walking in chronic incomplete spinal cord injury in the WISE trial?",
+    "relevant_dois": [
+      "10.1038/s41393-022-00751-8"
+    ]
+  },
+  {
+    "id": "SCI02",
+    "query": "What does the Lokomat systematic review report about walking function after spinal cord injury?",
+    "relevant_dois": [
+      "10.1186/s12984-017-0232-3"
+    ]
+  },
+  {
+    "id": "SCI03",
+    "query": "What does the meta-analysis report about robot assisted gait training in spinal cord injury?",
+    "relevant_dois": [
+      "10.1155/2020/2102785"
+    ]
+  },
+  {
+    "id": "SCI04",
+    "query": "What is known about powered exoskeletons for bipedal locomotion after spinal cord injury?",
+    "relevant_dois": [
+      "10.1088/1741-2560/13/3/031001"
+    ]
+  },
+  {
+    "id": "SCI05",
+    "query": "How has a brain machine interface been used to control an ambulatory exoskeleton for SCI gait rehabilitation?",
+    "relevant_dois": [
+      "10.3389/fnins.2016.00359"
+    ]
+  },
+  {
+    "id": "SCI06",
+    "query": "What device training was described for thoracic and lumbar spinal cord injury using a powered exoskeleton?",
+    "relevant_dois": [
+      "10.1155/2016/8459018"
+    ]
+  },
+  {
+    "id": "SCI07",
+    "query": "What did the RAPPER II trial interim analysis examine in spinal cord injury?",
+    "relevant_dois": [
+      "10.1186/s12984-017-0274-6"
+    ]
+  },
+  {
+    "id": "SCI08",
+    "query": "What outcomes were described in the prospective cohort on retraining overground walking in a powered exoskeleton after SCI?",
+    "relevant_dois": [
+      "10.1186/s12984-019-0585-x"
+    ]
+  },
+  {
+    "id": "SCI09",
+    "query": "What evidence is reported for automated locomotor training in acute incomplete spinal cord injury?",
+    "relevant_dois": [
+      "10.1089/neu.2016.4643"
+    ]
+  },
+  {
+    "id": "SCI10",
+    "query": "What did the study of transcutaneous spinal cord stimulation combined with locomotor training examine for walking ability?",
+    "relevant_dois": [
+      "10.1038/s41393-021-00734-1"
+    ]
+  },
+  {
+    "id": "SCI11",
+    "query": "How was transcutaneous stimulation plus locomotor training compared with sham stimulation in chronic spinal cord injury?",
+    "relevant_dois": [
+      "10.1016/j.eclinm.2026.103802"
+    ]
+  },
+  {
+    "id": "SCI12",
+    "query": "How has sports training been studied in relation to balance after spinal cord injury?",
+    "relevant_dois": [
+      "10.3390/s24237808"
+    ]
+  },
+  {
+    "id": "SCI13",
+    "query": "How do people with incomplete spinal cord injury describe measuring balance challenge during rehabilitation?",
+    "relevant_dois": [
+      "10.1371/journal.pone.0352139"
+    ]
+  },
+  {
+    "id": "SCI14",
+    "query": "What research examines reticulospinal output in subacute spinal cord injury with spasticity?",
+    "relevant_dois": [
+      "10.1523/jneurosci.1980-25.2026"
+    ]
+  },
+  {
+    "id": "SCI15",
+    "query": "How was mobile gait analysis validated for slow walking in spinal cord injury?",
+    "relevant_dois": [
+      "10.3390/s21217381"
+    ]
+  },
+  {
+    "id": "SCI16",
+    "query": "What biomechanical differences were studied between able bodied and spinal cord injured people walking in an overground robotic exoskeleton?",
+    "relevant_dois": [
+      "10.1371/journal.pone.0262915"
+    ]
+  },
+  {
+    "id": "SCI17",
+    "query": "What was reported about mobility training and de adaptations with a wearable robot after spinal cord injury?",
+    "relevant_dois": [
+      "10.1186/s12883-016-0536-0"
+    ]
+  },
+  {
+    "id": "SCI18",
+    "query": "What are wheelchair users' perspectives after a walking program using a wearable exoskeleton?",
+    "relevant_dois": [
+      "10.1080/09638288.2024.2317994"
+    ]
+  },
+  {
+    "id": "SCI19",
+    "query": "Which physiotherapy interventions have been studied for spinal cord independence measure or functional independence measure scores?",
+    "relevant_dois": [
+      "10.1038/s41393-021-00638-0"
+    ]
+  },
+  {
+    "id": "SCI20",
+    "query": "What is the budget impact of robotic exoskeleton use for locomotor training following spinal cord injury?",
+    "relevant_dois": [
+      "10.1186/s12984-019-0639-0"
+    ]
+  }
+]
