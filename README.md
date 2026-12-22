@@ -41,7 +41,7 @@ Evidence-based lower-limb exoskeleton rehabilitation digital twin and clinical d
 | **Member 3** | **Omar** | `AI 1` + `3D` | 50 Hz Butterworth gait analyzer, offline Three.js Human+Exo 3D viewer, CSV uploader | Ready to start |
 | **Member 4** | **Hany** | `UI` + `PDF` | 4-tab Streamlit clinical cockpit, Plotly 80% fan charts, doctor sign-off, 1-page PDF | Ready to start |
 | **Track 5** | **M + P + F** | `AI 3` + `Ops` | CWRU file-split Random Forest, Isolation Forest motor health (`0–100%`), `run_offline.sh` | Ready to start |
-| **Track 6** | **M + P + F** | `DB` + `API` | Frozen Pydantic schemas, single-patient SQLite repository, FastAPI routes, leakage test | **Start First (`M6-1`)** |
+| **Track 6** | **M + P + F** | `DB` + `API` | Frozen Pydantic schemas, single-patient SQLite repository, FastAPI routes, leakage test | [M6-1 and M6-2 implementation and test results](docs/track6-handoff.md) |
 
 ### Recommended Build Order
 
@@ -116,6 +116,8 @@ Evidence-based lower-limb exoskeleton rehabilitation digital twin and clinical d
 | **6 · `M5-6`** | W3 | `tests/test_end_to_end_demo_cases.py` | Full integration pytest running all 4 showcase SCI cases (`DB → AI 1–5 → PDF bytes`). | `4/4` showcase cases pass end-to-end with zero errors. |
 
 ### Track 6 — M + P + F (Frozen Contracts, Isolated DB & FastAPI)
+
+Start with the [data flow and local API walkthrough](docs/track6-handoff.md) and [validated JSON examples](docs/track6_examples.json). Install `requirements-track6.txt` for the API or `requirements.txt` for the dashboard and cross-track tests.
 
 | Step | Week | Target File(s) | What to Build | Done When |
 | :--- | :---: | :--- | :--- | :--- |

@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import dataclasses
 import json
-import sqlite3
 import sys
 from pathlib import Path
 from typing import Any, Mapping
@@ -29,6 +28,7 @@ from src.clinical.safety_rules import (
     is_lesion_at_or_above_t6,
     load_limits,
 )
+from src.db import PatientIsolatedRepository, validate_single_patient_id
 from src.rag.retriever import search as rag_search
 
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "exo_digital_twin.db"
@@ -140,7 +140,13 @@ def analyze_clinical_patterns(
     sess = to_mapping(session_metrics)
     telem = to_mapping(telemetry_summary)
 
-    patient_id = str(prof.get("patient_id") or assess.get("patient_id") or gait.get("patient_id") or "").strip()
+    owners = {
+        validate_single_patient_id(row["patient_id"])
+        for row in (prof, assess, gait, sess, telem) if row.get("patient_id") is not None
+    }
+    if len(owners) > 1:
+        raise ValueError("Mixed patient inputs")
+    patient_id = next(iter(owners), "")
     condition = str(prof.get("condition") or "sci").strip().lower()
     rag_condition = "sci" if condition in ("sci", "spinal_cord_injury", "") else condition
 
@@ -458,52 +464,18 @@ def diagnose_patient_from_db(
     Strictly single-patient clinical diagnosis-support query against exo_digital_twin.db.
     Never reads or aggregates data from any other patient_id.
     """
-    pid = (patient_id or "").strip()
-    if not pid or "%" in pid or "*" in pid:
-        raise ValueError("diagnose_patient_from_db requires a single exact non-empty patient_id.")
-
-    con = sqlite3.connect(db_path)
-    con.row_factory = sqlite3.Row
-    cur = con.cursor()
-
-    prof_row = cur.execute(
-        "SELECT * FROM patient_profiles WHERE patient_id = ?",
-        (pid,),
-    ).fetchone()
-    if prof_row is None:
-        con.close()
-        raise KeyError(f"Patient {pid!r} not found in {db_path}")
-
-    if assessment_stage:
-        assess_row = cur.execute(
-            "SELECT * FROM clinical_assessments WHERE patient_id = ? AND assessment_stage = ? ORDER BY session_number DESC LIMIT 1",
-            (pid, assessment_stage.strip().lower()),
-        ).fetchone()
-    else:
-        assess_row = cur.execute(
-            "SELECT * FROM clinical_assessments WHERE patient_id = ? ORDER BY session_number DESC LIMIT 1",
-            (pid,),
-        ).fetchone()
-
-    sess_row = cur.execute(
-        "SELECT * FROM rehabilitation_sessions WHERE patient_id = ? ORDER BY session_number DESC LIMIT 1",
-        (pid,),
-    ).fetchone()
-
-    gait_row = None
-    if gait_metrics is None:
-        gait_row = cur.execute(
-            "SELECT * FROM gait_measurements WHERE patient_id = ? ORDER BY rowid DESC LIMIT 1",
-            (pid,),
-        ).fetchone()
-
-    con.close()
+    history = PatientIsolatedRepository(db_path).get_history_through(patient_id, assessment_stage)
+    assessment = history.assessments[-1].model_dump(mode="json") if history.assessments else None
+    if gait_metrics is None and history.gait_measurements:
+        gait_metrics = history.gait_measurements[-1].model_dump(mode="json")
+    if session_metrics is None and history.sessions:
+        session_metrics = history.sessions[-1].model_dump(mode="json")
 
     return analyze_clinical_patterns(
-        dict(prof_row),
-        assessment=dict(assess_row) if assess_row is not None else None,
-        gait_metrics=gait_metrics if gait_metrics is not None else (dict(gait_row) if gait_row is not None else None),
-        session_metrics=session_metrics if session_metrics is not None else (dict(sess_row) if sess_row is not None else None),
+        history.profile.model_dump(mode="json"),
+        assessment=assessment,
+        gait_metrics=gait_metrics,
+        session_metrics=session_metrics,
         telemetry_summary=telemetry_summary,
         k_papers=k_papers,
     )

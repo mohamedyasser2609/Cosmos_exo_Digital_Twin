@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -27,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from src.clinical.safety_rules import DEFAULT_LIMITS_PATH, check_patient, load_limits
+from src.db import PatientIsolatedRepository
 from src.gait.telemetry_features import (
     DEFAULT_DB_PATH,
     DEFAULT_LOWPASS_HZ,
@@ -207,21 +207,9 @@ def build_unity_payload(
 
 
 def _load_session_df_from_db(patient_id: str, session_id: str, db_path: Path = DEFAULT_DB_PATH) -> pd.DataFrame:
-    if not patient_id or any(c in patient_id for c in "*%? "):
-        raise ValueError(f"Invalid single patient_id: {patient_id!r}")
-    con = sqlite3.connect(db_path)
-    try:
-        df = pd.read_sql_query(
-            """
-            SELECT * FROM exoskeleton_telemetry
-            WHERE patient_id = ? AND session_id = ?
-            ORDER BY timestamp_sec ASC
-            """,
-            con,
-            params=(patient_id, session_id),
-        )
-    finally:
-        con.close()
+    repo = PatientIsolatedRepository(db_path, include_phase2_stroke=patient_id == "SIM_P001")
+    frames = repo.get_session_telemetry(patient_id, session_id)
+    df = pd.DataFrame([frame.model_dump(mode="json") for frame in frames])
     if df.empty:
         raise ValueError(f"No telemetry found in DB for patient_id={patient_id!r}, session_id={session_id!r}")
     return df

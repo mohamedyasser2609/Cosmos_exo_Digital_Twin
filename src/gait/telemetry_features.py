@@ -17,7 +17,6 @@ Enforces Cosmos Bionics guardrails:
 
 from __future__ import annotations
 
-import sqlite3
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -25,6 +24,9 @@ import numpy as np
 import pandas as pd
 import yaml
 from scipy.signal import butter, filtfilt, find_peaks
+
+from src.contracts.schemas import GaitSummary
+from src.db import PatientIsolatedRepository
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "exo_digital_twin.db"
@@ -532,7 +534,7 @@ def analyze_session(
         else None
     )
 
-    return {
+    return GaitSummary.model_validate({
         "patient_id": patient_id,
         "session_id": session_id,
         "sampling_hz": sampling_hz,
@@ -563,7 +565,7 @@ def analyze_session(
             if angle_domain == "robot_actuator"
             else "Angles derived from anatomical joint kinematics."
         ),
-    }
+    }).model_dump(mode="json")
 
 
 def analyze_db_session(
@@ -578,26 +580,10 @@ def analyze_db_session(
 
     Enforces strict single-patient isolation (rejects empty/wildcard `patient_id`).
     """
-    if not patient_id or not isinstance(patient_id, str) or any(c in patient_id for c in "*%? "):
-        raise ValueError(f"Invalid single patient_id: {patient_id!r}")
-    if not session_id or not isinstance(session_id, str):
-        raise ValueError(f"Invalid session_id: {session_id!r}")
-
-    con = sqlite3.connect(db_path)
-    con.row_factory = sqlite3.Row
-    try:
-        rows = con.execute(
-            """
-            SELECT * FROM exoskeleton_telemetry
-            WHERE patient_id = ? AND session_id = ?
-            ORDER BY timestamp_sec ASC
-            """,
-            (patient_id, session_id),
-        ).fetchall()
-    finally:
-        con.close()
-
+    # The offline prototype fixture is a simulated stroke case outside the SCI directory.
+    repo = PatientIsolatedRepository(db_path, include_phase2_stroke=patient_id == "SIM_P001")
+    rows = repo.get_session_telemetry(patient_id, session_id)
     if not rows:
         raise ValueError(f"No telemetry found for patient_id={patient_id!r}, session_id={session_id!r}")
 
-    return analyze_session([dict(r) for r in rows], limits_path=limits_path)
+    return analyze_session([r.model_dump(mode="json") for r in rows], limits_path=limits_path)

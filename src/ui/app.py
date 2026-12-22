@@ -9,7 +9,7 @@ Tabs:
 
 Enforces all 6 CEO rules:
   - Clinical decision-support copilot only (requires_clinician_signoff = True)
-  - 0.000% cross-patient learning (single-patient isolated SQLite queries)
+  - One selected SCI patient per clinical overview
   - 80% credible uncertainty bands + MCID thresholds (never point predictions)
   - Phase-1 SCI focus (v_sci_* views only; Phase-2 Stroke preserved untouched)
   - Explicit provenance badges (MEASURED / SIMULATED / CALCULATED / PUBLISHED_AGGREGATE)
@@ -17,21 +17,20 @@ Enforces all 6 CEO rules:
   - 100% offline execution (zero CDN links)
 """
 
-
-
-
 from __future__ import annotations
+
+import html
+import os
+import sqlite3
 import sys
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]  # repo root
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-    
-import html
-from typing import Any
-
+import httpx
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -157,8 +156,7 @@ def _render_sidebar(patients: list[dict[str, Any]]) -> str:
     )
 
     st.sidebar.info(
-        "**Strict Isolation Active (`0.000%` Leakage):** Every query filters `WHERE patient_id = ?` "
-        "against `v_sci_*` views. No cross-patient pooling."
+        "The overview uses one SCI patient at a time. Demo telemetry comes from a separate simulated recording."
     )
     st.sidebar.warning(
         "**Decision-Support Only:** All AI alerts, forecasts, and FITT options carry "
@@ -636,13 +634,22 @@ def main() -> None:
     )
     _inject_local_css()
 
-    patients = list_active_sci_patients()
+    api_url = os.getenv("COSMOS_API_URL")
+    try:
+        patients = list_active_sci_patients(api_url=api_url)
+    except (httpx.HTTPError, sqlite3.Error, ValueError):
+        st.error("Patient directory unavailable. Check the clinical data service.")
+        return
     if not patients:
         st.error("No active Phase-1 SCI patients found in `v_sci_patients`. Check `data/exo_digital_twin.db`.")
         return
 
     selected_id = _render_sidebar(patients)
-    bundle = load_single_sci_patient_bundle(selected_id)
+    try:
+        bundle = load_single_sci_patient_bundle(selected_id, api_url=api_url)
+    except (httpx.HTTPError, sqlite3.Error, ValueError):
+        st.error("Unable to load a validated overview for this patient.")
+        return
     limits = load_device_limits()
     priors = load_sci_priors()
     proto_telem = load_prototype_telemetry_sessions()

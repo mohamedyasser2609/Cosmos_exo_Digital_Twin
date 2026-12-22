@@ -15,6 +15,11 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
+import httpx
+from pydantic import TypeAdapter
+
+from src.contracts.schemas import PatientOverview, PatientSummary, TherapyPlanOption
+from src.db import DEFAULT_DB_PATH, PatientIsolatedRepository, validate_single_patient_id
 from src.clinical.safety_rules import (
     DEFAULT_LIMITS_PATH,
     check_patient,
@@ -24,15 +29,14 @@ from src.clinical.safety_rules import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "exo_digital_twin.db"
 DEFAULT_PRIORS_PATH = PROJECT_ROOT / "data" / "processed" / "sci_active" / "sci_exostim_priors_by_arm.json"
 DEFAULT_MANUAL_PATH = PROJECT_ROOT / "knowledge" / "clinical_assessments_manual.json"
 
 SHOWCASE_PATIENT_LABELS: dict[str, str] = {
     "EXOSTIM_S01": "EXOSTIM_S01 · Real Fast Responder (Measured)",
     "EXOSTIM_S03": "EXOSTIM_S03 · Real Plateau Case (Measured)",
-    "EXOSTIM_S04": "EXOSTIM_S04 · Real MAS=3 & T4 <= T6 Safety Case (Measured)",
-    "SIM_P016": "SIM_P016 · 16-Session Trajectory + 50 Hz Bench (Simulated)",
+    "EXOSTIM_S04": "EXOSTIM_S04 · Measured T4 Safety Case (Measured)",
+    "SIM_P016": "SIM_P016 · 16-Session Trajectory (Simulated)",
 }
 
 # Published SCI MCID values (from knowledge/clinical_assessments_manual.json)
@@ -77,44 +81,30 @@ WEEK1_SAMPLE_FITT_PLANS: tuple[dict[str, Any], ...] = (
 )
 
 
-def validate_single_patient_id(patient_id: Any) -> str:
-    """Enforce strict single non-empty patient_id (blocks wildcards, SQL patterns, and lists)."""
-    if not isinstance(patient_id, str):
-        raise ValueError("patient_id must be a single non-empty string.")
-    cleaned = patient_id.strip()
-    if not cleaned:
-        raise ValueError("patient_id must not be empty.")
-    if any(ch in cleaned for ch in ("*", "%", "?", ",", ";", " ")):
-        raise ValueError(f"Invalid multi-patient or wildcard patient_id: {patient_id!r}")
-    return cleaned
-
-
 def _connect(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
-    con = sqlite3.connect(db_path)
+    con = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     return con
 
 
-def list_active_sci_patients(db_path: Path = DEFAULT_DB_PATH) -> list[dict[str, Any]]:
-    """Return metadata list of the 42 Phase-1 SCI patients (ordered with showcase cases first)."""
-    con = _connect(db_path)
-    try:
-        rows = [
-            dict(r)
-            for r in con.execute(
-                """
-                SELECT patient_id, condition, age, sex, injury_level, ais_grade,
-                       source_dataset, provenance
-                FROM v_sci_patients
-                ORDER BY patient_id
-                """
-            ).fetchall()
-        ]
-    finally:
-        con.close()
+def _read_api(api_url: str, path: str) -> bytes:
+    response = httpx.get(api_url.rstrip("/") + path, timeout=5, trust_env=False)
+    response.raise_for_status()
+    return response.content
+
+
+def list_active_sci_patients(
+    db_path: Path = DEFAULT_DB_PATH, *, api_url: str | None = None
+) -> list[dict[str, Any]]:
+    """Keep showcase ordering in the presentation layer."""
+    if api_url:
+        patients = TypeAdapter(list[PatientSummary]).validate_json(_read_api(api_url, "/patients"))
+    else:
+        patients = PatientIsolatedRepository(db_path).list_patients()
+    rows = [p.model_dump(mode="json") for p in patients if p.condition == "sci"]
 
     showcase_order = {pid: idx for idx, pid in enumerate(SHOWCASE_PATIENT_LABELS)}
-    rows.sort(key=lambda r: (0 if r["patient_id"] in showcase_order else 1, showcase_order.get(r["patient_id"], 999), r["patient_id"]))
+    rows.sort(key=lambda r: (showcase_order.get(r["patient_id"], len(showcase_order)), r["patient_id"]))
     return rows
 
 
@@ -123,75 +113,21 @@ def load_single_sci_patient_bundle(
     *,
     db_path: Path = DEFAULT_DB_PATH,
     limits_path: Path = DEFAULT_LIMITS_PATH,
+    api_url: str | None = None,
 ) -> dict[str, Any]:
-    """
-    Load all Phase-1 SCI clinical records for ONE `patient_id` only (`WHERE patient_id = ?`),
-    evaluate `src.clinical.safety_rules.check_patient`, and filter candidate FITT plans.
-    """
+    """Load one clinical history and apply the existing UI safety policy."""
     pid = validate_single_patient_id(patient_id)
-    con = _connect(db_path)
-    try:
-        prof_row = con.execute(
-            "SELECT * FROM v_sci_patients WHERE patient_id = ?",
-            (pid,),
-        ).fetchone()
-        if prof_row is None:
-            raise ValueError(f"Patient {pid!r} not found in Phase-1 SCI active view (v_sci_patients).")
-        profile = dict(prof_row)
-
-        assessments = [
-            dict(r)
-            for r in con.execute(
-                """
-                SELECT * FROM v_sci_assessments
-                WHERE patient_id = ?
-                ORDER BY COALESCE(session_number, 0) ASC, assessment_id ASC
-                """,
-                (pid,),
-            ).fetchall()
-        ]
-        sessions = [
-            dict(r)
-            for r in con.execute(
-                """
-                SELECT * FROM v_sci_sessions
-                WHERE patient_id = ?
-                ORDER BY session_number ASC
-                """,
-                (pid,),
-            ).fetchall()
-        ]
-        gait_rows = [
-            dict(r)
-            for r in con.execute(
-                "SELECT * FROM gait_measurements WHERE patient_id = ? ORDER BY gait_id ASC",
-                (pid,),
-            ).fetchall()
-        ]
-        patient_telemetry = [
-            dict(r)
-            for r in con.execute(
-                """
-                SELECT * FROM exoskeleton_telemetry
-                WHERE patient_id = ?
-                ORDER BY session_id ASC, timestamp_sec ASC
-                """,
-                (pid,),
-            ).fetchall()
-        ]
-        doctor_reports = [
-            dict(r)
-            for r in con.execute(
-                """
-                SELECT * FROM doctor_reports
-                WHERE patient_id = ?
-                ORDER BY created_at DESC
-                """,
-                (pid,),
-            ).fetchall()
-        ]
-    finally:
-        con.close()
+    if api_url:
+        overview = PatientOverview.model_validate_json(_read_api(api_url, f"/patients/{pid}/overview"))
+    else:
+        overview = PatientIsolatedRepository(db_path).get_overview(pid)
+    if overview.patient_id != pid or overview.profile.condition != "sci":
+        raise ValueError("Overview does not match the requested SCI patient")
+    bundle = overview.model_dump(mode="json")
+    profile = bundle["profile"]
+    assessments = bundle["assessments"]
+    gait_rows = bundle["gait_measurements"]
+    patient_telemetry = bundle["patient_telemetry"]
 
     latest_assessment = assessments[-1] if assessments else {}
     max_mas = max(
@@ -212,19 +148,15 @@ def load_single_sci_patient_bundle(
         telemetry=patient_telemetry if patient_telemetry else None,
         limits_path=limits_path,
     )
-    plan_gate = filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, alerts)
-
+    plans = [
+        TherapyPlanOption.model_validate(p).model_dump(mode="json", exclude_unset=True)
+        for p in WEEK1_SAMPLE_FITT_PLANS
+    ]
     return {
-        "patient_id": pid,
-        "profile": profile,
-        "assessments": assessments,
-        "sessions": sessions,
-        "gait_measurements": gait_rows,
-        "patient_telemetry": patient_telemetry,
-        "doctor_reports": doctor_reports,
+        **bundle,
         "t6_vigil": is_lesion_at_or_above_t6(profile.get("injury_level")),
         "alerts": alerts,
-        "plan_gate": plan_gate,
+        "plan_gate": filter_safe_plans(plans, alerts),
     }
 
 
@@ -234,6 +166,8 @@ def load_prototype_telemetry_sessions(db_path: Path = DEFAULT_DB_PATH) -> dict[s
     explicitly tagged `simulated` for Tab 2 & Tab 4 hardware preview when a patient has
     no dedicated 50 Hz sensor recording yet.
     """
+    # This bench recording is independent of the selected clinical patient.
+    bench = ("SIM_P001", "cosmos_telemetry_simulated_unverified_v1")
     con = _connect(db_path)
     try:
         sess_meta = [
@@ -245,9 +179,10 @@ def load_prototype_telemetry_sessions(db_path: Path = DEFAULT_DB_PATH) -> dict[s
                        ROUND(MAX(motor_current_a), 2) AS max_current_a,
                        GROUP_CONCAT(DISTINCT CASE WHEN error_code != 'NONE' THEN error_code END) AS fault_codes
                 FROM exoskeleton_telemetry
+                WHERE patient_id = ? AND source_dataset = ? AND provenance = 'simulated'
                 GROUP BY session_id, patient_id
                 ORDER BY session_id ASC
-                """
+                """, bench,
             ).fetchall()
         ]
         by_session: dict[str, list[dict[str, Any]]] = {}
@@ -258,10 +193,11 @@ def load_prototype_telemetry_sessions(db_path: Path = DEFAULT_DB_PATH) -> dict[s
                 for r in con.execute(
                     """
                     SELECT * FROM exoskeleton_telemetry
-                    WHERE session_id = ?
+                    WHERE patient_id = ? AND source_dataset = ? AND provenance = 'simulated'
+                      AND session_id = ?
                     ORDER BY timestamp_sec ASC
                     """,
-                    (sid,),
+                    (*bench, sid),
                 ).fetchall()
             ]
     finally:

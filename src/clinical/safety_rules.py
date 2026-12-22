@@ -16,11 +16,16 @@ from __future__ import annotations
 
 import json
 import re
-import sqlite3
+import sys
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 import yaml
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.contracts.schemas import SafetyAlert
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_RULES_PATH = PROJECT_ROOT / "knowledge" / "safety_contraindications.json"
@@ -83,7 +88,7 @@ def _make_alert(
     entry = catalog.get(rule_id, {})
     title = entry.get("condition") or entry.get("trigger") or rule_id
     rec = entry.get("action") or entry.get("recommendation") or "Clinician review required."
-    return {
+    return SafetyAlert.model_validate({
         "id": rule_id,
         "severity": severity,
         "blocks_exoskeleton": blocks_exoskeleton,
@@ -92,7 +97,7 @@ def _make_alert(
         "recommendation": rec,
         "source": source,
         "requires_clinician_signoff": True,
-    }
+    }).model_dump(mode="json")
 
 
 def check_patient(
@@ -388,25 +393,12 @@ def filter_safe_plans(
 
 
 if __name__ == "__main__":
-    # Quick CLI smoke demo on a real EXOSTIM SCI patient + fault-injected simulated telemetry
-    db_path = PROJECT_ROOT / "data" / "exo_digital_twin.db"
-    con = sqlite3.connect(db_path)
-    con.row_factory = sqlite3.Row
-    prof = dict(con.execute("SELECT * FROM v_sci_patients WHERE patient_id = 'EXOSTIM_S04'").fetchone())
-    assess = dict(
-        con.execute(
-            "SELECT * FROM v_sci_assessments WHERE patient_id = 'EXOSTIM_S04' AND assessment_stage = 'baseline'"
-        ).fetchone()
-    )
-    telem = [
-        dict(r)
-        for r in con.execute(
-            "SELECT * FROM exoskeleton_telemetry WHERE error_code != 'NONE' LIMIT 5"
-        ).fetchall()
-    ]
-    con.close()
+    from src.db import PatientIsolatedRepository
 
-    demo_alerts = check_patient(prof, assess, telemetry=telem)
+    history = PatientIsolatedRepository().get_history_through("EXOSTIM_S04", "baseline")
+    prof = history.profile.model_dump(mode="json")
+    assess = history.assessments[-1].model_dump(mode="json")
+    demo_alerts = check_patient(prof, assess)
     print(f"Checked real SCI patient {prof['patient_id']} (level={prof['injury_level']}, AIS={prof['ais_grade']}):")
     for a in demo_alerts:
         print(f"  [{a['severity'].upper()}] {a['id']} ({a['source']}): {a['reason']}")

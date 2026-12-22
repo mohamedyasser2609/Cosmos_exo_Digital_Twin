@@ -23,6 +23,7 @@ from typing import Any
 
 from rank_bm25 import BM25Okapi
 
+from src.contracts.schemas import EvidenceChunk
 from src.rag.chunk_papers import DEFAULT_CHUNKS_PATH, DEFAULT_RAG_DIR, build_rag_chunks
 
 DEFAULT_BM25_CACHE_PATH = DEFAULT_RAG_DIR / "bm25_cache.pkl"
@@ -282,7 +283,7 @@ class ClinicalBM25Retriever:
             if len(results) >= k:
                 break
 
-        return results
+        return [EvidenceChunk.model_validate(hit).model_dump(mode="json") for hit in results]
 
 
 _DEFAULT_RETRIEVER: ClinicalBM25Retriever | None = None

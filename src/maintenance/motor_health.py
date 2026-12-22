@@ -10,6 +10,7 @@ scores and carry basis="shared_device_telemetry", unless optional per_joint over
 are explicitly passed (which set basis="per_joint" for each overridden joint).
 """
 
+import sys
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -18,6 +19,11 @@ import numpy as np
 import pandas as pd
 import yaml
 from sklearn.ensemble import IsolationForest
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.contracts.schemas import HardwareHealth
 
 # Project paths for reference bench wear data, hardware limits YAML, and saved model
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -333,7 +339,8 @@ def score_joint_health(
         else:
             results[joint] = dict(shared_result)
 
-    return results
+    # Preserve the four joint keys expected by legacy dashboard callers.
+    return HardwareHealth.model_validate(results).model_dump(mode="json", exclude_unset=True)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.clinical.safety_rules import check_patient
+from src.db import validate_single_patient_id
 from src.maintenance.simulate_scenarios import (
     compute_asymmetry_pct,
     compute_fatigue_drop_pct,
@@ -29,6 +30,7 @@ def load_scenarios(
     create_patient: bool = True,
 ) -> int:
     """Load all four simulated scenarios and gait summaries into SQLite safely (idempotent)."""
+    patient_id = validate_single_patient_id(patient_id)
     # Build all four scenario DataFrames using the single provided patient_id
     scenarios = [
         ("normal", make_normal_walk(patient_id=patient_id)),
@@ -83,6 +85,11 @@ def load_scenarios(
                     "simulated",
                 ),
             )
+            if not cur.execute(
+                "SELECT 1 FROM rehabilitation_sessions WHERE patient_id = ? AND session_id = ?",
+                (patient_id, session_id),
+            ).fetchone():
+                raise ValueError("Scenario session belongs to another patient")
 
             # Compute percentage asymmetry (22.0 for asymmetry; < 15.0 for normal, fatigue, thermal)
             symmetry_pct = compute_asymmetry_pct(df)
@@ -138,37 +145,44 @@ def load_scenarios(
     return total_rows_processed
 
 
-def evaluate_scenario_from_db(db_path: Path | str, session_id: str) -> list[dict]:
+def evaluate_scenario_from_db(
+    db_path: Path | str, session_id: str, *, patient_id: str = PLACEHOLDER_PATIENT_ID
+) -> list[dict]:
     """Read a session's profile, gait summary, and telemetry from SQLite and run check_patient."""
-    # Query the stored patient profile, gait_measurements summary row, and 50 Hz telemetry rows
-    con = sqlite3.connect(db_path)
+    # Scenario-only databases are built directly from schema.sql and lack the SCI views.
+    owner = (validate_single_patient_id(patient_id), session_id)
+    con = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     try:
+        con.execute("BEGIN")
         profile_row = con.execute(
             """
             SELECT p.*
             FROM patient_profiles p
             JOIN rehabilitation_sessions s ON p.patient_id = s.patient_id
-            WHERE s.session_id = ?
+            WHERE p.patient_id = ? AND s.session_id = ? AND p.condition = 'sci'
+              AND s.provenance = 'simulated'
             """,
-            (session_id,),
+            owner,
         ).fetchone()
+        if profile_row is None:
+            raise ValueError("No simulated session for the requested patient")
         gait_row = con.execute(
-            "SELECT * FROM gait_measurements WHERE session_id = ?",
-            (session_id,),
+            "SELECT * FROM gait_measurements WHERE patient_id = ? AND session_id = ?",
+            owner,
         ).fetchone()
         telemetry_rows = [
             dict(r)
             for r in con.execute(
-                "SELECT * FROM exoskeleton_telemetry WHERE session_id = ? ORDER BY timestamp_sec ASC",
-                (session_id,),
+                "SELECT * FROM exoskeleton_telemetry WHERE patient_id = ? AND session_id = ? ORDER BY timestamp_sec",
+                owner,
             ).fetchall()
         ]
     finally:
         con.close()
 
     # Build the dictionaries expected by check_patient
-    profile_dict = dict(profile_row) if profile_row is not None else {}
+    profile_dict = dict(profile_row)
     gait_metrics = dict(gait_row) if gait_row is not None else {}
 
     # Follow the M3-1 / M6-3 app flow: compute fatigue_drop_pct from the session's 50 Hz telemetry rows

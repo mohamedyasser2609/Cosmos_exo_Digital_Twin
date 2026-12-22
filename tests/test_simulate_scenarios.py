@@ -228,3 +228,12 @@ def test_load_scenarios_existing_custom_patient_no_fk_error_and_idempotent(tmp_p
     assert gait_pids == {"SIM_CUSTOM"}
     assert telem_pids == {"SIM_CUSTOM"}
     assert telem_count == 2000
+
+
+def test_scenarios_reject_a_second_owner(tmp_path):
+    db_path = _create_temp_db(tmp_path)
+    load_scenarios(db_path)
+    with pytest.raises(ValueError, match="requested patient"):
+        evaluate_scenario_from_db(db_path, "SIM_NORM_S01", patient_id="SIM_OTHER")
+    with pytest.raises(ValueError, match="another patient"):
+        load_scenarios(db_path, patient_id="SIM_OTHER")

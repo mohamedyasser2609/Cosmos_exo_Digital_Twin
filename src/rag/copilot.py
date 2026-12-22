@@ -20,7 +20,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import sqlite3
 import sys
 import time
 from datetime import datetime, timezone
@@ -38,6 +37,8 @@ from src.clinical.diagnosis_support import (
     diagnose_patient_from_db,
     to_mapping,
 )
+from src.contracts.schemas import CopilotAnswer
+from src.db import PatientIsolatedRepository
 from src.rag.chunk_papers import DEFAULT_DB_PATH, DEFAULT_RAG_DIR, load_db_verified_records
 from src.rag.retriever import search as rag_search
 
@@ -103,65 +104,20 @@ def load_single_patient_chart(
     future-visit leakage), computed deltas, and session summary.
     Never reads or aggregates any other patient_id.
     """
-    pid = (patient_id or "").strip()
-    if not pid or "%" in pid or "*" in pid:
-        raise ValueError("load_single_patient_chart requires a single exact non-empty patient_id.")
-
-    con = sqlite3.connect(db_path)
-    con.row_factory = sqlite3.Row
-    cur = con.cursor()
-
-    prof_row = cur.execute(
-        "SELECT * FROM patient_profiles WHERE patient_id = ?",
-        (pid,),
-    ).fetchone()
-    if prof_row is None:
-        con.close()
-        raise KeyError(f"Patient {pid!r} not found in {db_path}")
-
-    stage_order = {"baseline": 1, "interim": 2, "followup": 3}
-    max_sess_num = stage_order.get((up_to_stage or "").strip().lower())
-
-    if max_sess_num is not None:
-        assess_rows = [
-            dict(r)
-            for r in cur.execute(
-                """SELECT session_number, assessment_stage, lems, mas_score,
-                          walk_10m_speed_ms, walk_6m_dist_m, tug_sec, wisci_ii, scim_iii,
-                          assistance_level, provenance
-                   FROM clinical_assessments
-                   WHERE patient_id = ? AND session_number <= ?
-                   ORDER BY session_number ASC""",
-                (pid, max_sess_num),
-            ).fetchall()
-        ]
-    else:
-        assess_rows = [
-            dict(r)
-            for r in cur.execute(
-                """SELECT session_number, assessment_stage, lems, mas_score,
-                          walk_10m_speed_ms, walk_6m_dist_m, tug_sec, wisci_ii, scim_iii,
-                          assistance_level, provenance
-                   FROM clinical_assessments
-                   WHERE patient_id = ?
-                   ORDER BY session_number ASC""",
-                (pid,),
-            ).fetchall()
-        ]
-
+    history = PatientIsolatedRepository(db_path).get_history_through(patient_id, up_to_stage)
+    pid = history.patient_id
+    prof = history.profile.model_dump(mode="json")
+    chart_fields = {
+        "session_number", "assessment_stage", "lems", "mas_score", "walk_10m_speed_ms",
+        "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii", "assistance_level",
+    }
+    assess_rows = [a.model_dump(mode="json", include=chart_fields) for a in history.assessments]
     sess_rows = [
-        {k: v for k, v in dict(r).items() if v is not None and v != "" and k != "patient_id"}
-        for r in cur.execute(
-            """SELECT *
-               FROM rehabilitation_sessions
-               WHERE patient_id = ?
-               ORDER BY session_number ASC""",
-            (pid,),
-        ).fetchall()
+        {k: v for k, v in session.model_dump(mode="json", exclude_none=True).items()
+         if v != "" and k != "patient_id"}
+        for session in history.sessions
     ]
-    con.close()
 
-    prof = dict(prof_row)
     tracked_fields = ("lems", "mas_score", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii")
     deltas: dict[str, Any] = {}
     if assess_rows:
@@ -386,11 +342,16 @@ def _build_extractive_report_fallback(
                 f"- **{f['title']}** (`{f['observed_metric']} = {f['observed_value']}`): "
                 f"{f['clinical_hypotheses'][0]}"
             )
-    if forecast_map and forecast_map.get("ci_lower_80") is not None:
+    if forecast_map.get("status") in {"unavailable", "blocked"}:
+        lines.append(f"- **AI 2 forecast unavailable** ({forecast_map.get('reason_code')}).")
+    elif forecast_map.get("ci_lower_80") is not None:
+        metric = forecast_map.get("target_metric") or forecast_map.get("outcome", "Outcome")
+        kind = "median" if forecast_map.get("predicted_median") is not None else "mean"
         lines.append(
-            f"- **AI 2 Trajectory Forecast ({forecast_map.get('outcome', 'Outcome')}):** "
-            f"80% credible range `[{forecast_map['ci_lower_80']}, {forecast_map['ci_upper_80']}]` "
-            f"(mean `{forecast_map.get('predicted_mean')}`, confidence `{forecast_map.get('data_confidence', 'N/A')}`)."
+            f"- **AI 2 Trajectory Forecast ({metric})** "
+            f"80% interval `[{forecast_map['ci_lower_80']}, {forecast_map['ci_upper_80']}]` "
+            f"{forecast_map.get('unit', '')} ({kind} `{forecast_map.get('predicted_' + kind)}`, "
+            f"{forecast_map.get('status', 'for review')})."
         )
     if hardware_map and hardware_map.get("health_score_pct") is not None:
         lines.append(
@@ -574,7 +535,7 @@ def _run_synthesis(
     patient_chart: dict[str, Any] | None = None
     clinical_report: dict[str, Any] | None = None
 
-    if patient_id:
+    if patient_id is not None or mode == "auto_report":
         patient_chart = load_single_patient_chart(
             patient_id,
             db_path=db_path,
@@ -598,6 +559,9 @@ def _run_synthesis(
         )
 
     effective_pid = (clinical_report.get("patient_id") if clinical_report else (patient_id or "")).strip()
+    for item in (forecast_map, hardware_map, *(plans_list or [])):
+        if item.get("patient_id") is not None and item["patient_id"] != effective_pid:
+            raise ValueError("Mixed patient inputs")
     effective_cond = (clinical_report.get("condition") if clinical_report else condition).strip().lower() or "sci"
 
     # Build targeted BM25 search query (automatic in report mode, question-guided in Q&A mode)
@@ -651,7 +615,11 @@ def _run_synthesis(
             cached_entry = dict(cache[ckey])
             cached_entry["generation_mode"] = "cache_hit"
             cached_entry["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
-            return cached_entry
+            entry = CopilotAnswer.model_validate(cached_entry)
+            if entry.patient_id != effective_pid or entry.cache_key != ckey:
+                raise ValueError("Cached report does not match this request")
+            if entry.patient_chart == patient_chart:
+                return cached_entry
 
     _, db_dois = load_db_verified_records(db_path)
 
@@ -761,6 +729,7 @@ def _run_synthesis(
         "disclaimer": CLINICAL_SUPPORT_DISCLAIMER,
     }
 
+    CopilotAnswer.model_validate(result)
     if use_cache and generation_mode == "ollama_llm":
         cache = load_answer_cache(cache_path)
         cache[ckey] = result

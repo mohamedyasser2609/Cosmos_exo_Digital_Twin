@@ -172,6 +172,11 @@ def test_temporal_isolation_baseline_interim_followup_no_future_leakage() -> Non
     assert c_base["assessments_count"] == 1
     assert c_int["assessments_count"] == 2
     assert c_fu["assessments_count"] == 3
+    assert c_base["sessions_count"] == 1
+    assert c_int["latest_session"]["session_number"] == 2
+    simulated = load_single_patient_chart("SIM_P016", up_to_stage="interim")
+    assert simulated["assessments_count"] == 2
+    assert simulated["latest_session"]["session_number"] == 8
 
     # At interim, MAS worsened (2.5 -> 3.0); at followup, MAS improved (2.5 -> 1.0)
     assert c_int["observed_deltas"]["mas_score"]["latest"] == 3.0
@@ -340,3 +345,8 @@ def test_bm25_adversarial_queries_return_clean_empty_list(edge_query: str) -> No
 
 def test_bm25_zero_k_returns_empty() -> None:
     assert rag_search("spinal cord injury exoskeleton", k=0, condition="sci") == []
+
+
+def test_clinical_mapper_rejects_a_different_patients_gait():
+    with pytest.raises(ValueError, match="Mixed patient inputs"):
+        analyze_clinical_patterns({"patient_id": "EXOSTIM_S01"}, gait_metrics={"patient_id": "SIM_P001"})
