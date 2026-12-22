@@ -185,7 +185,10 @@ For internal use, `PatientIsolatedRepository().get_history_through("SIM_P016", "
 - **Live service.** All 42 dashboard bundles matched their in-process equivalents. S01 returned 200, the stroke fixture returned 404 and wildcard or comma-separated IDs returned 422.
 - **Isolation.** Changed S01 session durations to 9,999 minutes in a temporary copy. Confirmed S01 changed and S03’s serialized overview remained byte-for-byte identical. A deliberately cross-linked report failed with a generic error. A mismatched dashboard response was rejected.
 - **Coverage.** Validated all 42 SCI profiles and all 67 profiles under explicit stroke opt-in. Checked all three stored copilot responses. Rebuilt 23,059 evidence passages, including 9,848 SCI-eligible passages, from the repository inputs in the test copy.
-- **Test environment.** The first combined run used Python 3.10.12 and passed 173 checks, with the gait and motor producer test skipped and the Streamlit rendering test deselected while optional dependencies installed.
+- **Final Track 6 result.** All **82 tests** in `test_contracts.py` and `test_track6_api.py` passed, including the real gait, motor, retrieval and cached copilot checks. The source files and JSON examples used for testing match implementation commit `f56aad5`.
+- **Wider regression result.** **227 tests passed**, including those 82. The first combined run had passed 173 while the scientific dependencies were installing. For the wider run, the existing local CWRU files were copied into the temporary project and the bearing model was rebuilt there. No training outputs were added to Git.
+- **Verification limits.** Seven Streamlit rendering tests remain unverified. Repeated package transfer failures prevented installation of Streamlit and its full dependency set. The HTTP and direct dashboard data paths were exercised independently of rendering. The available Python 3.10.12 environment used system SciPy 1.8.0 and Matplotlib 3.5.1. SciPy warned about NumPy 1.26.4 compatibility and several dependencies reported deprecations. Repeat the full suite in a fresh environment with the listed requirements before release.
+- **Git check.** A second direct check of GitHub main after testing still returned `4bb806f`. The implementation is local to the Track 6 branch. No push or merge was performed.
 
 ### Repeat the wider checks
 
@@ -194,8 +197,12 @@ Run the following from a disposable copy of the project root with the full depen
 ```bash
 python -m src.rag.chunk_papers
 python -m src.maintenance.bearing_classifier
+python -m pytest -q tests/test_contracts.py tests/test_track6_api.py
+python -m pytest -q --ignore=tests/test_tab_hardware.py -k 'not streamlit_app'
 python -m pytest -q
 ```
+
+The first pytest command checks Track 6, the second reproduces the wider non-rendering selection and the last includes all seven Streamlit checks.
 
 ### Where to continue
 
