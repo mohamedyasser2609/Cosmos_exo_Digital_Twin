@@ -162,24 +162,61 @@ class A2Service:
             or patient.profile.get("provenance") != "measured"
             or actual_request.horizon_kind != "next_recorded_visit"
         ):
-            return self._forecaster.forecast_patient(
+            result_dict = self._forecaster.forecast_patient(
+                patient,
+                target_field,
+                actual_request,
+                assessment_history=history,
+            ).to_dict()
+        else:
+            result_dict = self._forecaster.forecast_patient(
                 patient,
                 target_field,
                 actual_request,
                 assessment_history=history,
             ).to_dict()
 
-        return self._forecaster.forecast_patient(
-            patient,
-            target_field,
-            actual_request,
-            assessment_history=history,
-        ).to_dict()
+        if (
+            result_dict.get("status") == "unavailable"
+            and patient.profile.get("condition") == "sci"
+            and patient.profile.get("provenance") in {"measured", "simulated"}
+            and target_field in {
+                "lems",
+                "walk_10m_speed_ms",
+                "walk_6m_dist_m",
+                "tug_sec",
+                "scim_iii",
+                "wisci_ii",
+                "mas_score",
+            }
+        ):
+            proto = self.prototype_prediction_outputs(patient_id)
+            outcome_entry = next(
+                (item for item in proto["outcomes"] if item["outcome"] == target_field),
+                None,
+            )
+            if outcome_entry is not None:
+                fc = outcome_entry["forecast"]
+                result_dict["simulation_fallback"] = {
+                    "status": "simulated_display_only",
+                    "provenance": "simulated"
+                    if patient.profile.get("provenance") == "simulated"
+                    else "prototype_assumption",
+                    "parameter_provenance": "prototype_assumption",
+                    "horizon": fc["horizon"],
+                    "predicted_mean": fc["mean"],
+                    "ci_lower_80": fc["ci_lower_80"],
+                    "ci_upper_80": fc["ci_upper_80"],
+                    "interval_width": fc["ci_upper_80"] - fc["ci_lower_80"],
+                    "clinical_validity_claimed": False,
+                }
+        return result_dict
 
     def prototype_prediction_outputs(self, patient_id: str) -> dict[str, Any]:
         """Return explicitly assumption-driven prototype outputs for one SCI patient."""
         from src.ai.prototype_predictions import (
-            day1_prior_bands, patient_continuous_forecasts, wisci_ordinal_forecast,
+            day1_prior_bands, patient_continuous_forecasts,
+            ordinal_transition_forecast,
         )
         patient = self._preparer.prepare_patient(patient_id)
         provenance = patient.profile.get("provenance")
@@ -188,7 +225,7 @@ class A2Service:
         if any(row.record.get("patient_id") != patient_id for row in patient.assessments):
             from src.ai.a2_data import PatientIsolationError
             raise PatientIsolationError("prototype assessment history violates patient scope")
-        outcomes = ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii", "wisci_ii"]
+        outcomes = ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii", "wisci_ii", "mas_score"]
         rows = []
         for row in self._display_order(patient.assessments):
             item = {"assessment_stage": row.record.get("assessment_stage"),
@@ -197,13 +234,19 @@ class A2Service:
                     "provenance": row.provenance_eligibility.provenance}
             for field in outcomes:
                 m = row.measurements.get(field)
-                item[field] = m.value if m is not None and m.eligible_for_forecast else None
+                eligible = m is not None and (
+                    m.eligible_for_forecast
+                    or (row.provenance_eligibility.provenance == "simulated"
+                        and m.eligible_for_pipeline_demo)
+                )
+                item[field] = m.value if eligible else None
                 item[f"{field}_status"] = m.status if m is not None else "missing"
             rows.append(item)
         patient_scope = {"patient_id": patient_id, "provenance": provenance, "assessments": rows}
         day1 = day1_prior_bands()
         continuous = patient_continuous_forecasts(patient_scope)
-        ordinal = wisci_ordinal_forecast(patient_scope)
+        ordinal = ordinal_transition_forecast(patient_scope, "wisci_ii")
+        mas_ordinal = ordinal_transition_forecast(patient_scope, "mas_score")
         ui_outcomes = []
         for field in outcomes:
             records = [{"stage": row["assessment_stage"], "value": row[field],
@@ -211,28 +254,50 @@ class A2Service:
                        for row in rows if row[field] is not None]
             latest_status = next((row[f"{field}_status"] for row in reversed(rows)
                                   if row[f"{field}_status"] != "missing"), "missing")
-            if field == "wisci_ii":
-                forecast_item = ordinal["forecasts"]["4"]
-                status, forecast_provenance = ordinal["status"], ordinal["provenance"]
+            if field in {"wisci_ii", "mas_score"}:
+                detail = ordinal if field == "wisci_ii" else mas_ordinal
+                forecast_item = detail["forecasts"]["4"]
+                status, forecast_provenance = detail["status"], detail["provenance"]
                 mean = forecast_item["expected_score"]
-                lo = hi = None
-                prototype_detail = ordinal
+                probabilities = forecast_item["category_probabilities"]
+                cumulative = 0.0
+                lo = probabilities[0]["category"]
+                hi = probabilities[-1]["category"]
+                for item in probabilities:
+                    cumulative += item["probability"]
+                    if cumulative >= 0.1:
+                        lo = item["category"]
+                        break
+                cumulative = 0.0
+                for item in probabilities:
+                    cumulative += item["probability"]
+                    if cumulative >= 0.9:
+                        hi = item["category"]
+                        break
+                prototype_detail = detail
             else:
                 prototype_detail = continuous[field]
                 forecast_item = prototype_detail["forecasts"][0]
                 status, forecast_provenance = prototype_detail["status"], prototype_detail["provenance"]
                 mean, lo, hi = (forecast_item["predicted_mean"], forecast_item["ci_lower_80"], forecast_item["ci_upper_80"])
-            unit = "ordinal_category" if field == "wisci_ii" else continuous[field]["unit"]
-            ui_outcomes.append({
+            unit = "ordinal_category" if field in {"wisci_ii", "mas_score"} else continuous[field]["unit"]
+            ui_item = {
                 "outcome": field, "unit": unit,
                 "measurement_status": "valid" if records else latest_status,
                 "observations": records,
                 "forecast": {"status": status, "horizon": "4 weeks", "mean": mean,
                              "ci_lower_80": lo, "ci_upper_80": hi, "reason_code": None,
                              "provenance": forecast_provenance, "evidence_refs": []},
-                "day1_prior_band": day1.get(field),
                 "prototype_forecast": prototype_detail,
-            })
+            }
+            if field in day1:
+                ui_item["day1_prior_band"] = day1[field]
+            if records:
+                for observation in ui_item["observations"]:
+                    if observation["date"] is None:
+                        observation.pop("date")
+            ui_item["forecast"].pop("reason_code")
+            ui_outcomes.append(ui_item)
         return {
             "patient_id": patient_id, "condition": "sci", "provenance": provenance,
             "input_provenance": provenance, "ais_grade": patient.profile.get("ais_grade"),
@@ -243,6 +308,7 @@ class A2Service:
             "day1_prior_predictive_bands": day1,
             "continuous_forecasts": continuous,
             "wisci_ii_ordinal_forecast": ordinal,
+            "mas_ordinal_forecast": mas_ordinal,
         }
 
     def assess_plateau(
@@ -274,23 +340,30 @@ class A2Service:
         ).to_dict()
 
     def evaluate_calibration(self) -> dict[str, Any]:
-        """Return SCI-only held-out summaries of patient-local forecasts."""
-        measured_patients = [
+        """Return SCI-only held-out summaries plus clearly labeled simulated metrics."""
+        from src.ai.a2_evaluation import evaluate_simulated_lopo_matrix
+        from src.ai.a2_simulation_metrics import simulate_calibration_metrics
+
+        measured_patients = tuple(
             self._preparer.prepare_loaded_patient(
                 self._preparer.loader.load_patient(measured_id)
             )
             for measured_id in self._preparer.loader.list_measured_sci_patient_ids()
-        ]
+        )
         results = evaluate_calibration_matrix(
-            tuple(measured_patients),
+            measured_patients,
             self._forecaster,
         )
+        simulated_cal = simulate_calibration_metrics()
+        simulated_lopo = evaluate_simulated_lopo_matrix(measured_patients)
         return {
             "protocol": "patient-local Bayesian model, held-out next recorded visit",
             "input_provenance": "measured",
             "simulated_data_used": False,
             "clinical_validity_claimed": False,
             "results": tuple(result.to_dict() for result in results),
+            "simulated_calibration_metrics": tuple(row.to_dict() for row in simulated_cal),
+            "simulated_lopo_results": tuple(row.to_dict() for row in simulated_lopo),
         }
 
     def compare_plans(
@@ -308,7 +381,7 @@ class A2Service:
             or safety_context.patient_id != patient_id
             or not safety_context.complete
         ):
-            return self._plan_ranker.compare(
+            result_dict = self._plan_ranker.compare(
                 candidate_plans,
                 SafetyContext(
                     patient_id=patient_id,
@@ -322,6 +395,17 @@ class A2Service:
                 ),
                 scores,
             ).to_dict()
+            if (
+                patient.profile.get("condition") == "sci"
+                and patient.profile.get("provenance") in {"measured", "simulated"}
+                and candidate_plans
+            ):
+                from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+
+                result_dict["simulation_display"] = compute_simulation_display_scores_for_patient(
+                    patient, candidate_plans, origin_stage="interim"
+                )
+            return result_dict
 
         provenance = str(patient.profile.get("provenance"))
         latest = (
@@ -335,7 +419,7 @@ class A2Service:
             or safety_context.latest_assessment.get("assessment_id")
             != latest.record.get("assessment_id")
         ):
-            return self._plan_ranker.compare(
+            result_dict = self._plan_ranker.compare(
                 candidate_plans,
                 SafetyContext(
                     patient_id=patient_id,
@@ -349,6 +433,17 @@ class A2Service:
                 ),
                 scores,
             ).to_dict()
+            if (
+                patient.profile.get("condition") == "sci"
+                and patient.profile.get("provenance") in {"measured", "simulated"}
+                and candidate_plans
+            ):
+                from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+
+                result_dict["simulation_display"] = compute_simulation_display_scores_for_patient(
+                    patient, candidate_plans, origin_stage="interim"
+                )
+            return result_dict
 
         verified_context = SafetyContext(
             patient_id=patient_id,
@@ -360,9 +455,19 @@ class A2Service:
             provenance=provenance,
             complete=True,
         )
-        return self._plan_ranker.compare(
+        result_dict = self._plan_ranker.compare(
             candidate_plans, verified_context, scores
         ).to_dict()
+        if (
+            result_dict.get("safety_status") != "validated_by_ai4"
+            or result_dict.get("ranking_status") == "not_ranked"
+        ) and candidate_plans:
+            from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+
+            result_dict["simulation_display"] = compute_simulation_display_scores_for_patient(
+                patient, candidate_plans, origin_stage="interim"
+            )
+        return result_dict
 
     def get_sci_fitt_catalog(self) -> tuple[dict[str, Any], ...]:
         """Return the five-plan SCI FITT catalog."""
@@ -388,7 +493,7 @@ class A2Service:
             or safety_context.patient_id != patient_id
             or not safety_context.complete
         ):
-            return sci_ranker.rank(
+            result_dict = sci_ranker.rank(
                 SafetyContext(
                     patient_id=patient_id,
                     profile={},
@@ -401,6 +506,16 @@ class A2Service:
                 ),
                 scores=scores,
             ).to_dict()
+            if (
+                patient.profile.get("condition") == "sci"
+                and patient.profile.get("provenance") in {"measured", "simulated"}
+            ):
+                from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+
+                result_dict["simulation_display"] = compute_simulation_display_scores_for_patient(
+                    patient, sci_ranker.catalog, origin_stage="interim"
+                )
+            return result_dict
 
         provenance = str(patient.profile.get("provenance"))
         latest = (
@@ -414,7 +529,7 @@ class A2Service:
             or safety_context.latest_assessment.get("assessment_id")
             != latest.record.get("assessment_id")
         ):
-            return sci_ranker.rank(
+            result_dict = sci_ranker.rank(
                 SafetyContext(
                     patient_id=patient_id,
                     profile={},
@@ -427,6 +542,16 @@ class A2Service:
                 ),
                 scores=scores,
             ).to_dict()
+            if (
+                patient.profile.get("condition") == "sci"
+                and patient.profile.get("provenance") in {"measured", "simulated"}
+            ):
+                from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+
+                result_dict["simulation_display"] = compute_simulation_display_scores_for_patient(
+                    patient, sci_ranker.catalog, origin_stage="interim"
+                )
+            return result_dict
 
         verified_context = SafetyContext(
             patient_id=patient_id,
@@ -438,7 +563,55 @@ class A2Service:
             provenance=provenance,
             complete=True,
         )
-        return sci_ranker.rank(verified_context, scores=scores).to_dict()
+        result_dict = sci_ranker.rank(verified_context, scores=scores).to_dict()
+        if (
+            result_dict.get("safety_status") != "validated_by_ai4"
+            or result_dict.get("ranking_status") in {"blocked", "unavailable", "not_ranked"}
+        ):
+            from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+
+            result_dict["simulation_display"] = compute_simulation_display_scores_for_patient(
+                patient, sci_ranker.catalog, origin_stage="interim"
+            )
+        return result_dict
+
+    def complete_numeric_summary(self, patient_id: str) -> dict[str, Any]:
+        """Return one patient's complete measured + labeled simulated numeric outputs.
+
+        Preserves strict single-patient isolation and keeps AI4 safety-blocked
+        recommendations strictly separated from display-only simulation scores.
+        """
+        from src.ai.a2_simulation_metrics import compute_simulation_display_scores_for_patient
+        from src.clinical.mcid import build_day1_80_prior_band_with_fallback
+
+        patient = self._preparer.prepare_patient(patient_id)
+        proto = self.prototype_prediction_outputs(patient_id)
+        day1_bands = {
+            outcome: build_day1_80_prior_band_with_fallback(outcome)
+            for outcome in ("lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii")
+        }
+        plan_ranking = self.rank_sci_plans(patient_id)
+        display_scores = plan_ranking.get("simulation_display") or compute_simulation_display_scores_for_patient(
+            patient, self.get_sci_fitt_catalog(), origin_stage="interim"
+        )
+        return {
+            "patient_id": patient_id,
+            "condition": patient.profile.get("condition"),
+            "input_provenance": patient.profile.get("provenance"),
+            "patient_isolation": "single_patient_only",
+            "cross_patient_reads": 0,
+            "clinical_validity_claimed": False,
+            "outcomes": proto["outcomes"],
+            "day1_prior_bands": day1_bands,
+            "plan_safety_gate": {
+                "safety_status": plan_ranking["safety_status"],
+                "ranking_status": plan_ranking["ranking_status"],
+                "clinical_recommendation": plan_ranking["clinical_recommendation"],
+                "requires_clinician_signoff": plan_ranking["requires_clinician_signoff"],
+                "reason": plan_ranking["reason"],
+            },
+            "plan_display_scores": display_scores,
+        }
 
     @staticmethod
     def _display_order(

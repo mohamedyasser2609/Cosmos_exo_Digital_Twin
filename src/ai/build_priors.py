@@ -38,7 +38,14 @@ DEFAULT_HANK_RECORD = (
     / "research_evidence"
     / "hank_wisci_ii_treatment_contrast.json"
 )
-DEFAULT_EXOSTIM_ARM_JSON = (
+_ROOT_EXOSTIM_ARM_JSON = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "sci_active"
+    / "sci_exostim_priors_by_arm.json"
+)
+_SNAPSHOT_EXOSTIM_ARM_JSON = (
     PROJECT_ROOT
     / "external_data"
     / "github_snapshot"
@@ -47,7 +54,21 @@ DEFAULT_EXOSTIM_ARM_JSON = (
     / "sci_active"
     / "sci_exostim_priors_by_arm.json"
 )
-DEFAULT_SCI_EVIDENCE_CSV = (
+DEFAULT_EXOSTIM_ARM_JSON = (
+    _ROOT_EXOSTIM_ARM_JSON
+    if _ROOT_EXOSTIM_ARM_JSON.is_file()
+    else _SNAPSHOT_EXOSTIM_ARM_JSON
+    if _SNAPSHOT_EXOSTIM_ARM_JSON.is_file()
+    else _ROOT_EXOSTIM_ARM_JSON
+)
+_ROOT_SCI_EVIDENCE_CSV = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "sci_active"
+    / "sci_evidence_table.csv"
+)
+_SNAPSHOT_SCI_EVIDENCE_CSV = (
     PROJECT_ROOT
     / "external_data"
     / "github_snapshot"
@@ -55,6 +76,13 @@ DEFAULT_SCI_EVIDENCE_CSV = (
     / "processed"
     / "sci_active"
     / "sci_evidence_table.csv"
+)
+DEFAULT_SCI_EVIDENCE_CSV = (
+    _ROOT_SCI_EVIDENCE_CSV
+    if _ROOT_SCI_EVIDENCE_CSV.is_file()
+    else _SNAPSHOT_SCI_EVIDENCE_CSV
+    if _SNAPSHOT_SCI_EVIDENCE_CSV.is_file()
+    else _ROOT_SCI_EVIDENCE_CSV
 )
 DEFAULT_MANUAL_JSON = PROJECT_ROOT / "knowledge" / "clinical_assessments_manual.json"
 DEFAULT_FITT_CATALOG = PROJECT_ROOT / "knowledge" / "fitt_plans_sci.json"

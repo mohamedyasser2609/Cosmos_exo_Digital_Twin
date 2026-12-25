@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "mode": "synthetic_software_simulation",
+  "provenance": "simulated",
+  "clinical_validity_claimed": false,
+  "calibration_simulation": {
+    "seed": 20261223,
+    "samples_per_outcome": 200,
+    "horizon_weeks": 4,
+    "nominal_interval_level": 0.8,
+    "z_value": 1.2815515655446004,
+    "description": "Configurable deterministic synthetic residual simulation for software calibration display only. All MAE, RMSE, and coverage values are simulated, not measured EXOSTIM patient accuracy and not clinical validation.",
+    "outcomes": {
+      "lems": {
+        "label": "LEMS",
+        "unit": "points",
+        "ordinal": false,
+        "lower": 0.0,
+        "upper": 50.0,
+        "anchor_min": 10.0,
+        "anchor_max": 38.0,
+        "residual_sd": 2.55,
+        "interval_sd": 2.567156092091843,
+        "baseline_drift_sd": 3.4
+      },
+      "scim_iii": {
+        "label": "SCIM-III",
+        "unit": "points",
+        "ordinal": false,
+        "lower": 0.0,
+        "upper": 100.0,
+        "anchor_min": 40.0,
+        "anchor_max": 85.0,
+        "residual_sd": 5.05,
+        "interval_sd": 5.134312184183686,
+        "baseline_drift_sd": 6.8
+      },
+      "walk_6m_dist_m": {
+        "label": "6MWT",
+        "unit": "meters",
+        "ordinal": false,
+        "lower": 0.0,
+        "upper": 1000.0,
+        "anchor_min": 60.0,
+        "anchor_max": 380.0,
+        "residual_sd": 29.0,
+        "interval_sd": 29.393937254451605,
+        "baseline_drift_sd": 39.0
+      },
+      "tug_sec": {
+        "label": "TUG",
+        "unit": "seconds",
+        "ordinal": false,
+        "lower": 0.0,
+        "upper": 300.0,
+        "anchor_min": 12.0,
+        "anchor_max": 60.0,
+        "residual_sd": 9.5,
+        "interval_sd": 9.626835345344412,
+        "baseline_drift_sd": 12.8
+      },
+      "wisci_ii": {
+        "label": "WISCI-II",
+        "unit": "ordinal_category",
+        "ordinal": true,
+        "lower": 0.0,
+        "upper": 20.0,
+        "categories": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+        "anchor_min": 4.0,
+        "anchor_max": 18.0,
+        "residual_sd": 1.55,
+        "interval_sd": 1.6,
+        "baseline_drift_sd": 2.1
+      },
+      "mas_score": {
+        "label": "MAS",
+        "unit": "ordinal_category",
+        "ordinal": true,
+        "lower": 0.0,
+        "upper": 4.0,
+        "categories": [0.0, 1.0, 1.5, 2.0, 3.0, 4.0],
+        "anchor_min": 0.0,
+        "anchor_max": 3.0,
+        "residual_sd": 0.58,
+        "interval_sd": 0.62,
+        "baseline_drift_sd": 0.85
+      },
+      "walk_10m_speed_ms": {
+        "label": "10MWT",
+        "unit": "m/s",
+        "ordinal": false,
+        "lower": 0.0,
+        "upper": 2.0,
+        "anchor_min": 0.2,
+        "anchor_max": 1.1,
+        "residual_sd": 0.063,
+        "interval_sd": 0.06417890230229608,
+        "baseline_drift_sd": 0.085
+      }
+    }
+  },
+  "plan_display_score": {
+    "score_kind": "simulation_display_score_not_ai4_approved",
+    "score_unit": "display_index_0_100",
+    "provenance": "simulated",
+    "approved_ranking": false,
+    "clinical_recommendation": false,
+    "max_reference_weekly_minutes": 240.0,
+    "lems_scale_max": 50.0,
+    "delta_shift": 10.0,
+    "delta_scale": 30.0,
+    "intensity_base": 0.35,
+    "intensity_level_slope": 0.55,
+    "non_exoskeleton_bonus": 0.04,
+    "weights": {
+      "level": 0.30,
+      "delta": 0.30,
+      "load_fit": 0.25,
+      "stage": 0.15
+    },
+    "description": "Deterministic synthetic display-only index used when AI4 safety inputs are missing. Clearly separated from actual approved ranking scores and never bypasses AI4."
+  },
+  "lopo_simulation": {
+    "seed": 20261225,
+    "horizon_weeks": 4,
+    "nominal_interval_level": 0.8,
+    "z_value": 1.2815515655446004,
+    "description": "Patient-local simulated leave-one-patient-out (LOPO) evaluation across the SCI cohort. Uses each patient's eligible measured anchor and Follow-Up target whenever available, and deterministic synthetic fallback targets only where measured targets or models are missing. Zero cross-patient training."
+  }
+}

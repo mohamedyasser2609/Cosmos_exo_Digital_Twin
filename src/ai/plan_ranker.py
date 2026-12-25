@@ -77,6 +77,7 @@ class SciPlanRankingResult:
     reason: str | None
     clinical_recommendation: bool
     clinician_signoff_required: bool
+    simulation_display: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         payload = asdict(self)
@@ -133,22 +134,25 @@ class SciPlanRanker:
         scores: Mapping[str, PlanComparisonScore] | None = None,
     ) -> SciPlanRankingResult:
         """Run AI4 safety filtering first, then return explicit ranking or unavailable status."""
-        if scores is None and safety_context is not None and safety_context.provenance == "simulated":
-            from src.ai.a2_ranker import PlanComparisonScore
-
-            order = tuple(str(plan["plan_id"]) for plan in (candidate_plans or self._catalog))
-            scores = {
-                plan_id: PlanComparisonScore(
-                    float(len(order) - index), "prototype display order", "ordinal", "higher",
-                    "heuristic", "prototype-plan-order"
-                )
-                for index, plan_id in enumerate(order)
-            }
         plans = (
             tuple(dict(plan) for plan in candidate_plans)
             if candidate_plans is not None
             else self._catalog
         )
+        if scores is None and safety_context is not None and all(
+            isinstance(plan.get("sessions_per_week"), (int, float))
+            and not isinstance(plan.get("sessions_per_week"), bool)
+            for plan in plans
+        ):
+            scores = {
+                str(plan["plan_id"]): PlanComparisonScore(
+                    float(plan["sessions_per_week"]),
+                    "scheduled_sessions_per_week", "sessions/week", "lower",
+                    "heuristic",
+                    "knowledge/fitt_plans_sci.json#sessions_per_week; prototype schedule-load proxy",
+                )
+                for plan in plans
+            }
         base: PlanComparisonResult = self._ranker.compare(
             plans, safety_context, scores=scores
         )
@@ -157,6 +161,23 @@ class SciPlanRanker:
         )
 
         if base.safety_status != "validated_by_ai4":
+            from src.ai.a2_simulation_metrics import compute_simulation_display_scores
+
+            latest = safety_context.latest_assessment if safety_context is not None else {}
+            lems_val = latest.get("lems") if isinstance(latest, Mapping) else None
+            prov = (
+                str(safety_context.provenance)
+                if safety_context is not None and safety_context.provenance in {"measured", "simulated"}
+                else "simulated"
+            )
+            display = compute_simulation_display_scores(
+                str(base.patient_id or "unknown"),
+                origin_stage="interim",
+                baseline_lems=lems_val,
+                origin_lems=lems_val,
+                plans=plans,
+                provenance=prov,
+            )
             return SciPlanRankingResult(
                 patient_id=base.patient_id,
                 condition="sci",
@@ -172,9 +193,27 @@ class SciPlanRanker:
                 reason=base.reason,
                 clinical_recommendation=False,
                 clinician_signoff_required=True,
+                simulation_display=display,
             )
 
         if not base.allowed_plans:
+            from src.ai.a2_simulation_metrics import compute_simulation_display_scores
+
+            latest = safety_context.latest_assessment if safety_context is not None else {}
+            lems_val = latest.get("lems") if isinstance(latest, Mapping) else None
+            prov = (
+                str(safety_context.provenance)
+                if safety_context is not None and safety_context.provenance in {"measured", "simulated"}
+                else "simulated"
+            )
+            display = compute_simulation_display_scores(
+                str(base.patient_id or "unknown"),
+                origin_stage="interim",
+                baseline_lems=lems_val,
+                origin_lems=lems_val,
+                plans=plans,
+                provenance=prov,
+            )
             return SciPlanRankingResult(
                 patient_id=base.patient_id,
                 condition="sci",
@@ -190,9 +229,27 @@ class SciPlanRanker:
                 reason=base.reason or "AI4 blocked all candidate plans.",
                 clinical_recommendation=False,
                 clinician_signoff_required=True,
+                simulation_display=display,
             )
 
         if base.ranking_status == "not_ranked":
+            from src.ai.a2_simulation_metrics import compute_simulation_display_scores
+
+            latest = safety_context.latest_assessment if safety_context is not None else {}
+            lems_val = latest.get("lems") if isinstance(latest, Mapping) else None
+            prov = (
+                str(safety_context.provenance)
+                if safety_context is not None and safety_context.provenance in {"measured", "simulated"}
+                else "simulated"
+            )
+            display = compute_simulation_display_scores(
+                str(base.patient_id or "unknown"),
+                origin_stage="interim",
+                baseline_lems=lems_val,
+                origin_lems=lems_val,
+                plans=plans,
+                provenance=prov,
+            )
             reason = (
                 "Plan-specific 8-week outcome effects are unavailable; "
                 "AI4 safety filtering succeeded, and no plan effects were invented."
@@ -214,6 +271,7 @@ class SciPlanRanker:
                 reason=reason,
                 clinical_recommendation=False,
                 clinician_signoff_required=True,
+                simulation_display=display,
             )
 
         ranked_plans = tuple(
@@ -236,6 +294,7 @@ class SciPlanRanker:
             reason=base.reason,
             clinical_recommendation=False,
             clinician_signoff_required=True,
+            simulation_display=None,
         )
 
 

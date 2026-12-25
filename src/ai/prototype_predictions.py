@@ -14,7 +14,7 @@ from typing import Any, Mapping, Sequence
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "config" / "a2_prototype_assumptions.json"
 CONTINUOUS = ("lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii")
-LABELS = {"lems": "LEMS", "walk_10m_speed_ms": "10MWT", "walk_6m_dist_m": "6MWT", "tug_sec": "TUG", "scim_iii": "SCIM-III", "wisci_ii": "WISCI-II"}
+LABELS = {"lems": "LEMS", "walk_10m_speed_ms": "10MWT", "walk_6m_dist_m": "6MWT", "tug_sec": "TUG", "scim_iii": "SCIM-III", "wisci_ii": "WISCI-II", "mas_score": "MAS"}
 _NORMAL = NormalDist()
 
 
@@ -131,15 +131,65 @@ def patient_continuous_forecasts(patient: Mapping[str, Any], config: Mapping[str
     return outputs
 
 
-def wisci_ordinal_forecast(patient: Mapping[str, Any], config: Mapping[str, Any] | None = None) -> dict[str, Any]:
+def patient_continuous_forecast_at(
+    patient: Mapping[str, Any], outcome: str, weeks: int,
+    config: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Return one patient-local continuous prototype forecast at an explicit horizon."""
+    if outcome not in CONTINUOUS or isinstance(weeks, bool) or not isinstance(weeks, int) or weeks < 1:
+        raise ValueError("outcome must be continuous and weeks must be a positive integer")
     cfg = dict(config or load_config())
-    cats = list(cfg["wisci_ii"]["categories"])
-    observed = [r.get("wisci_ii") for r in patient.get("assessments", ())
-                if isinstance(r.get("wisci_ii"), int) and not isinstance(r.get("wisci_ii"), bool)
-                and 0 <= r["wisci_ii"] <= 20 and r.get("provenance") in {"measured", "simulated"}]
-    anchor = observed[-1] if observed else 0
-    anchor_kind = "last_eligible_patient_observation" if observed else "configured_neutral_category_0_no_eligible_patient_value"
-    a = cfg["wisci_ii"]["weekly_transition_assumption"]
+    provenance = str(patient.get("provenance", "unknown"))
+    if provenance not in {"measured", "simulated"}:
+        raise ValueError("prototype forecast accepts only measured or simulated SCI patient scope")
+    value, anchor_provenance, count = _last_patient_value(patient, outcome)
+    if value is None:
+        value, anchor_provenance = 0.0, "prototype_assumption"
+        anchor_kind = "configured_neutral_anchor_no_eligible_patient_value"
+    else:
+        anchor_kind = "last_eligible_patient_observation"
+    p = cfg["forecast"]["parameters"][outcome]
+    x = math.log1p(weeks)
+    mu = value + float(p["beta"]) * x
+    sd = math.sqrt(float(p["observation_noise_sd"]) ** 2 + (x * float(p["beta_sd"])) ** 2)
+    support = cfg["day1_interval"]["parameters"][outcome]
+    mean, lower, upper = _truncated_normal_summary(
+        mu, sd, float(support["lower"]), float(support["upper"])
+    )
+    return {
+        "status": "available_prototype_assumption", "outcome": outcome,
+        "weeks_ahead": weeks, "predicted_mean": mean,
+        "ci_lower_80": lower, "ci_upper_80": upper,
+        "provenance": "simulated" if provenance == "simulated" else "prototype_assumption",
+        "input_provenance": provenance, "parameter_provenance": "prototype_assumption",
+        "anchor": {"value": value, "kind": anchor_kind,
+                   "source_provenance": anchor_provenance,
+                   "eligible_patient_observations": count},
+        "parameters": dict(p), "assumptions": [cfg["forecast"]["rationale"]],
+        "validation_status": "mathematics_tested_not_clinically_validated",
+    }
+
+
+def ordinal_transition_forecast(patient: Mapping[str, Any], outcome: str, config: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    cfg = dict(config or load_config())
+    block = cfg[outcome]
+    cats = list(block["categories"])
+    observed_rows = [
+        row
+        for row in patient.get("assessments", ())
+        if isinstance(row.get(outcome), (int, float))
+        and not isinstance(row.get(outcome), bool)
+        and row[outcome] in cats
+        and row.get("provenance") in {"measured", "simulated"}
+    ]
+    observed = [row[outcome] for row in observed_rows]
+    anchor_row = observed_rows[-1] if observed_rows else None
+    anchor = anchor_row[outcome] if anchor_row is not None else cats[0]
+    anchor_source_provenance = (
+        anchor_row["provenance"] if anchor_row is not None else "prototype_assumption"
+    )
+    anchor_kind = "last_eligible_patient_observation" if anchor_row is not None else f"configured_neutral_category_{cats[0]}_no_eligible_patient_value"
+    a = block["weekly_transition_assumption"]
     matrix = []
     for i, cat in enumerate(cats):
         row = [0.0] * len(cats)
@@ -161,13 +211,22 @@ def wisci_ordinal_forecast(patient: Mapping[str, Any], config: Mapping[str, Any]
             "expected_score": sum(c * probs[i] for i, c in enumerate(cats)),
             "most_likely_category": cats[max(range(len(cats)), key=lambda i: probs[i])],
         }
-    return {"status": "available_prototype_assumption", "outcome": "wisci_ii", "label": LABELS["wisci_ii"],
+    return {"status": "available_prototype_assumption", "outcome": outcome, "label": LABELS[outcome],
             "unit": "ordinal_category", "valid_categories": cats, "horizon": [4, 8],
             "model": "first-order weekly Markov ordinal transition model", "transition_matrix": matrix,
             "parameters": dict(a), "parameter_provenance": "prototype_assumption",
-            "anchor": {"value": anchor, "kind": anchor_kind, "eligible_patient_observations": len(observed)},
+            "anchor": {
+                "value": anchor,
+                "kind": anchor_kind,
+                "source_provenance": anchor_source_provenance,
+                "eligible_patient_observations": len(observed),
+            },
             "forecasts": outputs, "provenance": "simulated" if patient.get("provenance") == "simulated" else "prototype_assumption",
-            "input_provenance": patient.get("provenance"), "assumptions": [cfg["wisci_ii"]["rationale"]],
+            "input_provenance": patient.get("provenance"), "assumptions": [block["rationale"]],
             "uncertainty": {"distribution": "categorical probabilities", "weekly_transition_assumptions": dict(a)},
             "validation_status": "probability_math_tested_not_empirically_validated",
             "limitations": ["Transition probabilities are configurable assumptions, not estimated from this patient or literature."]}
+
+
+def wisci_ordinal_forecast(patient: Mapping[str, Any], config: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    return ordinal_transition_forecast(patient, "wisci_ii", config)

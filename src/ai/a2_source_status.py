@@ -13,7 +13,14 @@ from zipfile import BadZipFile, ZipFile
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_EXOSTIM_WORKBOOK = (
+ROOT_EXOSTIM_WORKBOOK = (
+    PROJECT_ROOT
+    / "data"
+    / "raw"
+    / "sci_rct_zenodo_10995944"
+    / "PUBLIC DATASET EXOSTIM_clean.xlsx"
+)
+SNAPSHOT_EXOSTIM_WORKBOOK = (
     PROJECT_ROOT
     / "external_data"
     / "github_snapshot"
@@ -21,6 +28,13 @@ DEFAULT_EXOSTIM_WORKBOOK = (
     / "raw"
     / "sci_rct_zenodo_10995944"
     / "PUBLIC DATASET EXOSTIM_clean.xlsx"
+)
+DEFAULT_EXOSTIM_WORKBOOK = (
+    ROOT_EXOSTIM_WORKBOOK
+    if ROOT_EXOSTIM_WORKBOOK.is_file()
+    else SNAPSHOT_EXOSTIM_WORKBOOK
+    if SNAPSHOT_EXOSTIM_WORKBOOK.is_file()
+    else ROOT_EXOSTIM_WORKBOOK
 )
 EXOSTIM_SOURCE_DATASET = "zenodo_10995944_exostim_sci_rct"
 

@@ -337,7 +337,7 @@ class PatientIsolatedForecaster:
     def forecast_simulated_progress(
         self, patient_id: str, target_field: str = "walk_10m_speed_ms"
     ) -> dict[str, Any]:
-        """Report per-session forecast availability without inventing noise parameters."""
+        """Audit simulated session speed without treating it as a standardized 10MWT."""
         patient = self._service._preparer.prepare_patient(patient_id)
         if patient.profile.get("provenance") != "simulated":
             raise ValueError("This demo endpoint only accepts explicitly simulated patients.")
@@ -352,18 +352,48 @@ class PatientIsolatedForecaster:
         )
         if not sessions:
             raise ValueError("No provenance-validated simulated gait sessions are available.")
+        from src.ai.prototype_predictions import load_config as load_proto_config, _truncated_normal_summary
+
+        proto_cfg = load_proto_config()
+        speed_params = proto_cfg["forecast"]["parameters"]["walk_10m_speed_ms"]
+        speed_bounds = proto_cfg["day1_interval"]["parameters"]["walk_10m_speed_ms"]
         origins = []
         for session in sessions:
             session_no = int(session["session_number"])
-            forecasts = [{
-                "weeks_ahead": weeks,
-                "ci_lower_80": None,
-                "predicted_mean": None,
-                "ci_upper_80": None,
-                "interval_width": None,
-                "status": "unavailable",
-                "reason_code": "no_independently_supported_prior_and_observation_noise",
-            } for weeks in range(4, 9)]
+            anchor_speed = float(session["mean_speed_ms"])
+            forecasts = []
+            for weeks in range(4, 9):
+                x = math.log1p(weeks)
+                mu = anchor_speed + float(speed_params["beta"]) * x
+                sd = math.sqrt(
+                    float(speed_params["observation_noise_sd"]) ** 2
+                    + (x * float(speed_params["beta_sd"])) ** 2
+                )
+                pred_mean, lo, hi = _truncated_normal_summary(
+                    mu, sd, float(speed_bounds["lower"]), float(speed_bounds["upper"])
+                )
+                forecasts.append({
+                    "weeks_ahead": weeks,
+                    "ci_lower_80": None,
+                    "predicted_mean": None,
+                    "ci_upper_80": None,
+                    "interval_width": None,
+                    "status": "unavailable",
+                    "reason_code": "simulated_session_speed_not_standardized_10mwt",
+                    "simulation_fallback": {
+                        "status": "simulated_display_only",
+                        "provenance": "simulated",
+                        "parameter_provenance": "prototype_assumption",
+                        "basis": "synthetic_session_speed_log_time_projection_not_standardized_10mwt",
+                        "weeks_ahead": weeks,
+                        "anchor_speed_ms": anchor_speed,
+                        "predicted_mean": pred_mean,
+                        "ci_lower_80": lo,
+                        "ci_upper_80": hi,
+                        "interval_width": hi - lo,
+                        "clinical_validity_claimed": False,
+                    },
+                })
             origins.append({
                 "origin_session": session_no,
                 "origin_date": session["session_date"],
@@ -376,7 +406,7 @@ class PatientIsolatedForecaster:
             "patient_id": patient_id, "target_field": target_field,
             "provenance": "simulated", "model_family": "bayesian_log_time_linear",
             "forecast_status": "unavailable",
-            "reason_code": "no_independently_supported_prior_and_observation_noise",
+            "reason_code": "simulated_session_speed_not_standardized_10mwt",
             "clinical_validity_claimed": False, "session_origins": origins,
         }
 

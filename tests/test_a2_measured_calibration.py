@@ -4,22 +4,16 @@ from pathlib import Path
 
 import pytest
 
-from src.ai.a2_data import A2DataLoader
+from src.ai.a2_data import A2DataLoader, DEFAULT_DB_PATH
 from src.ai.a2_evaluation import evaluate_calibration_matrix
 from src.ai.a2_forecaster import A2Forecaster
 from src.ai.a2_preparation import A2DataPreparer
 
 
 def test_measured_sci_calibration_is_patient_held_out_and_no_stroke_execution() -> None:
-    database = (
-        Path(__file__).resolve().parents[1]
-        / "external_data"
-        / "github_snapshot"
-        / "data"
-        / "exo_digital_twin.db"
-    )
-    if not database.is_file():
-        pytest.skip("recovered measured database is not present")
+    database = DEFAULT_DB_PATH
+    if not database.is_file() or database.stat().st_size == 0:
+        pytest.skip("measured database is not present")
 
     loader = A2DataLoader(database)
     preparer = A2DataPreparer(loader)

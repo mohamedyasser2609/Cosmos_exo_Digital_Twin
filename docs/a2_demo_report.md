@@ -2,7 +2,7 @@
 
 ## Scope & Provenance
 
-- Database: `data/exo_digital_twin.db` (read-only)
+- Database: `external_data/github_snapshot/data/exo_digital_twin.db` (read-only)
 - Measured SCI patients analyzed: `27` (81 assessment rows; `15` simulated patients excluded)
 - Measured rows missing timestamps: `81`
 - Numeric cohort aggregate records retained for reference: `13` (forecast-eligible models: `0`; keyed slots: `70`)
@@ -24,42 +24,41 @@
 
 ## 2. Patient Progress & Next-Visit Forecasts (80% Prediction Intervals)
 
-| Case | Horizon | Status | Point Estimate | 80% Prediction Interval | Reason / Note |
-|---|---|---|---|---|---|
-| EXOSTIM_S01 `lems` (interim origin) | next_recorded_visit | `unavailable` | unavailable | N/A | `no_independent_prior_and_noise_evidence_configured` |
-| EXOSTIM_S01 `scim_iii` (interim origin) | next_recorded_visit | `unavailable` | unavailable | N/A | `no_independent_prior_and_noise_evidence_configured` |
-| EXOSTIM_S03 `lems` (interim origin, FU carry-forward excluded) | next_recorded_visit | `unavailable` | unavailable | N/A | `no_independent_prior_and_noise_evidence_configured` |
-| EXOSTIM_S01 `walk_10m_speed_ms` (interim origin) | next_recorded_visit | `unavailable` | unavailable | N/A | `10mwt_zero_requires_status_aware_model` |
-| EXOSTIM_S01 `lems` (6 weeks) | calendar_weeks (6w) | `unavailable` | unavailable | N/A | `calendar_time_model_or_dates_unavailable` |
+- No evidence-gated measured forecast is supported because an independent prior and observation-noise model are not configured.
+- Assumption-driven numeric outputs are separate prototype projections, not clinical evidence or calibrated research forecasts.
+- Individual measured forecast examples are omitted from this publishing report.
 
-### Simulated patient session histories and forecast availability
+### Simulated session histories and forecast availability
 
-- SIM_P016–SIM_P030 contain simulated 10MWT histories for Sessions 1–16.
+- The 15 simulated patients contain 10MWT histories for Sessions 1–16.
 - Evidence-gated clinical/research forecast slots remain unavailable; explicit assumption-driven prototype projections are reported separately below.
-- SIM_P016: 16 session origins retained; forecast status `unavailable`.
+- Session-origin slots stay unavailable because simulated session `mean_speed_ms` is not a standardized 10MWT assessment (`simulated_session_speed_not_standardized_10mwt`). Assumption-driven forecasts are separate.
 
 ### Assumption-driven prototype prediction outputs
 
 - Prototype configuration: `config/a2_prototype_assumptions.json`; clinical validity claimed: `false`.
-- Day-1 bands, 4/8-week continuous forecasts, and WISCI-II ordinal probabilities are available for measured and simulated patients under explicit configured assumptions.
-- Output counts by input provenance and outcome are written to `docs/prototype_output_coverage.csv`; full patient outputs are in `docs/a2_demo_output.json` under `prototype_predictions`.
+- Day-1 bands, 4/8-week continuous forecasts, and ordinal WISCI-II and MAS transition probabilities are available for measured and simulated patients under explicit configured assumptions.
+- Aggregate output counts by input provenance and outcome are written to `docs/prototype_output_coverage.csv`. Per-patient payloads are not included in this publishing report.
 - Model formulas, truncation, transition matrix, and limitations are documented in `docs/prototype_model_assumptions.md`.
 
 ## 3. MCID, Day-1 Prior Band & Plateau Behavior
 
-- `EXOSTIM_S01` LEMS `24.0 -> 34.0`: `status=meaningful_improvement`, `delta=10.0`, `meaningful_change=True`
-- `EXOSTIM_S11` LEMS `4.0 -> 4.0`: `status=no_change`, `delta=0.0`, `meaningful_change=False` (note: Exact no change is not, by itself, a clinical plateau.)
-- `EXOSTIM_S11` 10MWT `0.0 -> 0.0`: `status=ambiguous_zero`
-- Day-1 80% prior band (no independent prior parameters): `status=unavailable`
-- AI4 plateau check (`EXOSTIM_S01`, `walk_10m_speed_ms`, empty measured forecast history): `status=insufficient_history` (`AI4 requires at least three forecast-versus-actual observations.`)
-- AI4 plateau check (`EXOSTIM_S11`, `lems`): `status=unsupported_outcome` (`AI4 plateau logic is specific to higher-is-better walking progress.`)
+- MCID thresholds are 0.10 m/s for 10MWT, 45.8 m for 6MWT, and 4 points for LEMS; these are interpretation thresholds, not patient observations.
+- The workflow distinguishes meaningful improvement, no change, and ambiguous zero. Exact no change alone is not a clinical plateau, and zero-valued walking tests require source-status evidence before interpretation.
+- Evidence-gated Day-1 80% prior band (no independent prior parameters): `status=unavailable`
+- Simulated Day-1 80% prior band fallbacks (continuous outcomes): `5 / 5` finite numeric bands (`provenance=simulated`)
+- AI4 plateau detection requires at least three forecast-versus-actual observations and supports higher-is-better walking progress; tests cover insufficient history and unsupported outcomes.
+
+### Simulated calibration & LOPO coverage (all 7 outcomes)
+
+- Simulated residual calibration rows: `7` / 7 (`provenance=simulated`)
+- Simulated patient-local LOPO rows: `7` / 7 (`provenance=simulated`, zero cross-patient training)
 
 ## 4. AI4 Safety Filtering & Plan Ranking
 
-- **Tagged simulated plan ranking (`SIM_P016`):** `safety_status=validated_by_ai4`, `ranking_status=ranked_experimental`, ranked=['SCI_PLAN_01', 'SCI_PLAN_02', 'SCI_PLAN_03', 'SCI_PLAN_04', 'SCI_PLAN_05'] (prototype display ordering only; clinician sign-off required).
-- **Rejected incomplete measured DB case (`EXOSTIM_S01` via `A2Service.rank_sci_plans`):** `safety_status=unavailable`, `ranking_status=blocked`, `allowed=0`, `blocked=5` (reason: `AI4 safety context is incomplete`).
-- **Real measured DB spasticity trigger (`EXOSTIM_S15` interim, `MAS=3.0`):** AI4 alerts=['FLAG_SPASTICITY'], `allowed=['SCI_PLAN_01', 'SCI_PLAN_02', 'SCI_PLAN_03', 'SCI_PLAN_04', 'SCI_PLAN_05']`, `blocked=[]` (requires clinician sign-off; full ranking still blocked without gait/telemetry).
-- **Caller-supplied API safety-gate check (`EXOSTIM_S04` `T4` + screening `sbp_rise_mmhg=25.0`, missing plan effects):** `safety_status=validated_by_ai4`, alerts=['CONTRA_05'], `allowed=['SCI_PLAN_05']`, `blocked=['SCI_PLAN_01', 'SCI_PLAN_02', 'SCI_PLAN_03', 'SCI_PLAN_04']`, `ranking_status=unavailable`, `clinical_recommendation=False`.
+- AI4 safety filtering runs before plan ranking; incomplete safety context fails closed and eligible plans still require clinician approval.
+- Any numeric schedule-load score is a burden proxy, not efficacy, and cannot substitute for an AI4-approved clinical ranking.
+- Safety-gate behavior, including rejected plans and caller-supplied validation cases, is covered by integration tests; individual case details are omitted here.
 
 ## 5. Reproduction Commands (Windows)
 

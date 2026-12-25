@@ -32,5 +32,10 @@
     "categories": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     "weekly_transition_assumption": {"stay": 0.7, "up_one": 0.25, "down_one": 0.05},
     "rationale": "Prototype persistence-dominant, adjacent-category transition assumption; not estimated from patients or published transition data. Boundary mass is folded into the valid edge category and rows are normalized."
+  },
+  "mas_score": {
+    "categories": [0, 1, 1.5, 2, 3, 4],
+    "weekly_transition_assumption": {"stay": 0.8, "up_one": 0.1, "down_one": 0.1},
+    "rationale": "Prototype persistence-dominant ordinal MAS transition assumption on the accepted 0, 1, 1.5, 2, 3, 4 categories; not estimated from patients or published transition data. Boundary mass is folded into the valid edge category and rows are normalized."
   }
 }

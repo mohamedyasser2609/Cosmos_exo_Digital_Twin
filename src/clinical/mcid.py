@@ -368,3 +368,74 @@ def day1_prior_band(
         outcome=outcome,
         evidence_record_id=evidence_record_id,
     )
+
+
+def build_day1_80_prior_band_with_fallback(
+    outcome: str,
+    *,
+    evidence_record_id: str | None = None,
+) -> dict[str, Any]:
+    """Return registry-validated Day-1 80% band, or labeled simulated fallback.
+
+    Never bypasses evidence gating: the strict ``build_day1_80_prior_band``
+    result is preserved, and when unavailable for a continuous SCI outcome a
+    deterministic configurable assumption band from
+    ``config/a2_prototype_assumptions.json`` is returned explicitly labeled
+    ``simulated`` / ``prototype_assumption``.
+    """
+    canonical_map = {
+        "walk_10m_speed_ms": "walk_10m_speed_ms",
+        "walk_10m": "walk_10m_speed_ms",
+        "10MWT": "walk_10m_speed_ms",
+        "walk_6m_dist_m": "walk_6m_dist_m",
+        "6MWT": "walk_6m_dist_m",
+        "lems": "lems",
+        "LEMS": "lems",
+        "scim_iii": "scim_iii",
+        "SCIM-III": "scim_iii",
+        "tug_sec": "tug_sec",
+        "TUG": "tug_sec",
+    }
+    key = canonical_map.get(outcome)
+    if key is None:
+        raise ValueError(
+            f"Day-1 continuous prior band fallback supports only continuous SCI outcomes, got {outcome!r}"
+        )
+    strict = build_day1_80_prior_band(
+        outcome=key,
+        evidence_record_id=evidence_record_id,
+    )
+    if strict.status == "available":
+        return {
+            **strict.to_dict(),
+            "outcome": key,
+            "provenance": "published_aggregate",
+            "is_measured": True,
+            "is_simulated": False,
+            "clinical_validity_claimed": False,
+        }
+    from src.ai.prototype_predictions import day1_prior_bands
+
+    band = day1_prior_bands()[key]
+    params = band["parameters"]
+    return {
+        "status": "available_simulated_fallback",
+        "evidence_gate_status": strict.status,
+        "evidence_gate_limitation": strict.limitation,
+        "outcome": key,
+        "label": band["label"],
+        "unit": band["unit"],
+        "mean_gain": float(params["mean_gain"]),
+        "sd_gain": float(params["sd_gain"]),
+        "lower_80": float(band["ci_lower_80"]),
+        "upper_80": float(band["ci_upper_80"]),
+        "source_dois": (),
+        "provenance": "simulated",
+        "parameter_provenance": "prototype_assumption",
+        "is_measured": False,
+        "is_simulated": True,
+        "clinical_validity_claimed": False,
+        "limitation": (
+            "Simulated prototype assumption band (not registry-validated clinical evidence)."
+        ),
+    }

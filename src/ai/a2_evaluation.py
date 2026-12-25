@@ -463,3 +463,20 @@ def evaluate_calibration_matrix(
                 )
             )
     return tuple(results)
+
+
+def evaluate_simulated_lopo_matrix(
+    patients: Sequence[PreparedPatientData],
+    *,
+    config: dict[str, Any] | None = None,
+) -> tuple[Any, ...]:
+    """Run patient-local simulated LOPO across all 7 SCI outcomes.
+
+    Uses each patient's eligible measured anchors and Follow-Up targets
+    whenever present, falling back deterministically to configured synthetic
+    residuals otherwise. Never trains across patients or claims clinical
+    validity.
+    """
+    from src.ai.a2_simulation_metrics import simulate_lopo_matrix
+
+    return simulate_lopo_matrix(patients, config=config)

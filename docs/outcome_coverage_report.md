@@ -18,10 +18,10 @@
 - HANK supplies one reviewed SCI WISCI-II arm contrast. Its uncertainty pertains to the between-arm mean contrast, not individual measurement noise or a patient prior.
 - WISCI-II and MAS are ordinal; their means/SDs do not authorize a Gaussian patient model.
 
-## MCID and measured patient checks
+## MCID interpretation
 
-- M2-2 thresholds remain 10MWT 0.10 m/s, 6MWT 45.8 m, and LEMS 4 points. Meaningful-change and no-change checks are covered by the A2 tests; individual examples are omitted from this report.
-- 10MWT/6MWT zero values are not interpreted as completed tests without source-status evidence.
+- M2-2 thresholds remain 10MWT 0.10 m/s, 6MWT 45.8 m, and LEMS 4 points. They are interpretation thresholds, not patient observations.
+- Improvement, no change, and ambiguous zero remain distinct classifications. 10MWT/6MWT zero values are not interpreted as completed tests without source-status evidence.
 
 ## Outcome coverage
 
@@ -39,7 +39,7 @@
 
 - No target has both an independently supported prior and observation-noise likelihood for individual prediction intervals. Forecast outputs are unavailable with explicit reason codes.
 - Simulated 10MWT histories remain available as simulated input. 4–8 week output slots are null until a defensible observation-noise specification exists.
-- Patient observations and measurement statuses, including non-completion and ambiguous zero flags, are recorded in `patient_output_coverage.csv` and `evidence_registry.json`.
+- Source-status filtering excludes non-completion, carried-forward, and ambiguous-zero observations where they are ineligible.
 - No cross-patient forecasts or LOPO learning. No Gaussian model for ordinal WISCI-II or MAS.
 - The literature discovery table and SQLite metadata list studies but do not replace source paper tables; 612 database full-text paths point to absent local files.
 
@@ -60,6 +60,7 @@ These outputs are assumption-driven prototype values; they are not literature-su
 | measured | day1_prior_band | scim_iii | 27 | 3 |
 | measured | 4_8_week_forecast | scim_iii | 27 | 6 |
 | measured | wisci_ii_ordinal | wisci_ii | 27 | 46 |
+| measured | mas_ordinal | mas_score | 27 | 16 |
 | simulated | day1_prior_band | lems | 15 | 3 |
 | simulated | 4_8_week_forecast | lems | 15 | 6 |
 | simulated | day1_prior_band | walk_10m_speed_ms | 15 | 3 |
@@ -71,3 +72,4 @@ These outputs are assumption-driven prototype values; they are not literature-su
 | simulated | day1_prior_band | scim_iii | 15 | 3 |
 | simulated | 4_8_week_forecast | scim_iii | 15 | 6 |
 | simulated | wisci_ii_ordinal | wisci_ii | 15 | 46 |
+| simulated | mas_ordinal | mas_score | 15 | 16 |

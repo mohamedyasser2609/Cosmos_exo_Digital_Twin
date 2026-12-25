@@ -10,6 +10,7 @@ measured,4_8_week_forecast,tug_sec,27,6
 measured,day1_prior_band,scim_iii,27,3
 measured,4_8_week_forecast,scim_iii,27,6
 measured,wisci_ii_ordinal,wisci_ii,27,46
+measured,mas_ordinal,mas_score,27,16
 simulated,day1_prior_band,lems,15,3
 simulated,4_8_week_forecast,lems,15,6
 simulated,day1_prior_band,walk_10m_speed_ms,15,3
@@ -21,3 +22,4 @@ simulated,4_8_week_forecast,tug_sec,15,6
 simulated,day1_prior_band,scim_iii,15,3
 simulated,4_8_week_forecast,scim_iii,15,6
 simulated,wisci_ii_ordinal,wisci_ii,15,46
+simulated,mas_ordinal,mas_score,15,16
