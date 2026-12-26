@@ -26,7 +26,14 @@ from src.ai.a2_service import A2Service
 from src.ai.build_priors import DEFAULT_PRIORS_OUTPUT, load_clean_priors
 from src.ai.forecaster import PatientIsolatedForecaster
 from src.ai.plan_ranker import SafetyContext, SciPlanRanker
-from src.clinical.mcid import build_day1_80_prior_band, compare_sci_mcid
+from src.ai.prototype_predictions import patient_continuous_forecast_at
+from src.ai.a2_evaluation import evaluate_simulated_lopo_matrix
+from src.ai.a2_simulation_metrics import simulate_calibration_metrics
+from src.clinical.mcid import (
+    build_day1_80_prior_band,
+    build_day1_80_prior_band_with_fallback,
+    compare_sci_mcid,
+)
 from src.clinical.safety_rules import check_patient, filter_safe_plans
 
 DEFAULT_JSON_OUT = PROJECT_ROOT / "docs" / "a2_demo_output.json"
@@ -59,27 +66,8 @@ def run_demo(
             *(f"SIM_P{patient_no:03d}" for patient_no in range(16, 31)),
         )
     }
-    sim_profile = loader.load_patient("SIM_P016").profile
-    sim_latest = next(
-        row for row in reversed(loader.load_patient("SIM_P016").assessments)
-        if row.get("assessment_stage") == "followup"
-    )
-    simulated_plan_context = SafetyContext(
-        patient_id="SIM_P016",
-        profile=dict(sim_profile),
-        latest_assessment={**sim_latest, "patient_id": "SIM_P016", "provenance": "simulated"},
-        gait_metrics={
-            "symmetry_index": 6.0, "fatigue_drop_pct": 5.0,
-            "consecutive_below_ci": 0, "provenance": "simulated",
-        },
-        telemetry=[{
-            "motor_temp_c": 42.0, "motor_current_a": 4.8,
-            "error_code": "NONE", "provenance": "simulated",
-        }],
-        forecast_history=None, provenance="simulated", complete=True,
-    )
     simulated_plan_ranking = service.rank_sci_plans(
-        "SIM_P016", simulated_plan_context
+        "SIM_P016"
     )
 
     # 1. Measured cohort descriptive analysis (M2-6 / a2_analysis)
@@ -139,6 +127,24 @@ def run_demo(
         patient_id="EXOSTIM_S11",
     ).to_dict()
     day1_band = build_day1_80_prior_band(None, None).to_dict()
+    day1_bands_with_fallback = {
+        outcome: build_day1_80_prior_band_with_fallback(outcome)
+        for outcome in ("lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii")
+    }
+    measured_patients_prepared = tuple(
+        service._preparer.prepare_loaded_patient(loader.load_patient(pid))
+        for pid in loader.list_measured_sci_patient_ids()
+    )
+    simulated_calibration_metrics = tuple(
+        row.to_dict() for row in simulate_calibration_metrics()
+    )
+    simulated_lopo_metrics = tuple(
+        row.to_dict() for row in evaluate_simulated_lopo_matrix(measured_patients_prepared)
+    )
+    all_patient_plan_display_scores = {
+        patient_id: service.rank_sci_plans(patient_id)["simulation_display"]
+        for patient_id in prototype_patient_predictions
+    }
 
     # Plateau check on real measured DB: EXOSTIM has no 3-session positive 10MWT forecast history
     plateau_s01_10mwt_empty = service.assess_plateau(
@@ -237,17 +243,21 @@ def run_demo(
             "simulated_patient_progress": simulated_progress,
         },
         "prototype_predictions": prototype_patient_predictions,
+        "simulated_calibration_metrics": list(simulated_calibration_metrics),
+        "simulated_lopo_metrics": list(simulated_lopo_metrics),
         "mcid_and_plateau": {
             "mcid_s01_lems_baseline_to_followup": mcid_s01_lems,
             "mcid_s11_lems_baseline_to_followup": mcid_s11_lems,
             "mcid_s11_10mwt_baseline_to_followup": mcid_s11_10mwt,
             "day1_80_prior_band": day1_band,
+            "day1_80_prior_bands_with_fallback": day1_bands_with_fallback,
             "plateau_s01_10mwt_no_measured_history": plateau_s01_10mwt_empty,
             "plateau_s11_lems_unsupported_outcome": plateau_s11_lems,
         },
         "safety_and_plan_ranking": {
             "simulated_demo_plan_ranking": simulated_plan_ranking,
             "rejected_incomplete_measured_db_case": s01_rank_incomplete,
+            "all_patient_plan_display_scores": all_patient_plan_display_scores,
             "real_db_spasticity_flag_s15": {
                 "patient_id": "EXOSTIM_S15",
                 "assessment_stage": "interim",
@@ -268,6 +278,35 @@ def run_demo(
         },
     }
 
+    def local_scope(patient_id: str, outcome: str) -> dict[str, Any]:
+        patient_payload = prototype_patient_predictions[patient_id]
+        outcome_payload = next(
+            row for row in patient_payload["outcomes"] if row["outcome"] == outcome
+        )
+        return {
+            "patient_id": patient_id,
+            "provenance": patient_payload["input_provenance"],
+            "assessments": [
+                {outcome: row["value"], "provenance": row["provenance"]}
+                for row in outcome_payload["observations"]
+            ],
+        }
+
+    for key, patient_id, outcome, weeks in (
+        ("EXOSTIM_S01_lems_next_visit", "EXOSTIM_S01", "lems", 4),
+        ("EXOSTIM_S01_scim_iii_next_visit", "EXOSTIM_S01", "scim_iii", 4),
+        ("EXOSTIM_S03_lems_next_visit", "EXOSTIM_S03", "lems", 4),
+        ("EXOSTIM_S01_walk_10m_speed_ms_next_visit", "EXOSTIM_S01", "walk_10m_speed_ms", 4),
+        ("EXOSTIM_S01_lems_calendar_6w", "EXOSTIM_S01", "lems", 6),
+    ):
+        payload["forecasts"][key]["prototype_fallback"] = patient_continuous_forecast_at(
+            local_scope(patient_id, outcome), outcome, weeks
+        )
+    for patient_id, progress in payload["forecasts"]["simulated_patient_progress"].items():
+        progress["patient_level_prototype_forecast"] = prototype_patient_predictions[
+            patient_id
+        ]["continuous_forecasts"]["walk_10m_speed_ms"]
+
     coverage_rows = []
     for provenance in ("measured", "simulated"):
         group = [v for v in prototype_patient_predictions.values() if v["input_provenance"] == provenance]
@@ -281,6 +320,9 @@ def run_demo(
         coverage_rows.append({"input_provenance": provenance, "output_family": "wisci_ii_ordinal", "outcome": "wisci_ii",
                               "available_patient_outputs": sum(p["wisci_ii_ordinal_forecast"]["status"].startswith("available") for p in group),
                               "numeric_values_per_output": 46})
+        coverage_rows.append({"input_provenance": provenance, "output_family": "mas_ordinal", "outcome": "mas_score",
+                              "available_patient_outputs": sum(p["mas_ordinal_forecast"]["status"].startswith("available") for p in group),
+                              "numeric_values_per_output": 16})
     payload["prototype_output_coverage"] = coverage_rows
     coverage_path = json_out.parent / DEFAULT_COVERAGE_OUT.name
     with coverage_path.open("w", encoding="utf-8", newline="") as handle:
@@ -364,8 +406,8 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
             "",
             "## 2. Patient Progress & Next-Visit Forecasts (80% Prediction Intervals)",
             "",
-            "| Case | Horizon | Status | Point Estimate | 80% Prediction Interval | Reason / Note |",
-            "|---|---|---|---|---|---|",
+            "| Case | Horizon | Evidence-gated status | Prototype fallback (mean / 80% Prediction Interval) | Reason / Note |",
+            "|---|---|---|---|---|",
         ]
     )
     forecast_rows = [
@@ -376,10 +418,16 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
         ("EXOSTIM_S01 `lems` (6 weeks)", "calendar_weeks (6w)", forecasts["EXOSTIM_S01_lems_calendar_6w"]),
     ]
     for label, horizon, fc in forecast_rows:
-        pe = f"{fc['point_estimate']:.3f}" if fc["point_estimate"] is not None else "unavailable"
+        fallback = fc.get("prototype_fallback")
+        prototype_value = (
+            f"{fallback['predicted_mean']:.3f} "
+            f"[{fallback['ci_lower_80']:.3f}, {fallback['ci_upper_80']:.3f}] "
+            f"({fallback['provenance']})"
+            if fallback else "not applicable"
+        )
         reason = fc["reason_code"] or fc["calibration_status"]
         lines.append(
-            f"| {label} | {horizon} | `{fc['status']}` | {pe} | {_fmt_interval(fc)} | `{reason}` |"
+            f"| {label} | {horizon} | `{fc['status']}` | {prototype_value} | `{reason}` |"
         )
     progress = forecasts["simulated_patient_progress"]
     lines.extend([
@@ -389,6 +437,7 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
         "- SIM_P016–SIM_P030 contain simulated 10MWT histories for Sessions 1–16.",
         "- Evidence-gated clinical/research forecast slots remain unavailable; explicit assumption-driven prototype projections are reported separately below.",
         f"- SIM_P016: {len(progress['SIM_P016']['session_origins'])} session origins retained; forecast status `{progress['SIM_P016']['forecast_status']}`.",
+        "- Session-origin slots stay unavailable because synthetic session `mean_speed_ms` is not a standardized 10MWT assessment (`simulated_session_speed_not_standardized_10mwt`). Patient-level assumption forecasts remain available separately.",
     ])
     prototype_coverage = payload["prototype_output_coverage"]
     lines.extend([
@@ -396,7 +445,7 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
         "### Assumption-driven prototype prediction outputs",
         "",
         f"- Prototype configuration: `{meta['prototype_configuration']}`; clinical validity claimed: `false`.",
-        "- Day-1 bands, 4/8-week continuous forecasts, and WISCI-II ordinal probabilities are available for measured and simulated patients under explicit configured assumptions.",
+        "- Day-1 bands, 4/8-week continuous forecasts, and ordinal WISCI-II and MAS transition probabilities are available for measured and simulated patients under explicit configured assumptions.",
         "- Output counts by input provenance and outcome are written to `docs/prototype_output_coverage.csv`; full patient outputs are in `docs/a2_demo_output.json` under `prototype_predictions`.",
         "- Model formulas, truncation, transition matrix, and limitations are documented in `docs/prototype_model_assumptions.md`.",
     ])
@@ -405,6 +454,7 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
     m_s11 = mcid["mcid_s11_lems_baseline_to_followup"]
     m_s11_10m = mcid["mcid_s11_10mwt_baseline_to_followup"]
     d1 = mcid["day1_80_prior_band"]
+    d1_fb = mcid.get("day1_80_prior_bands_with_fallback", {})
     p_10m = mcid["plateau_s01_10mwt_no_measured_history"]
     p_lems = mcid["plateau_s11_lems_unsupported_outcome"]
 
@@ -420,10 +470,16 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
             f"(note: {m_s11['limitation']})",
             f"- `EXOSTIM_S11` 10MWT `{m_s11_10m['before']} -> {m_s11_10m['after']}`: "
             f"`status={m_s11_10m['status']}`",
-            f"- Day-1 80% prior band (no independent prior parameters): `status={d1['status']}`",
+            f"- Evidence-gated Day-1 80% prior band (no independent prior parameters): `status={d1['status']}`",
+            f"- Simulated Day-1 80% prior band fallbacks (continuous outcomes): `{len(d1_fb)} / 5` finite numeric bands (`provenance=simulated`)",
             f"- AI4 plateau check (`EXOSTIM_S01`, `walk_10m_speed_ms`, empty measured forecast history): "
             f"`status={p_10m['status']}` (`{p_10m['reason']}`)",
             f"- AI4 plateau check (`EXOSTIM_S11`, `lems`): `status={p_lems['status']}` (`{p_lems['reason']}`)",
+            "",
+            "### Simulated calibration & LOPO coverage (all 7 outcomes)",
+            "",
+            f"- Simulated residual calibration rows: `{len(payload.get('simulated_calibration_metrics', []))}` / 7 (`provenance=simulated`)",
+            f"- Simulated patient-local LOPO rows: `{len(payload.get('simulated_lopo_metrics', []))}` / 7 (`provenance=simulated`, zero cross-patient training)",
             "",
             "## 4. AI4 Safety Filtering & Plan Ranking",
             "",
@@ -438,7 +494,7 @@ def render_demo_markdown(payload: dict[str, Any]) -> str:
             f"- **Tagged simulated plan ranking (`SIM_P016`):** `safety_status={safety['simulated_demo_plan_ranking']['safety_status']}`, "
             f"`ranking_status={safety['simulated_demo_plan_ranking']['ranking_status']}`, "
             f"ranked={[item['plan']['plan_id'] for item in safety['simulated_demo_plan_ranking']['ranked_plans']]} "
-            "(prototype display ordering only; clinician sign-off required).",
+            "(numeric scheduled-sessions-per-week burden proxy after AI4; not efficacy; clinician sign-off required).",
             f"- **Rejected incomplete measured DB case (`EXOSTIM_S01` via `A2Service.rank_sci_plans`):** "
             f"`safety_status={inc['safety_status']}`, `ranking_status={inc['ranking_status']}`, "
             f"`allowed={len(inc['allowed_plans'])}`, `blocked={len(inc['blocked_plans'])}` "
