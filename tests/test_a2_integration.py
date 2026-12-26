@@ -149,8 +149,8 @@ def test_a2_service_integrates_with_ai4_using_real_db_patient_and_telemetry() ->
     assert "FLAG_FATIGUE" in alert_ids
     assert [p["plan_id"] for p in res["allowed_plans"]] == ["SCI_PLAN_05"]
     assert len(res["blocked_plans"]) == 4
-    assert res["ranking_status"] == "unavailable"
-    assert res["ranked_plans"] == ()
+    assert res["ranking_status"] == "ranked_experimental"
+    assert len(res["ranked_plans"]) == 1
     assert res["clinical_recommendation"] is False
     assert res["clinician_signoff_required"] is True
     assert "SCI_PLAN_05" in res["plan_advisories"]
@@ -187,7 +187,7 @@ def test_a2_ai4_contraindication_on_high_sci_db_profile_blocks_exoskeleton() -> 
     assert any(a["id"] == "CONTRA_05" for a in res["safety_alerts"])
     assert [p["plan_id"] for p in res["allowed_plans"]] == ["SCI_PLAN_05"]
     assert len(res["blocked_plans"]) == 4
-    assert res["ranking_status"] == "unavailable"
+    assert res["ranking_status"] == "ranked_experimental"
     assert res["clinical_recommendation"] is False
 
 

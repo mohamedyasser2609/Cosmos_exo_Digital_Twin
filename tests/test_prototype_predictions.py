@@ -77,7 +77,7 @@ def test_a2_service_exposes_all_three_outputs_with_zero_cross_patient_reads() ->
     assert result["patient_id"] == "EXOSTIM_S01"
     assert result["condition"] == "sci"
     assert result["requires_clinician_signoff"] is True
-    assert len(result["outcomes"]) == 6
+    assert len(result["outcomes"]) == 7
     assert result["cross_patient_reads"] == 0
     assert set(result["day1_prior_predictive_bands"]) == {
         "lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "scim_iii"

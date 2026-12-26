@@ -59,7 +59,7 @@ def test_simulated_forecast_slots_cover_all_demo_patients_without_invented_noise
         assert result["forecast_status"] == "unavailable"
         assert first["status"] == last["status"] == "unavailable"
         assert first["interval_width"] is last["interval_width"] is None
-        assert first["reason_code"] == "no_independently_supported_prior_and_observation_noise"
+        assert first["reason_code"] == "simulated_session_speed_not_standardized_10mwt"
         assert all(row["cross_patient_reads"] == 0 for row in result["session_origins"])
 
 

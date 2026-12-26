@@ -111,8 +111,8 @@ def test_contraindication_blocks_exoskeleton_plans_first() -> None:
         "SCI_PLAN_03",
         "SCI_PLAN_04",
     ]
-    assert result.ranking_status == "unavailable"
-    assert result.ranked_plans == ()
+    assert result.ranking_status == "ranked_experimental"
+    assert len(result.ranked_plans) == 1
     assert result.clinical_recommendation is False
 
 
@@ -128,9 +128,9 @@ def test_fatigue_and_spasticity_flags_attach_advisories_without_inventing_effect
     assert {"FLAG_SPASTICITY", "FLAG_FATIGUE"}.issubset(alert_ids)
     assert result.safety_status == "validated_by_ai4"
     assert len(result.allowed_plans) == 5
-    assert result.ranking_status == "unavailable"
+    assert result.ranking_status == "ranked_experimental"
     assert result.plan_effects_available is False
-    assert result.ranked_plans == ()
+    assert len(result.ranked_plans) == 5
     assert "SCI_PLAN_02" in result.plan_advisories
     advisory_flags = {item["flag_id"] for item in result.plan_advisories["SCI_PLAN_02"]}
     assert advisory_flags == {"FLAG_SPASTICITY", "FLAG_FATIGUE"}

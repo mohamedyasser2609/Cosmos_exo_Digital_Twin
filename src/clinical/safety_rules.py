@@ -44,17 +44,21 @@ def load_limits(limits_path: Path = DEFAULT_LIMITS_PATH) -> dict[str, Any]:
 
 
 def is_lesion_at_or_above_t6(injury_level: str | None) -> bool:
-    """Return True for cervical (C1-C8) or upper-thoracic (T1-T6 / D1-D6) SCI levels."""
+    """
+    Return True for cervical (C1-C8) or upper-thoracic (T1-T6 / D1-D6) SCI levels.
+    Handles single levels ('C4', 'T6', 'D5') and compound clinical notation ('C5/C6', 'T4-T6', 'T5 incomplete').
+    """
     if not injury_level:
         return False
-    m = re.match(r"^\s*([CTDL])\s*(\d{1,2})\s*$", str(injury_level).upper())
-    if not m:
+    matches = re.findall(r"\b([CTDL])\s*(\d{1,2})\b", str(injury_level).upper())
+    if not matches:
         return False
-    region, num = m.group(1), int(m.group(2))
-    if region == "C":
-        return 1 <= num <= 8
-    if region in ("T", "D"):  # 'D' (dorsal) appears in European SCI datasets like EXOSTIM
-        return 1 <= num <= 6
+    for region, num_str in matches:
+        num = int(num_str)
+        if region == "C" and 1 <= num <= 8:
+            return True
+        if region in ("T", "D") and 1 <= num <= 6:  # 'D' (dorsal) appears in European SCI datasets like EXOSTIM
+            return True
     return False
 
 
@@ -178,7 +182,11 @@ def check_patient(
             )
         )
 
-    if "CONTRA_04" in explicit_contras or bool(prof.get("fixed_contracture")):
+    if (
+        "CONTRA_04" in explicit_contras
+        or bool(prof.get("fixed_contracture"))
+        or bool(prof.get("fixed_joint_contracture"))
+    ):
         alerts.append(
             _make_alert(
                 "CONTRA_04",
@@ -381,10 +389,8 @@ def filter_safe_plans(
 
 if __name__ == "__main__":
     # Quick CLI smoke demo on a real EXOSTIM SCI patient + fault-injected simulated telemetry
-    from src.ai.a2_data import DEFAULT_DB_PATH
-
-    db_path = DEFAULT_DB_PATH
-    con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
+    db_path = PROJECT_ROOT / "data" / "exo_digital_twin.db"
+    con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
     prof = dict(con.execute("SELECT * FROM v_sci_patients WHERE patient_id = 'EXOSTIM_S04'").fetchone())
     assess = dict(

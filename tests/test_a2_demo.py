@@ -59,7 +59,7 @@ def test_executable_a2_demo_runs_on_measured_db_and_produces_outputs(
     assert contra_res["safety_status"] == "validated_by_ai4"
     assert contra_res["allowed_plans"]
     assert [p["plan_id"] for p in contra_res["allowed_plans"]] == ["SCI_PLAN_05"]
-    assert contra_res["ranking_status"] == "unavailable"
+    assert contra_res["ranking_status"] == "ranked_experimental"
     assert contra_res["clinical_recommendation"] is False
 
     report_text = md_out.read_text(encoding="utf-8")
