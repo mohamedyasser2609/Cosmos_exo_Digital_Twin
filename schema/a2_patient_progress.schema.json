@@ -1,0 +1,85 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prototype.example/schema/a2-patient-progress.schema.json",
+  "title": "A2 Patient Progress UI payload",
+  "description": "Patient-scoped SCI progress display. Measured, published aggregate, calculated, simulated, and prototype assumption provenance remain distinct. Prototype intervals are not clinical validation.",
+  "type": "object",
+  "required": ["patient_id", "condition", "provenance", "outcomes", "requires_clinician_signoff"],
+  "properties": {
+    "patient_id": {"type": "string", "minLength": 1},
+    "condition": {"const": "sci"},
+    "ais_grade": {"type": ["string", "null"], "enum": ["A", "B", "C", "D", null]},
+    "provenance": {"enum": ["measured", "simulated", "prototype_assumption"]},
+    "source_dataset": {"type": ["string", "null"]},
+    "input_provenance": {"enum": ["measured", "simulated"]},
+    "patient_isolation": {"const": "single_patient_only"},
+    "cross_patient_reads": {"const": 0},
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["outcome", "unit", "measurement_status", "forecast"],
+        "properties": {
+          "outcome": {"enum": ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii", "mas_score"]},
+          "unit": {"type": "string"},
+          "measurement_status": {"type": "string", "description": "A2DataPreparer status code, including observed/eligible, missing, non-completion, carried-forward, outlier-excluded, or ambiguous-zero states."},
+          "observations": {"type": "array", "items": {"type": "object", "required": ["stage", "value", "provenance"], "properties": {"stage": {"type": ["string", "null"]}, "value": {"type": ["number", "null"]}, "provenance": {"enum": ["measured", "calculated", "simulated", "published_aggregate"]}, "date": {"type": ["string", "null"], "format": "date"}}, "additionalProperties": false}},
+          "change": {"type": ["object", "null"], "properties": {"absolute": {"type": ["number", "null"]}, "percent": {"type": ["number", "null"]}, "mcid_status": {"type": ["string", "null"]}}, "additionalProperties": false},
+          "forecast": {"type": "object", "required": ["status", "horizon", "mean", "ci_lower_80", "ci_upper_80", "provenance"], "properties": {"status": {"enum": ["available_research_only", "available_simulated_demo_only", "available_prototype_assumption", "unavailable"]}, "horizon": {"type": ["string", "null"]}, "mean": {"type": ["number", "null"]}, "ci_lower_80": {"type": ["number", "null"]}, "ci_upper_80": {"type": ["number", "null"]}, "reason_code": {"type": "string"}, "provenance": {"enum": ["measured", "published_aggregate", "calculated", "simulated", "prototype_assumption"]}, "evidence_refs": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}
+          ,"day1_prior_band": {"type": ["object", "null"]},
+          "prototype_forecast": {"type": "object", "description": "Full assumption, parameter, uncertainty, and provenance payload; WISCI-II contains category probabilities."}
+        },
+        "additionalProperties": true
+      }
+    },
+    "prototype_predictions": {
+      "type": "object",
+      "description": "Assumption-driven Day-1, continuous 4/8 week, and ordinal WISCI-II outputs keyed by patient ID.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["patient_id", "input_provenance", "clinical_validity_claimed", "patient_isolation", "cross_patient_reads", "day1_prior_predictive_bands", "continuous_forecasts", "wisci_ii_ordinal_forecast", "mas_ordinal_forecast"],
+        "properties": {
+          "patient_id": {"type": "string"},
+          "input_provenance": {"enum": ["measured", "simulated"]},
+          "clinical_validity_claimed": {"const": false},
+          "patient_isolation": {"const": "single_patient_only"},
+          "cross_patient_reads": {"const": 0},
+          "day1_prior_predictive_bands": {"type": "object", "additionalProperties": {"$ref": "#/$defs/prototypeBand"}},
+          "continuous_forecasts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/continuousPrototypeForecast"}},
+          "wisci_ii_ordinal_forecast": {"$ref": "#/$defs/ordinalPrototypeForecast"}
+          ,"mas_ordinal_forecast": {"$ref": "#/$defs/masOrdinalPrototypeForecast"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "day1_prior_predictive_bands": {"type": "object", "additionalProperties": {"$ref": "#/$defs/prototypeBand"}},
+    "continuous_forecasts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/continuousPrototypeForecast"}},
+    "wisci_ii_ordinal_forecast": {"$ref": "#/$defs/ordinalPrototypeForecast"},
+    "mas_ordinal_forecast": {"$ref": "#/$defs/masOrdinalPrototypeForecast"},
+    "requires_clinician_signoff": {"const": true},
+    "clinical_validity_claimed": {"const": false}
+  },
+  "$defs": {
+    "prototypeBand": {
+      "type": "object",
+      "required": ["status", "outcome", "unit", "horizon", "predicted_mean", "ci_lower_80", "ci_upper_80", "provenance", "parameter_provenance", "assumptions", "uncertainty", "validation_status", "limitations"],
+      "properties": {"status": {"const": "available_prototype_assumption"}, "outcome": {"type": "string"}, "unit": {"type": "string"}, "horizon": {"type": "string"}, "predicted_mean": {"type": "number"}, "ci_lower_80": {"type": "number"}, "ci_upper_80": {"type": "number"}, "provenance": {"const": "prototype_assumption"}, "parameter_provenance": {"const": "prototype_assumption"}, "assumptions": {"type": "array", "items": {"type": "string"}}, "uncertainty": {"type": "object"}, "validation_status": {"type": "string"}, "limitations": {"type": "array", "items": {"type": "string"}}},
+      "additionalProperties": true
+    },
+    "continuousPrototypeForecast": {
+      "type": "object",
+      "required": ["status", "outcome", "unit", "horizon", "model", "parameters", "parameter_provenance", "anchor", "forecasts", "provenance", "input_provenance", "assumptions", "uncertainty", "validation_status", "limitations"],
+      "properties": {"status": {"const": "available_prototype_assumption"}, "outcome": {"type": "string"}, "unit": {"type": "string"}, "horizon": {"const": [4, 8]}, "model": {"type": "string"}, "parameters": {"type": "object"}, "parameter_provenance": {"const": "prototype_assumption"}, "anchor": {"type": "object"}, "forecasts": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "required": ["weeks_ahead", "predicted_mean", "ci_lower_80", "ci_upper_80", "status"], "properties": {"weeks_ahead": {"enum": [4, 8]}, "predicted_mean": {"type": "number"}, "ci_lower_80": {"type": "number"}, "ci_upper_80": {"type": "number"}, "status": {"const": "available_prototype_assumption"}}, "additionalProperties": true}}, "provenance": {"enum": ["prototype_assumption", "simulated"]}, "input_provenance": {"enum": ["measured", "simulated"]}, "assumptions": {"type": "array", "items": {"type": "string"}}, "uncertainty": {"type": "object"}, "validation_status": {"type": "string"}, "limitations": {"type": "array", "items": {"type": "string"}}},
+      "additionalProperties": true
+    },
+    "ordinalPrototypeForecast": {
+      "type": "object",
+      "required": ["status", "outcome", "valid_categories", "horizon", "model", "transition_matrix", "parameters", "parameter_provenance", "anchor", "forecasts", "provenance", "input_provenance", "assumptions", "uncertainty", "validation_status", "limitations"],
+      "properties": {"status": {"const": "available_prototype_assumption"}, "outcome": {"const": "wisci_ii"}, "valid_categories": {"type": "array", "minItems": 21, "maxItems": 21, "items": {"type": "integer", "minimum": 0, "maximum": 20}}, "horizon": {"const": [4, 8]}, "model": {"type": "string"}, "transition_matrix": {"type": "array", "minItems": 21, "maxItems": 21, "items": {"type": "array", "minItems": 21, "maxItems": 21, "items": {"type": "number", "minimum": 0, "maximum": 1}}}, "parameters": {"type": "object"}, "parameter_provenance": {"const": "prototype_assumption"}, "anchor": {"type": "object"}, "forecasts": {"type": "object", "required": ["4", "8"], "properties": {"4": {"$ref": "#/$defs/ordinalHorizon"}, "8": {"$ref": "#/$defs/ordinalHorizon"}}, "additionalProperties": false}, "provenance": {"enum": ["prototype_assumption", "simulated"]}, "input_provenance": {"enum": ["measured", "simulated"]}, "assumptions": {"type": "array", "items": {"type": "string"}}, "uncertainty": {"type": "object"}, "validation_status": {"type": "string"}, "limitations": {"type": "array", "items": {"type": "string"}}},
+      "additionalProperties": true
+    },
+    "ordinalHorizon": {"type": "object", "required": ["weeks_ahead", "category_probabilities", "expected_score", "most_likely_category"], "properties": {"weeks_ahead": {"enum": [4, 8]}, "category_probabilities": {"type": "array", "minItems": 21, "maxItems": 21, "items": {"type": "object", "required": ["category", "probability"], "properties": {"category": {"type": "integer", "minimum": 0, "maximum": 20}, "probability": {"type": "number", "minimum": 0, "maximum": 1}}, "additionalProperties": false}}, "expected_score": {"type": "number", "minimum": 0, "maximum": 20}, "most_likely_category": {"type": "integer", "minimum": 0, "maximum": 20}}, "additionalProperties": false}
+    ,"masOrdinalPrototypeForecast": {"type": "object", "required": ["status", "outcome", "valid_categories", "horizon", "model", "transition_matrix", "parameters", "parameter_provenance", "anchor", "forecasts", "provenance", "input_provenance", "assumptions", "uncertainty", "validation_status", "limitations"], "properties": {"status": {"const": "available_prototype_assumption"}, "outcome": {"const": "mas_score"}, "valid_categories": {"const": [0, 1, 1.5, 2, 3, 4]}, "horizon": {"const": [4, 8]}, "model": {"type": "string"}, "transition_matrix": {"type": "array", "minItems": 6, "maxItems": 6}, "parameters": {"type": "object"}, "parameter_provenance": {"const": "prototype_assumption"}, "anchor": {"type": "object"}, "forecasts": {"type": "object", "required": ["4", "8"]}, "provenance": {"enum": ["prototype_assumption", "simulated"]}, "input_provenance": {"enum": ["measured", "simulated"]}, "assumptions": {"type": "array", "items": {"type": "string"}}, "uncertainty": {"type": "object"}, "validation_status": {"type": "string"}, "limitations": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}
+  },
+  "additionalProperties": false
+}

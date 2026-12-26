@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "mode": "academic_research_prototype",
+  "clinical_validity_claimed": false,
+  "day1_interval": {
+    "distribution": "normal",
+    "central_coverage": 0.8,
+    "z_value": 1.2815515655446004,
+    "parameters": {
+      "lems": {"mean_gain": 0.0, "sd_gain": 4.0, "unit": "points", "lower": 0.0, "upper": 50.0, "rationale": "Neutral center; SD equals the prototype LEMS meaningful-change scale. Engineering assumption only."},
+      "walk_10m_speed_ms": {"mean_gain": 0.0, "sd_gain": 0.10, "unit": "m/s", "lower": 0.0, "upper": 2.0, "rationale": "Neutral center; SD uses the configured 0.10 m/s interpretive scale. Engineering assumption only."},
+      "walk_6m_dist_m": {"mean_gain": 0.0, "sd_gain": 45.8, "unit": "meters", "lower": 0.0, "upper": 1000.0, "rationale": "Neutral center; SD uses the configured 45.8 m interpretive scale. Engineering assumption only."},
+      "tug_sec": {"mean_gain": 0.0, "sd_gain": 15.0, "unit": "seconds", "lower": 0.0, "upper": 300.0, "rationale": "Neutral center and 15 second engineering spread; no independent SCI parameter package is asserted."},
+      "scim_iii": {"mean_gain": 0.0, "sd_gain": 8.0, "unit": "points", "lower": 0.0, "upper": 100.0, "rationale": "Neutral center and 8 point engineering spread; no independent SCI parameter package is asserted."}
+    }
+  },
+  "forecast": {
+    "formula": "y(t) = y0 + beta * ln(1+t)",
+    "time_unit": "weeks",
+    "central_coverage": 0.8,
+    "z_value": 1.2815515655446004,
+    "parameters": {
+      "lems": {"beta": 0.0, "beta_sd": 1.0, "observation_noise_sd": 2.0, "unit": "points"},
+      "walk_10m_speed_ms": {"beta": 0.0, "beta_sd": 0.025, "observation_noise_sd": 0.05, "unit": "m/s"},
+      "walk_6m_dist_m": {"beta": 0.0, "beta_sd": 11.45, "observation_noise_sd": 22.9, "unit": "meters"},
+      "tug_sec": {"beta": 0.0, "beta_sd": 3.75, "observation_noise_sd": 7.5, "unit": "seconds"},
+      "scim_iii": {"beta": 0.0, "beta_sd": 2.0, "observation_noise_sd": 4.0, "unit": "points"}
+    },
+    "rationale": "Zero expected drift is a neutral engineering fallback, not a clinical claim. beta_sd and observation_noise_sd are configurable assumed spreads derived as fractions of the corresponding prototype Day-1 SD. Intervals are assumption-driven normal predictive intervals, not calibrated coverage."
+  },
+  "wisci_ii": {
+    "categories": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "weekly_transition_assumption": {"stay": 0.7, "up_one": 0.25, "down_one": 0.05},
+    "rationale": "Prototype persistence-dominant, adjacent-category transition assumption; not estimated from patients or published transition data. Boundary mass is folded into the valid edge category and rows are normalized."
+  },
+  "mas_score": {
+    "categories": [0, 1, 1.5, 2, 3, 4],
+    "weekly_transition_assumption": {"stay": 0.8, "up_one": 0.1, "down_one": 0.1},
+    "rationale": "Prototype persistence-dominant ordinal MAS transition assumption on the accepted 0, 1, 1.5, 2, 3, 4 categories; not estimated from patients or published transition data. Boundary mass is folded into the valid edge category and rows are normalized."
+  }
+}

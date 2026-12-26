@@ -1,0 +1,84 @@
+{
+  "record_id": "hank-rct-wisci-ii-change-contrast-2023",
+  "evidence_class": "research_only_aggregate_treatment_contrast",
+  "condition": "sci",
+  "outcome": {
+    "field": "wisci_ii",
+    "name": "WISCI-II",
+    "scale": "ordinal levels 0-20",
+    "reported_unit": "points",
+    "direction": "higher_is_better"
+  },
+  "population": {
+    "injury_stage": "less than 1 year since injury",
+    "ais_grades_included": ["C", "D"],
+    "ais_grade_specific_effects_available": false,
+    "randomized_total_n": 23,
+    "analyzed_total_n": 21
+  },
+  "protocol": {
+    "intervention": "HANK ambulatory exoskeleton gait training",
+    "duration_weeks": 5,
+    "sessions_total": 15,
+    "sessions_per_week": 3,
+    "walking_minutes_per_session": 30,
+    "approximate_total_session_minutes": 60,
+    "control": "traditional gait training",
+    "control_sessions_total": 15,
+    "control_minutes_per_session": 30
+  },
+  "arm_change_summaries": {
+    "intervention": {
+      "mean_change": 3.54,
+      "sd_change": 2.65,
+      "analyzed_n": 11
+    },
+    "control": {
+      "mean_change": 0.7,
+      "sd_change": 1.49,
+      "analyzed_n": 10
+    }
+  },
+  "contrast": {
+    "estimand": "intervention_minus_control_difference_in_mean_change",
+    "estimate": 2.84,
+    "standard_error_approx": 0.927588,
+    "welch_degrees_of_freedom_approx": 16.012788,
+    "confidence_level": 0.95,
+    "confidence_interval_95_approx": {
+      "lower": 0.873606,
+      "upper": 4.806394
+    },
+    "calculation": "Independent-arm Welch contrast: estimate = 3.54 - 0.70; SE = sqrt(2.65^2/11 + 1.49^2/10); Welch-Satterthwaite df; two-sided t critical value 2.1199 at df approximately 16.013.",
+    "limitations": [
+      "Derived from rounded published change means and SDs; the SE and confidence interval are approximate.",
+      "This is uncertainty in an aggregate difference in means, not an individual prediction interval or individual response variance.",
+      "WISCI-II is ordinal; the numeric mean-change contrast does not establish equal clinical distance between score levels."
+    ]
+  },
+  "source": {
+    "doi": "10.1186/s12984-023-01158-z",
+    "publication": "Gil-Agudo et al., Exoskeleton-based training improves walking independence in incomplete spinal cord injury patients: results from a randomized controlled trial, 2023",
+    "clinical_trial_id": "NCT03477123",
+    "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10039497/",
+    "correction_doi": "10.1186/s12984-023-01281-x",
+    "correction_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10657615/",
+    "verified_fields": [
+      "Arm allocation and analyzed sample sizes",
+      "AIS C/D arm composition",
+      "WISCI-II mean change and SD by arm",
+      "Five-week training protocol"
+    ]
+  },
+  "a2_use": {
+    "active_prior_eligible": false,
+    "patient_forecast_use": false,
+    "calibration_or_evaluation_use": false,
+    "plan_ranking_use": false,
+    "ais_grade_key": null,
+    "plan_id": null,
+    "kept_separate_from_exostim": true,
+    "exostim_or_other_cohort_pooling": false,
+    "reason": "Pooled AIS C/D aggregate contrast with no A2 plan mapping; it is not an individual trajectory prior, observation-noise estimate, or supported input to the current ordinal forecaster."
+  }
+}
