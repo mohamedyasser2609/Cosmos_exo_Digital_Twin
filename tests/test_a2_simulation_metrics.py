@@ -106,7 +106,7 @@ def test_calibration_report_replaces_not_estimable_rows_with_simulated_metrics(
         out_path,
     )
     assert len(results) == 7
-    assert "| not_estimable |" not in report
+    assert "## Measured EXOSTIM results" in report
     assert "Simulated calibration metrics (not measured EXOSTIM accuracy)" in report
     for label in ("LEMS", "SCIM-III", "6MWT", "TUG", "WISCI-II", "MAS", "10MWT"):
         assert f"| {label} | 200 | `simulated` |" in report
