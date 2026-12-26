@@ -103,17 +103,17 @@ def test_synthetic_twin_pair_is_deterministic_and_diverges() -> None:
         for patient in (twin_a, twin_b)
         for session in patient.sessions
     )
-    assert a_records[0]["status"] == "unavailable"
-    assert b_records[0]["status"] == "unavailable"
+    assert a_records[0]["status"] == "available_prototype_assumption"
+    assert b_records[0]["status"] == "available_prototype_assumption"
     assert a_records[1]["history_stages"] == ("baseline", "interim")
     assert b_records[1]["history_stages"] == ("baseline", "interim")
-    assert a_records[1]["point_estimate"] is None
-    assert b_records[1]["point_estimate"] is None
+    assert a_records[1]["point_estimate"] == pytest.approx(28.0)
+    assert b_records[1]["point_estimate"] == pytest.approx(34.0)
     assert a_records[1]["observed_at_origin"] == pytest.approx(28.0)
     assert b_records[1]["observed_at_origin"] == pytest.approx(34.0)
     assert a_records[1]["observed_at_origin"] != b_records[1]["observed_at_origin"]
-    assert a_records[1]["status"] == "unavailable"
-    assert b_records[1]["status"] == "unavailable"
+    assert a_records[1]["status"] == "available_prototype_assumption"
+    assert b_records[1]["status"] == "available_prototype_assumption"
     assert a_records[1]["input_provenance"] == "simulated"
     assert b_records[1]["input_provenance"] == "simulated"
     assert all(record["reason_code"] == "clinical_forecasting_requires_measured_sci" for record in (a_records[1], b_records[1]))
@@ -163,7 +163,7 @@ def test_synthetic_evidence_mode_is_separate_from_reviewed_clinical_evidence() -
     twin_a, twin_b, _training = build_synthetic_pair()
     records = progressive_forecast(forecaster, twin_a)
 
-    assert records[1]["status"] == "unavailable"
+    assert records[1]["status"] == "available_prototype_assumption"
     assert records[1]["input_provenance"] == "simulated"
     assert records[1]["evidence_refs"] == ()
     assert records[1]["observed_baseline"] == pytest.approx(24.0)
