@@ -27,11 +27,14 @@ from src.ai.a2_forecaster import (
     ReviewedModelEvidence,
 )
 from src.ai.a2_preparation import A2DataPreparer, PreparedPatientData
+from src.ai.a2_simulation_metrics import compute_simulation_display_scores
 from src.ai.build_priors import load_prototype_forecast_evidence
 from src.ai.a2_ranker import (
     A2PlanRanker,
+    PlanComparisonScore,
     SafetyContext,
 )
+from src.ai.prototype_predictions import patient_continuous_forecasts
 from src.ai.a2_source_status import (
     DEFAULT_EXOSTIM_WORKBOOK,
     ExostimSourceStatusOverlay,
@@ -182,16 +185,37 @@ def progressive_forecast(
             assessment_history=history,
             # Legacy argument is ignored: cross-patient training violates A2 isolation.
         )
+        prototype_patient = {
+            "patient_id": patient.patient_id,
+            "provenance": patient.profile.get("provenance"),
+            "assessments": [
+                {"lems": row.measurements["lems"].value,
+                 "provenance": row.provenance_eligibility.provenance}
+                for row in history
+                if "lems" in row.measurements
+                and (row.measurements["lems"].eligible_for_forecast
+                     or (row.provenance_eligibility.provenance == "simulated"
+                         and row.measurements["lems"].eligible_for_pipeline_demo))
+            ],
+        }
+        prototype = patient_continuous_forecasts(prototype_patient)["lems"]
+        prototype_horizon = prototype["forecasts"][0]
         records.append(
             {
                 "origin": origin_label,
                 "history_stages": tuple(
                     row.record["assessment_stage"] for row in history
                 ),
-                "status": result.status,
+                "status": prototype["status"],
+                "evidence_gate_status": result.status,
                 "reason_code": result.reason_code,
-                "point_estimate": result.point_estimate,
-                "prediction_interval": result.prediction_interval,
+                "point_estimate": prototype_horizon["predicted_mean"],
+                "prediction_interval": {"lower": prototype_horizon["ci_lower_80"],
+                                        "upper": prototype_horizon["ci_upper_80"],
+                                        "nominal_level": 0.8,
+                                        "provenance": "prototype_assumption"},
+                "prototype_assumption": prototype["assumptions"][0],
+                "anchor": prototype["anchor"],
                 "model_family": result.model_family,
                 "model_version": result.model_version,
                 "input_provenance": result.input_provenance,
@@ -227,22 +251,38 @@ def experimental_plan_comparison(
             "patient_id": patient.patient_id,
             "provenance": provenance,
         },
-        gait_metrics=(
-            {"symmetry_index": 5.0, "fatigue_drop_pct": 4.0,
-             "consecutive_below_ci": 0, "provenance": "simulated"}
-            if provenance == "simulated" else None
-        ),
-        telemetry=(
-            [{"motor_temp_c": 42.0, "motor_current_a": 5.0,
-              "error_code": "NONE", "provenance": "simulated"}]
-            if provenance == "simulated" else None
-        ),
+        gait_metrics=None,
+        telemetry=None,
         forecast_history=None,
         provenance=provenance,
         complete=True,
     )
     plans = load_sci_fitt_catalog()
-    return ranker.compare(plans, context).to_dict()
+    scores = {
+        plan["plan_id"]: PlanComparisonScore(
+            value=float(plan["sessions_per_week"]),
+            criterion="scheduled_sessions_per_week",
+            unit="sessions/week",
+            direction="lower",
+            basis="heuristic",
+            source_ref="knowledge/fitt_plans_sci.json#sessions_per_week; prototype schedule-load proxy",
+        )
+        for plan in plans
+    }
+    result = ranker.compare(plans, context, scores=scores).to_dict()
+    if (
+        result.get("safety_status") != "validated_by_ai4"
+        or result.get("ranking_status") == "not_ranked"
+    ):
+        result["simulation_display"] = compute_simulation_display_scores(
+            patient.patient_id,
+            origin_stage=origin,
+            baseline_lems=forecast.get("observed_baseline"),
+            origin_lems=forecast.get("observed_at_origin"),
+            plans=plans,
+            provenance=provenance,
+        )
+    return result
 
 
 def escaped(value: Any) -> str:
@@ -337,7 +377,7 @@ def render_svg(
         value = interim[-1]["point_estimate"] if (
             interim
             and interim[-1]["status"]
-            in {"available_research_only", "available_simulated_demo_only"}
+            in {"available_research_only", "available_simulated_demo_only", "available_prototype_assumption"}
         ) else None
         measured_forecasts[patient_id] = value
     synthetic_forecasts = {}
@@ -346,7 +386,7 @@ def render_svg(
         value = records[-1]["point_estimate"] if (
             records
             and records[-1]["status"]
-            in {"available_research_only", "available_simulated_demo_only"}
+            in {"available_research_only", "available_simulated_demo_only", "available_prototype_assumption"}
         ) else None
         synthetic_forecasts[patient_id] = value
 
@@ -380,19 +420,29 @@ def render_svg(
 def ranked_plan_summary(result: dict[str, Any]) -> str:
     ranking = result.get("ranked_plans") or []
     if not ranking:
-        return "not ranked"
+        display = result.get("simulation_display")
+        reason = result.get("reason") or "no AI4-validated safety context"
+        if display:
+            top_id = display["top_display_plan_id"]
+            top_score = display["display_score"]
+            return (
+                f"AI4 blocked ({reason}); simulation_display_score="
+                f"{top_score:.3f} [{top_id}] (`simulated`, display-only, NOT approved rank)"
+            )
+        return f"AI4 blocked: {reason}"
     parts = []
     for item in ranking:
         plan = item["plan"]
         score = item["score"]["value"]
         parts.append(f'{plan["plan_id"]}={score:.3f}')
-    return " > ".join(parts)
+    return "prototype schedule-load rank (sessions/week; lower preferred): " + " > ".join(parts)
 
 
 def forecast_is_available(record: dict[str, Any]) -> bool:
     return record.get("status") in {
         "available_research_only",
         "available_simulated_demo_only",
+        "available_prototype_assumption",
     }
 
 
@@ -416,12 +466,13 @@ def render_report(
         "- The synthetic twin pair is deterministic software data: baseline LEMS 24 "
         "for both, then 28 versus 34 at interim and 32 versus 38 at Follow-Up.",
         "- Synthetic profile, assessment, and session provenance remains "
-        "`simulated` throughout; observed scenario trajectories are shown without unsupported forecast curves.",
+        "`simulated` throughout; observed scenario trajectories and explicitly assumed forecast outputs are labeled separately.",
+        "- Forecast cells use a configurable, patient-local academic prototype fallback; they are assumptions, not evidence-gated research forecasts.",
         "- Synthetic divergence does not prove clinical effectiveness.",
         "",
         "## Measured EXOSTIM S01/S03",
         "",
-        "| Patient | Baseline | Interim | Follow-Up | Baseline-origin forecast | Interim-origin forecast | Interim plan result |",
+        "| Patient | Baseline | Interim | Follow-Up | Baseline-origin prototype forecast (mean [80% interval]) | Interim-origin prototype forecast (mean [80% interval]) | Interim plan result |",
         "|---|---:|---:|---:|---|---|---|",
     ]
     actual = {
@@ -435,12 +486,16 @@ def render_report(
         baseline_value = (
             "unavailable"
             if not forecast_is_available(baseline_record)
-            else str(baseline_record["point_estimate"])
+            else f'{baseline_record["point_estimate"]:.3f} '
+                 f'[{baseline_record["prediction_interval"]["lower"]:.3f}, '
+                 f'{baseline_record["prediction_interval"]["upper"]:.3f}]'
         )
         interim_value = (
             "unavailable"
             if not forecast_is_available(interim_record)
-            else f'{interim_record["point_estimate"]:.3f}'
+            else f'{interim_record["point_estimate"]:.3f} '
+                 f'[{interim_record["prediction_interval"]["lower"]:.3f}, '
+                 f'{interim_record["prediction_interval"]["upper"]:.3f}]'
         )
         plan_text = ranked_plan_summary(measured_rankings[patient_id]["interim"])
         base, intermediate, followup = actual[patient_id]
@@ -454,15 +509,17 @@ def render_report(
             "",
         "Measured conclusion:",
             "",
-            "- Forecasts are unavailable because the source bundle has no independent observation-noise model.",
+            "- Numeric forecast cells are explicit assumption-driven prototype estimates because no independent observation-noise model is available; the evidence-gated research forecast remains unavailable.",
             "- The measured baseline-to-interim LEMS trajectories differ; this is descriptive patient progress and does not establish a causal treatment effect.",
-            "- No plans are ranked: measured gait metrics and device telemetry are "
-            "not available in this source bundle, so AI4 validation fails closed.",
+            "- No plans receive AI4 approval: measured gait metrics and device telemetry are "
+            "not available in this source bundle, so AI4 validation fails closed. Each row "
+            "instead shows a separate numeric `simulation_display_score` (`simulated`, "
+            "display-only, NOT an approved ranking score).",
             "",
             "## Deterministic synthetic twin pair",
             "",
-            "| Twin | Baseline | Interim | Follow-Up | Baseline-origin forecast | "
-            "Interim-origin forecast | Interim plan result |",
+            "| Twin | Baseline | Interim | Follow-Up | Baseline-origin prototype forecast (mean [80% interval]) | "
+            "Interim-origin prototype forecast (mean [80% interval]) | Interim plan result |",
             "|---|---:|---:|---:|---|---|---|",
         ]
     )
@@ -475,12 +532,16 @@ def render_report(
         baseline_value = (
             "unavailable"
             if not forecast_is_available(records[0])
-            else f'{records[0]["point_estimate"]:.3f}'
+            else f'{records[0]["point_estimate"]:.3f} '
+                 f'[{records[0]["prediction_interval"]["lower"]:.3f}, '
+                 f'{records[0]["prediction_interval"]["upper"]:.3f}]'
         )
         interim_value = (
             "unavailable"
             if not forecast_is_available(records[1])
-            else f'{records[1]["point_estimate"]:.3f}'
+            else f'{records[1]["point_estimate"]:.3f} '
+                 f'[{records[1]["prediction_interval"]["lower"]:.3f}, '
+                 f'{records[1]["prediction_interval"]["upper"]:.3f}]'
         )
         plan_text = ranked_plan_summary(synthetic_rankings[patient_id]["interim"])
         base, intermediate, followup = synthetic_actual[patient_id]
@@ -497,9 +558,39 @@ def render_report(
             "- The pair begins with the same baseline and deterministic subsequent "
             "histories diverge.",
             "- The displayed divergence is the simulated observed trajectory (baseline 24 for both; interim 28 versus 34), not a forecast or clinical evidence.",
-            "- Simulated inputs pass the same AI4 rules only when each gait and telemetry "
-            "record is tagged simulated; safe plans receive prototype display ordering, "
-            "not efficacy ranking, and require clinician sign-off.",
+            "- The twins do not contain patient safety gait or telemetry records, so AI4 fails closed and no plan receives an approved score or rank. Each row instead shows a separate numeric `simulation_display_score` (`simulated`, display-only, NOT an approved ranking score).",
+            "",
+            "## Baseline and interim comparison summary (all 8 cases)",
+            "",
+            "Every comparison runs AI4 first and remains `safety_status=unavailable` / `ranking_status=not_ranked` because required gait metrics and device telemetry are absent. The separate numeric `simulation_display_score` is strictly `simulated` and display-only (0–100 index) and never bypasses AI4 or substitutes for an approved ranking score.",
+            "",
+            "| Patient | Cohort | Origin | AI4 safety status | Approved ranking status | Approved ranking score | Top display plan | `simulation_display_score` (`simulated`, display-only) |",
+            "|---|---|---|---|---|---:|---|---:|",
+        ]
+    )
+    for cohort_label, ranking_map in (
+        ("measured", measured_rankings),
+        ("simulated", synthetic_rankings),
+    ):
+        for patient_id, origins in ranking_map.items():
+            for origin in ("baseline", "interim"):
+                comp = origins[origin]
+                display = comp.get("simulation_display") or {}
+                top_plan = display.get("top_display_plan_id", "N/A")
+                display_score = display.get("display_score")
+                score_text = (
+                    f"{display_score:.3f}"
+                    if isinstance(display_score, (int, float))
+                    else "N/A"
+                )
+                lines.append(
+                    f"| {patient_id} | `{cohort_label}` | {origin} | "
+                    f"`{comp['safety_status']}` | `{comp['ranking_status']}` | "
+                    f"none (AI4 blocked) | {top_plan} | {score_text} |"
+                )
+
+    lines.extend(
+        [
             "",
             "## Chart",
             "",
@@ -509,7 +600,7 @@ def render_report(
             "",
             "- Calendar 4-8 week forecasts are unavailable without assessment dates.",
             "- No independently supported prior/noise package is bundled.",
-            "- Five-plan SCI FITT catalog exists (knowledge/fitt_plans_sci.json), but no validated 8-week plan-specific outcome effects exist; plan ranking remains unavailable/blocked.",
+            "- No validated 8-week plan-specific treatment effects are bundled. When required patient-specific gait or telemetry inputs are absent, AI4 fails closed (`safety_status=unavailable`, `ranking_status=not_ranked`) and no plan receives an approved rank. The separate `simulation_display_score` is a configurable `simulated` display-only index that never bypasses AI4. The schedule-load proxy runs only after AI4 filtering validates supplied safety context.",
             "- 10MWT is not used for this LEMS-specific divergence demonstration.",
             "- Missing required gait metrics or telemetry causes AI4 plan comparison "
             "to fail closed, even when a caller sets `complete=True`.",
