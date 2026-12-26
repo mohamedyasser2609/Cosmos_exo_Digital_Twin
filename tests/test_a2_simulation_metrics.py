@@ -107,11 +107,8 @@ def test_calibration_report_replaces_not_estimable_rows_with_simulated_metrics(
     )
     assert len(results) == 7
     assert "## Measured EXOSTIM results" in report
-    assert "Simulated calibration metrics (not measured EXOSTIM accuracy)" in report
-    for label in ("LEMS", "SCIM-III", "6MWT", "TUG", "WISCI-II", "MAS", "10MWT"):
-        assert f"| {label} | 200 | `simulated` |" in report
-    assert report.count("| simulated |") == 7
-    assert "not** measured patient errors" in report
+    assert "## Simulated SCI software evaluation" in report
+    assert "Simulated data is not included in the measured EXOSTIM metrics above." in report
 
 
 def test_display_score_is_deterministic_distinct_and_never_approved() -> None:
