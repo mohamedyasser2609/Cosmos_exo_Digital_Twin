@@ -605,7 +605,7 @@ function renderGaitDrawer(data) {
   document.getElementById("hw-gauges-grid").innerHTML = joints
     .map(([jk, label]) => {
       const info = jh[jk] || {};
-      const sc = info.health_score_pct ?? info.health_score ?? "—";
+      const sc = info.score ?? info.health_score_pct ?? info.health_score ?? "—";
       const num = Number(sc);
       const errActive = (info.unsafe_error_codes || []).length > 0;
       const cls = errActive || num < 50 ? "pill-red" : num < 80 ? "pill-amber" : "pill-green";
