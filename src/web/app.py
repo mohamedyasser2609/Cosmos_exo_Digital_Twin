@@ -26,6 +26,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src.ai.a2_data import A2DataLoader
+from src.ai.a2_service import A2Service
 from src.clinical.diagnosis_support import diagnose_patient_from_db
 from src.gait.unity_bridge import build_demo_bundle, build_unity_payload
 from src.maintenance.motor_health import score_joint_health
@@ -139,6 +141,13 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         priors = load_sci_priors()
         mcid = compute_mcid_deltas(bundle["assessments"])
         day1_bands = compute_day1_prior_bands(bundle["assessments"], priors, arm="tscs")
+        day1_bands_sham = compute_day1_prior_bands(bundle["assessments"], priors, arm="sham")
+
+        ai2_forecast: dict[str, Any] = {}
+        try:
+            ai2_forecast = A2Service(A2DataLoader(_db())).prototype_prediction_outputs(pid)
+        except Exception:
+            ai2_forecast = {}
 
         # Overall traffic-light clearance derived strictly from safety_rules.py alerts
         alerts = bundle["alerts"]
@@ -154,6 +163,8 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             "clearance": clearance,
             "mcid_deltas": mcid,
             "day1_prior_bands": day1_bands,
+            "day1_prior_bands_sham": day1_bands_sham,
+            "ai2_forecast": ai2_forecast,
             "requires_clinician_signoff": True,
         }
 

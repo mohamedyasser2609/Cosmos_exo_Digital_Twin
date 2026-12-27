@@ -39,8 +39,12 @@ def test_web_app_serves_html_without_3d_viewer() -> None:
     assert r_vendor.status_code == 404
 
     # Physiotherapist-first single overview + progressive detail drawer (no old 3-tab engineering nav)
-    assert 'data-theme="daylight"' in r_idx.text
+    assert 'data-theme="dusk"' in r_idx.text
     assert 'id="detail-drawer"' in r_idx.text
+    assert 'id="overview-ring-gauges"' in r_idx.text
+    assert "backdrop-filter" in r_css.text
+    assert "buildSmoothBezier" in r_js.text
+    assert "renderStructuredAi5Brief" in r_js.text
     assert "127.0.0.1:8765" not in r_idx.text
     assert "Hardware &amp; 50 Hz Telemetry" not in r_idx.text
 
