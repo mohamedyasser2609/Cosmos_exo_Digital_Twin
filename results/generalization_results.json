@@ -1,0 +1,498 @@
+{
+  "feature_a_names": [
+    "mean",
+    "std",
+    "rms",
+    "peak_to_peak",
+    "skewness",
+    "kurtosis",
+    "crest_factor",
+    "shape_factor",
+    "dominant_freq_hz",
+    "spectral_centroid_hz",
+    "spectral_entropy",
+    "energy_ratio_above_3khz"
+  ],
+  "feature_b_names": [
+    "skewness",
+    "kurtosis",
+    "crest_factor",
+    "shape_factor",
+    "dominant_freq_hz",
+    "spectral_centroid_hz",
+    "spectral_entropy",
+    "energy_ratio_above_3khz"
+  ],
+  "runs": [
+    {
+      "split_id": "S1",
+      "split_description": "CWRU -> Paderborn",
+      "feature_version": "A",
+      "n_features": 12,
+      "train_windows_healthy": 206,
+      "train_windows_damaged": 8776,
+      "test_windows_healthy": 7368,
+      "test_windows_damaged": 14751,
+      "balanced_accuracy": 0.5225,
+      "healthy_recall": 0.0643,
+      "damaged_recall": 0.9807,
+      "confusion_matrix": [
+        [
+          474,
+          6894
+        ],
+        [
+          285,
+          14466
+        ]
+      ],
+      "verdict": "does not generalise yet",
+      "breakdown_type": "bearing",
+      "breakdown": [
+        {
+          "bearing": "K001",
+          "true_label": "Healthy",
+          "windows": 1840,
+          "pred_damaged": 1840,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "K002",
+          "true_label": "Healthy",
+          "windows": 1845,
+          "pred_damaged": 1831,
+          "frac_pred_damaged": 0.9924
+        },
+        {
+          "bearing": "K003",
+          "true_label": "Healthy",
+          "windows": 1843,
+          "pred_damaged": 1843,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "K004",
+          "true_label": "Healthy",
+          "windows": 1840,
+          "pred_damaged": 1380,
+          "frac_pred_damaged": 0.75
+        },
+        {
+          "bearing": "KA01",
+          "true_label": "Damaged",
+          "windows": 1844,
+          "pred_damaged": 1844,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA03",
+          "true_label": "Damaged",
+          "windows": 1856,
+          "pred_damaged": 1856,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA16",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI01",
+          "true_label": "Damaged",
+          "windows": 1840,
+          "pred_damaged": 1840,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI03",
+          "true_label": "Damaged",
+          "windows": 1845,
+          "pred_damaged": 1560,
+          "frac_pred_damaged": 0.8455
+        },
+        {
+          "bearing": "KI04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI18",
+          "true_label": "Damaged",
+          "windows": 1843,
+          "pred_damaged": 1843,
+          "frac_pred_damaged": 1.0
+        }
+      ]
+    },
+    {
+      "split_id": "S1",
+      "split_description": "CWRU -> Paderborn",
+      "feature_version": "B",
+      "n_features": 8,
+      "train_windows_healthy": 206,
+      "train_windows_damaged": 8776,
+      "test_windows_healthy": 7368,
+      "test_windows_damaged": 14751,
+      "balanced_accuracy": 0.5,
+      "healthy_recall": 0.0,
+      "damaged_recall": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          7368
+        ],
+        [
+          0,
+          14751
+        ]
+      ],
+      "verdict": "does not generalise yet",
+      "breakdown_type": "bearing",
+      "breakdown": [
+        {
+          "bearing": "K001",
+          "true_label": "Healthy",
+          "windows": 1840,
+          "pred_damaged": 1840,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "K002",
+          "true_label": "Healthy",
+          "windows": 1845,
+          "pred_damaged": 1845,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "K003",
+          "true_label": "Healthy",
+          "windows": 1843,
+          "pred_damaged": 1843,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "K004",
+          "true_label": "Healthy",
+          "windows": 1840,
+          "pred_damaged": 1840,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA01",
+          "true_label": "Damaged",
+          "windows": 1844,
+          "pred_damaged": 1844,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA03",
+          "true_label": "Damaged",
+          "windows": 1856,
+          "pred_damaged": 1856,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA16",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI01",
+          "true_label": "Damaged",
+          "windows": 1840,
+          "pred_damaged": 1840,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI03",
+          "true_label": "Damaged",
+          "windows": 1845,
+          "pred_damaged": 1845,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI18",
+          "true_label": "Damaged",
+          "windows": 1843,
+          "pred_damaged": 1843,
+          "frac_pred_damaged": 1.0
+        }
+      ]
+    },
+    {
+      "split_id": "S2",
+      "split_description": "Paderborn -> CWRU",
+      "feature_version": "A",
+      "n_features": 12,
+      "train_windows_healthy": 7368,
+      "train_windows_damaged": 14751,
+      "test_windows_healthy": 206,
+      "test_windows_damaged": 8776,
+      "balanced_accuracy": 0.882,
+      "healthy_recall": 0.9903,
+      "damaged_recall": 0.7737,
+      "confusion_matrix": [
+        [
+          204,
+          2
+        ],
+        [
+          1986,
+          6790
+        ]
+      ],
+      "verdict": "does not generalise yet",
+      "breakdown_type": "fault_class",
+      "breakdown": [
+        {
+          "fault_class": "B",
+          "true_label": "Damaged",
+          "windows": 2268,
+          "pred_damaged": 1408,
+          "frac_pred_damaged": 0.6208
+        },
+        {
+          "fault_class": "IR",
+          "true_label": "Damaged",
+          "windows": 2235,
+          "pred_damaged": 2000,
+          "frac_pred_damaged": 0.8949
+        },
+        {
+          "fault_class": "Normal",
+          "true_label": "Healthy",
+          "windows": 206,
+          "pred_damaged": 2,
+          "frac_pred_damaged": 0.0097
+        },
+        {
+          "fault_class": "OR",
+          "true_label": "Damaged",
+          "windows": 4273,
+          "pred_damaged": 3382,
+          "frac_pred_damaged": 0.7915
+        }
+      ]
+    },
+    {
+      "split_id": "S2",
+      "split_description": "Paderborn -> CWRU",
+      "feature_version": "B",
+      "n_features": 8,
+      "train_windows_healthy": 7368,
+      "train_windows_damaged": 14751,
+      "test_windows_healthy": 206,
+      "test_windows_damaged": 8776,
+      "balanced_accuracy": 0.6649,
+      "healthy_recall": 0.4563,
+      "damaged_recall": 0.8735,
+      "confusion_matrix": [
+        [
+          94,
+          112
+        ],
+        [
+          1110,
+          7666
+        ]
+      ],
+      "verdict": "does not generalise yet",
+      "breakdown_type": "fault_class",
+      "breakdown": [
+        {
+          "fault_class": "B",
+          "true_label": "Damaged",
+          "windows": 2268,
+          "pred_damaged": 1644,
+          "frac_pred_damaged": 0.7249
+        },
+        {
+          "fault_class": "IR",
+          "true_label": "Damaged",
+          "windows": 2235,
+          "pred_damaged": 2132,
+          "frac_pred_damaged": 0.9539
+        },
+        {
+          "fault_class": "Normal",
+          "true_label": "Healthy",
+          "windows": 206,
+          "pred_damaged": 112,
+          "frac_pred_damaged": 0.5437
+        },
+        {
+          "fault_class": "OR",
+          "true_label": "Damaged",
+          "windows": 4273,
+          "pred_damaged": 3890,
+          "frac_pred_damaged": 0.9104
+        }
+      ]
+    },
+    {
+      "split_id": "S3",
+      "split_description": "Paderborn Artificial -> Real",
+      "feature_version": "A",
+      "n_features": 12,
+      "train_windows_healthy": 3685,
+      "train_windows_damaged": 7385,
+      "test_windows_healthy": 3683,
+      "test_windows_damaged": 7366,
+      "balanced_accuracy": 0.871,
+      "healthy_recall": 0.8537,
+      "damaged_recall": 0.8884,
+      "confusion_matrix": [
+        [
+          3144,
+          539
+        ],
+        [
+          822,
+          6544
+        ]
+      ],
+      "verdict": "generalises",
+      "breakdown_type": "bearing",
+      "breakdown": [
+        {
+          "bearing": "K003",
+          "true_label": "Healthy",
+          "windows": 1843,
+          "pred_damaged": 0,
+          "frac_pred_damaged": 0.0
+        },
+        {
+          "bearing": "K004",
+          "true_label": "Healthy",
+          "windows": 1840,
+          "pred_damaged": 539,
+          "frac_pred_damaged": 0.2929
+        },
+        {
+          "bearing": "KA04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KA16",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1841,
+          "frac_pred_damaged": 1.0
+        },
+        {
+          "bearing": "KI04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1339,
+          "frac_pred_damaged": 0.7273
+        },
+        {
+          "bearing": "KI18",
+          "true_label": "Damaged",
+          "windows": 1843,
+          "pred_damaged": 1523,
+          "frac_pred_damaged": 0.8264
+        }
+      ]
+    },
+    {
+      "split_id": "S3",
+      "split_description": "Paderborn Artificial -> Real",
+      "feature_version": "B",
+      "n_features": 8,
+      "train_windows_healthy": 3685,
+      "train_windows_damaged": 7385,
+      "test_windows_healthy": 3683,
+      "test_windows_damaged": 7366,
+      "balanced_accuracy": 0.5958,
+      "healthy_recall": 0.7342,
+      "damaged_recall": 0.4574,
+      "confusion_matrix": [
+        [
+          2704,
+          979
+        ],
+        [
+          3997,
+          3369
+        ]
+      ],
+      "verdict": "does not generalise yet",
+      "breakdown_type": "bearing",
+      "breakdown": [
+        {
+          "bearing": "K003",
+          "true_label": "Healthy",
+          "windows": 1843,
+          "pred_damaged": 0,
+          "frac_pred_damaged": 0.0
+        },
+        {
+          "bearing": "K004",
+          "true_label": "Healthy",
+          "windows": 1840,
+          "pred_damaged": 979,
+          "frac_pred_damaged": 0.5321
+        },
+        {
+          "bearing": "KA04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 480,
+          "frac_pred_damaged": 0.2607
+        },
+        {
+          "bearing": "KA16",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 833,
+          "frac_pred_damaged": 0.4525
+        },
+        {
+          "bearing": "KI04",
+          "true_label": "Damaged",
+          "windows": 1841,
+          "pred_damaged": 1248,
+          "frac_pred_damaged": 0.6779
+        },
+        {
+          "bearing": "KI18",
+          "true_label": "Damaged",
+          "windows": 1843,
+          "pred_damaged": 808,
+          "frac_pred_damaged": 0.4384
+        }
+      ]
+    }
+  ]
+}
