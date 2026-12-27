@@ -1,0 +1,155 @@
+"""
+Option B · Tests for Custom FastAPI + Offline Clinical Web Cockpit (src/web/).
+"""
+
+from __future__ import annotations
+
+import shutil
+import sqlite3
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src.ui.data_access import DEFAULT_DB_PATH
+from src.web.app import STATIC_DIR, create_app
+
+
+def test_static_frontend_has_zero_external_cdn_links() -> None:
+    """Every custom UI asset must be 100% offline with zero http:// or https:// calls."""
+    for fname in ("index.html", "app.css", "app.js"):
+        txt = (STATIC_DIR / fname).read_text(encoding="utf-8")
+        assert "http://" not in txt, f"External HTTP link found in {fname}"
+        assert "https://" not in txt, f"External HTTPS link found in {fname}"
+
+
+def test_web_app_serves_html_without_3d_viewer() -> None:
+    client = TestClient(create_app())
+    r_idx = client.get("/")
+    assert r_idx.status_code == 200
+    assert "Cosmos Bionics" in r_idx.text
+    assert "three.min.js" not in r_idx.text
+    assert "THREE" not in (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+
+    r_css = client.get("/static/app.css")
+    assert r_css.status_code == 200
+    r_js = client.get("/static/app.js")
+    assert r_js.status_code == 200
+    r_vendor = client.get("/vendor/three.min.js")
+    assert r_vendor.status_code == 404
+
+    # Physiotherapist-first single overview + progressive detail drawer (no old 3-tab engineering nav)
+    assert 'data-theme="daylight"' in r_idx.text
+    assert 'id="detail-drawer"' in r_idx.text
+    assert "127.0.0.1:8765" not in r_idx.text
+    assert "Hardware &amp; 50 Hz Telemetry" not in r_idx.text
+
+
+def test_patients_and_strict_single_patient_isolation() -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    client = TestClient(create_app())
+    assert client.get("/api/health").json()["zero_cross_patient_learning"] is True
+
+    pts = client.get("/api/patients").json()
+    assert pts["count"] == 42
+    ids = {p["patient_id"] for p in pts["patients"]}
+    assert {"EXOSTIM_S01", "EXOSTIM_S03", "EXOSTIM_S04", "SIM_P016"}.issubset(ids)
+
+    # Showcase patients load cleanly
+    for pid in ("EXOSTIM_S01", "EXOSTIM_S03", "EXOSTIM_S04", "SIM_P016"):
+        ov = client.get(f"/api/patients/{pid}/overview")
+        assert ov.status_code == 200
+        body = ov.json()
+        assert body["patient_id"] == pid
+        assert body["requires_clinician_signoff"] is True
+
+    # Reject Stroke Phase-2 ID & wildcard injection attempts
+    for bad in ("SIM_P001", "EXOSTIM_*", "EXOSTIM_%", "bad' OR '1'='1"):
+        r = client.get(f"/api/patients/{bad}/overview")
+        assert r.status_code == 400
+
+
+def test_telemetry_replay_and_hardware_endpoints() -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    client = TestClient(create_app())
+
+    r_norm = client.get("/api/telemetry/replay/normal")
+    assert r_norm.status_code == 200
+    d_norm = r_norm.json()
+    assert d_norm["sampling_hz"] == 50.0
+    assert len(d_norm["frames"]) > 0
+    assert "hip_l" in d_norm["joint_health"]
+
+    r_therm = client.get("/api/telemetry/replay/thermal")
+    assert r_therm.status_code == 200
+    d_therm = r_therm.json()
+    assert any(f["alert_level"] == "critical" for f in d_therm["frames"])
+
+    r_hw = client.get("/api/hardware/overview")
+    assert r_hw.status_code == 200
+    hw = r_hw.json()
+    assert hw["limits"]["hardware_limits"]["motor_temp_max_c"] == 65.0
+    assert hw["cwru_metrics"]
+
+
+def test_signoff_persists_to_doctor_reports_on_isolated_db(tmp_path: Path) -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    tmp_db = tmp_path / "signoff_test.db"
+    shutil.copyfile(DEFAULT_DB_PATH, tmp_db)
+    client = TestClient(create_app(db_path=tmp_db))
+
+    r_post = client.post(
+        "/api/patients/EXOSTIM_S01/signoff",
+        json={
+            "clinician_status": "approved",
+            "recommended_plan": "SCI_PLAN_02 · Exo + tSCS 3x/wk",
+            "clinician_notes": "Verified baseline BP and symmetric foot straps.",
+            "summary_text": "Automated AI 5 summary snapshot",
+        },
+    )
+    assert r_post.status_code == 200
+    saved = r_post.json()
+    assert saved["clinician_status"] == "approved"
+
+    con = sqlite3.connect(tmp_db)
+    rows = con.execute(
+        "SELECT clinician_status, recommended_plan FROM doctor_reports WHERE report_id = ?",
+        (saved["report_id"],),
+    ).fetchall()
+    con.close()
+    assert rows == [("approved", "SCI_PLAN_02 · Exo + tSCS 3x/wk")]
+
+
+def test_offline_rag_and_diagnosis_endpoints() -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    client = TestClient(create_app())
+    r_diag = client.get("/api/patients/EXOSTIM_S15/diagnosis?stage=interim&k=2")
+    assert r_diag.status_code == 200
+    diag = r_diag.json()
+    assert "PATTERN_SPASTICITY_TONE_INTERFERENCE" in {f["pattern_id"] for f in diag["findings"]}
+
+    r_rag = client.get("/api/rag/search?q=autonomic%20dysreflexia%20T6&k=3")
+    assert r_rag.status_code == 200
+    rag = r_rag.json()
+    assert rag["count"] == 3
+    assert all(h["doi"] for h in rag["hits"])
+
+    # Verify automated report endpoint + static JS payload uses valid useCache key
+    js_src = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+    assert "{ use_cache: useCache }" in js_src
+    assert "{ use_cache }" not in js_src
+
+    r_rep = client.post("/api/patients/EXOSTIM_S01/report", json={"use_cache": True})
+    assert r_rep.status_code == 200
+    rep = r_rep.json()
+    assert rep["patient_id"] == "EXOSTIM_S01"
+    assert rep["report_markdown"]
+    assert len(rep["cited_dois"]) >= 1
