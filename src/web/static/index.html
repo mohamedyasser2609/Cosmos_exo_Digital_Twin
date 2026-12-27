@@ -1,296 +1,336 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="daylight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cosmos Bionics · SCI Rehabilitation Digital Twin</title>
+  <title>Cosmos Bionics · Physiotherapy Clinical Workspace</title>
   <link rel="stylesheet" href="/static/app.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Persistent Clinical Navigation & Isolated Patient Rail -->
+    <!-- Calm Patient List Sidebar (Zero Technical Tabs) -->
     <aside class="sidebar">
       <div class="brand-block">
         <div class="brand-mark">CB</div>
         <div>
           <div class="brand-title">Cosmos Bionics</div>
-          <div class="brand-sub">Rehab Digital Twin · Phase 1 SCI</div>
+          <div class="brand-sub">Physiotherapy Workspace · SCI</div>
         </div>
       </div>
 
-      <div class="status-pills-row">
-        <span class="pill pill-purple">PHASE 1 · SCI</span>
-        <span class="pill pill-green" id="sys-status-pill">OFFLINE · N=1</span>
-      </div>
-
-      <nav class="nav-menu" aria-label="Workspace views">
-        <button class="nav-btn active" data-view="cockpit">
-          <span class="nav-dot"></span>Clinical Cockpit
-        </button>
-        <button class="nav-btn" data-view="hardware">
-          <span class="nav-dot"></span>Hardware &amp; 50 Hz Telemetry
-        </button>
-        <button class="nav-btn" data-view="evidence">
-          <span class="nav-dot"></span>Evidence &amp; Doctor Q&amp;A
-        </button>
-      </nav>
-
       <div class="sidebar-section">
         <div class="section-header-row">
-          <span class="section-label">Patient Cohort (Isolated)</span>
+          <span class="section-label">Patients</span>
           <span class="count-chip" id="patient-count-chip">42</span>
         </div>
 
         <label class="toggle-row">
           <input type="checkbox" id="showcase-only-toggle" checked />
-          <span>4 Showcase SCI Cases Only</span>
+          <span>Featured Clinical Cases (4)</span>
         </label>
 
         <input
           type="search"
           id="patient-search"
           class="search-input"
-          placeholder="Filter by ID, AIS, or level..."
+          placeholder="Search patient, injury level, AIS..."
         />
 
         <div id="patient-list" class="patient-list"></div>
       </div>
 
       <div class="sidebar-footer">
-        <div class="guardrail-box">
-          <strong>0.000% Cross-Patient Mixing</strong>
-          <span>Forecasts &amp; safety checks isolate strictly to the selected patient record.</span>
-        </div>
-        <div class="guardrail-box guardrail-warn">
-          <strong>Decision Support Only</strong>
-          <span>All plans require licensed physiotherapist sign-off.</span>
+        <div class="guardrail-note">
+          <strong>Individual Patient Chart</strong>
+          <span>Strictly isolated to the selected patient. All therapy decisions require physiotherapist sign-off.</span>
         </div>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
+    <!-- Single Calm Clinical Overview Canvas -->
     <main class="main-canvas">
-      <!-- Sticky Patient Command Header -->
+      <!-- Sticky Top Patient Banner -->
       <header class="patient-hero" id="patient-hero">
         <div class="hero-left">
           <div class="hero-title-row">
             <h1 id="hero-patient-id">Loading patient...</h1>
-            <span class="pill" id="hero-provenance-pill">—</span>
-            <span class="pill" id="hero-t6-pill">—</span>
+            <span class="pill pill-soft" id="hero-provenance-pill">—</span>
+            <span class="pill pill-amber hidden" id="hero-t6-pill">Monitor Upright BP (&le; T6)</span>
           </div>
-          <div class="hero-meta" id="hero-meta">Initializing patient-isolated database...</div>
+          <p class="hero-meta" id="hero-meta">Loading clinical profile...</p>
         </div>
+
         <div class="hero-right">
           <div class="clearance-badge clearance-clear" id="hero-clearance">
             <span class="clearance-dot"></span>
-            <span id="hero-clearance-text">CHECKING SAFETY</span>
+            <span id="hero-clearance-text">Checking Readiness</span>
           </div>
+          <button id="theme-toggle-btn" class="btn btn-subtle btn-sm" type="button" title="Switch display lighting">
+            Dusk Mode
+          </button>
         </div>
       </header>
 
-      <!-- VIEW 1: CLINICAL COCKPIT (BENTO GRID — NO TABS) -->
-      <section class="view-panel active" id="view-cockpit">
-        <!-- KPI Strip -->
-        <div class="kpi-grid" id="kpi-grid"></div>
-
-        <!-- Row 2: Recovery Trajectory (60%) + 3D Twin (40%) -->
-        <div class="bento-row bento-60-40">
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Outcome Trajectory &amp; Day-1 80% Prior Range</h2>
-                <p class="card-sub">Observed assessments vs. MCID target and published SCI expectation</p>
-              </div>
-              <div class="metric-tabs" id="chart-metric-pills"></div>
+      <!-- 4-Card Clinical Overview Grid (Click Any Card for Deeper Details) -->
+      <section class="overview-grid" aria-label="Patient Clinical Overview">
+        <!-- CARD 1: Functional Recovery at a Glance -->
+        <article class="card card-interactive" data-open-drawer="assessments">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Progress Overview</span>
+              <h2>Functional Recovery</h2>
             </div>
-            <div id="trajectory-chart-wrap" class="chart-wrap"></div>
-            <div id="mcid-summary-strip" class="mcid-strip"></div>
-          </article>
+            <button class="btn-link" type="button" data-open-drawer="assessments">
+              All 6 Scales &amp; History &rarr;
+            </button>
+          </div>
 
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>50 Hz Gait Biomechanics <span class="pill pill-amber">SIMULATED SCENARIO</span></h2>
-                <p class="card-sub">Filtered robot joint angles &amp; Unity 3D stream payload (<code>127.0.0.1:8765</code>)</p>
-              </div>
-              <select id="cockpit-scenario-select" class="compact-select">
-                <option value="normal">Normal Walk (50 Hz)</option>
-                <option value="asymmetry">Asymmetry &gt; 15%</option>
-                <option value="fatigue">Late-Bout Fatigue</option>
-                <option value="thermal">Motor Thermal &gt; 65 °C</option>
+          <div class="headline-metrics" id="headline-metrics"></div>
+
+          <div class="chart-caption-row">
+            <span id="overview-chart-title" class="chart-caption">Leg Muscle Strength (LEMS) across visits</span>
+            <span class="chart-hint">Click card to inspect all scales</span>
+          </div>
+          <div id="overview-trajectory-chart" class="chart-wrap"></div>
+        </article>
+
+        <!-- CARD 2: Stepping Pattern & Exoskeleton Session Check -->
+        <article class="card card-interactive" data-open-drawer="gait">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Movement &amp; Equipment</span>
+              <h2>Stepping Balance &amp; Device Check</h2>
+            </div>
+            <div class="header-controls" data-no-drawer>
+              <select id="cockpit-scenario-select" class="compact-select" aria-label="Session preview scenario">
+                <option value="normal">Normal Stepping</option>
+                <option value="asymmetry">Left/Right Asymmetry</option>
+                <option value="fatigue">Late-Session Fatigue</option>
+                <option value="thermal">Motor Overheating Alert</option>
               </select>
+              <button class="btn-link" type="button" data-open-drawer="gait">
+                Details &rarr;
+              </button>
             </div>
+          </div>
 
-            <div class="status-strip-row">
-              <span id="gait-alert-pill" class="pill pill-cyan">NOMINAL</span>
-              <span id="gait-stream-meta" class="muted-state">Loading 50 Hz DSP summary...</span>
+          <div class="readiness-pair" id="gait-readiness-pair"></div>
+
+          <div class="chart-caption-row">
+            <span class="chart-caption">Left &amp; Right Knee Stepping Motion</span>
+            <span id="gait-cadence-caption" class="chart-hint">—</span>
+          </div>
+          <div id="gait-waveform-wrap" class="chart-wrap"></div>
+        </article>
+
+        <!-- CARD 3: Session Precautions & Eligible Therapy Plans -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Clinical Guidance</span>
+              <h2>Session Precautions &amp; Therapy Options</h2>
             </div>
+            <button class="btn-link" type="button" data-open-drawer="evidence">
+              Evidence &amp; Ask Q&amp;A &rarr;
+            </button>
+          </div>
 
-            <div id="gait-waveform-wrap" class="chart-wrap"></div>
+          <div id="safety-alerts-box" class="stack-gap"></div>
 
-            <div class="gait-mini-grid" id="cockpit-gait-kpis"></div>
-          </article>
-        </div>
-
-        <!-- Row 3: Safety & Therapy Plans (50%) + AI-5 Clinical Brief & Sign-Off (50%) -->
-        <div class="bento-row bento-50-50">
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Safety Screen &amp; Therapy Eligibility</h2>
-                <p class="card-sub">Deterministic contraindication screening &amp; clinical pattern evidence</p>
-              </div>
-              <button id="refresh-diagnosis-btn" class="btn btn-ghost btn-sm">Refresh Analysis</button>
+          <div class="sub-block">
+            <div class="sub-header-row">
+              <span class="sub-title">Recommended Therapy Options (Click to Select for Sign-Off)</span>
             </div>
+            <div id="plan-gate-box" class="plan-list"></div>
+          </div>
+        </article>
 
-            <div id="safety-alerts-box" class="stack-gap"></div>
-            <div id="clinical-findings-box" class="stack-gap"></div>
-
-            <div class="sub-block">
-              <div class="sub-title">Candidate SCI Exoskeleton Plans (Safety-Filtered)</div>
-              <div id="plan-gate-box" class="plan-grid"></div>
+        <!-- CARD 4: Clinical Summary & Physiotherapist Sign-Off -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Decision Support</span>
+              <h2>Clinical Brief &amp; Physiotherapist Sign-Off</h2>
             </div>
-          </article>
-
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Automated Clinical Brief &amp; Sign-Off</h2>
-                <p class="card-sub" id="report-meta-sub">Zero-input synthesis grounded in verified Q1/Q2 DOIs</p>
-              </div>
-              <div class="btn-group">
-                <button id="run-cached-report-btn" class="btn btn-ghost btn-sm">Cached</button>
-                <button id="run-live-report-btn" class="btn btn-primary btn-sm">Run Live Qwen2.5</button>
-              </div>
+            <div class="btn-group">
+              <button id="run-cached-report-btn" class="btn btn-subtle btn-sm" type="button">Summary</button>
+              <button id="run-live-report-btn" class="btn btn-subtle btn-sm" type="button" title="Regenerate using local AI model">Refresh AI</button>
+              <button class="btn-link" type="button" data-open-drawer="history">
+                Past Sign-Offs &rarr;
+              </button>
             </div>
+          </div>
 
-            <div id="ai5-report-body" class="report-body">
-              <div class="muted-state">Select a patient to load automated clinical synthesis...</div>
-            </div>
+          <div id="ai5-report-body" class="report-body">
+            <div class="muted-state">Loading clinical progress summary...</div>
+          </div>
 
+          <div class="citations-bar">
             <div id="ai5-citations-strip" class="citations-row"></div>
+          </div>
 
-            <div class="signoff-card">
-              <div class="sub-title">Clinician Sign-Off (Saved to SQLite)</div>
-              <div class="signoff-form">
-                <div class="signoff-row">
-                  <select id="signoff-status" class="compact-select">
-                    <option value="approved">Approve Recommended Plan</option>
-                    <option value="modified">Approve With Modifications</option>
-                    <option value="rejected">Hold / Reject Exoskeleton Plan</option>
-                  </select>
-                  <input
-                    type="text"
-                    id="signoff-plan"
-                    class="text-input"
-                    value="Standard Overground Exo Training (3x/wk)"
-                    placeholder="Selected / Modified FITT plan"
-                  />
-                </div>
-                <textarea
-                  id="signoff-notes"
-                  class="text-area"
-                  rows="2"
-                  placeholder="Optional physiotherapist clinical notes, strap adjustments, or BP checks..."
-                ></textarea>
-                <div class="signoff-actions">
-                  <button id="save-signoff-btn" class="btn btn-primary">Record Clinician Sign-Off</button>
-                  <span id="signoff-feedback" class="feedback-msg"></span>
-                </div>
-              </div>
-              <div id="signoff-history" class="signoff-history"></div>
+          <div class="signoff-card">
+            <div class="sub-title">Physiotherapist Decision</div>
+            <div class="decision-segmented" id="decision-segmented" role="radiogroup" aria-label="Sign-off decision">
+              <button type="button" class="seg-btn active" data-decision="approved">Approve Plan</button>
+              <button type="button" class="seg-btn" data-decision="modified">Modify Plan</button>
+              <button type="button" class="seg-btn seg-hold" data-decision="rejected">Hold Exoskeleton</button>
             </div>
-          </article>
-        </div>
-      </section>
+            <input type="hidden" id="signoff-status" value="approved" />
 
-      <!-- VIEW 2: HARDWARE & 50 HZ TELEMETRY -->
-      <section class="view-panel" id="view-hardware">
-        <div class="bento-row bento-50-50">
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Actuator Health Gauges <span class="pill pill-amber">SIMULATED DEMO LIMIT (65 °C / 12 A)</span></h2>
-                <p class="card-sub">Isolation Forest wear scoring + thermal/current margin monitoring</p>
-              </div>
-              <select id="hw-scenario-select" class="compact-select">
-                <option value="normal">Normal Walking (50 Hz)</option>
-                <option value="asymmetry">Gait Asymmetry &gt; 15%</option>
-                <option value="fatigue">Late-Bout Fatigue</option>
-                <option value="thermal">Motor Thermal &gt; 65 °C</option>
-                <option value="overcurrent_fault">Actuator Overcurrent &gt; 12 A</option>
-              </select>
-            </div>
-            <div id="hw-gauges-grid" class="hw-gauges-grid"></div>
-            <div id="hw-waveform-wrap" class="chart-wrap"></div>
-          </article>
-
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Bearing Fault Benchmark (CWRU · 161 Files)</h2>
-                <p class="card-sub">Transferable vibration ML benchmark — not Cosmos OEM actuator validation</p>
-              </div>
-              <span class="pill pill-purple">RANDOM FOREST · FILE-SPLIT</span>
-            </div>
-            <div id="cwru-benchmark-box" class="stack-gap"></div>
-
-            <div class="sub-block">
-              <div class="sub-title">Recent Simulated Maintenance &amp; Degradation Log</div>
-              <div id="maint-events-table" class="table-scroll"></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- VIEW 3: EVIDENCE & DOCTOR Q&A -->
-      <section class="view-panel" id="view-evidence">
-        <div class="bento-row bento-50-50">
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Offline Q1/Q2 SCI Literature Explorer</h2>
-                <p class="card-sub">BM25 search across 9,848 verified SCI &amp; exoskeleton chunks (100% DB DOIs)</p>
-              </div>
-            </div>
-            <div class="search-bar-row">
+            <div class="signoff-fields">
               <input
                 type="text"
-                id="rag-query-input"
+                id="signoff-plan"
                 class="text-input"
-                value="autonomic dysreflexia T6 blood pressure spinal cord injury exoskeleton"
-                placeholder="Search clinical SCI rehabilitation literature..."
+                value="Overground Exoskeleton Gait (3x/wk, 40 min, Adaptive Assist)"
+                placeholder="Selected or adjusted therapy plan..."
               />
-              <button id="rag-search-btn" class="btn btn-primary">Search</button>
+              <textarea
+                id="signoff-notes"
+                class="text-area"
+                rows="2"
+                placeholder="Clinical notes, cuff/strap checks, stretching, or blood pressure observations..."
+              ></textarea>
             </div>
-            <div id="rag-results-box" class="stack-gap"></div>
-          </article>
 
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2>Optional Clinician Q&amp;A Copilot</h2>
-                <p class="card-sub">Grounded strictly on the active patient's isolated chart + verified DOIs</p>
-              </div>
+            <div class="signoff-actions">
+              <button id="save-signoff-btn" class="btn btn-primary" type="button">Confirm Physiotherapist Sign-Off</button>
+              <span id="signoff-feedback" class="feedback-msg"></span>
             </div>
-            <div class="search-bar-row">
-              <input
-                type="text"
-                id="qa-question-input"
-                class="text-input"
-                value="What exoskeleton cadence and blood pressure precautions apply to this patient?"
-                placeholder="Ask a follow-up clinical question..."
-              />
-              <button id="qa-ask-btn" class="btn btn-primary">Ask Copilot</button>
-            </div>
-            <div id="qa-answer-box" class="report-body">
-              <div class="muted-state">Optional Q&amp;A is ready whenever you want to query this patient's record.</div>
-            </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </section>
     </main>
   </div>
+
+  <!-- Slide-Over Progressive Detail Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="detail-drawer hidden" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <span id="drawer-eyebrow" class="eyebrow">Details</span>
+        <h2 id="drawer-title">Clinical Details</h2>
+      </div>
+      <button id="drawer-close-btn" class="btn btn-subtle btn-sm" type="button">Close &times;</button>
+    </div>
+
+    <!-- Drawer Tab Switcher for Smooth Cross-Inspection -->
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab active" data-drawer-tab="assessments">Assessments</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="gait">Gait &amp; Device</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="evidence">Evidence &amp; Q&amp;A</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="history">Sign-Off Log</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- DRAWER PANE 1: All 6 Clinical Scales & Visit History -->
+      <section class="drawer-pane active" id="drawer-pane-assessments">
+        <p class="drawer-intro">
+          Select any clinical scale below to compare observed patient visits against meaningful recovery thresholds (MCID) and expected SCI recovery ranges.
+        </p>
+        <div class="metric-tabs" id="drawer-metric-pills"></div>
+        <div id="drawer-trajectory-chart" class="chart-wrap chart-wrap-lg"></div>
+
+        <div class="sub-block">
+          <div class="sub-title">All Clinical Scales (Baseline to Latest Visit)</div>
+          <div id="all-scales-grid" class="scales-detail-grid"></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title">Visit-by-Visit Assessment Record</div>
+          <div id="visits-table-wrap" class="table-scroll"></div>
+        </div>
+      </section>
+
+      <!-- DRAWER PANE 2: Gait Biomechanics & Device Check -->
+      <section class="drawer-pane" id="drawer-pane-gait">
+        <div class="drawer-control-bar">
+          <span>Preview Session Recording:</span>
+          <select id="drawer-scenario-select" class="compact-select">
+            <option value="normal">Normal Stepping</option>
+            <option value="asymmetry">Left/Right Asymmetry (&gt; 15%)</option>
+            <option value="fatigue">Late-Session Fatigue</option>
+            <option value="thermal">Motor Overheating (&gt; 65 °C)</option>
+            <option value="overcurrent_fault">High Motor Load (&gt; 12 A)</option>
+          </select>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title">Stepping Biomechanics Summary</div>
+          <div id="drawer-gait-metrics" class="detail-stat-grid"></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title">Exoskeleton Joint Condition</div>
+          <div id="hw-gauges-grid" class="hw-gauges-grid"></div>
+        </div>
+
+        <details class="tech-accordion">
+          <summary>Technical &amp; Maintenance Diagnostics (Engineering Reference)</summary>
+          <div class="tech-accordion-body">
+            <div id="hw-waveform-wrap" class="chart-wrap"></div>
+            <div id="cwru-benchmark-box" class="stack-gap"></div>
+            <div class="sub-title">Recent Device Event Log</div>
+            <div id="maint-events-table" class="table-scroll"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- DRAWER PANE 3: Clinical Reasoning, Peer-Reviewed Literature & Q&A Copilot -->
+      <section class="drawer-pane" id="drawer-pane-evidence">
+        <div class="sub-block">
+          <div class="sub-title">Clinical Pattern Notes &amp; Physiotherapy Focus</div>
+          <div id="clinical-findings-box" class="stack-gap"></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title">Ask Clinical Assistant About This Patient</div>
+          <div class="search-bar-row">
+            <input
+              type="text"
+              id="qa-question-input"
+              class="text-input"
+              value="What walking cadence and blood pressure precautions fit this patient today?"
+              placeholder="Ask a clinical follow-up question..."
+            />
+            <button id="qa-ask-btn" class="btn btn-primary" type="button">Ask</button>
+          </div>
+          <div id="qa-answer-box" class="report-body">
+            <div class="muted-state">Answers use only this patient's chart and peer-reviewed SCI studies.</div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title">Search Peer-Reviewed SCI Rehabilitation Studies</div>
+          <div class="search-bar-row">
+            <input
+              type="text"
+              id="rag-query-input"
+              class="text-input"
+              value="autonomic dysreflexia blood pressure spinal cord injury exoskeleton"
+              placeholder="Search clinical rehabilitation papers..."
+            />
+            <button id="rag-search-btn" class="btn btn-subtle" type="button">Search</button>
+          </div>
+          <div id="rag-results-box" class="stack-gap"></div>
+        </div>
+      </section>
+
+      <!-- DRAWER PANE 4: Past Sign-Offs & Cited Papers -->
+      <section class="drawer-pane" id="drawer-pane-history">
+        <div class="sub-block">
+          <div class="sub-title">Recorded Physiotherapist Sign-Offs</div>
+          <div id="signoff-history" class="stack-gap"></div>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title">Studies Cited in Current Clinical Summary</div>
+          <div id="drawer-citations-detail" class="stack-gap"></div>
+        </div>
+      </section>
+    </div>
+  </aside>
 
   <script src="/static/app.js"></script>
 </body>

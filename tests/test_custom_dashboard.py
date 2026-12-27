@@ -38,6 +38,12 @@ def test_web_app_serves_html_without_3d_viewer() -> None:
     r_vendor = client.get("/vendor/three.min.js")
     assert r_vendor.status_code == 404
 
+    # Physiotherapist-first single overview + progressive detail drawer (no old 3-tab engineering nav)
+    assert 'data-theme="daylight"' in r_idx.text
+    assert 'id="detail-drawer"' in r_idx.text
+    assert "127.0.0.1:8765" not in r_idx.text
+    assert "Hardware &amp; 50 Hz Telemetry" not in r_idx.text
+
 
 def test_patients_and_strict_single_patient_isolation() -> None:
     if not DEFAULT_DB_PATH.is_file():
