@@ -1,0 +1,36 @@
+# Cosmos Bionics Digital Twin — Unified Python Requirements
+# Install all dependencies (or download wheels for an offline demo machine):
+#   pip install -r requirements.txt
+#   pip download -r requirements.txt -d wheelhouse/
+
+# Core Scientific, Signal Processing (AI 1) & ML (AI 2 / AI 3)
+numpy>=1.26,<3
+pandas>=2.2,<4
+scipy>=1.11,<2
+scikit-learn>=1.4,<2
+joblib>=1.3,<2
+matplotlib>=3.8,<4
+openpyxl>=3.1,<4
+
+# Clinical Rules, Schemas & Offline RAG / Ollama Client (AI 4 / AI 5)
+PyYAML>=6.0,<7
+jsonschema>=4.18,<5
+rank-bm25==0.2.2
+lxml>=5.0,<7
+requests>=2.32,<3
+
+# FastAPI Backend & Clinical Dashboards (Web Cockpit + Streamlit)
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.6,<3
+httpx>=0.27,<1
+streamlit>=1.40,<2
+plotly>=5.20,<8
+pillow>=10.0,<14
+
+# Unity Live Stream (Track 3 MQTT Bridge) & PDF Clinical Report Export (M4-5)
+paho-mqtt>=1.6,<3
+reportlab>=4.0,<5
+
+# Testing
+pytest>=8.0,<10
