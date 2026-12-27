@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Primary offline launcher for the Cosmos Bionics Exoskeleton Digital Twin.
-# Starts all currently available project services together on separate local ports
-# and cleanly shuts down every spawned process on Ctrl+C.
+# Starts the primary Physiotherapist Web Cockpit (FastAPI) and optional services
+# on separate local ports, and cleanly shuts down every spawned process on Ctrl+C.
 
 set -euo pipefail
 
@@ -15,6 +15,7 @@ COMPONENTS_DIR="$PROJECT_ROOT/src/ui/components"
 LOG_DIR="${TMPDIR:-/tmp}/exo-digital-twin-logs"
 
 # Configurable ports (override via environment variables if needed)
+WEB_PORT="${WEB_PORT:-8080}"
 COCKPIT_PORT="${COCKPIT_PORT:-8501}"
 HARDWARE_PORT="${HARDWARE_PORT:-8502}"
 AI_PORT="${AI_PORT:-8503}"
@@ -24,43 +25,42 @@ OLLAMA_PORT="${OLLAMA_PORT:-11434}"
 
 WITH_OLLAMA=0
 WITH_UNITY=0
-WITH_HARDWARE_PREVIEW=1
-WITH_AI_PANEL=1
+WITH_STREAMLIT=0
+WITH_HARDWARE_PREVIEW=0
+WITH_AI_PANEL=0
 WITH_3D=1
 
 usage() {
   cat <<EOF
 Usage: ./run_offline.sh [options]
 
-Starts the current Cosmos Bionics Digital Twin environment locally (100% offline).
+Starts the Cosmos Bionics Digital Twin environment locally (100% offline).
 
 Default services:
-  - Main 4-Tab Clinical Cockpit (Streamlit)      http://127.0.0.1:${COCKPIT_PORT}
-  - Hardware Health Tab Preview (Streamlit)      http://127.0.0.1:${HARDWARE_PORT}
-  - AI 4 & AI 5 Evidence & Copilot (Streamlit)   http://127.0.0.1:${AI_PORT}
+  - Physiotherapist Web Cockpit (FastAPI)        http://127.0.0.1:${WEB_PORT}
   - Offline 3D Exoskeleton Twin (Three.js)       http://127.0.0.1:${VIEWER_3D_PORT}/exo_replay_3d.html
 
 Options:
-  --with-ollama   Start 'ollama serve' if installed and not already running on port ${OLLAMA_PORT}
-  --with-unity    Also start the Unity 3D HTTP bridge on http://127.0.0.1:${UNITY_PORT}/
-  --no-preview    Skip the standalone Hardware Health tab preview (port ${HARDWARE_PORT})
-  --no-ai         Skip the AI 4 & AI 5 Evidence & Copilot UI (port ${AI_PORT})
-  --no-3d         Skip the offline 3D Exoskeleton Twin HTTP server (port ${VIEWER_3D_PORT})
-  -h, --help      Show this help message
+  --with-ollama     Start 'ollama serve' if installed and not already running on port ${OLLAMA_PORT}
+  --with-unity      Also start the Unity 3D HTTP bridge on http://127.0.0.1:${UNITY_PORT}/
+  --with-streamlit  Also start the legacy Streamlit apps (ports ${COCKPIT_PORT}, ${HARDWARE_PORT}, ${AI_PORT})
+  --no-3d           Skip the standalone offline 3D Exoskeleton Twin HTTP server (port ${VIEWER_3D_PORT})
+  -h, --help        Show this help message
 
 Environment overrides:
-  COCKPIT_PORT, HARDWARE_PORT, AI_PORT, VIEWER_3D_PORT, UNITY_PORT, OLLAMA_PORT
+  WEB_PORT, COCKPIT_PORT, HARDWARE_PORT, AI_PORT, VIEWER_3D_PORT, UNITY_PORT, OLLAMA_PORT
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --with-ollama) WITH_OLLAMA=1 ;;
-    --with-unity)  WITH_UNITY=1 ;;
-    --no-preview)  WITH_HARDWARE_PREVIEW=0 ;;
-    --no-ai)       WITH_AI_PANEL=0 ;;
-    --no-3d)       WITH_3D=0 ;;
-    -h|--help)     usage; exit 0 ;;
+    --with-ollama)    WITH_OLLAMA=1 ;;
+    --with-unity)     WITH_UNITY=1 ;;
+    --with-streamlit) WITH_STREAMLIT=1; WITH_HARDWARE_PREVIEW=1; WITH_AI_PANEL=1 ;;
+    --no-preview)     WITH_HARDWARE_PREVIEW=0 ;;
+    --no-ai)          WITH_AI_PANEL=0 ;;
+    --no-3d)          WITH_3D=0 ;;
+    -h|--help)        usage; exit 0 ;;
     *)
       echo "Unknown option: $1" >&2
       usage >&2
@@ -71,9 +71,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Pre-flight checks
-if [[ ! -x "$PYTHON" || ! -x "$STREAMLIT" ]]; then
+if [[ ! -x "$PYTHON" ]]; then
   echo "[ERROR] Virtual environment not found or incomplete at $PROJECT_ROOT/.venv" >&2
-  echo "        Expected executable python and streamlit in .venv/bin/" >&2
+  echo "        Expected executable python in .venv/bin/" >&2
   exit 1
 fi
 
@@ -205,44 +205,54 @@ else
   echo "       Pass --with-ollama to start it automatically."
 fi
 
-# 2. Main 4-Tab Clinical Cockpit (M4-2)
+# 2. Primary Physiotherapist Web Cockpit (FastAPI)
 start_service \
-  "Clinical Cockpit (M4-2)" \
-  "$COCKPIT_PORT" \
-  "http://127.0.0.1:${COCKPIT_PORT}" \
-  "$LOG_DIR/cockpit.log" \
-  "$STREAMLIT" run "$PROJECT_ROOT/src/ui/app.py" \
-    --server.address 127.0.0.1 \
-    --server.port "$COCKPIT_PORT" \
-    --server.headless true \
-    --browser.gatherUsageStats false
+  "Web Cockpit (FastAPI)" \
+  "$WEB_PORT" \
+  "http://127.0.0.1:${WEB_PORT}" \
+  "$LOG_DIR/web_cockpit.log" \
+  "$PYTHON" -m uvicorn src.web.app:app \
+    --host 127.0.0.1 \
+    --port "$WEB_PORT"
 
-# 3. Standalone Hardware Health Tab Preview (M5-4)
-if [[ $WITH_HARDWARE_PREVIEW -eq 1 ]]; then
+# 3. Optional Legacy Streamlit Cockpits (--with-streamlit)
+if [[ $WITH_STREAMLIT -eq 1 && -x "$STREAMLIT" ]]; then
   start_service \
-    "Hardware Health Tab (M5-4)" \
-    "$HARDWARE_PORT" \
-    "http://127.0.0.1:${HARDWARE_PORT}" \
-    "$LOG_DIR/hardware_preview.log" \
-    "$STREAMLIT" run "$PROJECT_ROOT/scripts/preview_tab_hardware.py" \
+    "Clinical Cockpit (Streamlit)" \
+    "$COCKPIT_PORT" \
+    "http://127.0.0.1:${COCKPIT_PORT}" \
+    "$LOG_DIR/cockpit.log" \
+    "$STREAMLIT" run "$PROJECT_ROOT/src/ui/app.py" \
       --server.address 127.0.0.1 \
-      --server.port "$HARDWARE_PORT" \
+      --server.port "$COCKPIT_PORT" \
       --server.headless true \
       --browser.gatherUsageStats false
-fi
 
-# 4. AI 4 & AI 5 Evidence & Copilot UI (M1-1..M1-4)
-if [[ $WITH_AI_PANEL -eq 1 ]]; then
-  start_service \
-    "AI 4 & AI 5 Copilot (M1-1..4)" \
-    "$AI_PORT" \
-    "http://127.0.0.1:${AI_PORT}" \
-    "$LOG_DIR/ai4_ai5.log" \
-    "$STREAMLIT" run "$PROJECT_ROOT/scripts/preview_ai4_ai5.py" \
-      --server.address 127.0.0.1 \
-      --server.port "$AI_PORT" \
-      --server.headless true \
-      --browser.gatherUsageStats false
+  if [[ $WITH_HARDWARE_PREVIEW -eq 1 ]]; then
+    start_service \
+      "Hardware Health Tab (M5-4)" \
+      "$HARDWARE_PORT" \
+      "http://127.0.0.1:${HARDWARE_PORT}" \
+      "$LOG_DIR/hardware_preview.log" \
+      "$STREAMLIT" run "$PROJECT_ROOT/scripts/preview_tab_hardware.py" \
+        --server.address 127.0.0.1 \
+        --server.port "$HARDWARE_PORT" \
+        --server.headless true \
+        --browser.gatherUsageStats false
+  fi
+
+  if [[ $WITH_AI_PANEL -eq 1 ]]; then
+    start_service \
+      "AI 4 & AI 5 Copilot (M1-1..4)" \
+      "$AI_PORT" \
+      "http://127.0.0.1:${AI_PORT}" \
+      "$LOG_DIR/ai4_ai5.log" \
+      "$STREAMLIT" run "$PROJECT_ROOT/scripts/preview_ai4_ai5.py" \
+        --server.address 127.0.0.1 \
+        --server.port "$AI_PORT" \
+        --server.headless true \
+        --browser.gatherUsageStats false
+  fi
 fi
 
 # 5. Offline 3D Exoskeleton Twin (M3-2)
