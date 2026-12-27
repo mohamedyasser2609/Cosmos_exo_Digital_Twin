@@ -144,12 +144,54 @@ def test_m4_2_streamlit_app_switches_across_all_4_showcase_cases() -> None:
     tab_labels = [t.label for t in at.tabs]
     assert tab_labels == [
         "1. Overview & Safety",
-        "2. 3D Gait & Biomechanics",
+        "2. Gait & Biomechanics",
         "3. Recovery Forecast & Therapy Plans",
-        "4. Exoskeleton Hardware Health",
+        "4. Hardware Health",
+        "5. Clinical Insights",
+        "6. Clinical Report",
     ]
 
     for pid in SHOWCASE_IDS:
         at.sidebar.selectbox[0].select(pid).run()
         assert not at.exception, f"UI raised exception when switching to {pid}"
         assert at.sidebar.selectbox[0].value == pid
+
+
+def test_m4_2_latest_gait_sorts_by_session_order_not_alphabetical_gait_id(tmp_path: Path) -> None:
+    """Ensure latest_gait selects highest session_number even when an earlier gait_id sorts higher alphabetically."""
+    import shutil
+    import sqlite3
+
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    tmp_db = tmp_path / "sort_test.db"
+    shutil.copyfile(DEFAULT_DB_PATH, tmp_db)
+
+    con = sqlite3.connect(tmp_db)
+    con.execute("PRAGMA foreign_keys = ON;")
+    con.execute(
+        """
+        INSERT INTO rehabilitation_sessions
+            (session_id, patient_id, session_number, source_dataset, provenance)
+        VALUES
+            ('EXOSTIM_S01_SESS1', 'EXOSTIM_S01', 1, 'unit_test', 'simulated'),
+            ('EXOSTIM_S01_SESS2', 'EXOSTIM_S01', 2, 'unit_test', 'simulated')
+        """
+    )
+    # Session 1 gets an alphabetically HIGHER gait_id ('ZZZ_OLD'), while Session 2 gets 'AAA_NEW' with 22% asym
+    con.execute(
+        """
+        INSERT INTO gait_measurements
+            (gait_id, patient_id, session_id, symmetry_index, source_dataset, provenance)
+        VALUES
+            ('ZZZ_OLD_SESSION1', 'EXOSTIM_S01', 'EXOSTIM_S01_SESS1', 4.0, 'unit_test', 'simulated'),
+            ('AAA_NEW_SESSION2', 'EXOSTIM_S01', 'EXOSTIM_S01_SESS2', 22.0, 'unit_test', 'simulated')
+        """
+    )
+    con.commit()
+    con.close()
+
+    bundle = load_single_sci_patient_bundle("EXOSTIM_S01", db_path=tmp_db)
+    assert bundle["gait_measurements"][-1]["gait_id"] == "AAA_NEW_SESSION2"
+    assert any(a["id"] == "FLAG_ASYMMETRY" for a in bundle["alerts"])
