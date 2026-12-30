@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "checkpoints": {
+    "baseline": "baseline",
+    "interim": "interim after the stimulation phase",
+    "followup": "follow-up 1 to 3 days after session 40"
+  },
+  "time_since_injury": {
+    "early_window_days": null,
+    "late_window_days": null,
+    "rule_source": "UNVERIFIED: to be filled from a cited source"
+  },
+  "ceiling_floor": {
+    "fraction_of_max": 0.10,
+    "scales": {
+      "lems": { "min": 0, "max": 50 },
+      "wisci_ii": { "min": 0, "max": 20 },
+      "scim_iii": { "min": 0, "max": 100 }
+    },
+    "rule_source": "UNVERIFIED: 10% ceiling/floor proximity heuristic in config/a2_context_rules.json"
+  },
+  "history_reliability": {
+    "min_observed_checkpoints": 3,
+    "short_history_message": "short history, trend not reliable",
+    "rule_source": "UNVERIFIED: minimum 3-checkpoint heuristic in config/a2_context_rules.json"
+  },
+  "discordance": {
+    "rule_source": "UNVERIFIED: domain-level divergence observation in config/a2_context_rules.json"
+  },
+  "limitations": [
+    "Not validated against held-out observations.",
+    "No treatment effect estimated.",
+    "Safety filtering belongs to AI 4."
+  ]
+}
