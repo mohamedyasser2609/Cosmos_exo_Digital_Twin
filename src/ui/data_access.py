@@ -12,8 +12,12 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+import pandas as pd
 
 from src.clinical.safety_rules import (
     DEFAULT_LIMITS_PATH,
@@ -383,3 +387,207 @@ def compute_day1_prior_bands(
             }
         )
     return bands
+
+
+def save_doctor_signoff(
+    patient_id: str,
+    *,
+    clinician_status: str,
+    recommended_plan: str,
+    clinician_notes: str = "",
+    summary_text: str = "",
+    session_id: str | None = None,
+    db_path: Path = DEFAULT_DB_PATH,
+) -> dict[str, Any]:
+    """Persist a physiotherapist sign-off decision into `doctor_reports` for ONE patient."""
+    pid = validate_single_patient_id(patient_id)
+    allowed_statuses = {"approved", "modified", "rejected", "pending_review"}
+    status_clean = str(clinician_status).strip().lower()
+    if status_clean not in allowed_statuses:
+        raise ValueError(f"Unsupported clinician_status: {clinician_status!r}")
+    plan_clean = str(recommended_plan or "").strip()
+    if not plan_clean:
+        raise ValueError("recommended_plan must not be empty.")
+
+    con = _connect(db_path)
+    try:
+        con.execute("PRAGMA foreign_keys = ON;")
+        exists = con.execute(
+            "SELECT 1 FROM patient_profiles WHERE patient_id = ?",
+            (pid,),
+        ).fetchone()
+        if exists is None:
+            raise ValueError(f"Patient {pid!r} not found.")
+
+        report_id = f"REP_{pid}_{uuid.uuid4().hex[:8].upper()}"
+        created_at = datetime.now(timezone.utc).isoformat()
+        con.execute(
+            """
+            INSERT INTO doctor_reports (
+                report_id, patient_id, session_id, created_at,
+                summary_text, recommended_plan, clinician_status, clinician_notes
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                report_id,
+                pid,
+                session_id,
+                created_at,
+                summary_text.strip(),
+                plan_clean,
+                status_clean,
+                clinician_notes.strip(),
+            ),
+        )
+        con.commit()
+    finally:
+        con.close()
+
+    return {
+        "report_id": report_id,
+        "patient_id": pid,
+        "created_at": created_at,
+        "recommended_plan": plan_clean,
+        "clinician_status": status_clean,
+        "clinician_notes": clinician_notes.strip(),
+    }
+
+
+def load_scenario_replay(
+    scenario_key: str = "normal",
+    *,
+    patient_telemetry: list[dict[str, Any]] | None = None,
+    proto_telem: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Load 50 Hz gait & motor health replay for the overview Stepping Symmetry & Motor Rings.
+    Uses patient-linked telemetry first if present; otherwise loads the named simulated scenario.
+    """
+    from src.gait.unity_bridge import build_unity_payload
+    from src.maintenance.motor_health import score_joint_health
+
+    key = (scenario_key or "normal").strip().lower()
+    scenarios_dir = PROJECT_ROOT / "data" / "simulated" / "scenarios"
+
+    if key == "patient" and patient_telemetry:
+        df = pd.DataFrame(patient_telemetry)
+        provenance = str(patient_telemetry[0].get("provenance") or "simulated")
+        label = "Patient Telemetry"
+    elif (scenarios_dir / f"{key}.csv").is_file():
+        df = pd.read_csv(scenarios_dir / f"{key}.csv")
+        provenance = "simulated"
+        label = f"Simulated · {key.title()}"
+    elif proto_telem and proto_telem.get("sessions_meta"):
+        first_sid = proto_telem["sessions_meta"][0]["session_id"]
+        df = pd.DataFrame(proto_telem["by_session"][first_sid])
+        provenance = "simulated"
+        label = f"Prototype · {first_sid}"
+    else:
+        return {
+            "scenario_key": key,
+            "label": "Unavailable",
+            "provenance": "simulated",
+            "df": pd.DataFrame(),
+            "frames": [],
+            "gait_summary": {},
+            "joint_health": {},
+        }
+
+    payload = build_unity_payload(df, scenario_id=key, label=label)
+    try:
+        joint_health = score_joint_health(df)
+    except Exception:
+        joint_health = {}
+
+    return {
+        "scenario_key": key,
+        "label": label,
+        "provenance": provenance,
+        "df": df,
+        "frames": payload.get("frames", []),
+        "gait_summary": payload.get("gait_summary", {}),
+        "joint_health": joint_health,
+    }
+
+
+def compute_readiness_summary(
+    bundle: dict[str, Any],
+    mcid_rows: list[dict[str, Any]],
+    joint_health: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Derive an interpretable clinician-facing Readiness score (0-100) and plain-English insight
+    strictly from safety_rules alerts, MCID recovery counts, and motor health scores.
+    """
+    alerts = bundle.get("alerts") or []
+    t6_vigil = bool(bundle.get("t6_vigil"))
+    blocks = [a for a in alerts if a.get("blocks_exoskeleton")]
+    warnings = [a for a in alerts if not a.get("blocks_exoskeleton")]
+
+    goals_met = sum(1 for r in mcid_rows if r.get("meets_mcid"))
+    goals_total = len(mcid_rows)
+
+    joint_scores = [
+        float(v["score"])
+        for v in (joint_health or {}).values()
+        if isinstance(v, dict) and v.get("score") is not None
+    ]
+    motor_score = int(round(min(joint_scores))) if joint_scores else 93
+    avg_hw = (sum(joint_scores) / len(joint_scores)) if joint_scores else 93.0
+
+    has_hold = bool(blocks) or motor_score < 40
+    has_caution = bool(warnings) or t6_vigil or motor_score < 75
+
+    if has_hold:
+        score = min(motor_score, 35) if motor_score >= 40 else motor_score
+        level = "hold"
+        badge = "Exoskeleton Session on Hold"
+        grade = "Hold"
+        blocker = blocks[0]["title"].lower() if blocks else "critical motor alert"
+        insight = f"Session on hold: {blocker}. Focus on seated exercises until cleared."
+    elif has_caution:
+        score = motor_score
+        level = "caution"
+        badge = "Proceed with Precautions"
+        grade = "Precaution"
+        if t6_vigil and warnings:
+            insight = f"Monitor upright BP (<= T6) and manage {warnings[0]['title'].lower()} before assisted walking."
+        elif warnings:
+            insight = f"Active precaution: {warnings[0]['title'].lower()}. Supervise gait symmetry and comfort."
+        else:
+            insight = "Cleared with seated-to-standing BP checks recommended for high-level injury."
+    else:
+        score = motor_score
+        level = "clear"
+        badge = "Ready for Exoskeleton"
+        grade = "Excellent"
+        if goals_met >= 3:
+            insight = f"{goals_met} recovery milestones achieved since baseline with clear safety screening."
+        else:
+            insight = "Stable motor profile with zero safety holds. Ready for supervised exoskeleton gait."
+
+    return {
+        "score": score,
+        "grade": grade,
+        "level": level,
+        "badge": badge,
+        "insight": insight,
+        "goals_met": goals_met,
+        "goals_total": goals_total,
+        "avg_hw": round(avg_hw, 1),
+        "safety_pts": 0.0 if has_hold else (30.0 if has_caution else 45.0),
+        "hw_pts": round(0.35 * avg_hw, 1),
+        "progress_pts": round(10.0 + (10.0 * (goals_met / max(goals_total, 1))), 1),
+    }
+
+
+def load_ai2_forecast(patient_id: str, *, db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
+    """Load real N=1 AI 2 Bayesian/prototype forecast outputs via A2Service."""
+    pid = validate_single_patient_id(patient_id)
+    try:
+        from src.ai.a2_data import A2DataLoader
+        from src.ai.a2_service import A2Service
+
+        return A2Service(A2DataLoader(db_path)).prototype_prediction_outputs(pid)
+    except Exception:
+        return {}

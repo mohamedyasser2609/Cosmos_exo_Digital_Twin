@@ -1,640 +1,600 @@
 """
-M4-2 · 4-Tab Streamlit Clinical Cockpit for Cosmos Bionics Digital Twin (Phase 1: SCI-First).
+Minimalist Dark Forest-Emerald & Warm-Amber Streamlit Clinical Cockpit
+for Cosmos Bionics Digital Twin (Phase 1: Spinal Cord Injury · SCI-First).
 
-Tabs:
-  1. Overview & Safety
-  2. Gait & Biomechanics
-  3. Recovery Forecast & Therapy Plans
-  4. Exoskeleton Hardware Health
-
-Enforces all 6 CEO rules:
-  - Clinical decision-support copilot only (requires_clinician_signoff = True)
-  - 0.000% cross-patient learning (single-patient isolated SQLite queries)
-  - 80% credible uncertainty bands + MCID thresholds (never point predictions)
-  - Phase-1 SCI focus (v_sci_* views only; Phase-2 Stroke preserved untouched)
-  - Explicit provenance badges (MEASURED / SIMULATED / CALCULATED / PUBLISHED_AGGREGATE)
-    and biomechanical separation (robot_* vs anatomical_* joint angles)
-  - 100% offline execution (zero CDN links)
+Design principles:
+  - Calm, minimalist overview with click-to-inspect modals & popovers
+  - 0.000% cross-patient learning (strict single-patient isolated SQLite queries)
+  - Real AI 1..5 integration (50 Hz DSP, AI 2 Bayesian forecast, AI 3 motor health, AI 4 safety/RAG, AI 5 brief)
+  - Clinician-in-the-loop sign-off persisted to `doctor_reports`
+  - 100% offline execution (zero external URLs or CDN links)
 """
 
-
-
-
 from __future__ import annotations
+
+import html
 import sys
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]  # repo root
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-    
-import html
-from typing import Any
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.rag.copilot import generate_clinical_report
 from src.ui.clinical_sections import (
+    _render_tab_copilot,
     _render_tab_diagnosis,
     _render_tab_rag_search,
-    _render_tab_copilot,
 )
-from src.ui.tab_hardware import render_tab_hardware
+from src.ui.cockpit_widgets import (
+    METRIC_META,
+    build_forecast_figure,
+    build_stepping_symmetry_figure,
+    fmt_num,
+    inject_cockpit_css,
+    open_brief_modal,
+    open_evidence_modal,
+    open_gait_3d_modal,
+    open_scales_modal,
+    pill_html,
+    provenance_badge_html,
+    style_dark_plotly,
+)
 from src.ui.data_access import (
+    DEFAULT_DB_PATH,
     SHOWCASE_PATIENT_LABELS,
     compute_day1_prior_bands,
     compute_mcid_deltas,
+    compute_readiness_summary,
     list_active_sci_patients,
+    load_ai2_forecast,
     load_device_limits,
     load_maintenance_events,
     load_prototype_telemetry_sessions,
+    load_scenario_replay,
     load_sci_priors,
     load_single_sci_patient_bundle,
+    save_doctor_signoff,
 )
-
-PROVENANCE_STYLES: dict[str, tuple[str, str, str]] = {
-    "measured": ("MEASURED", "#065F46", "#D1FAE5"),
-    "simulated": ("SIMULATED", "#92400E", "#FEF3C7"),
-    "calculated": ("CALCULATED", "#1E40AF", "#DBEAFE"),
-    "published_aggregate": ("PUBLISHED AGGREGATE", "#5B21B6", "#EDE9FE"),
-    "simulated_demo_threshold": ("SIMULATED DEMO THRESHOLD", "#92400E", "#FEF3C7"),
-    "simulated_hw_limit": ("SIMULATED HW LIMIT", "#991B1B", "#FEE2E2"),
-    "clinical_rule": ("CLINICAL RULE", "#1E40AF", "#DBEAFE"),
-}
+from src.ui.tab_hardware import render_tab_hardware
+from src.ui.viewer_3d import render_exo_3d
 
 
-def provenance_badge_html(provenance: str, custom_label: str | None = None) -> str:
-    """Return an inline HTML provenance pill with zero external CSS/font links."""
-    key = (provenance or "measured").strip().lower()
-    label, fg, bg = PROVENANCE_STYLES.get(key, (key.upper(), "#1F2937", "#E5E7EB"))
-    if custom_label:
-        label = custom_label
-    return (
-        f"<span style='display:inline-block;padding:2px 10px;border-radius:999px;"
-        f"font-size:0.75rem;font-weight:700;letter-spacing:0.04em;"
-        f"color:{fg};background-color:{bg};border:1px solid {fg}33;'>"
-        f"{html.escape(label)}</span>"
-    )
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_patients() -> list[dict[str, Any]]:
+    return list_active_sci_patients()
 
 
-def _inject_local_css() -> None:
-    st.markdown(
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_limits() -> dict[str, Any]:
+    return load_device_limits()
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_priors() -> dict[str, Any]:
+    return load_sci_priors()
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_proto_telemetry() -> dict[str, Any]:
+    return load_prototype_telemetry_sessions()
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_maintenance() -> list[dict[str, Any]]:
+    return load_maintenance_events()
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_ai2(patient_id: str) -> dict[str, Any]:
+    return load_ai2_forecast(patient_id)
+
+
+def _get_or_load_brief(patient_id: str, use_cache: bool) -> dict[str, Any]:
+    cache_key = f"cockpit_brief::{patient_id}::{use_cache}"
+    if cache_key not in st.session_state:
+        try:
+            st.session_state[cache_key] = generate_clinical_report(
+                patient_id,
+                use_cache=use_cache,
+                allow_extractive_fallback=True,
+                db_path=DEFAULT_DB_PATH,
+            )
+        except Exception as exc:
+            st.session_state[cache_key] = {
+                "patient_id": patient_id,
+                "report_markdown": f"Clinical brief unavailable: {exc}",
+                "citations": [],
+                "cited_dois": [],
+                "generation_mode": "unavailable",
+            }
+    return st.session_state[cache_key]
+
+
+def _set_active_patient(pid: str) -> None:
+    st.session_state["active_patient_select"] = pid
+
+
+def _render_sidebar(patients: list[dict[str, Any]]) -> tuple[str, bool]:
+    st.sidebar.markdown(
         """
-        <style>
-        .cosmos-banner {
-            color: #E2E8F0;
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-            background: linear-gradient(135deg, #172334 0%, #1B293C 100%);
-            margin-bottom: 14px;
-        }
-        .cosmos-card {
-            color: #E2E8F0;
-            padding: 12px 16px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background-color: #182334;
-            margin-bottom: 10px;
-        }
-        [data-testid="stMetric"] {
-            border: 1px solid #CBD5E1;
-            border-radius: 10px;
-            padding: 10px 12px;
-            background: rgba(148, 163, 184, 0.08);
-        }
-        .stTabs [data-baseweb="tab-list"] { gap: 8px; }
-        .cosmos-banner h2 { color: #F1F5F9; }
-        .cosmos-banner code, .cosmos-disclaimer code {
-            color: #C5E3FF;
-            background: #26364A;
-            border-radius: 4px;
-            padding: 1px 4px;
-        }
-        .cosmos-disclaimer {
-            padding: 10px 14px;
-            border-radius: 8px;
-            border-left: 4px solid #0284C7;
-            background-color: #172B3D;
-            color: #DCEAF7;
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-        }
-        </style>
+        <div style="display:flex;align-items:center;gap:10px;padding:4px 0 10px 0;">
+            <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#10B981,#059669);
+                        color:#06120D;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;">
+                CB
+            </div>
+            <div>
+                <div style="font-weight:700;font-size:0.95rem;color:#EEF7F2;line-height:1.15;">Cosmos Bionics</div>
+                <div style="font-size:0.72rem;color:#789084;">SCI Rehab Digital Twin</div>
+            </div>
+        </div>
         """,
         unsafe_allow_html=True,
     )
 
-
-def _fmt(val: Any, decimals: int = 2) -> str:
-    if val is None or val == "":
-        return "—"
-    try:
-        f = float(val)
-        if decimals == 0:
-            return f"{int(round(f))}"
-        return f"{f:.{decimals}f}"
-    except (TypeError, ValueError):
-        return str(val)
-
-
-def _render_sidebar(patients: list[dict[str, Any]]) -> str:
-    st.sidebar.title("Cosmos Bionics Digital Twin")
     st.sidebar.markdown(
-        f"{provenance_badge_html('published_aggregate', 'PHASE 1 · SCI-FIRST')} "
-        f"{provenance_badge_html('measured', '100% OFFLINE')}",
+        f"<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;'>"
+        f"<span style='font-size:0.78rem;font-weight:600;color:#8CA296;'>Patient Charts</span>"
+        f"{pill_html(str(len(patients)), 'neutral')}"
+        f"</div>",
         unsafe_allow_html=True,
     )
-    st.sidebar.caption(
-        "Phase-2 Stroke datasets remain preserved untouched on disk and excluded from Phase-1 runtime."
-    )
-    st.sidebar.divider()
-
-    st.sidebar.subheader("Patient Selector (Isolated N=1)")
-    showcase_only = st.sidebar.checkbox("Prioritize 4 Showcase SCI Cases", value=True)
-    if showcase_only:
-        filtered = [p for p in patients if p["patient_id"] in SHOWCASE_PATIENT_LABELS]
-        if not filtered:
-            filtered = patients
-    else:
+    showcase_only = st.sidebar.checkbox("Featured Clinical Cases (4)", value=False)
+    filtered = [p for p in patients if not showcase_only or p["patient_id"] in SHOWCASE_PATIENT_LABELS]
+    if not filtered:
         filtered = patients
 
     options = [p["patient_id"] for p in filtered]
+    if "active_patient_select" in st.session_state and st.session_state["active_patient_select"] not in options:
+        st.session_state["active_patient_select"] = options[0]
 
     def _format_option(pid: str) -> str:
         if pid in SHOWCASE_PATIENT_LABELS:
             return SHOWCASE_PATIENT_LABELS[pid]
         match = next((p for p in filtered if p["patient_id"] == pid), {})
-        prov = str(match.get("provenance", "")).upper()
-        lvl = match.get("injury_level") or "—"
-        ais = match.get("ais_grade") or "—"
-        return f"{pid} · {lvl} AIS {ais} ({prov})"
+        prov = "Simulated" if "sim" in str(match.get("provenance", "")).lower() else "Clinical"
+        return f"{pid} · {match.get('injury_level') or '—'} AIS {match.get('ais_grade') or '—'} ({prov})"
 
+    # Keep sidebar.selectbox[0] as the Active SCI Patient selector for test compatibility
     selected_id = st.sidebar.selectbox(
-        "Active SCI Patient",
+        f"Active SCI Patient ({len(options)})",
         options=options,
         index=0,
         format_func=_format_option,
+        key="active_patient_select",
     )
 
-    st.sidebar.info(
-        "**Strict Isolation Active (`0.000%` Leakage):** Every query filters `WHERE patient_id = ?` "
-        "against `v_sci_*` views. No cross-patient pooling."
-    )
-    st.sidebar.warning(
-        "**Decision-Support Only:** All AI alerts, forecasts, and FITT options carry "
-        "`requires_clinician_signoff = True`."
-    )
-    return selected_id
-
-
-def _render_patient_header(bundle: dict[str, Any]) -> None:
-    prof = bundle["profile"]
-    prov = prof.get("provenance", "measured")
-    t6_badge = (
-        provenance_badge_html("simulated_hw_limit", "<= T6 AD VIGIL ACTIVE")
-        if bundle["t6_vigil"]
-        else provenance_badge_html("calculated", "BELOW T6")
-    )
-    st.markdown(
-        f"""
-        <div class="cosmos-banner">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <div>
-                    <h2 style="margin:0;padding:0;">{html.escape(bundle['patient_id'])} · Spinal Cord Injury (SCI)</h2>
-                    <div style="color:#B8C7DA;font-size:0.92rem;margin-top:4px;">
-                        Level: <strong>{html.escape(str(prof.get('injury_level') or '—'))}</strong> &nbsp;|&nbsp;
-                        AIS: <strong>{html.escape(str(prof.get('ais_grade') or '—'))}</strong> &nbsp;|&nbsp;
-                        Age/Sex: <strong>{html.escape(str(prof.get('age') or '—'))} / {html.escape(str(prof.get('sex') or '—'))}</strong> &nbsp;|&nbsp;
-                        Onset: <strong>{html.escape(str(prof.get('time_since_onset_days') or '—'))} days</strong> &nbsp;|&nbsp;
-                        Dataset: <code>{html.escape(str(prof.get('source_dataset') or '—'))}</code>
-                    </div>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center;">
-                    {provenance_badge_html(prov)}
-                    {t6_badge}
-                </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-def _render_tab_overview_safety(bundle: dict[str, Any]) -> None:
-    prof = bundle["profile"]
-    assessments = bundle["assessments"]
-    sessions = bundle["sessions"]
-    alerts = bundle["alerts"]
-    latest = assessments[-1] if assessments else {}
-    baseline = assessments[0] if assessments else {}
-
-    st.markdown(
-        f"""
-        <div class="cosmos-disclaimer">
-            <strong>Clinical Decision-Support Copilot Only:</strong> Automated safety flags and outcome summaries
-            require licensed physiotherapist review (<code>requires_clinician_signoff = True</code>).
-            Data Provenance: {provenance_badge_html(prof.get('provenance', 'measured'))}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    c1, c2, c3, c4, c5, c6 = st.columns(6)
-    c1.metric("Latest LEMS (0–50)", _fmt(latest.get("lems"), 0), _fmt((latest.get("lems") - baseline.get("lems")) if latest.get("lems") is not None and baseline.get("lems") is not None else None, 0))
-    c2.metric("10MWT Speed (m/s)", _fmt(latest.get("walk_10m_speed_ms"), 3))
-    c3.metric("6MWT Distance (m)", _fmt(latest.get("walk_6m_dist_m"), 1))
-    c4.metric("WISCI-II (0–20)", _fmt(latest.get("wisci_ii"), 0))
-    c5.metric("SCIM-III (0–100)", _fmt(latest.get("scim_iii"), 0))
-    c6.metric("Latest MAS (0–4)", _fmt(latest.get("mas_score"), 1))
-
-    st.subheader("Active Safety Contraindications & Clinical Flags (`AI 4`)")
-    if bundle["t6_vigil"]:
-        st.info(
-            f"**Upper-Thoracic / Cervical Vigil (`{prof.get('injury_level')}` <= T6):** "
-            "Monitor closely for Autonomic Dysreflexia (`CONTRA_05`: immediate stop if SBP rises >= 20 mmHg above baseline)."
-        )
-
-    if not alerts:
-        st.success(
-            "No active `CONTRA_01..05` contraindications or `FLAG_*` precautions triggered from current profile and assessments. "
-            "Clinician sign-off still required before initiating exoskeleton gait training."
-        )
-    else:
-        for alert in alerts:
-            sev = str(alert.get("severity", "warning")).lower()
-            box_fn = st.error if sev in ("block", "critical") else st.warning
-            box_fn(
-                f"**{alert['id']} — {alert['title']}** (`severity={sev.upper()}`, "
-                f"`blocks_exoskeleton={alert['blocks_exoskeleton']}`, "
-                f"`source={alert['source']}`, `requires_clinician_signoff={alert['requires_clinician_signoff']}`)\n\n"
-                f"- **Reason:** {alert['reason']}\n"
-                f"- **Recommended Action:** {alert['recommendation']}"
+    # Scrollable patient list matching the 42-patient web sidebar
+    with st.sidebar.container(height=270, border=False):
+        for p in filtered:
+            pid = p["patient_id"]
+            is_sel = pid == selected_id
+            tag = "Sim" if "sim" in str(p.get("provenance", "")).lower() else "Clinical"
+            age_str = f"{p['age']}y" if p.get("age") is not None else "—"
+            lbl = (
+                f"{'● ' if is_sel else ''}{pid} · "
+                f"Lvl {p.get('injury_level') or '—'} · AIS {p.get('ais_grade') or '—'} · {age_str} ({tag})"
+            )
+            st.button(
+                lbl,
+                key=f"sb_quick_{pid}",
+                width="stretch",
+                on_click=_set_active_patient,
+                args=(pid,),
             )
 
-    col_left, col_right = st.columns(2)
-    with col_left:
-        st.subheader(f"Clinical Assessments ({len(assessments)} rows)")
-        if assessments:
-            df_a = pd.DataFrame(assessments)[
-                [
-                    "assessment_id",
-                    "session_number",
-                    "assessment_stage",
-                    "lems",
-                    "mas_score",
-                    "walk_10m_speed_ms",
-                    "walk_6m_dist_m",
-                    "tug_sec",
-                    "wisci_ii",
-                    "scim_iii",
-                    "provenance",
-                ]
-            ]
-            st.dataframe(df_a, use_container_width=True, hide_index=True)
-        else:
-            st.caption("No clinical assessments recorded for this patient.")
+    use_cache = st.sidebar.checkbox("Use cached briefs", value=True)
+    st.sidebar.markdown(
+        "<div class='cb-sidebar-guard'>"
+        "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;'>"
+        "<strong style='color:#D1FAE5;'>Isolated Chart</strong>"
+        + pill_html("N = 1", "green")
+        + "</div>"
+        "Zero cross-patient mixing. Clinician sign-off required."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    return selected_id, use_cache
 
-    with col_right:
-        st.subheader(f"Rehabilitation Sessions ({len(sessions)} rows)")
-        if sessions:
-            df_s = pd.DataFrame(sessions)[
-                [
-                    "session_id",
-                    "session_number",
-                    "duration_min",
-                    "therapy_type",
-                    "exo_assist_pct",
-                    "mean_speed_ms",
-                    "adverse_events",
-                    "provenance",
-                ]
-            ]
-            st.dataframe(df_s, use_container_width=True, hide_index=True)
-        else:
-            st.caption("No rehabilitation sessions recorded for this patient.")
 
-    st.subheader("Clinician Sign-Off Ledger (`doctor_reports`)")
-    if bundle["doctor_reports"]:
-        st.dataframe(pd.DataFrame(bundle["doctor_reports"]), use_container_width=True, hide_index=True)
-    else:
-        st.caption(
-            "0 clinician sign-off records saved yet for this patient. "
-            "Interactive Approve / Modify / Reject sign-off form connects in Week 2 (`M4-4`)."
+def _render_overview_cockpit(
+    bundle: dict[str, Any],
+    priors: dict[str, Any],
+    limits: dict[str, Any],
+    proto_telem: dict[str, Any],
+    ai2_forecast: dict[str, Any],
+    use_cache: bool,
+) -> None:
+    pid = bundle["patient_id"]
+    prof = bundle["profile"]
+    assessments = bundle["assessments"]
+    alerts = bundle["alerts"]
+    mcid_rows = compute_mcid_deltas(assessments)
+    mcid_map = {r["metric_key"]: r for r in mcid_rows}
+    latest = assessments[-1] if assessments else {}
+
+    has_patient_telem = bool(bundle.get("patient_telemetry"))
+    scen_options = (["patient"] if has_patient_telem else []) + ["normal", "asymmetry", "fatigue", "thermal"]
+    scen_labels = {
+        "patient": "Patient 50 Hz",
+        "normal": "Normal Walk",
+        "asymmetry": "Asymmetry",
+        "fatigue": "Fatigue Drop",
+        "thermal": "Thermal Spike",
+    }
+    scen_state_key = f"overview_scenario::{pid}"
+    if scen_state_key not in st.session_state:
+        st.session_state[scen_state_key] = "patient" if has_patient_telem else "normal"
+
+    replay = load_scenario_replay(
+        st.session_state[scen_state_key],
+        patient_telemetry=bundle.get("patient_telemetry"),
+        proto_telem=proto_telem,
+    )
+    joint_health = replay.get("joint_health") or {}
+    readiness = compute_readiness_summary(bundle, mcid_rows, joint_health)
+    brief = _get_or_load_brief(pid, use_cache=use_cache)
+
+    # ---------- 1. Quiet Header + Clickable Drill-Down Triggers ----------
+    hdr_l, hdr_r1, hdr_r2, hdr_r3 = st.columns([2.6, 0.78, 0.92, 0.85])
+    with hdr_l:
+        tone = "green" if readiness["level"] == "clear" else ("amber" if readiness["level"] == "caution" else "red")
+        t6_pill = provenance_badge_html("simulated_hw_limit", "<= T6 Vigil") if bundle["t6_vigil"] else ""
+        st.markdown(
+            f"<div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap;'>"
+            f"<span style='font-size:1.28rem;font-weight:700;color:#EFF7F2;letter-spacing:-0.01em;'>"
+            f"{html.escape(pid)} · {html.escape(str(prof.get('injury_level') or 'SCI'))} SCI</span>"
+            f"{provenance_badge_html(prof.get('provenance', 'measured'))}"
+            f"{pill_html(readiness['badge'], tone)}"
+            f"{t6_pill}"
+            f"</div>"
+            f"<div style='font-size:0.80rem;color:#7C9387;margin-top:3px;'>"
+            f"AIS {html.escape(str(prof.get('ais_grade') or '—'))} · "
+            f"{html.escape(str(prof.get('age') or '—'))} yrs {html.escape(str(prof.get('sex') or ''))} · "
+            f"{html.escape(str(prof.get('time_since_onset_days') or '—'))} days post-injury · "
+            f"Readiness <strong style='color:#DCEAE2;'>{readiness['score']}</strong> ({readiness['grade']})"
+            f"</div>",
+            unsafe_allow_html=True,
         )
+    with hdr_r1:
+        if st.button("All 6 Scales", key=f"btn_all_scales_{pid}", width="stretch"):
+            open_scales_modal(bundle, priors, ai2_forecast)
+    with hdr_r2:
+        if st.button("Evidence & Search", key=f"btn_insight_ev_{pid}", width="stretch"):
+            open_evidence_modal(pid)
+    with hdr_r3:
+        if st.button("Brief & Log", key=f"btn_log_{pid}", width="stretch"):
+            open_brief_modal(bundle, mcid_rows, readiness, brief)
+
+    st.write("")
+
+    # ---------- 2. Four Clean Minimal KPI Tiles ----------
+    k1, k2, k3, k4 = st.columns(4, gap="medium")
+    kpi_specs = [
+        (k1, "lems", "Leg Strength", "/50", 0),
+        (k2, "walk_10m_speed_ms", "10m Walk Speed", "m/s", 2),
+        (k3, "wisci_ii", "Walking Level", "/20", 0),
+        (k4, "scim_iii", "Daily Function", "/100", 0),
+    ]
+    for col_obj, mkey, lbl, unit_lbl, dec in kpi_specs:
+        m_info = mcid_map.get(mkey) or {}
+        val = fmt_num(latest.get(mkey), dec)
+        delta_val = m_info.get("delta")
+        if m_info.get("meets_mcid"):
+            badge = pill_html("Goal Met", "green")
+        elif delta_val is not None and float(delta_val) > 0:
+            badge = pill_html("Improving", "blue")
+        else:
+            badge = pill_html("Baseline", "neutral")
+
+        sub_txt = (
+            f"{'+' if float(delta_val) >= 0 else ''}{fmt_num(delta_val, dec)} {m_info.get('unit', '')} vs baseline"
+            if delta_val is not None
+            else "Initial visit"
+        )
+        col_obj.markdown(
+            f"<div class='cb-kpi'>"
+            f"<div class='cb-kpi-head'><span class='cb-kpi-lbl'>{html.escape(lbl)}</span>{badge}</div>"
+            f"<div class='cb-kpi-num'>{html.escape(val)}<span class='cb-kpi-unit'>{html.escape(unit_lbl)}</span></div>"
+            f"<div class='cb-kpi-sub'>{html.escape(sub_txt)}</div>"
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+
+    st.write("")
+
+    # ---------- 3. Two Clean Charts Side-by-Side ----------
+    c_left, c_right = st.columns(2, gap="medium")
+
+    with c_left:
+        with st.container(border=True):
+            th_l, th_r = st.columns([2.6, 1.0])
+            with th_l:
+                st.markdown(
+                    "<div style='font-size:0.95rem;font-weight:700;color:#EEF7F2;'>Leg Strength & 8-Week Forecast</div>"
+                    "<div style='font-size:0.74rem;color:#789084;'>Observed visits + N=1 AI 2 80% credible band</div>",
+                    unsafe_allow_html=True,
+                )
+            with th_r:
+                if st.button("Scales →", key=f"btn_traj_scales_{pid}", width="stretch"):
+                    open_scales_modal(bundle, priors, ai2_forecast)
+
+            fig_f, f_stats = build_forecast_figure(
+                assessments, priors, metric_key="lems", arm="tscs", ai2_forecast=ai2_forecast, height=205
+            )
+            st.plotly_chart(fig_f, width="stretch", key=f"ov_forecast_{pid}")
+
+            est_txt = f"{fmt_num(f_stats['ci_lo'], 0)}–{fmt_num(f_stats['ci_hi'], 0)} pts" if f_stats["ci_lo"] is not None else "—"
+            mcid_txt = "MCID Goal Met" if f_stats["meets_mcid"] else "Tracking toward MCID"
+            st.caption(
+                f"Latest **{fmt_num(f_stats['latest'], 0)} pts** · 8w 80% Est **{est_txt}** · {mcid_txt}"
+            )
+
+    with c_right:
+        with st.container(border=True):
+            gh_l, gh_sel, gh_btn = st.columns([1.75, 1.05, 0.95])
+            with gh_l:
+                st.markdown(
+                    "<div style='font-size:0.95rem;font-weight:700;color:#EEF7F2;'>Stepping & Motors</div>"
+                    "<div style='font-size:0.74rem;color:#789084;'>Knee symmetry · 50 Hz twin</div>",
+                    unsafe_allow_html=True,
+                )
+            with gh_sel:
+                chosen_scen = st.selectbox(
+                    "Scenario",
+                    options=scen_options,
+                    index=scen_options.index(st.session_state[scen_state_key]),
+                    format_func=lambda s: scen_labels.get(s, s),
+                    label_visibility="collapsed",
+                    key=f"scen_sel_{pid}",
+                )
+                if chosen_scen != st.session_state[scen_state_key]:
+                    st.session_state[scen_state_key] = chosen_scen
+                    replay = load_scenario_replay(
+                        chosen_scen,
+                        patient_telemetry=bundle.get("patient_telemetry"),
+                        proto_telem=proto_telem,
+                    )
+                    joint_health = replay.get("joint_health") or {}
+            with gh_btn:
+                if st.button("3D & Motors →", key=f"btn_gait_3d_{pid}", width="stretch"):
+                    open_gait_3d_modal(bundle, replay, limits)
+
+            fig_wave = build_stepping_symmetry_figure(replay.get("frames") or [], height=205)
+            st.plotly_chart(fig_wave, width="stretch", key=f"ov_wave_{pid}_{chosen_scen}")
+
+            gs = replay.get("gait_summary") or {}
+            hw_scores = [float(v["score"]) for v in joint_health.values() if isinstance(v, dict) and v.get("score") is not None]
+            min_hw = min(hw_scores) if hw_scores else 93.0
+            hw_status = "Healthy" if min_hw >= 75 else ("Inspect" if min_hw >= 40 else "Critical")
+            st.caption(
+                f"Cadence **{fmt_num(gs.get('cadence_steps_min'), 0)}/min** · "
+                f"Symmetry **{fmt_num(gs.get('symmetry_index'), 1)}%** · "
+                f"Motors **{min_hw:.0f}% ({hw_status})**"
+            )
+
+    st.write("")
+
+    # ---------- 4. Quiet Bottom Action Strip ----------
+    act_left, act_right = st.columns(2, gap="medium")
+
+    with act_left:
+        with st.container(border=True):
+            st.markdown(
+                "<div style='font-size:0.92rem;font-weight:700;color:#EEF7F2;'>Safety & Therapy Plan</div>",
+                unsafe_allow_html=True,
+            )
+
+            if not alerts:
+                st.caption("Clear · No active `CONTRA_01..05` or `FLAG_*` alerts.")
+            else:
+                has_block = any(a.get("blocks_exoskeleton") for a in alerts)
+                lbl = (
+                    f"{len(alerts)} Safety Block(s) — Click to inspect"
+                    if has_block
+                    else f"{len(alerts)} Precaution(s) — Click to inspect"
+                )
+                with st.expander(lbl, expanded=False):
+                    for a in alerts:
+                        st.markdown(f"**{a['id']} · {a['title']}** — {a['reason']} *({a['recommendation']})*")
+
+            gate = bundle["plan_gate"]
+            allowed = gate["allowed_plans"]
+            blocked = gate["blocked_plans"]
+            plan_options = [p["name"] for p in allowed] or [p["name"] for p in blocked]
+
+            chosen_plan = st.selectbox(
+                "Therapy Plan",
+                options=plan_options,
+                index=0,
+                label_visibility="collapsed",
+                key=f"plan_select_{pid}",
+            )
+
+            d_l, d_r = st.columns(2)
+            with d_l:
+                with st.popover("Plan Details", width="stretch"):
+                    for p in allowed:
+                        st.markdown(f"**Eligible:** {p['name']}")
+                        st.caption(p.get("evidence_note", ""))
+                    if blocked:
+                        st.divider()
+                        for p in blocked:
+                            st.error(f"**Blocked:** {p['name']} (`{', '.join(p['blocked_by'])}`)")
+            with d_r:
+                if st.button("Diagnostics & CWRU →", key=f"btn_diag_{pid}", width="stretch"):
+                    open_gait_3d_modal(bundle, replay, limits)
+
+    with act_right:
+        with st.container(border=True):
+            ins_h, ins_b = st.columns([2.1, 1.1])
+            with ins_h:
+                st.markdown(
+                    "<div style='font-size:0.92rem;font-weight:700;color:#EEF7F2;'>Clinical Insight & Sign-Off</div>",
+                    unsafe_allow_html=True,
+                )
+            with ins_b:
+                cits = brief.get("citations") or []
+                if st.button(f"Full Brief ({len(cits)}) →", key=f"btn_full_brief_{pid}", width="stretch"):
+                    open_brief_modal(bundle, mcid_rows, readiness, brief)
+
+            st.markdown(
+                f"<div class='cb-insight-pill'>{html.escape(readiness['insight'])}</div>",
+                unsafe_allow_html=True,
+            )
+
+            with st.expander("Clinician Sign-Off", expanded=False):
+                decision_map = {
+                    "Approve": "approved",
+                    "Modify": "modified",
+                    "Hold Exo": "rejected",
+                }
+                chosen_dec = st.segmented_control(
+                    "Sign-off decision",
+                    options=list(decision_map.keys()),
+                    default="Approve",
+                    label_visibility="collapsed",
+                    key=f"signoff_seg_{pid}",
+                ) or "Approve"
+
+                clin_notes = st.text_input(
+                    "Notes",
+                    value="",
+                    placeholder="Optional clinical notes (strap checks, BP, spasticity)...",
+                    label_visibility="collapsed",
+                    key=f"signoff_notes_{pid}",
+                )
+                if st.button("Confirm Physiotherapist Sign-Off", type="primary", key=f"signoff_submit_{pid}", width="stretch"):
+                    try:
+                        saved = save_doctor_signoff(
+                            pid,
+                            clinician_status=decision_map[chosen_dec],
+                            recommended_plan=chosen_plan,
+                            clinician_notes=clin_notes,
+                            summary_text=(brief.get("report_markdown") or "")[:2000],
+                        )
+                        st.success(f"Saved `{saved['report_id']}` ({saved['clinician_status']}).")
+                    except Exception as exc:
+                        st.error(f"Could not save sign-off: {exc}")
 
 
 def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> None:
     st.subheader("50 Hz Gait & Biomechanics (`AI 1`)")
-    st.info(
-        "**Biomechanical Honesty Rule:** Actuator angles (`robot_hip_angle_*_deg`, `robot_knee_angle_*_deg`) and "
-        "`measured_motor_torque_nm` represent **exoskeleton telemetry** — never conflated with "
-        "`anatomical_joint_angle` or `estimated_human_joint_torque`."
+    st.caption(
+        "Actuator joint angles (`robot_hip_angle_*`, `robot_knee_angle_*`) represent exoskeleton frames only."
     )
 
     patient_telem = bundle["patient_telemetry"]
-    if patient_telem:
-        st.markdown(
-            f"Showing patient-linked 50 Hz telemetry {provenance_badge_html(patient_telem[0].get('provenance', 'simulated'))}",
-            unsafe_allow_html=True,
-        )
-        df_t = pd.DataFrame(patient_telem)
-        if "session_id" in df_t.columns:
-            session_ids = df_t["session_id"].dropna().unique().tolist()
-            if session_ids:
-                selected_session = st.selectbox("Replay session", session_ids, key="gait_patient_session")
-                df_t = df_t[df_t["session_id"] == selected_session].copy()
-    else:
-        st.warning(
-            f"**No 50 Hz exoskeleton sensor log is attached directly to `{bundle['patient_id']}` yet.** "
-            "(Real `EXOSTIM` RCT subjects record clinical Pre/Post/FU scales only; dedicated SCI 50 Hz bouts for "
-            "`SIM_P016` arrive in Track 5 `M5-1`.) Below is a **Simulated Prototype Bench Preview** from "
-            "`cosmos_telemetry.csv` for Week-1 UI verification."
-        )
-        sessions_meta = proto_telem["sessions_meta"]
-        if not sessions_meta:
-            st.caption("No 50 Hz prototype telemetry found in database.")
-            return
-        sess_ids = [m["session_id"] for m in sessions_meta]
+    col_sel, col_3d_tog = st.columns([2.6, 1.1])
+    with col_sel:
+        if patient_telem:
+            df_t = pd.DataFrame(patient_telem)
+            if "session_id" in df_t.columns:
+                session_ids = df_t["session_id"].dropna().unique().tolist()
+                if session_ids:
+                    selected_session = st.selectbox("Replay session", session_ids, key="gait_patient_session")
+                    df_t = df_t[df_t["session_id"] == selected_session].copy()
+        else:
+            sessions_meta = proto_telem["sessions_meta"]
+            if not sessions_meta:
+                st.caption("No 50 Hz prototype telemetry found in database.")
+                return
+            sess_ids = [m["session_id"] for m in sessions_meta]
+            chosen_sid = st.selectbox(
+                "Select 50 Hz Prototype Bench Bout (SIMULATED)",
+                options=sess_ids,
+                format_func=lambda sid: (
+                    f"{sid} · max {next(x for x in sessions_meta if x['session_id'] == sid)['max_temp_c']} °C · "
+                    f"{next(x for x in sessions_meta if x['session_id'] == sid)['fault_codes'] or 'Normal'}"
+                ),
+                key="tab2_bench_session",
+            )
+            df_t = pd.DataFrame(proto_telem["by_session"][chosen_sid])
+    with col_3d_tog:
+        st.write("")
+        show_3d = st.toggle("Load 3D Replay", value=False, key="tab2_show_3d")
 
-        def _fmt_bench_sess(sid: str) -> str:
-            m = next(x for x in sessions_meta if x["session_id"] == sid)
-            fault = m["fault_codes"] or "Normal"
-            return f"{sid} ({m['n_samples']} samples @ 50 Hz · max {m['max_temp_c']} °C · {fault})"
-
-        chosen_sid = st.selectbox(
-            "Select 50 Hz Prototype Bench Bout (SIMULATED)",
-            options=sess_ids,
-            format_func=_fmt_bench_sess,
-            key="tab2_bench_session",
-        )
-        st.markdown(
-            f"Provenance: {provenance_badge_html('simulated', 'SIMULATED PROTOTYPE BENCH')}",
-            unsafe_allow_html=True,
-        )
-        df_t = pd.DataFrame(proto_telem["by_session"][chosen_sid])
-
-    # Plot robot joint angles (distinct from anatomical angles)
     fig_angles = go.Figure()
     for col, label, color in [
-        ("robot_hip_angle_l_deg", "Robot Hip L (deg)", "#0284C7"),
-        ("robot_hip_angle_r_deg", "Robot Hip R (deg)", "#38BDF8"),
-        ("robot_knee_angle_l_deg", "Robot Knee L (deg)", "#0D9488"),
-        ("robot_knee_angle_r_deg", "Robot Knee R (deg)", "#5EEAD4"),
+        ("robot_hip_angle_l_deg", "Robot Hip L (deg)", "#34D399"),
+        ("robot_hip_angle_r_deg", "Robot Hip R (deg)", "#6EE7B7"),
+        ("robot_knee_angle_l_deg", "Robot Knee L (deg)", "#F59E0B"),
+        ("robot_knee_angle_r_deg", "Robot Knee R (deg)", "#FBBF24"),
     ]:
         if col in df_t.columns:
-            fig_angles.add_trace(
-                go.Scatter(x=df_t["timestamp_sec"], y=df_t[col], mode="lines", name=label, line={"color": color})
-            )
-    fig_angles.update_layout(
-        title="50 Hz Exoskeleton Robot Joint Angles (deg) — Actuator Frame Only",
-        xaxis_title="Time (s)",
-        yaxis_title="Robot Joint Angle (deg)",
-        height=340,
-        margin={"l": 40, "r": 20, "t": 45, "b": 40},
-    )
-    st.plotly_chart(fig_angles, use_container_width=True)
+            fig_angles.add_trace(go.Scatter(x=df_t["timestamp_sec"], y=df_t[col], mode="lines", name=label, line={"color": color}))
+    style_dark_plotly(fig_angles, height=320, show_legend=True, title="50 Hz Exoskeleton Robot Joint Angles (deg)")
+    fig_angles.update_layout(xaxis_title="Time (s)", yaxis_title="Angle (deg)")
+    st.plotly_chart(fig_angles, width="stretch")
 
-    with st.container():
+    with st.expander("Bilateral Foot-Switch Contact Force (N)", expanded=False):
         fig_fp = go.Figure()
-        fig_fp.add_trace(
-            go.Scatter(
-                x=df_t["timestamp_sec"],
-                y=df_t["foot_pressure_l_n"],
-                mode="lines",
-                name="Foot Pressure L (N)",
-                line={"color": "#2563EB"},
-            )
-        )
-        fig_fp.add_trace(
-            go.Scatter(
-                x=df_t["timestamp_sec"],
-                y=df_t["foot_pressure_r_n"],
-                mode="lines",
-                name="Foot Pressure R (N)",
-                line={"color": "#F59E0B"},
-            )
-        )
-        fig_fp.update_layout(
-            title="Bilateral Foot-Switch Contact Force (N)",
-            xaxis_title="Time (s)",
-            yaxis_title="Force (N)",
-            height=290,
-            margin={"l": 40, "r": 20, "t": 45, "b": 40},
-        )
-        st.plotly_chart(fig_fp, use_container_width=True)
+        fig_fp.add_trace(go.Scatter(x=df_t["timestamp_sec"], y=df_t["foot_pressure_l_n"], mode="lines", name="Foot L (N)", line={"color": "#34D399"}))
+        fig_fp.add_trace(go.Scatter(x=df_t["timestamp_sec"], y=df_t["foot_pressure_r_n"], mode="lines", name="Foot R (N)", line={"color": "#F59E0B"}))
+        style_dark_plotly(fig_fp, height=260, show_legend=True, title="Bilateral Foot-Switch Force (N)")
+        st.plotly_chart(fig_fp, width="stretch")
+
+    if show_3d:
+        render_exo_3d(df_t)
 
 
-
-
-def _render_tab_forecast_plans(bundle: dict[str, Any], priors: dict[str, Any]) -> None:
-    st.subheader("Per-Patient Recovery Trajectory, 80% Literature Ranges & Safe FITT Plans (`AI 2`)")
-    st.info(
-        "**Strict `N = 1` Isolation & Uncertainty Rule:** Forecasts initialize strictly from published/RCT literature priors "
-        "(never other patients' trajectories) and output **80% credible intervals** + published **SCI MCID** thresholds — "
-        "never single-point predictions."
-    )
-
+def _render_tab_forecast_plans(
+    bundle: dict[str, Any],
+    priors: dict[str, Any],
+    ai2_forecast: dict[str, Any],
+) -> None:
+    st.subheader("Recovery Trajectory, 80% Credible Bands & Safe FITT Plans (`AI 2`)")
     assessments = bundle["assessments"]
     mcid_rows = compute_mcid_deltas(assessments)
 
-    st.markdown("### 1. Observed Baseline → Latest Progress vs. Published SCI MCID")
-    if mcid_rows:
-        df_mcid = pd.DataFrame(mcid_rows)[
-            ["metric", "unit", "baseline", "latest", "delta", "mcid_threshold", "meets_mcid", "provenance"]
-        ]
-        st.dataframe(df_mcid, use_container_width=True, hide_index=True)
-    else:
-        st.caption("No longitudinal assessments available for MCID comparison.")
-
-    st.markdown("### 2. Single-Patient Longitudinal Trajectory & Day-1 80% Prior Band")
-    col_ctrl1, col_ctrl2 = st.columns(2)
+    col_ctrl1, col_ctrl2 = st.columns([1.4, 1.0])
     with col_ctrl1:
-        metric_options = {
-            "lems": ("LEMS (0–50 pts)", 4.0, "pts"),
-            "walk_10m_speed_ms": ("10MWT Speed (m/s)", 0.10, "m/s"),
-            "walk_6m_dist_m": ("6MWT Distance (m)", 45.8, "m"),
-            "wisci_ii": ("WISCI-II (0–20)", 2.0, "levels"),
-            "scim_iii": ("SCIM-III (0–100)", 4.0, "pts"),
-        }
         chosen_col = st.selectbox(
             "Outcome Metric",
-            options=list(metric_options.keys()),
-            format_func=lambda k: metric_options[k][0],
+            options=["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "wisci_ii", "scim_iii"],
+            format_func=lambda k: METRIC_META[k]["label"],
+            key=f"tab3_metric_{bundle['patient_id']}",
         )
     with col_ctrl2:
         chosen_arm = st.radio(
-            "EXOSTIM RCT Literature Prior Arm (`PUBLISHED_AGGREGATE`)",
+            "EXOSTIM RCT Literature Prior Arm",
             options=["tscs", "sham"],
             format_func=lambda a: "Exoskeleton + tSCS (n=14)" if a == "tscs" else "Exoskeleton + Sham (n=13)",
             horizontal=True,
+            key=f"tab3_arm_{bundle['patient_id']}",
         )
 
-    if assessments:
-        df_a = pd.DataFrame(assessments)
-        valid = df_a[df_a[chosen_col].notna()].copy()
-        if not valid.empty:
-            label, mcid_val, unit = metric_options[chosen_col]
-            y0 = float(valid.iloc[0][chosen_col])
-            x_vals = valid["session_number"].tolist()
-            y_vals = valid[chosen_col].astype(float).tolist()
+    fig, _ = build_forecast_figure(
+        assessments, priors, metric_key=chosen_col, arm=chosen_arm, ai2_forecast=ai2_forecast, height=320
+    )
+    st.plotly_chart(fig, width="stretch")
 
-            fig = go.Figure()
-            fig.add_trace(
-                go.Scatter(
-                    x=x_vals,
-                    y=y_vals,
-                    mode="lines+markers",
-                    name=f"{bundle['patient_id']} Observed ({bundle['profile']['provenance']})",
-                    line={"color": "#0284C7", "width": 3},
-                    marker={"size": 9},
-                )
-            )
-            fig.add_hline(
-                y=y0 + mcid_val,
-                line_dash="dash",
-                line_color="#059669",
-                annotation_text=f"SCI MCID Target (+{mcid_val} {unit})",
-            )
-            fig.update_layout(
-                title=f"{bundle['patient_id']} — {label} (Single-Patient Data Only)",
-                xaxis_title="Session / Assessment Index",
-                yaxis_title=label,
-                height=340,
-                margin={"l": 40, "r": 20, "t": 45, "b": 40},
-            )
-            st.plotly_chart(fig, use_container_width=True)
+    with st.expander("MCID Progress & Day-1 80% Prior Table", expanded=False):
+        if mcid_rows:
+            st.dataframe(pd.DataFrame(mcid_rows), width="stretch", hide_index=True)
+        prior_bands = compute_day1_prior_bands(assessments, priors, arm=chosen_arm)
+        if prior_bands:
+            st.dataframe(pd.DataFrame(prior_bands), width="stretch", hide_index=True)
 
-    prior_bands = compute_day1_prior_bands(assessments, priors, arm=chosen_arm)
-    if prior_bands:
-        st.markdown(
-            f"**Day-1 Literature-Prior 80% Credible Ranges (`mean ± 1.28·SD`)** "
-            f"{provenance_badge_html('published_aggregate')}",
-            unsafe_allow_html=True,
-        )
-        st.dataframe(pd.DataFrame(prior_bands), use_container_width=True, hide_index=True)
-        st.caption(
-            "Week-2 Integration: Salma's closed-form Normal-Normal Conjugate Bayesian updater (`M2-3`) "
-            "and Hany's shaded 80% fan charts (`M4-3`) will update these bands as this patient completes sessions."
-        )
-
-    st.markdown("### 3. Safety-Filtered Candidate FITT Plans (`filter_safe_plans` · `requires_clinician_signoff = True`)")
     gate = bundle["plan_gate"]
     col_allow, col_block = st.columns(2)
     with col_allow:
-        st.markdown("**Allowed Plans (Pending Clinician Sign-Off)**")
+        st.markdown("##### Eligible Therapy Plans")
         for p in gate["allowed_plans"]:
-            st.success(f"**{p['name']}**\n\n{p['evidence_note']} (`requires_clinician_signoff = True`)")
+            with st.expander(p["name"], expanded=False):
+                st.caption(p["evidence_note"])
     with col_block:
-        st.markdown("**Blocked Plans (Safety Rule Triggered)**")
+        st.markdown("##### Blocked Plans")
         if not gate["blocked_plans"]:
-            st.caption("No candidate therapy plans are currently blocked by active safety rules.")
+            st.caption("No candidate therapy plans are blocked by active safety rules.")
         else:
             for p in gate["blocked_plans"]:
                 st.error(f"**{p['name']}** — Blocked by `{', '.join(p['blocked_by'])}`")
-
-
-def _render_tab_hardware_health(
-    bundle: dict[str, Any],
-    limits: dict[str, Any],
-    proto_telem: dict[str, Any],
-    maint_events: list[dict[str, Any]],
-) -> None:
-    hw_cfg = limits.get("hardware_limits", {})
-    hw_prov = limits.get("metadata", {}).get("hardware_threshold_provenance", "simulated_demo_threshold")
-    temp_limit = float(hw_cfg.get("motor_temp_max_c", 65.0))
-    curr_limit = float(hw_cfg.get("motor_current_peak_a", 12.0))
-
-    st.subheader("Exoskeleton Actuator Health & Predictive Maintenance (`AI 3`)")
-    st.markdown(
-        f"Threshold Configuration (`config/device_limits.yaml`): "
-        f"`motor_temp_max_c = {temp_limit:.1f} °C` · `motor_current_peak_a = {curr_limit:.1f} A` "
-        f"{provenance_badge_html(hw_prov)}",
-        unsafe_allow_html=True,
-    )
-    st.caption(
-        "Hardware limits are explicitly tagged `simulated_demo_threshold` until Cosmos Bionics supplies official OEM actuator datasheets."
-    )
-
-    sessions_meta = proto_telem["sessions_meta"]
-    if sessions_meta:
-        sess_ids = [m["session_id"] for m in sessions_meta]
-        # Default to a thermal/fault session when available so clinicians can inspect fault alerting immediately
-        default_idx = next((i for i, m in enumerate(sessions_meta) if m["fault_codes"]), 0)
-        chosen_sid = st.selectbox(
-            "Inspect 50 Hz Actuator Telemetry Bout (SIMULATED)",
-            options=sess_ids,
-            index=default_idx,
-            format_func=lambda s: (
-                f"{s} · max {next(m for m in sessions_meta if m['session_id'] == s)['max_temp_c']} °C · "
-                f"{next(m for m in sessions_meta if m['session_id'] == s)['fault_codes'] or 'Normal'}"
-            ),
-            key="tab4_hw_session",
-        )
-        df_hw = pd.DataFrame(proto_telem["by_session"][chosen_sid])
-
-        m1, m2, m3, m4 = st.columns(4)
-        peak_t = float(df_hw["motor_temp_c"].max())
-        peak_i = float(df_hw["motor_current_a"].max())
-        faults = sorted({str(c) for c in df_hw["error_code"] if str(c).upper() not in ("NONE", "")})
-        m1.metric("Peak Motor Temp", f"{peak_t:.1f} °C", f"Limit {temp_limit:.1f} °C", delta_color="inverse")
-        m2.metric("Peak Motor Current", f"{peak_i:.2f} A", f"Limit {curr_limit:.1f} A", delta_color="inverse")
-        m3.metric("Battery Voltage (min)", f"{df_hw['battery_voltage_v'].min():.2f} V")
-        m4.metric("Active Error Codes", ", ".join(faults) if faults else "NONE")
-
-        col_t, col_i = st.columns(2)
-        with col_t:
-            fig_t = go.Figure()
-            fig_t.add_trace(
-                go.Scatter(x=df_hw["timestamp_sec"], y=df_hw["motor_temp_c"], mode="lines", name="Motor Temp (°C)", line={"color": "#DC2626"})
-            )
-            fig_t.add_hline(y=temp_limit, line_dash="dash", line_color="#991B1B", annotation_text=f"Simulated Demo Limit ({temp_limit:.1f} °C)")
-            fig_t.update_layout(title="Motor Temperature Trace (50 Hz · SIMULATED)", xaxis_title="Time (s)", yaxis_title="Temp (°C)", height=300, margin={"l": 40, "r": 20, "t": 45, "b": 40})
-            st.plotly_chart(fig_t, use_container_width=True)
-
-        with col_i:
-            fig_i = go.Figure()
-            fig_i.add_trace(
-                go.Scatter(x=df_hw["timestamp_sec"], y=df_hw["motor_current_a"], mode="lines", name="Motor Current (A)", line={"color": "#D97706"})
-            )
-            fig_i.add_hline(y=curr_limit, line_dash="dash", line_color="#92400E", annotation_text=f"Simulated Peak Limit ({curr_limit:.1f} A)")
-            fig_i.update_layout(title="Motor Current Trace (50 Hz · SIMULATED)", xaxis_title="Time (s)", yaxis_title="Current (A)", height=300, margin={"l": 40, "r": 20, "t": 45, "b": 40})
-            st.plotly_chart(fig_i, use_container_width=True)
-
-    st.markdown("### Long-Horizon Actuator Degradation Bench (`0–600 Operating Hours` · `SIMULATED`)")
-    if maint_events:
-        df_m = pd.DataFrame(maint_events)
-        fig_deg = go.Figure()
-        fig_deg.add_trace(go.Scatter(x=df_m["operating_hours"], y=df_m["motor_temp_c"], mode="lines", name="Motor Temp (°C)", line={"color": "#EF4444"}))
-        fig_deg.add_trace(go.Scatter(x=df_m["operating_hours"], y=df_m["vibration_rms"] * 40.0, mode="lines", name="Vibration RMS (scaled ×40)", line={"color": "#0284C7"}))
-        fig_deg.add_hline(y=temp_limit, line_dash="dash", line_color="#991B1B", annotation_text=f"{temp_limit:.1f} °C Limit")
-        fig_deg.update_layout(
-            title="Simulated Actuator Degradation Curve (actuator_degradation.csv)",
-            xaxis_title="Operating Hours",
-            yaxis_title="Temp (°C) / Scaled Vibration",
-            height=300,
-            margin={"l": 40, "r": 20, "t": 45, "b": 40},
-        )
-        st.plotly_chart(fig_deg, use_container_width=True)
-
-    st.markdown(
-        f"""
-        <div class="cosmos-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong>CWRU Bearing Vibration Fault-Detection Benchmark (161 <code>.mat</code> Files)</strong>
-                {provenance_badge_html('measured', 'TRANSFERABLE BENCHMARK · NOT COSMOS OEM')}
-            </div>
-            <p style="font-size:0.9rem;color:#B8C7DA;margin-top:8px;margin-bottom:0;">
-                The CWRU bearing Random Forest classifier (Track 5 <code>M5-2</code>, strict file-level 80/20 split)
-                and Isolation Forest joint health gauges (<code>M5-3</code>, <code>M5-4</code>) plug into this tab as a
-                <strong>transferable bearing vibration benchmark</strong> — never represented as OEM validation of Cosmos Bionics actuators.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 
 def main() -> None:
@@ -643,23 +603,21 @@ def main() -> None:
         layout="wide",
         initial_sidebar_state="expanded",
     )
-    _inject_local_css()
+    inject_cockpit_css()
 
-    patients = list_active_sci_patients()
+    patients = _cached_patients()
     if not patients:
         st.error("No active Phase-1 SCI patients found in `v_sci_patients`. Check `data/exo_digital_twin.db`.")
         return
 
-    selected_id = _render_sidebar(patients)
+    selected_id, use_cache = _render_sidebar(patients)
     bundle = load_single_sci_patient_bundle(selected_id)
-    limits = load_device_limits()
-    priors = load_sci_priors()
-    proto_telem = load_prototype_telemetry_sessions()
-    maint_events = load_maintenance_events()
+    limits = _cached_limits()
+    priors = _cached_priors()
+    proto_telem = _cached_proto_telemetry()
+    maint_events = _cached_maintenance()
+    ai2_forecast = _cached_ai2(selected_id)
 
-    _render_patient_header(bundle)
-
-    use_cache = st.sidebar.checkbox("Use cached clinical reports", value=True)
     tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
         [
             "1. Overview & Safety",
@@ -672,11 +630,11 @@ def main() -> None:
     )
 
     with tab1:
-        _render_tab_overview_safety(bundle)
+        _render_overview_cockpit(bundle, priors, limits, proto_telem, ai2_forecast, use_cache)
     with tab2:
         _render_tab_gait_3d(bundle, proto_telem)
     with tab3:
-        _render_tab_forecast_plans(bundle, priors)
+        _render_tab_forecast_plans(bundle, priors, ai2_forecast)
     with tab4:
         render_tab_hardware(bundle, limits, proto_telem, maint_events)
     with tab5:

@@ -30,16 +30,19 @@ def _render_tab_diagnosis(patient_id: str, assessment_stage: str | None) -> None
     st.subheader("AI 4 · Clinical Safety & Diagnosis-Support Mapper (`M1-1` + `M1-3`)")
     k_papers = st.slider("Supporting Q1/Q2 papers per finding", min_value=1, max_value=5, value=2)
 
-    try:
-        report = diagnose_patient_from_db(
-            patient_id,
-            db_path=DEFAULT_DB_PATH,
-            assessment_stage=assessment_stage,
-            k_papers=k_papers,
-        )
-    except Exception as exc:
-        st.error(f"Could not analyze `{patient_id}`: {exc}")
-        return
+    diag_key = f"ai4_diag::{patient_id}::{assessment_stage or 'latest'}::{k_papers}"
+    if diag_key not in st.session_state:
+        try:
+            st.session_state[diag_key] = diagnose_patient_from_db(
+                patient_id,
+                db_path=DEFAULT_DB_PATH,
+                assessment_stage=assessment_stage,
+                k_papers=k_papers,
+            )
+        except Exception as exc:
+            st.error(f"Could not analyze `{patient_id}`: {exc}")
+            return
+    report = st.session_state[diag_key]
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Exoskeleton Safe?", "YES" if report["is_safe_for_exoskeleton"] else "BLOCKED")
@@ -146,7 +149,10 @@ def _render_tab_copilot(patient_id: str, assessment_stage: str | None, use_cache
 
     st.markdown("#### 1. Automated 4-Section Clinical Report (Zero Doctor Input)")
     report_key = f"ai5_report::{patient_id}::{assessment_stage or 'latest'}::{use_cache}"
+    shared_key = f"cockpit_brief::{patient_id}::{use_cache}"
     refresh = st.button("Refresh report", key="refresh_ai5_report")
+    if not refresh and report_key not in st.session_state and assessment_stage is None and shared_key in st.session_state:
+        st.session_state[report_key] = st.session_state[shared_key]
     if report_key not in st.session_state or refresh:
         with st.spinner("Preparing the patient report and supporting evidence..."):
             try:

@@ -120,25 +120,31 @@ def render_joint_health_gauges(
             go.Indicator(
                 mode="gauge+number",
                 value=score_val,
-                number={"suffix": "%", "valueformat": ".1f"},
-                title={"text": title_label, "font": {"size": 14}},
+                number={"suffix": "%", "valueformat": ".1f", "font": {"color": "#E6EFEA"}},
+                title={"text": title_label, "font": {"size": 14, "color": "#CFE0D7"}},
                 gauge={
-                    "axis": {"range": [0, 100], "tickwidth": 1},
+                    "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#6D8377"},
                     "bar": {"color": _tier_bar_color(status)},
                     "steps": [
-                        {"range": [0, 40], "color": "#FEE2E2"},
-                        {"range": [40, 75], "color": "#FEF3C7"},
-                        {"range": [75, 100], "color": "#DCFCE7"},
+                        {"range": [0, 40], "color": "rgba(239, 68, 68, 0.22)"},
+                        {"range": [40, 75], "color": "rgba(245, 158, 11, 0.22)"},
+                        {"range": [75, 100], "color": "rgba(16, 185, 129, 0.22)"},
                     ],
                     "threshold": {
-                        "line": {"color": "#991B1B", "width": 2},
+                        "line": {"color": "#EF4444", "width": 2},
                         "thickness": 0.75,
                         "value": 40,
                     },
                 },
             )
         )
-        fig.update_layout(height=230, margin={"l": 18, "r": 18, "t": 45, "b": 10})
+        fig.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            height=225,
+            margin={"l": 18, "r": 18, "t": 48, "b": 10},
+        )
         with cols[idx]:
             st.plotly_chart(fig, width="stretch", key=f"gauge_{joint}_{source_label}")
             err_codes = j_info.get("unsafe_error_codes") or []
@@ -325,11 +331,14 @@ def render_tab_hardware(
             annotation_text=f"SIMULATED DEMO THRESHOLD ({temp_limit:.1f} °C)",
         )
         fig_t.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
             title="Motor Temperature Trace (50 Hz)",
             xaxis_title="Time (s)",
             yaxis_title="Temp (°C)",
             height=300,
-            margin={"l": 40, "r": 20, "t": 45, "b": 40},
+            margin={"l": 44, "r": 20, "t": 48, "b": 40},
         )
         st.plotly_chart(fig_t, width="stretch", key="tab4_temp_trace")
 
@@ -351,11 +360,14 @@ def render_tab_hardware(
             annotation_text=f"SIMULATED DEMO THRESHOLD ({curr_limit:.1f} A)",
         )
         fig_i.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
             title="Motor Current Trace (50 Hz)",
             xaxis_title="Time (s)",
             yaxis_title="Current (A)",
             height=300,
-            margin={"l": 40, "r": 20, "t": 45, "b": 40},
+            margin={"l": 44, "r": 20, "t": 48, "b": 40},
         )
         st.plotly_chart(fig_i, width="stretch", key="tab4_current_trace")
 
@@ -383,11 +395,14 @@ def render_tab_hardware(
                     annotation_text=f"SIMULATED DEMO THRESHOLD ({temp_limit:.1f} °C)",
                 )
                 fig_deg.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
                     title="Bench Actuator Degradation Curve",
                     xaxis_title="Operating Hours (h)",
                     yaxis_title="Motor Temp (°C)",
                     height=280,
-                    margin={"l": 40, "r": 20, "t": 45, "b": 40},
+                    margin={"l": 44, "r": 20, "t": 48, "b": 40},
                 )
                 st.plotly_chart(fig_deg, width="stretch", key="tab4_bench_deg")
 
