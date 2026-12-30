@@ -13,7 +13,86 @@ const state = {
   latestCitations: [],
   selectedPlanName: "",
   ragLoadedOnce: false,
+  liveSource: null,
+  liveSafety: null,
+  isSynthesizing: false,
+  liveSamples: new Map(),
+  liveMinK: 0,
+  liveMaxK: -1,
+  liveHeadK: 0,
+  liveRafId: null,
+  liveLastNow: 0,
+  lastFocusedBeforeDrawer: null,
 };
+
+const activeTweens = new WeakMap();
+
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+/* Smooth CountUp-style numeric tweening (cancels prior frame on rapid 4 Hz updates) */
+function tweenNumber(el, targetVal, opts = {}) {
+  if (!el) return;
+  const { decimals = 0, suffix = "", duration = 210 } = opts;
+  const target = Number(targetVal);
+  if (Number.isNaN(target)) {
+    el.textContent = `${targetVal}${suffix}`;
+    return;
+  }
+  const prevRaf = activeTweens.get(el);
+  if (prevRaf) cancelAnimationFrame(prevRaf);
+
+  const prevNum = el.dataset.numVal !== undefined ? Number(el.dataset.numVal) : Number.NaN;
+  const formatVal = (v) => `${decimals === 0 ? Math.round(v) : v.toFixed(decimals)}${suffix}`;
+
+  if (prefersReducedMotion() || Number.isNaN(prevNum) || Math.abs(prevNum - target) < 0.05) {
+    el.dataset.numVal = String(target);
+    el.textContent = formatVal(target);
+    return;
+  }
+
+  const startVal = prevNum;
+  const t0 = performance.now();
+  const stepFrame = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const eased = 1 - (1 - p) ** 3;
+    const cur = startVal + (target - startVal) * eased;
+    el.dataset.numVal = String(cur);
+    el.textContent = formatVal(cur);
+    if (p < 1) {
+      activeTweens.set(el, requestAnimationFrame(stepFrame));
+    } else {
+      el.dataset.numVal = String(target);
+      el.textContent = formatVal(target);
+      activeTweens.delete(el);
+    }
+  };
+  activeTweens.set(el, requestAnimationFrame(stepFrame));
+}
+
+function updateSignalOrbState() {
+  const orb = document.getElementById("clinical-signal-orb");
+  if (!orb) return;
+  const ov = state.overview || {};
+  const alerts = getActiveAlerts();
+  const jh = (state.replayData && state.replayData.joint_health) || {};
+  const minMotor = Object.values(jh)
+    .filter((v) => v && typeof v === "object" && (v.score != null || v.health_score_pct != null))
+    .reduce((acc, v) => Math.min(acc, Number(v.score ?? v.health_score_pct)), 100);
+
+  let nextState = "idle";
+  if (alerts.some((a) => a.blocks_exoskeleton) || minMotor < 40) {
+    nextState = "hold";
+  } else if (state.isSynthesizing) {
+    nextState = "synthesizing";
+  } else if (state.liveSource) {
+    nextState = alerts.length || minMotor < 75 ? "caution" : "live";
+  } else if (alerts.length || ov.t6_vigil || minMotor < 75) {
+    nextState = "caution";
+  }
+  orb.setAttribute("data-orb-state", nextState);
+}
 
 const METRIC_META = {
   lems: { label: "Leg Muscle Strength (LEMS)", shortLabel: "Leg Strength", maxLabel: "/ 50", unit: "pts", mcid: 4.0, dec: 0 },
@@ -170,21 +249,29 @@ function setupDrawer() {
 }
 
 function openDrawer(tabKey) {
+  const drawer = document.getElementById("detail-drawer");
+  if (drawer.classList.contains("hidden") && document.activeElement instanceof HTMLElement) {
+    state.lastFocusedBeforeDrawer = document.activeElement;
+  }
   const key = DRAWER_TITLES[tabKey] ? tabKey : "assessments";
   const meta = DRAWER_TITLES[key];
   document.getElementById("drawer-eyebrow").textContent = meta.eyebrow;
   document.getElementById("drawer-title").textContent = meta.title;
 
   document.querySelectorAll("[data-drawer-tab]").forEach((b) => {
-    b.classList.toggle("active", b.getAttribute("data-drawer-tab") === key);
+    const isActive = b.getAttribute("data-drawer-tab") === key;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-selected", isActive ? "true" : "false");
   });
   document.querySelectorAll(".drawer-pane").forEach((p) => {
     p.classList.toggle("active", p.id === `drawer-pane-${key}`);
   });
 
   document.getElementById("drawer-backdrop").classList.remove("hidden");
-  document.getElementById("detail-drawer").classList.remove("hidden");
+  drawer.classList.remove("hidden");
+  document.getElementById("drawer-close-btn").focus();
 
+  if (key === "gait" && state.replayData) renderGaitDrawer(state.replayData);
   if (key === "gait" && !state.hwData) loadHardwareDiagnostics();
   if (key === "evidence" && !state.ragLoadedOnce) {
     state.ragLoadedOnce = true;
@@ -195,6 +282,10 @@ function openDrawer(tabKey) {
 function closeDrawer() {
   document.getElementById("drawer-backdrop").classList.add("hidden");
   document.getElementById("detail-drawer").classList.add("hidden");
+  if (state.lastFocusedBeforeDrawer && typeof state.lastFocusedBeforeDrawer.focus === "function") {
+    state.lastFocusedBeforeDrawer.focus();
+    state.lastFocusedBeforeDrawer = null;
+  }
 }
 
 /* ---------- Patient List ---------- */
@@ -235,6 +326,7 @@ function renderPatientList() {
 }
 
 async function selectPatient(patientId) {
+  stopLiveStream();
   state.selectedId = patientId;
   renderPatientList();
   try {
@@ -252,8 +344,16 @@ async function selectPatient(patientId) {
     renderPrecautionsAndPlans();
     renderClinicalFindingsDrawer();
     renderSignoffHistory();
-    updateHeroReadinessScore();
     loadClinicalReport(true);
+
+    if (overview.has_patient_telemetry && overview.patient_telemetry_session_id) {
+      await loadScenarioReplay(overview.patient_telemetry_session_id, { isPatientRecording: true });
+    } else {
+      const demoKey = ["normal", "asymmetry", "fatigue", "thermal"].includes(state.scenarioKey)
+        ? state.scenarioKey
+        : "normal";
+      await loadScenarioReplay(demoKey, { isPatientRecording: false });
+    }
   } catch (err) {
     document.getElementById("hero-meta").textContent = `Unable to load patient: ${err.message}`;
   }
@@ -280,7 +380,7 @@ function renderHeroAndMetrics() {
   if (prof.time_since_onset_days != null) parts.push(`${prof.time_since_onset_days} days post-injury`);
   document.getElementById("hero-meta").textContent = parts.join("  ·  ") || "SCI Rehabilitation Profile";
 
-  const cl = ov.clearance || { level: "clear" };
+  const cl = (state.liveSafety && state.liveSafety.clearance) || ov.clearance || { level: "clear" };
   const clEl = document.getElementById("hero-clearance");
   clEl.className = `clearance-badge clearance-${cl.level}`;
   document.getElementById("hero-clearance-text").textContent =
@@ -370,17 +470,48 @@ function renderHeroAndMetrics() {
     : `Baseline Visit &rarr;`;
 }
 
+function getActiveAlerts() {
+  if (state.liveSafety && Array.isArray(state.liveSafety.alerts)) {
+    return state.liveSafety.alerts;
+  }
+  return (state.overview && state.overview.alerts) || [];
+}
+
+function getActivePlanGate() {
+  if (state.liveSafety && state.liveSafety.plan_gate) {
+    return state.liveSafety.plan_gate;
+  }
+  return (state.overview && state.overview.plan_gate) || { allowed_plans: [], blocked_plans: [] };
+}
+
+function syncClearanceBanner() {
+  const ov = state.overview || {};
+  const cl = (state.liveSafety && state.liveSafety.clearance) || ov.clearance || { level: "clear" };
+  const clEl = document.getElementById("hero-clearance");
+  if (!clEl) return;
+  clEl.className = `clearance-badge clearance-${cl.level}`;
+  document.getElementById("hero-clearance-text").textContent =
+    cl.level === "hold"
+      ? "Exoskeleton on Hold"
+      : cl.level === "caution"
+      ? "Proceed with Precautions"
+      : "Ready for Exoskeleton";
+}
+
 function renderAiInsightCard() {
   const ov = state.overview || {};
   const mcidRows = ov.mcid_deltas || [];
   const met = mcidRows.filter((r) => r.meets_mcid);
-  const alerts = ov.alerts || [];
+  const alerts = getActiveAlerts();
   const el = document.getElementById("ai-insight-snippet");
 
   if (alerts.some((a) => a.blocks_exoskeleton)) {
-    el.textContent = `Session on hold: ${alerts[0].title.toLowerCase()}. Focus on seated exercises until cleared.`;
+    const blocker = alerts.find((a) => a.blocks_exoskeleton) || alerts[0];
+    el.textContent = `Session on hold: ${blocker.title.toLowerCase()}. Focus on seated exercises until cleared.`;
   } else if (ov.t6_vigil && alerts.length) {
     el.textContent = `Monitor upright BP (<= T6) and manage ${alerts[0].title.toLowerCase()} before assisted walking.`;
+  } else if (alerts.length) {
+    el.textContent = `Active precaution: ${alerts[0].title.toLowerCase()}. Supervise gait symmetry and comfort.`;
   } else if (met.length >= 3) {
     el.textContent = `${met.length} recovery milestones achieved since baseline with clear safety screening.`;
   } else if (ov.t6_vigil) {
@@ -393,31 +524,33 @@ function renderAiInsightCard() {
 function updateHeroReadinessScore() {
   const jh = (state.replayData && state.replayData.joint_health) || {};
   const scores = Object.values(jh)
-    .filter((v) => v && typeof v === "object" && v.score != null)
-    .map((v) => Number(v.score));
+    .filter((v) => v && typeof v === "object" && (v.score != null || v.health_score_pct != null))
+    .map((v) => Number(v.score ?? v.health_score_pct));
   let motorScore = scores.length ? Math.round(Math.min(...scores)) : 93;
 
   const ov = state.overview;
-  const hasHold = ov && (ov.alerts || []).some((a) => a.blocks_exoskeleton);
-  const hasCaution = ov && ((ov.alerts || []).length > 0 || ov.t6_vigil);
+  const activeAlerts = getActiveAlerts();
+  const hasHold = activeAlerts.some((a) => a.blocks_exoskeleton) || motorScore < 40;
+  const hasCaution = activeAlerts.length > 0 || Boolean(ov && ov.t6_vigil) || motorScore < 75;
 
   let displayScore = motorScore;
   let label = "Excellent";
   let pillCls = "pill-sage";
 
-  if (hasHold || motorScore < 40) {
-    if (hasHold && motorScore >= 40) displayScore = Math.min(motorScore, 35);
+  if (hasHold) {
+    if (motorScore >= 40) displayScore = Math.min(motorScore, 35);
     label = "Hold";
     pillCls = "pill-red";
-  } else if (hasCaution || motorScore < 75) {
+  } else if (hasCaution) {
     label = "Precaution";
     pillCls = "pill-amber";
   }
 
-  document.getElementById("hero-score-num").textContent = String(displayScore);
+  tweenNumber(document.getElementById("hero-score-num"), displayScore, { decimals: 0 });
   const pill = document.getElementById("hero-score-pill");
   pill.className = `pill ${pillCls}`;
   pill.textContent = label;
+  updateSignalOrbState();
 }
 
 /* ---------- Chart 1: Observed Visits + AI 2 4w/8w Forecast + 80% Uncertainty Fan ---------- */
@@ -516,7 +649,7 @@ function drawSmoothTrajectorySvg(containerId, metricKey, opts) {
   const yMin = Math.max(0, minV - pad);
   const yMax = maxV + pad;
 
-  const W = 500, H = height, ML = 36, MR = 22, MT = 24, MB = 26;
+  const W = 500, H = height, ML = 42, MR = 24, MT = 24, MB = 28;
   const cw = W - ML - MR, ch = H - MT - MB;
   const xCount = Math.max(allPts.length - 1, 1);
   const xOf = (i) => (allPts.length === 1 ? ML + cw / 2 : ML + (i / xCount) * cw);
@@ -541,13 +674,13 @@ function drawSmoothTrajectorySvg(containerId, metricKey, opts) {
     const val = yMin + (g / 2) * (yMax - yMin);
     const y = yOf(val);
     svg += `<line x1="${ML}" y1="${y}" x2="${W - MR}" y2="${y}" stroke="var(--ring-track)" stroke-dasharray="3,4"/>`;
-    svg += `<text x="${ML - 6}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">${val.toFixed(meta.dec)}</text>`;
+    svg += `<text x="${ML - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="12">${val.toFixed(meta.dec)}</text>`;
   }
 
   if (mcidTarget !== null) {
     const yMcid = yOf(mcidTarget);
     svg += `<line x1="${ML}" y1="${yMcid}" x2="${W - MR}" y2="${yMcid}" stroke="var(--green-ok)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4,4"/>`;
-    svg += `<text x="${W - MR}" y="${yMcid - 4}" text-anchor="end" fill="var(--green-ok)" font-size="9.5" font-weight="600">MCID ${fmt(mcidTarget, meta.dec)}</text>`;
+    svg += `<text x="${W - MR}" y="${yMcid - 4}" text-anchor="end" fill="var(--green-ok)" font-size="12" font-weight="600">MCID ${fmt(mcidTarget, meta.dec)}</text>`;
   }
 
   // AI 2 80% Uncertainty Ribbon extending from latest observed visit
@@ -570,7 +703,7 @@ function drawSmoothTrajectorySvg(containerId, metricKey, opts) {
       ? `${p.stage}: ${fmt(p.val, meta.dec)} ${meta.unit} (80% CI ${fmt(p.lo, meta.dec)}–${fmt(p.hi, meta.dec)})`
       : `${p.stage}: ${fmt(p.val, meta.dec)} ${meta.unit}`;
     svg += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--bg-base)" stroke="${col}" stroke-width="2.4" style="cursor:pointer" data-tip="${esc(tip)}"/>`;
-    svg += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="${p.isForecast ? "var(--accent-orange)" : "var(--text-muted)"}" font-size="9.8" font-weight="500">${esc(p.stage)}</text>`;
+    svg += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="${p.isForecast ? "var(--accent-orange)" : "var(--text-muted)"}" font-size="12" font-weight="500">${esc(p.stage)}</text>`;
   });
 
   svg += `</svg>`;
@@ -578,12 +711,27 @@ function drawSmoothTrajectorySvg(containerId, metricKey, opts) {
 }
 
 /* ---------- Chart 2 & AI 3 Ring Gauges ---------- */
-async function loadScenarioReplay(scenarioKey) {
+async function loadScenarioReplay(scenarioKey, opts = {}) {
+  stopLiveStream();
+  const isPatientRecording = Boolean(opts.isPatientRecording);
   state.scenarioKey = scenarioKey;
   const cSel = document.getElementById("cockpit-scenario-select");
   const dSel = document.getElementById("drawer-scenario-select");
   if (cSel && [...cSel.options].some((o) => o.value === scenarioKey)) cSel.value = scenarioKey;
-  if (dSel && dSel.value !== scenarioKey) dSel.value = scenarioKey;
+  if (dSel && dSel.value !== scenarioKey && [...dSel.options].some((o) => o.value === scenarioKey)) {
+    dSel.value = scenarioKey;
+  }
+
+  const gaitPill = document.getElementById("gait-source-pill");
+  const motorPill = document.getElementById("motor-source-pill");
+  if (gaitPill) {
+    gaitPill.className = `pill ${isPatientRecording ? "pill-sage" : "pill-amber"}`;
+    gaitPill.textContent = isPatientRecording ? "Patient Recording" : "Simulated Demo";
+  }
+  if (motorPill) {
+    motorPill.className = `pill ${isPatientRecording ? "pill-sage" : "pill-amber"}`;
+    motorPill.textContent = isPatientRecording ? "Patient Recording" : "Simulated Demo (No Patient Log)";
+  }
 
   try {
     const data = await apiJson(`/api/telemetry/replay/${encodeURIComponent(scenarioKey)}`);
@@ -597,7 +745,33 @@ async function loadScenarioReplay(scenarioKey) {
   }
 }
 
-function renderSmoothSteppingCard(data) {
+function ensureSteppingSvgMounted() {
+  const wrap = document.getElementById("gait-waveform-wrap");
+  const W = 500, H = 176, ML = 28, MR = 16;
+  let svgEl = wrap.querySelector("svg[data-gait-svg='1']");
+  if (!svgEl) {
+    wrap.innerHTML = `
+      <svg data-gait-svg="1" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Left and right knee stepping curves">
+        <defs>
+          <linearGradient id="gaitWarmGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(251, 146, 60, 0.34)"/>
+            <stop offset="100%" stop-color="rgba(251, 146, 60, 0.01)"/>
+          </linearGradient>
+        </defs>
+        <line data-role="ref40" x1="${ML}" x2="${W - MR}" stroke="var(--ring-track)" stroke-dasharray="3,4"/>
+        <path data-role="areaL" fill="url(#gaitWarmGrad)"/>
+        <path data-role="lineR" fill="none" stroke="var(--accent-sage)" stroke-width="2" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-role="lineL" fill="none" stroke="var(--accent-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle data-role="peakDot" r="4.5" fill="var(--bg-base)" stroke="var(--accent-orange)" stroke-width="2.4" style="cursor:pointer"/>
+        <text x="${ML}" y="14" fill="var(--text-secondary)" font-size="12" font-weight="500">Left Knee (orange)  ·  Right Knee (sage dashed)</text>
+      </svg>
+    `;
+    svgEl = wrap.querySelector("svg[data-gait-svg='1']");
+  }
+  return svgEl;
+}
+
+function updateSteppingHeaderAndChips(data) {
   const frames = (data && data.frames) || [];
   const gs = (data && data.gait_summary) || {};
   const asym = Number(gs.symmetry_index || 0);
@@ -613,34 +787,43 @@ function renderSmoothSteppingCard(data) {
       ? `Left/right stance diff ${fmt(asym, 1)}% (>15%)`
       : `Bilateral knee swing · Peak ${fmt(peakTemp, 0)} °C`;
 
-  document.getElementById("gait-chips").innerHTML = `
-    <div class="frosted-stat-chip">
-      <div class="frosted-stat-label">Cadence</div>
-      <div class="frosted-stat-val">${fmt(gs.cadence_steps_min, 0)} /min</div>
-    </div>
-    <div class="frosted-stat-chip">
-      <div class="frosted-stat-label">Symmetry</div>
-      <div class="frosted-stat-val">${fmt(asym, 1)}%</div>
-    </div>
-    <div class="frosted-stat-chip">
-      <div class="frosted-stat-label">Pattern</div>
-      <div class="frosted-stat-val">${esc(statusWord)}</div>
-    </div>
-  `;
+  const chipsEl = document.getElementById("gait-chips");
+  if (!chipsEl.querySelector("[data-gait-chip='cadence']")) {
+    chipsEl.innerHTML = `
+      <div class="frosted-stat-chip">
+        <div class="frosted-stat-label">Cadence</div>
+        <div class="frosted-stat-val" data-gait-chip="cadence"></div>
+      </div>
+      <div class="frosted-stat-chip">
+        <div class="frosted-stat-label">Symmetry</div>
+        <div class="frosted-stat-val" data-gait-chip="symmetry"></div>
+      </div>
+      <div class="frosted-stat-chip">
+        <div class="frosted-stat-label">Pattern</div>
+        <div class="frosted-stat-val" data-gait-chip="pattern"></div>
+      </div>
+    `;
+  }
+  chipsEl.querySelector("[data-gait-chip='cadence']").textContent = `${fmt(gs.cadence_steps_min, 0)} /min`;
+  chipsEl.querySelector("[data-gait-chip='symmetry']").textContent = `${fmt(asym, 1)}%`;
+  chipsEl.querySelector("[data-gait-chip='pattern']").textContent = statusWord;
+}
 
-  const wrap = document.getElementById("gait-waveform-wrap");
+function renderSmoothSteppingCard(data) {
+  updateSteppingHeaderAndChips(data);
+  const frames = (data && data.frames) || [];
   if (!frames.length) return;
 
-  const windowFrames = frames.slice(0, Math.min(frames.length, 180));
-  const step = Math.max(1, Math.floor(windowFrames.length / 44));
+  const windowFrames = frames.slice(-180);
+  const step = Math.max(1, Math.floor(windowFrames.length / 60));
   const sampled = [];
   for (let i = 0; i < windowFrames.length; i += step) sampled.push(windowFrames[i]);
 
-  const W = 500, H = 175, ML = 26, MR = 14, MT = 18, MB = 20;
+  const W = 500, H = 176, ML = 28, MR = 16, MT = 20, MB = 20;
   const cw = W - ML - MR, ch = H - MT - MB;
   const vals = sampled.flatMap((f) => [Number(f.knee_l || 0), Number(f.knee_r || 0)]);
   const minV = Math.min(...vals, -4);
-  const maxV = Math.max(...vals, 60);
+  const maxV = Math.max(...vals, 64);
   const xOf = (i) => ML + (i / Math.max(sampled.length - 1, 1)) * cw;
   const yOf = (v) => MT + ch - ((v - minV) / Math.max(maxV - minV, 1e-6)) * ch;
 
@@ -650,22 +833,142 @@ function renderSmoothSteppingCard(data) {
   const bezR = buildSmoothBezier(ptsR, MT + ch, MT);
   const peakPt = ptsL.reduce((best, p) => (p.v > best.v ? p : best), ptsL[0]);
 
-  wrap.innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Left and right knee stepping curves">
-      <defs>
-        <linearGradient id="gaitWarmGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(251, 146, 60, 0.34)"/>
-          <stop offset="100%" stop-color="rgba(251, 146, 60, 0.01)"/>
-        </linearGradient>
-      </defs>
-      <line x1="${ML}" y1="${yOf(40)}" x2="${W - MR}" y2="${yOf(40)}" stroke="var(--ring-track)" stroke-dasharray="3,4"/>
-      <path d="${bezL.area}" fill="url(#gaitWarmGrad)"/>
-      <path d="${bezR.line}" fill="none" stroke="var(--accent-sage)" stroke-width="2" stroke-dasharray="5,4" stroke-linecap="round"/>
-      <path d="${bezL.line}" fill="none" stroke="var(--accent-orange)" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="${peakPt.x}" cy="${peakPt.y}" r="4.5" fill="var(--bg-base)" stroke="var(--accent-orange)" stroke-width="2.4" data-tip="Peak Left Knee: ${fmt(peakPt.v, 1)}°" style="cursor:pointer"/>
-      <text x="${ML}" y="13" fill="var(--text-secondary)" font-size="10.2" font-weight="600">Left Knee (orange)  ·  Right Knee (sage dashed)</text>
-    </svg>
-  `;
+  const svgEl = ensureSteppingSvgMounted();
+  const refLine = svgEl.querySelector("[data-role='ref40']");
+  const y40 = yOf(40).toFixed(1);
+  refLine.setAttribute("y1", y40);
+  refLine.setAttribute("y2", y40);
+  svgEl.querySelector("[data-role='areaL']").setAttribute("d", bezL.area);
+  svgEl.querySelector("[data-role='lineR']").setAttribute("d", bezR.line);
+  svgEl.querySelector("[data-role='lineL']").setAttribute("d", bezL.line);
+
+  const dot = svgEl.querySelector("[data-role='peakDot']");
+  dot.setAttribute("cx", peakPt.x.toFixed(1));
+  dot.setAttribute("cy", peakPt.y.toFixed(1));
+  dot.setAttribute("data-tip", `Peak Left Knee: ${fmt(peakPt.v, 1)}°`);
+}
+
+/* ---------- 60 FPS Continuous Sliding Strip-Chart Renderer for Live Stream ---------- */
+function sampleAtFractionalK(kFloat) {
+  const k0 = Math.floor(kFloat);
+  const k1 = k0 + 1;
+  const frac = kFloat - k0;
+  const s0 = state.liveSamples.get(k0) || state.liveSamples.get(state.liveMinK);
+  const s1 = state.liveSamples.get(k1) || s0;
+  if (!s0) return null;
+  const lerp = (a, b) => a + (b - a) * frac;
+  return {
+    knee_l: lerp(Number(s0.knee_l || 0), Number(s1.knee_l || 0)),
+    knee_r: lerp(Number(s0.knee_r || 0), Number(s1.knee_r || 0)),
+    motor_temp_c: lerp(Number(s0.motor_temp_c || 40), Number(s1.motor_temp_c || 40)),
+    motor_current_a: lerp(Number(s0.motor_current_a || 4), Number(s1.motor_current_a || 4)),
+  };
+}
+
+function drawContinuousLiveWaveforms(headK) {
+  const spanSamples = 160; // 3.2 seconds @ 50 Hz sliding window
+  const startK = headK - spanSamples;
+  if (state.liveMaxK < 10) return;
+
+  const W = 500, H = 176, ML = 28, MR = 16, MT = 20, MB = 20;
+  const cw = W - ML - MR, ch = H - MT - MB;
+  const minV = -5, maxV = 65; // Locked Y-axis eliminates vertical bounce while scrolling
+  const xOfK = (k) => ML + ((k - startK) / spanSamples) * cw;
+  const yOf = (v) => MT + ch - ((Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * ch;
+
+  const leftEdge = sampleAtFractionalK(startK);
+  const rightEdge = sampleAtFractionalK(headK);
+  if (!leftEdge || !rightEdge) return;
+
+  const ptsL = [{ x: ML, y: yOf(leftEdge.knee_l), v: leftEdge.knee_l }];
+  const ptsR = [{ x: ML, y: yOf(leftEdge.knee_r), v: leftEdge.knee_r }];
+
+  const firstInt = Math.ceil(startK + 0.001);
+  const lastInt = Math.floor(headK - 0.001);
+  for (let k = firstInt; k <= lastInt; k++) {
+    const s = state.liveSamples.get(k);
+    if (!s) continue;
+    const x = xOfK(k);
+    ptsL.push({ x, y: yOf(Number(s.knee_l || 0)), v: Number(s.knee_l || 0) });
+    ptsR.push({ x, y: yOf(Number(s.knee_r || 0)), v: Number(s.knee_r || 0) });
+  }
+
+  ptsL.push({ x: W - MR, y: yOf(rightEdge.knee_l), v: rightEdge.knee_l });
+  ptsR.push({ x: W - MR, y: yOf(rightEdge.knee_r), v: rightEdge.knee_r });
+
+  const buildPolyline = (pts) =>
+    pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+  const lineL = buildPolyline(ptsL);
+  const lineR = buildPolyline(ptsR);
+  const yFloor = (MT + ch).toFixed(1);
+  const areaL = `${lineL} L${(W - MR).toFixed(1)},${yFloor} L${ML.toFixed(1)},${yFloor} Z`;
+
+  const svgEl = ensureSteppingSvgMounted();
+  const refLine = svgEl.querySelector("[data-role='ref40']");
+  const y40 = yOf(40).toFixed(1);
+  refLine.setAttribute("y1", y40);
+  refLine.setAttribute("y2", y40);
+  svgEl.querySelector("[data-role='areaL']").setAttribute("d", areaL);
+  svgEl.querySelector("[data-role='lineR']").setAttribute("d", lineR);
+  svgEl.querySelector("[data-role='lineL']").setAttribute("d", lineL);
+
+  // Live leading playhead dot riding the right-edge tip of Left Knee
+  const dot = svgEl.querySelector("[data-role='peakDot']");
+  dot.setAttribute("cx", (W - MR).toFixed(1));
+  dot.setAttribute("cy", yOf(rightEdge.knee_l).toFixed(1));
+  dot.setAttribute("data-tip", `Live Left Knee: ${fmt(rightEdge.knee_l, 1)}°`);
+
+  // Also glide drawer temperature & current traces at 60fps when drawer is open
+  if (!document.getElementById("detail-drawer").classList.contains("hidden")) {
+    const hwSvg = document.querySelector("#hw-waveform-wrap svg[data-hw-svg='1']");
+    if (hwSvg) {
+      const HW = 580, HML = 42, HMR = 24, HMT = 16;
+      const hcw = HW - HML - HMR;
+      const hxOfK = (k) => HML + ((k - startK) / spanSamples) * hcw;
+      const yTemp = (v) => HMT + 78 - ((Math.min(82, Math.max(25, v)) - 25) / 57) * 72;
+      const yCurr = (v) => 128 + 72 - (Math.min(16, Math.max(0, v)) / 16) * 68;
+      const tPts = [`M${HML},${yTemp(leftEdge.motor_temp_c).toFixed(1)}`];
+      const cPts = [`M${HML},${yCurr(leftEdge.motor_current_a).toFixed(1)}`];
+      for (let k = firstInt; k <= lastInt; k += 2) {
+        const s = state.liveSamples.get(k);
+        if (!s) continue;
+        const x = hxOfK(k).toFixed(1);
+        tPts.push(`L${x},${yTemp(Number(s.motor_temp_c || 40)).toFixed(1)}`);
+        cPts.push(`L${x},${yCurr(Number(s.motor_current_a || 4)).toFixed(1)}`);
+      }
+      tPts.push(`L${(HW - HMR).toFixed(1)},${yTemp(rightEdge.motor_temp_c).toFixed(1)}`);
+      cPts.push(`L${(HW - HMR).toFixed(1)},${yCurr(rightEdge.motor_current_a).toFixed(1)}`);
+      hwSvg.querySelector("[data-role='tempPath']").setAttribute("d", tPts.join(" "));
+      hwSvg.querySelector("[data-role='currPath']").setAttribute("d", cPts.join(" "));
+    }
+  }
+}
+
+function startLiveRafLoop() {
+  if (state.liveRafId || prefersReducedMotion()) return;
+  state.liveLastNow = performance.now();
+  const fs = 50.0;
+  const targetLagSamples = 11.0; // ~220ms jitter cushion inside zero-phase Butterworth interior
+
+  const tickRaf = (now) => {
+    if (!state.liveSource) {
+      state.liveRafId = null;
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0, (now - state.liveLastNow) / 1000));
+    state.liveLastNow = now;
+
+    if (state.liveMaxK > 0) {
+      const lag = state.liveMaxK - state.liveHeadK;
+      // Soft PLL rate lock (0.85x..1.20x) keeps playhead gliding smoothly without sudden jumps
+      const rate = 1.0 + Math.max(-0.15, Math.min(0.20, (lag - targetLagSamples) * 0.04));
+      state.liveHeadK = Math.min(state.liveMaxK, state.liveHeadK + dt * fs * rate);
+      drawContinuousLiveWaveforms(state.liveHeadK);
+    }
+    state.liveRafId = requestAnimationFrame(tickRaf);
+  };
+  state.liveRafId = requestAnimationFrame(tickRaf);
 }
 
 function renderAi3RingGauges(jh) {
@@ -677,36 +980,51 @@ function renderAi3RingGauges(jh) {
   ];
   const r = 28;
   const circ = 2 * Math.PI * r;
+  const container = document.getElementById("overview-ring-gauges");
 
-  document.getElementById("overview-ring-gauges").innerHTML = joints
-    .map(([jk, label]) => {
-      const info = jh[jk] || {};
-      const rawScore = info.score ?? info.health_score_pct ?? info.health_score ?? 93;
-      const pct = Math.max(0, Math.min(100, Number(rawScore) || 0));
-      const errActive = (info.unsafe_error_codes || []).length > 0;
-      const status = String(info.status || (pct >= 75 ? "Healthy" : pct >= 40 ? "Inspect" : "Critical"));
-
-      let strokeColor = "var(--green-ok)";
-      if (errActive || pct < 40 || status === "Critical") strokeColor = "var(--red-hold)";
-      else if (pct < 75 || status === "Inspect") strokeColor = "var(--accent-orange)";
-
-      const offset = circ * (1 - pct / 100);
-      const tip = `${label}: ${fmt(pct, 0)}% (${status}) · Peak ${fmt(info.peak_temp_c ?? 41, 1)} °C, ${fmt(info.peak_current_a ?? 5.2, 1)} A`;
-
-      return `
-        <div class="ring-gauge-item" data-open-drawer="gait" data-tip="${esc(tip)}">
+  // Mount persistent SVG rings once so stroke-dashoffset & numbers animate in-place without tooltip loss
+  if (!container.querySelector("[data-joint='hip_l']")) {
+    container.innerHTML = joints
+      .map(
+        ([jk, label]) => `
+        <div class="ring-gauge-item" data-joint="${jk}" data-open-drawer="gait" data-tip="">
           <div class="ring-label">${esc(label)}</div>
-          <svg width="70" height="70" viewBox="0 0 70 70">
-            <circle cx="35" cy="35" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="5"/>
-            <circle cx="35" cy="35" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="5" stroke-linecap="round"
-              stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" transform="rotate(-90 35 35)"/>
-            <text x="35" y="39" text-anchor="middle" fill="var(--text-main)" font-size="13.5" font-weight="720">${fmt(pct, 0)}%</text>
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="5"/>
+            <circle class="ring-progress-arc" data-role="arc" cx="36" cy="36" r="${r}" fill="none" stroke="var(--green-ok)" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 36 36)"/>
+            <text data-role="pct" x="36" y="40" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="600">93%</text>
           </svg>
-          <span class="ring-sub">${esc(status)}</span>
+          <span class="ring-sub" data-role="status">Healthy</span>
         </div>
-      `;
-    })
-    .join("");
+      `
+      )
+      .join("");
+  }
+
+  joints.forEach(([jk, label]) => {
+    const info = jh[jk] || {};
+    const rawScore = info.score ?? info.health_score_pct ?? info.health_score ?? 93;
+    const pct = Math.max(0, Math.min(100, Number(rawScore) || 0));
+    const errActive = (info.unsafe_error_codes || []).length > 0;
+    const status = String(info.status || (pct >= 75 ? "Healthy" : pct >= 40 ? "Inspect" : "Critical"));
+
+    let strokeColor = "var(--green-ok)";
+    if (errActive || pct < 40 || status === "Critical") strokeColor = "var(--red-hold)";
+    else if (pct < 75 || status === "Inspect") strokeColor = "var(--accent-orange)";
+
+    const offset = circ * (1 - pct / 100);
+    const tip = `${label}: ${fmt(pct, 0)}% (${status}) · Peak ${fmt(info.peak_temp_c ?? 41, 1)} °C, ${fmt(info.peak_current_a ?? 4.5, 1)} A`;
+
+    const card = container.querySelector(`[data-joint='${jk}']`);
+    if (!card) return;
+    card.setAttribute("data-tip", tip);
+    const arc = card.querySelector("[data-role='arc']");
+    arc.setAttribute("stroke", strokeColor);
+    arc.setAttribute("stroke-dashoffset", offset.toFixed(2));
+    tweenNumber(card.querySelector("[data-role='pct']"), Math.round(pct), { decimals: 0, suffix: "%" });
+    card.querySelector("[data-role='status']").textContent = status;
+  });
 }
 
 /* ---------- Structured AI 5 Clinical Brief Renderer (Zero Raw Markdown Wall) ---------- */
@@ -787,6 +1105,20 @@ function renderStructuredAi5Brief(markdown) {
 
 async function loadClinicalReport(useCache = true) {
   const body = document.getElementById("ai5-report-body");
+  const cachedBtn = document.getElementById("run-cached-report-btn");
+  const liveBtn = document.getElementById("run-live-report-btn");
+  const activeBtn = useCache ? cachedBtn : liveBtn;
+  const origLabel = activeBtn ? activeBtn.textContent : "";
+
+  state.isSynthesizing = true;
+  updateSignalOrbState();
+  [cachedBtn, liveBtn].forEach((b) => {
+    if (!b) return;
+    b.disabled = true;
+    b.setAttribute("aria-busy", "true");
+  });
+  if (activeBtn) activeBtn.textContent = useCache ? "Loading..." : "Synthesizing...";
+
   body.innerHTML = `<div class="muted-state">${useCache ? "Loading structured brief..." : "Synthesizing live Qwen2.5 brief..."}</div>`;
   try {
     const res = await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/report`, {
@@ -806,6 +1138,15 @@ async function loadClinicalReport(useCache = true) {
     renderCitationsDetail();
   } catch (err) {
     body.innerHTML = `<div class="muted-state">Summary unavailable: ${esc(err.message)}</div>`;
+  } finally {
+    state.isSynthesizing = false;
+    [cachedBtn, liveBtn].forEach((b) => {
+      if (!b) return;
+      b.disabled = false;
+      b.removeAttribute("aria-busy");
+    });
+    if (activeBtn) activeBtn.textContent = origLabel;
+    updateSignalOrbState();
   }
 }
 
@@ -858,7 +1199,7 @@ function renderAssessmentsDrawer() {
       return `
         <div class="detail-box">
           <div class="detail-box-top"><span>${esc(meta.label)}</span>${pill}</div>
-          <div class="detail-box-val">${esc(fmt(latest[k], meta.dec))} <small style="font-size:11.5px;color:var(--text-muted)">${esc(meta.maxLabel)}</small></div>
+          <div class="detail-box-val">${esc(fmt(latest[k], meta.dec))} <small style="font-size:12px;color:var(--text-muted)">${esc(meta.maxLabel)}</small></div>
           <div class="detail-box-sub">${esc(sub)}</div>
         </div>
       `;
@@ -890,7 +1231,7 @@ function renderAssessmentsDrawer() {
 function renderGaitDrawer(data) {
   const gs = (data && data.gait_summary) || {};
   document.getElementById("drawer-gait-metrics").innerHTML = `
-    <div class="detail-box"><div class="detail-box-top"><span>Stepping Cadence</span></div><div class="detail-box-val">${fmt(gs.cadence_steps_min, 1)} <small style="font-size:11.5px;color:var(--text-muted)">steps/min</small></div><div class="detail-box-sub">Filtered 8 Hz pace</div></div>
+    <div class="detail-box"><div class="detail-box-top"><span>Stepping Cadence</span></div><div class="detail-box-val">${fmt(gs.cadence_steps_min, 1)} <small style="font-size:12px;color:var(--text-muted)">steps/min</small></div><div class="detail-box-sub">Filtered 8 Hz pace</div></div>
     <div class="detail-box"><div class="detail-box-top"><span>Left / Right Symmetry</span></div><div class="detail-box-val">${fmt(gs.symmetry_index, 1)}%</div><div class="detail-box-sub">${Number(gs.symmetry_index || 0) <= 15 ? "Balanced (<15%)" : "Asymmetry alert (>15%)"}</div></div>
     <div class="detail-box"><div class="detail-box-top"><span>Hip ROM</span></div><div class="detail-box-val">${fmt(gs.hip_rom_deg, 1)}°</div><div class="detail-box-sub">Target &ge; 25°</div></div>
     <div class="detail-box"><div class="detail-box-top"><span>Knee ROM</span></div><div class="detail-box-val">${fmt(gs.knee_rom_deg, 1)}°</div><div class="detail-box-sub">Target &ge; 40°</div></div>
@@ -927,18 +1268,26 @@ function renderGaitDrawer(data) {
   const tBez = buildSmoothBezier(sampled.map((f, i) => ({ x: xOf(i), y: yTemp(Number(f.motor_temp_c || 41)) })), MT + 78, MT + 4);
   const cBez = buildSmoothBezier(sampled.map((f, i) => ({ x: xOf(i), y: yCurr(Number(f.motor_current_a || 5)) })), 200, 128);
 
-  document.getElementById("hw-waveform-wrap").innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
-      <line x1="${ML}" y1="${yTemp(65)}" x2="${W - MR}" y2="${yTemp(65)}" stroke="var(--red-hold)" stroke-dasharray="5,4" stroke-width="1.3"/>
-      <text x="${W - MR}" y="${yTemp(65) - 4}" text-anchor="end" fill="var(--red-hold)" font-size="10.5" font-weight="600">Temp Limit 65 °C</text>
-      <path d="${tBez.line}" fill="none" stroke="var(--accent-sage)" stroke-width="2.4" stroke-linecap="round"/>
-      <text x="${ML}" y="${MT + 10}" fill="var(--text-secondary)" font-size="11" font-weight="600">Motor Temperature (°C)</text>
-      <line x1="${ML}" y1="${yCurr(12)}" x2="${W - MR}" y2="${yCurr(12)}" stroke="var(--accent-orange)" stroke-dasharray="5,4" stroke-width="1.3"/>
-      <text x="${W - MR}" y="${yCurr(12) - 4}" text-anchor="end" fill="var(--accent-orange)" font-size="10.5" font-weight="600">Current Limit 12 A</text>
-      <path d="${cBez.line}" fill="none" stroke="var(--accent-orange)" stroke-width="2.2" stroke-linecap="round"/>
-      <text x="${ML}" y="138" fill="var(--text-secondary)" font-size="11" font-weight="600">Motor Current (A)</text>
-    </svg>
-  `;
+  const hwWrap = document.getElementById("hw-waveform-wrap");
+  let hwSvg = hwWrap.querySelector("svg[data-hw-svg='1']");
+  if (!hwSvg) {
+    hwWrap.innerHTML = `
+      <svg data-hw-svg="1" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Motor temperature and electrical current traces">
+        <line x1="${ML}" y1="${yTemp(65)}" x2="${W - MR}" y2="${yTemp(65)}" stroke="var(--red-hold)" stroke-dasharray="5,4" stroke-width="1.3"/>
+        <text x="${W - MR}" y="${yTemp(65) - 4}" text-anchor="end" fill="var(--red-hold)" font-size="12" font-weight="500">Temp Limit 65 °C</text>
+        <path data-role="tempPath" fill="none" stroke="var(--accent-sage)" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="${ML}" y="${MT + 12}" fill="var(--text-secondary)" font-size="12" font-weight="600">Motor Temperature (°C)</text>
+        <line x1="${ML}" y1="${yCurr(12)}" x2="${W - MR}" y2="${yCurr(12)}" stroke="var(--accent-orange)" stroke-dasharray="5,4" stroke-width="1.3"/>
+        <text x="${W - MR}" y="${yCurr(12) - 4}" text-anchor="end" fill="var(--accent-orange)" font-size="12" font-weight="500">Current Limit 12 A</text>
+        <path data-role="currPath" fill="none" stroke="var(--accent-orange)" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="${ML}" y="140" fill="var(--text-secondary)" font-size="12" font-weight="600">Motor Current (A)</text>
+      </svg>
+    `;
+    hwSvg = hwWrap.querySelector("svg[data-hw-svg='1']");
+  }
+  if (state.liveSource && !prefersReducedMotion()) return;
+  hwSvg.querySelector("[data-role='tempPath']").setAttribute("d", tBez.line);
+  hwSvg.querySelector("[data-role='currPath']").setAttribute("d", cBez.line);
 }
 
 async function loadHardwareDiagnostics() {
@@ -968,7 +1317,8 @@ async function loadHardwareDiagnostics() {
 }
 
 function renderPrecautionsAndPlans() {
-  const alerts = state.overview.alerts || [];
+  if (!state.overview) return;
+  const alerts = getActiveAlerts();
   const alertsBox = document.getElementById("safety-alerts-box");
   if (!alerts.length && !state.overview.t6_vigil) {
     alertsBox.innerHTML = `<div class="precaution-card precaution-ok"><div class="precaution-head"><span>Cleared for Supervised Exoskeleton Session</span><span class="pill pill-green">Clear</span></div><div class="precaution-body">No contraindications, spasticity holds, or actuator alerts triggered.</div></div>`;
@@ -984,15 +1334,15 @@ function renderPrecautionsAndPlans() {
     alertsBox.innerHTML = htmlStr;
   }
 
-  const gate = state.overview.plan_gate || { allowed_plans: [], blocked_plans: [] };
+  const gate = getActivePlanGate();
   const allowed = gate.allowed_plans || [];
   const blocked = gate.blocked_plans || [];
   if (allowed.length && (!state.selectedPlanName || !allowed.some((p) => p.name === state.selectedPlanName))) {
     state.selectedPlanName = allowed[0].name;
     document.getElementById("signoff-plan").value = allowed[0].name;
   }
-  const allowedHtml = allowed.map((p) => `<button type="button" class="plan-option ${p.name === state.selectedPlanName ? "selected" : ""}" data-plan-name="${esc(p.name)}"><div class="plan-option-top"><span>${esc(p.name)}</span><span class="pill pill-green">Eligible</span></div><div class="plan-option-sub">${esc(p.fitt)}</div></button>`).join("");
-  const blockedHtml = blocked.length ? `<div class="muted-state" style="font-size:11.5px;padding-top:2px;"><strong>On hold (${blocked.length}):</strong> ${esc(blocked.map((b) => b.name).join(" · "))}</div>` : "";
+  const allowedHtml = allowed.map((p) => `<button type="button" class="plan-option ${p.name === state.selectedPlanName ? "selected" : ""}" data-plan-name="${esc(p.name)}"><div class="plan-option-top"><span>${esc(p.name)}</span><span class="pill pill-green">Eligible</span></div><div class="plan-option-sub">${esc(p.fitt || p.evidence_note || "")}</div></button>`).join("");
+  const blockedHtml = blocked.length ? `<div class="muted-state" style="font-size:12px;padding-top:4px;"><strong>On hold (${blocked.length}):</strong> ${esc(blocked.map((b) => b.name).join(" · "))}</div>` : "";
   const planBox = document.getElementById("plan-gate-box");
   planBox.innerHTML = allowedHtml + blockedHtml;
   planBox.querySelectorAll(".plan-option").forEach((btn) => {
@@ -1013,7 +1363,7 @@ function renderClinicalFindingsDrawer() {
   }
   box.innerHTML = findings.map((f) => {
     const papers = (f.supporting_evidence || []).map((e) => `<li><strong>${esc(e.title)}</strong> (${esc(e.journal)}, ${esc(e.year)}) · DOI: ${esc(e.doi)}</li>`).join("");
-    return `<div class="precaution-card"><div class="precaution-head"><span>${esc(f.title)}</span><span class="pill pill-soft">${esc(f.threshold_reference || "")}</span></div><div class="precaution-body"><div><strong>Hypothesis:</strong> ${esc((f.clinical_hypotheses || [])[0] || "—")}</div><div style="margin-top:4px;"><strong>Physio Focus:</strong> ${esc((f.physiotherapy_focus_options || [])[0] || "—")}</div>${papers ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:11.5px;color:var(--text-secondary)">${papers}</ul>` : ""}</div></div>`;
+    return `<div class="precaution-card"><div class="precaution-head"><span>${esc(f.title)}</span><span class="pill pill-soft">${esc(f.threshold_reference || "")}</span></div><div class="precaution-body"><div><strong>Hypothesis:</strong> ${esc((f.clinical_hypotheses || [])[0] || "—")}</div><div style="margin-top:4px;"><strong>Physio Focus:</strong> ${esc((f.physiotherapy_focus_options || [])[0] || "—")}</div>${papers ? `<ul style="margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--text-secondary)">${papers}</ul>` : ""}</div></div>`;
   }).join("");
 }
 
@@ -1049,12 +1399,18 @@ function renderSignoffHistory() {
     const st = String(r.clinician_status || "").toLowerCase();
     const pillCls = st === "approved" ? "pill-green" : st === "rejected" ? "pill-red" : "pill-amber";
     const label = st === "approved" ? "Approved" : st === "rejected" ? "Held" : "Modified";
-    return `<div class="precaution-card"><div class="precaution-head"><span>${esc(r.recommended_plan || "Therapy Plan")}</span><span class="pill ${pillCls}">${label}</span></div><div class="precaution-body">${r.clinician_notes ? `<div>${esc(r.clinician_notes)}</div>` : ""}<div class="muted-state" style="font-size:11px;margin-top:3px;">${esc(String(r.created_at || "").slice(0, 16).replace("T", " "))}</div></div></div>`;
+    return `<div class="precaution-card"><div class="precaution-head"><span>${esc(r.recommended_plan || "Therapy Plan")}</span><span class="pill ${pillCls}">${label}</span></div><div class="precaution-body">${r.clinician_notes ? `<div>${esc(r.clinician_notes)}</div>` : ""}<div class="muted-state" style="font-size:12px;margin-top:4px;">${esc(String(r.created_at || "").slice(0, 16).replace("T", " "))}</div></div></div>`;
   }).join("");
 }
 
 async function saveSignoff() {
+  const btn = document.getElementById("save-signoff-btn");
   const feedback = document.getElementById("signoff-feedback");
+  if (!state.selectedId || btn.disabled) return;
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
+  btn.textContent = "Saving Sign-Off...";
   feedback.textContent = "Saving...";
   try {
     await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/signoff`, {
@@ -1075,26 +1431,46 @@ async function saveSignoff() {
     setTimeout(() => { if (feedback.textContent === "Sign-off recorded") feedback.textContent = ""; }, 3500);
   } catch (err) {
     feedback.textContent = `Save failed: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.textContent = origLabel;
   }
 }
 
 async function runRagSearch() {
   const q = document.getElementById("rag-query-input").value.trim();
   const box = document.getElementById("rag-results-box");
-  if (!q) return;
+  const btn = document.getElementById("rag-search-btn");
+  if (!q || btn.disabled) return;
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
+  btn.textContent = "Searching...";
   box.innerHTML = `<div class="muted-state">Searching peer-reviewed SCI studies...</div>`;
   try {
     const res = await apiJson(`/api/rag/search?q=${encodeURIComponent(q)}&k=4`);
-    box.innerHTML = (res.hits || []).map((h) => `<div class="precaution-card"><div class="precaution-head"><span>${esc(h.title)}</span><span class="pill pill-sage">${esc(h.journal_quartile)} · ${esc(h.year)}</span></div><div class="precaution-body"><div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px;">DOI: ${esc(h.doi)} · ${esc(h.section)}</div>${esc(String(h.text || "").slice(0, 260))}...</div></div>`).join("");
+    box.innerHTML = (res.hits || []).map((h) => `<div class="precaution-card"><div class="precaution-head"><span>${esc(h.title)}</span><span class="pill pill-sage">${esc(h.journal_quartile)} · ${esc(h.year)}</span></div><div class="precaution-body"><div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">DOI: ${esc(h.doi)} · ${esc(h.section)}</div>${esc(String(h.text || "").slice(0, 260))}...</div></div>`).join("");
   } catch (err) {
     box.innerHTML = `<div class="muted-state">Search unavailable: ${esc(err.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.textContent = origLabel;
   }
 }
 
 async function runQaCopilot() {
   const q = document.getElementById("qa-question-input").value.trim();
   const box = document.getElementById("qa-answer-box");
-  if (!q || !state.selectedId) return;
+  const btn = document.getElementById("qa-ask-btn");
+  if (!q || !state.selectedId || btn.disabled) return;
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
+  btn.textContent = "Thinking...";
+  state.isSynthesizing = true;
+  updateSignalOrbState();
   box.innerHTML = `<div class="muted-state">Reviewing ${esc(state.selectedId)}'s chart and verified studies...</div>`;
   try {
     const res = await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/copilot`, {
@@ -1103,10 +1479,135 @@ async function runQaCopilot() {
       body: JSON.stringify({ question: q, use_cache: true }),
     });
     const txt = String(res.answer_markdown || res.report_markdown || "");
-    box.innerHTML = txt.split("\n").map((l) => (l.startsWith("### ") ? `<h4 style="margin:8px 0 3px;color:var(--accent-orange)">${esc(l.slice(4))}</h4>` : `<div>${esc(l)}</div>`)).join("");
+    box.innerHTML = txt.split("\n").map((l) => (l.startsWith("### ") ? `<h4 style="margin:8px 0 4px;color:var(--accent-orange)">${esc(l.slice(4))}</h4>` : `<div>${esc(l)}</div>`)).join("");
   } catch (err) {
     box.innerHTML = `<div class="muted-state">Assistant unavailable: ${esc(err.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.textContent = origLabel;
+    state.isSynthesizing = false;
+    updateSignalOrbState();
   }
+}
+
+function stopLiveStream() {
+  const wasLive = Boolean(state.liveSource || state.liveSafety);
+  if (state.liveRafId) {
+    cancelAnimationFrame(state.liveRafId);
+    state.liveRafId = null;
+  }
+  if (state.liveSource) {
+    state.liveSource.close();
+    state.liveSource = null;
+  }
+  state.liveSamples.clear();
+  state.liveMaxK = -1;
+  state.liveHeadK = 0;
+  state.liveSafety = null;
+  const btn = document.getElementById("live-stream-btn");
+  if (btn) {
+    btn.classList.remove("btn-live-active");
+    btn.textContent = "Live Stream";
+  }
+  if (wasLive && state.overview) {
+    syncClearanceBanner();
+    renderPrecautionsAndPlans();
+    renderAiInsightCard();
+  }
+  updateSignalOrbState();
+}
+
+function toggleLiveStream() {
+  if (state.liveSource) {
+    stopLiveStream();
+    loadScenarioReplay(state.scenarioKey || "normal", {
+      isPatientRecording: Boolean(state.overview && state.overview.has_patient_telemetry),
+    });
+    return;
+  }
+  if (!state.selectedId) return;
+
+  const btn = document.getElementById("live-stream-btn");
+  btn.classList.add("btn-live-active");
+  btn.textContent = "Stop Live";
+
+  const gaitPill = document.getElementById("gait-source-pill");
+  const motorPill = document.getElementById("motor-source-pill");
+  if (gaitPill) {
+    gaitPill.className = "pill pill-sage";
+    gaitPill.textContent = "LIVE STREAM (SIM)";
+  }
+  if (motorPill) {
+    motorPill.className = "pill pill-sage";
+    motorPill.textContent = "LIVE STREAM (SIM)";
+  }
+
+  state.liveSamples.clear();
+  state.liveMaxK = -1;
+  state.liveHeadK = 0;
+  const es = new EventSource(`/api/telemetry/live-stream?patient_id=${encodeURIComponent(state.selectedId)}`);
+  state.liveSource = es;
+  updateSignalOrbState();
+  es.onmessage = (ev) => {
+    try {
+      const data = JSON.parse(ev.data);
+      state.replayData = data;
+      const incoming = data.frames || [];
+      // Upsert interior settled Butterworth frames (skip last 2 edge-settling samples unless initializing)
+      const usableEnd = state.liveMaxK < 0 ? incoming.length : Math.max(0, incoming.length - 2);
+      for (let i = 0; i < usableEnd; i++) {
+        const f = incoming[i];
+        const k = f.k !== undefined ? Number(f.k) : i;
+        state.liveSamples.set(k, f);
+        if (k > state.liveMaxK) state.liveMaxK = k;
+      }
+      if (state.liveSamples.size > 480) {
+        const cutoff = state.liveMaxK - 450;
+        for (const k of state.liveSamples.keys()) {
+          if (k < cutoff) state.liveSamples.delete(k);
+        }
+        state.liveMinK = cutoff;
+      }
+      if (state.liveHeadK <= 0 || state.liveMaxK - state.liveHeadK > 80) {
+        state.liveHeadK = Math.max(0, state.liveMaxK - 11);
+      }
+
+      if (data.live_clearance) {
+        const prevKey = state.liveSafety
+          ? `${state.liveSafety.clearance.level}:${(state.liveSafety.alerts || []).map((a) => a.id).join(",")}`
+          : "";
+        const nextKey = `${data.live_clearance.level}:${(data.live_alerts || []).map((a) => a.id).join(",")}`;
+        state.liveSafety = {
+          alerts: data.live_alerts || [],
+          clearance: data.live_clearance,
+          plan_gate: data.live_plan_gate || null,
+        };
+        if (prevKey !== nextKey) {
+          syncClearanceBanner();
+          renderPrecautionsAndPlans();
+          renderAiInsightCard();
+        }
+      }
+
+      if (prefersReducedMotion()) {
+        renderSmoothSteppingCard(data);
+      } else {
+        updateSteppingHeaderAndChips(data);
+        startLiveRafLoop();
+      }
+      renderAi3RingGauges(data.joint_health || {});
+      if (!document.getElementById("detail-drawer").classList.contains("hidden")) {
+        renderGaitDrawer(data);
+      }
+      updateHeroReadinessScore();
+    } catch (_err) {
+      // Ignore malformed tick
+    }
+  };
+  es.onerror = () => {
+    stopLiveStream();
+  };
 }
 
 async function boot() {
@@ -1118,8 +1619,9 @@ async function boot() {
 
   document.getElementById("showcase-only-toggle").addEventListener("change", renderPatientList);
   document.getElementById("patient-search").addEventListener("input", renderPatientList);
-  document.getElementById("cockpit-scenario-select").addEventListener("change", (e) => loadScenarioReplay(e.target.value));
-  document.getElementById("drawer-scenario-select").addEventListener("change", (e) => loadScenarioReplay(e.target.value));
+  document.getElementById("live-stream-btn").addEventListener("click", toggleLiveStream);
+  document.getElementById("cockpit-scenario-select").addEventListener("change", (e) => loadScenarioReplay(e.target.value, { isPatientRecording: false }));
+  document.getElementById("drawer-scenario-select").addEventListener("change", (e) => loadScenarioReplay(e.target.value, { isPatientRecording: false }));
   document.getElementById("run-cached-report-btn").addEventListener("click", () => loadClinicalReport(true));
   document.getElementById("run-live-report-btn").addEventListener("click", () => loadClinicalReport(false));
   document.getElementById("save-signoff-btn").addEventListener("click", saveSignoff);
@@ -1130,7 +1632,6 @@ async function boot() {
   state.patients = pData.patients || [];
   const defaultPid = (state.patients.find((p) => p.patient_id === "EXOSTIM_S01") || state.patients[0])?.patient_id;
   if (defaultPid) await selectPatient(defaultPid);
-  await loadScenarioReplay("normal");
 }
 
 boot();

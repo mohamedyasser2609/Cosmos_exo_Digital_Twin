@@ -13,22 +13,27 @@ unifying:
 
 from __future__ import annotations
 
+import asyncio
 import json
+import math
+import random
 import sqlite3
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, AsyncIterator, Literal
 
+import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.ai.a2_data import A2DataLoader
 from src.ai.a2_service import A2Service
 from src.clinical.diagnosis_support import diagnose_patient_from_db
+from src.clinical.safety_rules import check_patient, filter_safe_plans
 from src.gait.unity_bridge import build_demo_bundle, build_unity_payload
 from src.maintenance.motor_health import score_joint_health
 from src.rag.copilot import ask_clinical_copilot, generate_clinical_report
@@ -37,6 +42,7 @@ from src.ui.data_access import (
     DEFAULT_DB_PATH,
     DEFAULT_LIMITS_PATH,
     SHOWCASE_PATIENT_LABELS,
+    WEEK1_SAMPLE_FITT_PLANS,
     compute_day1_prior_bands,
     compute_mcid_deltas,
     list_active_sci_patients,
@@ -158,6 +164,11 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         else:
             clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
 
+        patient_telem = bundle.get("patient_telemetry") or []
+        patient_telem_sid = None
+        if patient_telem:
+            patient_telem_sid = str(patient_telem[-1].get("session_id") or "") or None
+
         return {
             **bundle,
             "clearance": clearance,
@@ -165,6 +176,8 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             "day1_prior_bands": day1_bands,
             "day1_prior_bands_sham": day1_bands_sham,
             "ai2_forecast": ai2_forecast,
+            "has_patient_telemetry": bool(patient_telem_sid),
+            "patient_telemetry_session_id": patient_telem_sid,
             "requires_clinician_signoff": True,
         }
 
@@ -310,6 +323,168 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         payload = build_unity_payload(df, scenario_id=scenario_key)
         health = _safe_score_joints(df)
         return {**payload, "joint_health": health, "source_tag": "simulated_prototype_bench"}
+
+    @app.get("/api/telemetry/live-stream")
+    async def get_live_telemetry_stream(
+        patient_id: str = Query(default="EXOSTIM_S01"),
+        max_ticks: int = Query(default=0, ge=0, le=200),
+        interval_ms: int = Query(default=140, ge=0, le=1000),
+    ) -> StreamingResponse:
+        """
+        Stream realistic rolling 50 Hz exoskeleton gait + motor telemetry over SSE,
+        running live AI 1 (DSP), AI 3 (motor health), and AI 4 (safety) per tick.
+        """
+        pid = _require_pid(patient_id)
+        try:
+            bundle = load_single_sci_patient_bundle(pid, db_path=_db())
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+        assessments = bundle.get("assessments") or []
+        latest_assess = assessments[-1] if assessments else {}
+        max_mas = max(
+            (float(a["mas_score"]) for a in assessments if a.get("mas_score") is not None),
+            default=None,
+        )
+        assess_for_safety = dict(latest_assess)
+        if max_mas is not None and (
+            assess_for_safety.get("mas_score") is None or float(assess_for_safety["mas_score"]) < max_mas
+        ):
+            assess_for_safety["mas_score"] = max_mas
+        mas = float(assess_for_safety.get("mas_score") or 0.0)
+        lems = float(latest_assess.get("lems") or 30.0)
+        profile = bundle.get("profile") or {}
+        t6_vigil = bool(bundle.get("t6_vigil"))
+
+        async def _event_generator() -> AsyncIterator[str]:
+            fs = 50.0
+            window_len = 250  # 5.0 seconds @ 50 Hz rolling DSP window
+            chunk_n = 7       # 7 samples @ 50 Hz = 0.140s exact 1:1 real-time match with interval_ms=140
+            sample_idx = 0
+            phase_l = 0.0     # Incremental phase integration prevents t * f'(t) frequency explosion
+            rng = random.Random()
+            # 1 stride = 2 steps -> 0.82 Hz = 98.4 steps/min (or 0.70 Hz = 84.0 steps/min for low LEMS)
+            base_stride_hz = 0.70 if lems < 20 else 0.82
+            base_temp = 38.8 + (1.4 if mas >= 3.0 else 0.0)
+            asym_bias = 0.14 if mas >= 3.0 else 0.02
+
+            # Seed initial 5-second rolling buffer
+            buf: list[dict[str, Any]] = []
+
+            def _thermal_envelope(tick: int) -> float:
+                """Smooth 0..1 thermal fault envelope (ticks 32..45 of a 120-tick cycle) so recovery clears cleanly."""
+                pos = tick % 120
+                if pos < 31 or pos > 48:
+                    return 0.0
+                if pos < 33:
+                    return (pos - 31) / 2.0
+                if pos <= 43:
+                    return 1.0
+                return max(0.0, (48 - pos) / 5.0)
+
+            def _make_sample(idx: int, tick: int) -> dict[str, Any]:
+                nonlocal phase_l
+                t = idx / fs
+                stride_hz = base_stride_hz + 0.025 * math.sin(tick * 0.14)
+                phase_l = (phase_l + (stride_hz / fs)) % 1.0
+                ph_l = phase_l
+                ph_r = (ph_l + 0.5) % 1.0
+
+                # Realistic gait angles + mild breath/noise
+                rom_scale = 0.84 if mas >= 3.0 else 1.0
+                hip_l = 6.0 + 18.0 * rom_scale * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.5, 0.5)
+                hip_r = 6.0 + 18.0 * math.cos(2.0 * math.pi * ph_r) + rng.uniform(-0.5, 0.5)
+                knee_l = 4.0 + (48.0 * rom_scale) * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
+                knee_r = 4.0 + 54.0 * math.exp(-0.5 * ((ph_r - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
+
+                stance_l = min(0.74, 0.60 + asym_bias + 0.015 * math.sin(tick * 0.18))
+                stance_r = 0.60 - asym_bias * 0.5
+                fp_l = 610.0 * math.sin(math.pi * ph_l / stance_l) if ph_l < stance_l else 0.0
+                fp_r = 610.0 * math.sin(math.pi * ph_r / stance_r) if ph_r < stance_r else 0.0
+
+                # Calibrated to AI 3 normal 0..360 h bench envelope (~38.5-41.5 C, ~3.6-4.7 A -> ~92-94% Healthy)
+                env = _thermal_envelope(tick)
+                temp = base_temp + 1.2 * math.sin(tick * 0.12) + (29.0 * env) + rng.uniform(-0.22, 0.22)
+                curr = 3.55 + 1.05 * abs(math.sin(2.0 * math.pi * ph_l)) + (7.8 * env) + rng.uniform(-0.10, 0.10)
+                err = "WARN_THERMAL_DRIFT" if temp > 65.0 else ("WARN_OVERCURRENT" if curr > 12.0 else "NONE")
+
+                return {
+                    "patient_id": pid,
+                    "session_id": f"{pid}_LIVE_STREAM",
+                    "timestamp_sec": round(t, 3),
+                    "robot_hip_angle_l_deg": round(hip_l, 2),
+                    "robot_hip_angle_r_deg": round(hip_r, 2),
+                    "robot_knee_angle_l_deg": round(knee_l, 2),
+                    "robot_knee_angle_r_deg": round(knee_r, 2),
+                    "foot_pressure_l_n": round(fp_l, 1),
+                    "foot_pressure_r_n": round(fp_r, 1),
+                    "motor_temp_c": round(temp, 2),
+                    "motor_current_a": round(curr, 2),
+                    "error_code": err,
+                    "sample_idx": idx,
+                    "provenance": "simulated",
+                }
+
+            for _ in range(window_len):
+                buf.append(_make_sample(sample_idx, 0))
+                sample_idx += 1
+
+            tick = 1
+            while True:
+                for _ in range(chunk_n):
+                    buf.append(_make_sample(sample_idx, tick))
+                    sample_idx += 1
+                if len(buf) > window_len:
+                    buf = buf[-window_len:]
+
+                df = pd.DataFrame(buf)
+                payload = build_unity_payload(df, scenario_id=f"{pid}_live", label=f"Live Stream · {pid}")
+                # Attach monotonic 50 Hz sample index 'k' and timestamp 'ts' so browser interpolates at 60fps
+                k_col = df["sample_idx"].tolist()
+                ts_col = df["timestamp_sec"].tolist()
+                for i_f, frame in enumerate(payload["frames"]):
+                    frame["k"] = int(k_col[i_f])
+                    frame["ts"] = float(ts_col[i_f])
+                health = _safe_score_joints(df)
+                live_alerts = check_patient(
+                    profile=profile,
+                    latest_assessment=assess_for_safety,
+                    gait_metrics=payload["gait_summary"],
+                    telemetry=buf,
+                    limits_path=DEFAULT_LIMITS_PATH,
+                )
+                live_plan_gate = filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, live_alerts)
+                if any(a.get("blocks_exoskeleton") for a in live_alerts):
+                    live_clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
+                elif live_alerts or t6_vigil:
+                    live_clearance = {"level": "caution", "label": "PROCEED WITH PRECAUTIONS"}
+                else:
+                    live_clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
+
+                packet = {
+                    "tick": tick,
+                    "patient_id": pid,
+                    "sampling_hz": payload["sampling_hz"],
+                    "gait_summary": payload["gait_summary"],
+                    "frames": payload["frames"],
+                    "joint_health": health,
+                    "live_alerts": live_alerts,
+                    "live_clearance": live_clearance,
+                    "live_plan_gate": live_plan_gate,
+                    "source_tag": "live_stream_simulated",
+                }
+                yield f"data: {json.dumps(packet)}\n\n"
+                if max_ticks and tick >= max_ticks:
+                    break
+                tick += 1
+                if interval_ms > 0:
+                    await asyncio.sleep(interval_ms / 1000.0)
+
+        return StreamingResponse(
+            _event_generator(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     @app.get("/api/hardware/overview")
     def get_hardware_overview() -> dict[str, Any]:

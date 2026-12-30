@@ -7,24 +7,30 @@
   <link rel="stylesheet" href="/static/app.css" />
 </head>
 <body>
-  <!-- Sculptural Warm Orange Heat + Sage-Emerald Ambient Shapes for True Glass Refraction -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-shape shape-orange"></div>
-    <div class="ambient-shape shape-amber-ribbon"></div>
-    <div class="ambient-shape shape-emerald"></div>
-    <div class="ambient-shape shape-teal-beam"></div>
-  </div>
+  <div class="app-stage">
+    <!-- Sculptural Warm Orange Heat + Sage-Emerald Ambient Shapes for True Glass Refraction -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-shape shape-orange"></div>
+      <div class="ambient-shape shape-amber-ribbon"></div>
+      <div class="ambient-shape shape-emerald"></div>
+      <div class="ambient-shape shape-teal-beam"></div>
+    </div>
 
-  <div class="app-shell">
-    <!-- Frosted Glass Left Sidebar -->
-    <aside class="sidebar glass-panel">
-      <div class="brand-block">
-        <div class="brand-mark" aria-hidden="true">&#10033;</div>
-        <div>
-          <div class="brand-title">Cosmos Bionics</div>
-          <div class="brand-sub">SCI Rehab Digital Twin</div>
+    <div class="app-shell">
+      <!-- Frosted Glass Left Sidebar -->
+      <aside class="sidebar glass-panel">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="4.5" r="2.2" stroke="currentColor" stroke-width="1.8" />
+              <path d="M6 9.5h8M10 6.8v5.4M10 12.2l-3.2 4.3M10 12.2l3.2 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Cosmos Bionics</div>
+            <div class="brand-sub">SCI Rehab Digital Twin</div>
+          </div>
         </div>
-      </div>
 
       <nav class="nura-nav" aria-label="Clinical sections">
         <button type="button" class="nura-nav-item active" id="nav-overview-btn">
@@ -64,6 +70,7 @@
           type="search"
           id="patient-search"
           class="glass-input"
+          aria-label="Filter patients by ID, injury level, or AIS grade"
           placeholder="Filter patient, level, AIS..."
         />
 
@@ -90,6 +97,7 @@
           <input
             type="search"
             id="top-search-input"
+            aria-label="Search peer-reviewed SCI studies, precautions, or clinical topics"
             placeholder="Search peer-reviewed SCI studies, precautions, or clinical topics..."
           />
         </form>
@@ -148,7 +156,7 @@
                   <h2 id="overview-chart-title">Leg Strength &amp; 8-Week Forecast</h2>
                   <p id="overview-chart-sub" class="feature-sub">Observed visits + N=1 projected trajectory</p>
                 </div>
-                <button type="button" class="corner-circle-btn" data-open-drawer="assessments" title="Expand scales &amp; prior ranges">&nearr;</button>
+                <button type="button" class="card-action-link" data-open-drawer="assessments" title="Expand scales &amp; prior ranges">Scales &rarr;</button>
               </div>
               <div id="overview-trajectory-chart" class="feature-chart-stage"></div>
               <div id="trajectory-chips" class="feature-bottom-chips"></div>
@@ -158,17 +166,22 @@
             <article class="glass-card tint-peach-card chart-feature-card">
               <div class="feature-card-head">
                 <div>
-                  <h2>Stepping Symmetry</h2>
+                  <div class="title-with-pill">
+                    <h2>Stepping Symmetry</h2>
+                    <span class="pill pill-amber" id="gait-source-pill">Simulated Demo</span>
+                  </div>
                   <p id="gait-sub-caption" class="feature-sub">Left &amp; right knee flexion smoothness</p>
                 </div>
                 <div class="feature-controls" data-no-drawer>
+                  <button type="button" id="live-stream-btn" class="btn btn-glass btn-sm" title="Stream live synthetic 50 Hz data for this patient">
+                    Live Stream
+                  </button>
                   <select id="cockpit-scenario-select" class="glass-select" aria-label="Preview session scenario">
                     <option value="normal">Normal Walk</option>
                     <option value="asymmetry">Asymmetry</option>
                     <option value="fatigue">Fatigue</option>
                     <option value="thermal">Overheating</option>
                   </select>
-                  <button type="button" class="corner-circle-btn" data-open-drawer="gait" title="Expand motor &amp; gait details">&nearr;</button>
                 </div>
               </div>
               <div id="gait-waveform-wrap" class="feature-chart-stage"></div>
@@ -180,10 +193,13 @@
           <section class="glass-card" aria-label="Exoskeleton Joint Health and Therapy Plans">
             <div class="card-head-clean">
               <div>
-                <h2>Exoskeleton Joint Motors &amp; Therapy Options</h2>
-                <p class="card-sub-clean">AI 3 actuator health rings &amp; safety-screened therapy plans</p>
+                <div class="title-with-pill">
+                  <h2>Exoskeleton Joint Motors &amp; Therapy Options</h2>
+                  <span class="pill pill-amber" id="motor-source-pill">Simulated Demo</span>
+                </div>
+                <p class="card-sub-clean">Actuator health rings &amp; safety-screened therapy plans</p>
               </div>
-              <button type="button" class="corner-circle-btn" data-open-drawer="gait" title="Inspect temperature &amp; current curves">&nearr;</button>
+              <button type="button" class="card-action-link" data-open-drawer="gait" title="Inspect temperature &amp; current curves">Diagnostics &rarr;</button>
             </div>
 
             <div id="overview-ring-gauges" class="ring-gauges-row"></div>
@@ -198,16 +214,17 @@
 
         <!-- RIGHT COLUMN: Dedicated Clinical Insight, Readiness Score, Structured AI 5 & Sign-Off -->
         <aside class="col-right" aria-label="Clinical Decision &amp; Sign-Off">
-          <!-- Top Mini Row: AI Clinical Insight Orb + Exo Readiness Score -->
+          <!-- Top Mini Row: Clinical Insight SignalOrb + Exo Readiness Score -->
           <div class="decision-top-pair">
             <article class="glass-card warm-glass-card ai-insight-card" data-open-drawer="evidence">
               <div class="insight-top">
-                <span class="insight-title">AI Clinical Insight</span>
-                <button type="button" class="corner-circle-btn" data-open-drawer="evidence" aria-label="Open evidence">&nearr;</button>
+                <span class="insight-title">Clinical Insight</span>
+                <span class="card-action-hint">Evidence &rarr;</span>
               </div>
               <div class="insight-body-row">
-                <div class="ai-orb-wrap" aria-hidden="true">
-                  <div class="ai-orb"></div>
+                <div class="signal-orb" id="clinical-signal-orb" data-orb-state="idle" aria-hidden="true">
+                  <span class="signal-orb-ring"></span>
+                  <span class="signal-orb-core"></span>
                 </div>
                 <p id="ai-insight-snippet" class="insight-text">
                   Synthesizing single-patient progress and precautions...
@@ -218,7 +235,6 @@
             <article class="glass-card score-hero-card" data-open-drawer="gait">
               <div class="score-card-top">
                 <span class="score-card-title">Readiness</span>
-                <button type="button" class="corner-circle-btn" data-open-drawer="gait" aria-label="Motor readiness">&nearr;</button>
               </div>
               <div id="hero-score-num" class="score-big-num">93</div>
               <div class="score-pill-wrap">
@@ -231,13 +247,13 @@
           <section class="glass-card ai5-decision-panel">
             <div class="card-head-clean">
               <div>
-                <span class="eyebrow">AI 5 Clinical Synthesis</span>
+                <span class="eyebrow">Clinical Synthesis</span>
                 <h2>Patient Clinical Brief</h2>
               </div>
               <div class="btn-group">
                 <button id="run-cached-report-btn" class="btn btn-glass btn-sm" type="button">Cached</button>
                 <button id="run-live-report-btn" class="btn btn-glass btn-sm" type="button" title="Regenerate with local Qwen2.5">Refresh AI</button>
-                <button type="button" class="corner-circle-btn" data-open-drawer="history" title="Past sign-offs &amp; studies">&nearr;</button>
+                <button type="button" class="card-action-link" data-open-drawer="history" title="Past sign-offs &amp; studies">Log &rarr;</button>
               </div>
             </div>
 
@@ -263,12 +279,14 @@
                   type="text"
                   id="signoff-plan"
                   class="glass-input"
+                  aria-label="Selected or modified therapy plan"
                   value="Overground Exoskeleton Gait (3x/wk, 40 min, Adaptive Assist)"
                   placeholder="Selected or modified therapy plan..."
                 />
                 <textarea
                   id="signoff-notes"
                   class="glass-input text-area"
+                  aria-label="Physiotherapist clinical notes"
                   rows="2"
                   placeholder="Clinical notes, strap checks, stretching, or BP checks..."
                 ></textarea>
@@ -283,6 +301,7 @@
         </aside>
       </div>
     </main>
+    </div>
   </div>
 
   <!-- Floating Chart Tooltip -->
@@ -290,7 +309,7 @@
 
   <!-- Frosted Glass Slide-Over Detail Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
-  <aside id="detail-drawer" class="detail-drawer glass-drawer hidden" aria-labelledby="drawer-title">
+  <aside id="detail-drawer" class="detail-drawer glass-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer-header">
       <div>
         <span id="drawer-eyebrow" class="eyebrow">Clinical Details</span>
@@ -332,7 +351,7 @@
       <section class="drawer-pane" id="drawer-pane-gait">
         <div class="drawer-control-bar glass-subtle">
           <span>Preview Session Recording:</span>
-          <select id="drawer-scenario-select" class="glass-input compact-select">
+          <select id="drawer-scenario-select" class="glass-input compact-select" aria-label="Preview session recording scenario">
             <option value="normal">Normal Stepping</option>
             <option value="asymmetry">Left/Right Asymmetry (&gt; 15%)</option>
             <option value="fatigue">Late-Session Fatigue</option>
@@ -378,6 +397,7 @@
               type="text"
               id="qa-question-input"
               class="glass-input"
+              aria-label="Ask a clinical follow-up question about this patient"
               value="What walking cadence and blood pressure precautions fit this patient today?"
               placeholder="Ask a clinical follow-up question..."
             />
@@ -395,6 +415,7 @@
               type="text"
               id="rag-query-input"
               class="glass-input"
+              aria-label="Search peer-reviewed SCI rehabilitation passages"
               value="autonomic dysreflexia blood pressure spinal cord injury exoskeleton"
               placeholder="Search 9,848 peer-reviewed SCI passages..."
             />
