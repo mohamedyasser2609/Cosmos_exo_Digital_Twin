@@ -8,6 +8,8 @@ import time
 
 import pytest
 
+pytest.importorskip("paho.mqtt")
+
 from src.gait.mqtt_bridge import (
     LiveTelemetryBridgeProcessor,
     LocalLoopbackBroker,
