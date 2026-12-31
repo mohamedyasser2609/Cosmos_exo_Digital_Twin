@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.3",
+  "checkpoints": {
+    "exostim_measured": {
+      "baseline": "baseline",
+      "interim": "interim after the stimulation phase",
+      "followup": "follow-up 1 to 3 days after session 40"
+    },
+    "neutral": {
+      "baseline": "first assessment",
+      "interim": "second assessment",
+      "followup": "last assessment"
+    }
+  },
+  "time_since_injury": {
+    "early_window_days": null,
+    "late_window_days": null,
+    "verification_status": "no_citation_in_repo",
+    "unverified": true,
+    "rule_source": "UNVERIFIED: to be filled from a cited source"
+  },
+  "ceiling_floor": {
+    "fraction_of_max": 0.10,
+    "scales": {
+      "lems": { "min": 0, "max": 50 },
+      "wisci_ii": { "min": 0, "max": 20 },
+      "scim_iii": { "min": 0, "max": 100 }
+    },
+    "verification_status": "no_citation_in_repo",
+    "unverified": true,
+    "rule_source": "UNVERIFIED: 10% ceiling/floor proximity heuristic in config/a2_context_rules.json"
+  },
+  "history_reliability": {
+    "min_observed_checkpoints": 3,
+    "short_history_message": "short history, trend not reliable",
+    "verification_status": "no_citation_in_repo",
+    "unverified": true,
+    "rule_source": "UNVERIFIED: minimum 3-checkpoint heuristic in config/a2_context_rules.json"
+  },
+  "discordance": {
+    "walking_measures": ["walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec"],
+    "strength_measure": "lems",
+    "verification_status": "no_citation_in_repo",
+    "unverified": true,
+    "rule_source": "UNVERIFIED: walking-domain disagreement and strength-vs-walking discordance rules in config/a2_context_rules.json"
+  },
+  "limitations": [
+    "Not validated against held-out observations.",
+    "No treatment effect estimated.",
+    "Safety filtering belongs to AI 4."
+  ]
+}

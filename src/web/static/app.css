@@ -14,6 +14,7 @@
   --glass-bg: linear-gradient(135deg, rgba(16, 25, 23, 0.66) 0%, rgba(11, 18, 17, 0.54) 100%);
   --glass-bg-strong: linear-gradient(135deg, rgba(19, 29, 27, 0.90) 0%, rgba(12, 19, 18, 0.94) 100%);
   --glass-subtle: rgba(12, 19, 18, 0.46);
+  --bg-subtle: rgba(12, 19, 18, 0.46);
   --glass-hover: rgba(255, 255, 255, 0.10);
   --glass-border: rgba(255, 255, 255, 0.16);
   --glass-border-subtle: rgba(255, 255, 255, 0.10);
@@ -66,6 +67,7 @@
   --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 251, 249, 0.56) 100%);
   --glass-bg-strong: linear-gradient(135deg, rgba(252, 253, 252, 0.94) 0%, rgba(244, 248, 246, 0.96) 100%);
   --glass-subtle: rgba(255, 255, 255, 0.60);
+  --bg-subtle: rgba(255, 255, 255, 0.60);
   --glass-hover: rgba(255, 255, 255, 0.86);
   --glass-border: rgba(255, 255, 255, 0.88);
   --glass-border-subtle: rgba(20, 33, 29, 0.10);
@@ -571,6 +573,18 @@ svg text {
   height: 8px;
   border-radius: 999px;
   background: currentColor;
+}
+
+.clearance-pending {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.clearance-screening_incomplete {
+  background: var(--amber-soft);
+  color: var(--amber-warn);
+  border: 1px solid rgba(251, 191, 36, 0.32);
 }
 
 .clearance-clear {
@@ -1508,8 +1522,68 @@ button.pill {
 }
 
 .compact-select {
+  background: var(--glass-subtle);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: var(--radius-control);
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
   width: auto;
+}
+
+.compact-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.compact-select option {
+  background: #141c1a;
+  color: #f4f7f5;
+}
+
+.readiness-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.readiness-tile {
+  background: var(--glass-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-inner);
   padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.readiness-tile.tile-warn {
+  background: var(--amber-soft);
+  border-color: rgba(251, 191, 36, 0.30);
+}
+
+.readiness-tile.tile-hold {
+  background: var(--red-soft);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.readiness-title {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.readiness-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.readiness-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 
 .metric-tabs {

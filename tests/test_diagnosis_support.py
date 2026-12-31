@@ -26,9 +26,18 @@ def _db_verified_dois() -> set[str]:
     return dois
 
 
+from src.clinical.safety_rules import SCREENING_ITEMS
+
+
 def test_normal_symmetric_lower_thoracic_sci_triggers_zero_anomalies() -> None:
-    """Normal symmetric session below T6 should produce zero clinical anomaly patterns."""
-    profile = {"patient_id": "TEST_SCI_OK", "condition": "sci", "injury_level": "T10", "ais_grade": "D"}
+    """Normal symmetric session below T6 with cleared screening should produce zero clinical anomaly patterns."""
+    profile = {
+        "patient_id": "TEST_SCI_OK",
+        "condition": "sci",
+        "injury_level": "T10",
+        "ais_grade": "D",
+        "screening": {item: "cleared" for item in SCREENING_ITEMS},
+    }
     assessment = {"mas_score": 1.0, "lems": 38}
     gait = {
         "symmetry_index": 7.5,

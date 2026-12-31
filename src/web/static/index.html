@@ -103,9 +103,9 @@
         </form>
 
         <div class="topbar-actions">
-          <div class="clearance-badge clearance-clear" id="hero-clearance">
+          <div class="clearance-badge clearance-pending" id="hero-clearance">
             <span class="clearance-dot"></span>
-            <span id="hero-clearance-text">Ready for Exoskeleton</span>
+            <span id="hero-clearance-text">Checking Readiness</span>
           </div>
           <button id="print-sheet-btn" class="icon-pill-btn glass-panel" type="button" title="Print 1-page clinical summary">
             Print Sheet
@@ -149,7 +149,7 @@
 
           <!-- 2 Side-by-Side Glass Charts -->
           <section class="charts-pair-row" aria-label="Recovery and Stepping Charts">
-            <!-- Chart 1: Observed + AI 2 4w/8w Forecast -->
+            <!-- Chart 1: Observed + AI 2 4w/8w Prototype -->
             <article class="glass-card tint-mint-card chart-feature-card">
               <div class="feature-card-head">
                 <div>
@@ -168,15 +168,16 @@
                 <div>
                   <div class="title-with-pill">
                     <h2>Stepping Symmetry</h2>
-                    <span class="pill pill-amber" id="gait-source-pill">Simulated Demo</span>
+                    <span class="pill pill-soft hidden" id="gait-source-pill"></span>
                   </div>
-                  <p id="gait-sub-caption" class="feature-sub">Left &amp; right knee flexion smoothness</p>
+                  <p id="gait-cadence-caption" class="feature-sub">—</p>
                 </div>
                 <div class="feature-controls" data-no-drawer>
                   <button type="button" id="live-stream-btn" class="btn btn-glass btn-sm" title="Stream synthetic 50 Hz bench demo (DEMO_LIVE_SIM)">
                     Live Stream
                   </button>
-                  <select id="cockpit-scenario-select" class="glass-select" aria-label="Preview session scenario">
+                  <select id="cockpit-scenario-select" class="compact-select" aria-label="Session preview scenario" disabled>
+                    <option value="" selected>Preview scenario...</option>
                     <option value="normal">Normal Walk</option>
                     <option value="asymmetry">Asymmetry</option>
                     <option value="fatigue">Fatigue</option>
@@ -187,7 +188,12 @@
               <div id="live-stream-banner" class="precaution-card precaution-warn hidden" role="status">
                 Simulated bench demo (DEMO_LIVE_SIM) — not linked to the selected patient
               </div>
-              <div id="gait-waveform-wrap" class="feature-chart-stage"></div>
+              <div id="gait-readiness-pair" class="readiness-pair">
+                <div class="muted-state">No device data recorded for this patient</div>
+              </div>
+              <div id="gait-waveform-wrap" class="feature-chart-stage">
+                <div class="muted-state">No device data recorded for this patient</div>
+              </div>
               <div id="gait-chips" class="feature-bottom-chips"></div>
             </article>
           </section>
@@ -198,7 +204,7 @@
               <div>
                 <div class="title-with-pill">
                   <h2>Exoskeleton Joint Motors &amp; Therapy Options</h2>
-                  <span class="pill pill-amber" id="motor-source-pill">Simulated Demo</span>
+                  <span class="pill pill-soft hidden" id="motor-source-pill"></span>
                 </div>
                 <p class="card-sub-clean">Actuator health rings &amp; safety-screened therapy plans</p>
               </div>
@@ -239,9 +245,9 @@
               <div class="score-card-top">
                 <span class="score-card-title">Readiness</span>
               </div>
-              <div id="hero-score-num" class="score-big-num">93</div>
+              <div id="hero-score-num" class="score-big-num">—</div>
               <div class="score-pill-wrap">
-                <span id="hero-score-pill" class="pill pill-sage">Excellent</span>
+                <span id="hero-score-pill" class="pill pill-soft">Checking</span>
               </div>
             </article>
           </div>
@@ -260,7 +266,7 @@
               </div>
             </div>
 
-            <!-- Structured Section Cards (Replaces Raw Markdown Scroll Box) -->
+            <!-- Structured Section Cards -->
             <div id="ai5-report-body" class="ai5-structured-grid">
               <div class="muted-state">Preparing structured clinical brief...</div>
             </div>
@@ -283,7 +289,7 @@
                   id="signoff-plan"
                   class="glass-input"
                   aria-label="Selected or modified therapy plan"
-                  value="Overground Exoskeleton Gait (3x/wk, 40 min, Adaptive Assist)"
+                  value=""
                   placeholder="Selected or modified therapy plan..."
                 />
                 <textarea
@@ -350,7 +356,8 @@
       <section class="drawer-pane" id="drawer-pane-gait">
         <div class="drawer-control-bar glass-subtle">
           <span>Preview Session Recording:</span>
-          <select id="drawer-scenario-select" class="glass-input compact-select" aria-label="Preview session recording scenario">
+          <select id="drawer-scenario-select" class="compact-select" disabled aria-label="Preview session recording scenario">
+            <option value="" selected>Preview scenario...</option>
             <option value="normal">Normal Stepping</option>
             <option value="asymmetry">Left/Right Asymmetry (&gt; 15%)</option>
             <option value="fatigue">Late-Session Fatigue</option>
@@ -360,18 +367,30 @@
         </div>
 
         <div class="sub-block">
-          <span class="sub-title">AI 3 Joint Motor Health Breakdown</span>
-          <div id="hw-gauges-grid" class="hw-gauges-grid"></div>
+          <div class="title-with-pill">
+            <span class="sub-title">AI 3 Joint Motor Health Breakdown</span>
+            <span class="pill pill-soft hidden" id="drawer-hw-source-pill"></span>
+          </div>
+          <div id="hw-gauges-grid" class="hw-gauges-grid">
+            <div class="muted-state">No device data recorded for this patient</div>
+          </div>
         </div>
 
         <div class="sub-block">
-          <span class="sub-title">Stepping Biomechanics Metrics (AI 1)</span>
-          <div id="drawer-gait-metrics" class="detail-stat-grid"></div>
+          <div class="title-with-pill">
+            <span class="sub-title">Stepping Biomechanics Metrics (AI 1)</span>
+            <span class="pill pill-soft hidden" id="drawer-gait-source-pill"></span>
+          </div>
+          <div id="drawer-gait-metrics" class="detail-stat-grid">
+            <div class="muted-state">No device data recorded for this patient</div>
+          </div>
         </div>
 
         <div class="sub-block">
           <span class="sub-title">Motor Temperature &amp; Electrical Current Traces</span>
-          <div id="hw-waveform-wrap" class="drawer-chart-box glass-subtle"></div>
+          <div id="hw-waveform-wrap" class="drawer-chart-box glass-subtle">
+            <div class="muted-state">No device data recorded for this patient</div>
+          </div>
         </div>
 
         <details class="tech-accordion glass-subtle">

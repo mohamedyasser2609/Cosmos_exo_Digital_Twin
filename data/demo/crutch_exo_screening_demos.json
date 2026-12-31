@@ -1,0 +1,157 @@
+{
+  "demo_notice": "DEMO, made-up data, not a clinical clearance",
+  "patients": {
+    "DEMO_CLEAR": {
+      "profile": {
+        "patient_id": "DEMO_CLEAR",
+        "condition": "sci",
+        "age": 42,
+        "sex": "M",
+        "injury_level": "T10",
+        "ais_grade": "D",
+        "time_since_onset_days": 180,
+        "source_dataset": "demo_screening_fixture",
+        "provenance": "simulated",
+        "notes": "DEMO, made-up data, not a clinical clearance",
+        "screening": {
+          "bone_density_fracture": "cleared",
+          "cardiovascular_dvt": "cleared",
+          "pressure_sores": "cleared",
+          "range_of_motion": "cleared",
+          "autonomic_dysreflexia": "cleared",
+          "blood_pressure_drop_on_standing": "cleared",
+          "arm_shoulder_strength": "cleared",
+          "shoulder_wrist_pain": "cleared",
+          "trunk_standing_balance": "cleared",
+          "fall_risk": "cleared"
+        }
+      },
+      "assessments": [
+        {
+          "assessment_id": "DEMO_CLEAR_PRE",
+          "patient_id": "DEMO_CLEAR",
+          "session_number": 1,
+          "assessment_stage": "baseline",
+          "lems": 32.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.35,
+          "walk_6m_dist_m": 110.0,
+          "tug_sec": 22.0,
+          "wisci_ii": 14,
+          "scim_iii": 68.0,
+          "provenance": "simulated"
+        }
+      ],
+      "gait_measurements": [
+        {
+          "gait_id": "DEMO_CLEAR_GAIT_01",
+          "patient_id": "DEMO_CLEAR",
+          "symmetry_index": 7.0,
+          "fatigue_drop_pct": 5.0,
+          "cadence_steps_min": 64.0,
+          "hip_rom_deg": 32.0,
+          "knee_rom_deg": 50.0,
+          "provenance": "simulated"
+        }
+      ],
+      "telemetry": [
+        {
+          "telemetry_id": "DEMO_CLEAR_TEL_01",
+          "patient_id": "DEMO_CLEAR",
+          "timestamp_sec": 0.0,
+          "motor_temp_c": 42.0,
+          "motor_current_a": 4.8,
+          "error_code": "NONE",
+          "provenance": "simulated"
+        }
+      ]
+    },
+    "DEMO_BLOCKED": {
+      "profile": {
+        "patient_id": "DEMO_BLOCKED",
+        "condition": "sci",
+        "age": 48,
+        "sex": "F",
+        "injury_level": "T9",
+        "ais_grade": "D",
+        "time_since_onset_days": 210,
+        "source_dataset": "demo_screening_fixture",
+        "provenance": "simulated",
+        "notes": "DEMO, made-up data, not a clinical clearance",
+        "screening": {
+          "bone_density_fracture": "cleared",
+          "cardiovascular_dvt": "cleared",
+          "pressure_sores": "cleared",
+          "range_of_motion": "cleared",
+          "autonomic_dysreflexia": "cleared",
+          "blood_pressure_drop_on_standing": "cleared",
+          "arm_shoulder_strength": "cleared",
+          "shoulder_wrist_pain": "contraindicated",
+          "trunk_standing_balance": "cleared",
+          "fall_risk": "cleared"
+        }
+      },
+      "assessments": [
+        {
+          "assessment_id": "DEMO_BLOCKED_PRE",
+          "patient_id": "DEMO_BLOCKED",
+          "session_number": 1,
+          "assessment_stage": "baseline",
+          "lems": 30.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.30,
+          "walk_6m_dist_m": 95.0,
+          "tug_sec": 25.0,
+          "wisci_ii": 13,
+          "scim_iii": 64.0,
+          "provenance": "simulated"
+        }
+      ],
+      "gait_measurements": [],
+      "telemetry": []
+    },
+    "DEMO_UNKNOWN": {
+      "profile": {
+        "patient_id": "DEMO_UNKNOWN",
+        "condition": "sci",
+        "age": 45,
+        "sex": "M",
+        "injury_level": "T11",
+        "ais_grade": "D",
+        "time_since_onset_days": 150,
+        "source_dataset": "demo_screening_fixture",
+        "provenance": "simulated",
+        "notes": "DEMO, made-up data, not a clinical clearance",
+        "screening": {
+          "cardiovascular_dvt": "cleared",
+          "pressure_sores": "cleared",
+          "range_of_motion": "cleared",
+          "autonomic_dysreflexia": "cleared",
+          "blood_pressure_drop_on_standing": "cleared",
+          "arm_shoulder_strength": "cleared",
+          "shoulder_wrist_pain": "cleared",
+          "trunk_standing_balance": "cleared",
+          "fall_risk": "cleared"
+        }
+      },
+      "assessments": [
+        {
+          "assessment_id": "DEMO_UNKNOWN_PRE",
+          "patient_id": "DEMO_UNKNOWN",
+          "session_number": 1,
+          "assessment_stage": "baseline",
+          "lems": 31.0,
+          "mas_score": 1.0,
+          "walk_10m_speed_ms": 0.32,
+          "walk_6m_dist_m": 100.0,
+          "tug_sec": 24.0,
+          "wisci_ii": 13,
+          "scim_iii": 65.0,
+          "provenance": "simulated"
+        }
+      ],
+      "gait_measurements": [],
+      "telemetry": []
+    }
+  }
+}
