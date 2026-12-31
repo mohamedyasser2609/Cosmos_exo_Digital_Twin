@@ -1,8 +1,63 @@
 # Track 6 handoff · M6-1 and M6-2
 
+See [local Qwen setup and M6-5 verification](m6-5.md) for the configured launcher and patient-isolation tests.
+
+See [M6-4 investigation and review](m6-4.md) for the current API and clinician workflow.
+
+See [AI 2 personalized forecasting](ai2-personalized.md) for the simulation dashboard, eligibility rules and benchmark.
+
 **22 December 2026** · Local branch `codex/track6-shared-contracts-and-patient-isolation` · Base `4bb806f`
 
-Start with **EXOSTIM_S01**. Select the patient, read three assessments and compare the same record in the dashboard. Then select **SIM_P016** to see why a session and an assessment mean different things. The API is read-only. There is no login or access-control layer. Keep it on the local machine with the project’s demonstration data.
+Start with **EXOSTIM_S01**. Select the patient, read three assessments and compare the same record in the dashboard. Then select **SIM_P016** to see why a session and an assessment mean different things. The research database is read-only. Recording and review writes use a private sidecar. Use the [local credential setup](#4-m6-2--run-the-system) below before running examples. Keep it on the local machine with the project’s demonstration data.
+
+## API 1.2 upgrade · 30 December 2026
+
+### M6-1 measurement conversion
+
+Use [the registry](../src/contracts/measurements.py) when a producer supplies a feature name,
+protocol and unit. Existing SQLite rows and forecast contracts retain their canonical units.
+Producers must explicitly call the converter. It cannot detect a plausible number labelled
+with the wrong unit or verify that the stated protocol was followed.
+
+| Protocol | Observation | Canonical field | Unit-neutral alias | Input units for aliases |
+|---|---|---|---|---|
+| 10MWT | Ten-meter walk test speed | `walk_10m_speed_ms` | `speed_10m`, `10mwt_speed`, `ten_meter_walk_speed` | m/s, km/h, cm/s |
+| gait_trial | Speed during a gait trial | `walking_speed_ms` | `gait_speed` | m/s, km/h, cm/s |
+| session_mean | Mean over a rehabilitation session | `mean_speed_ms` | `session_mean_speed` | m/s, km/h, cm/s |
+| 6MWT | Distance during the six-minute walk test | `walk_6m_dist_m` | `6mwt_distance` | m, cm |
+| TUG | Timed Up and Go duration | `tug_sec` | `tug_time` | s, ms |
+
+Canonical names require the first listed unit. An unqualified `walking_speed` is ambiguous.
+A missing observation uses explicit JSON `null`. Zero remains zero. The caller retains patient,
+visit and sampling context and validates the full destination record after conversion.
+Keep the original observation with its source and provenance for review.
+
+With the local server running as described below, try these requests.
+
+```bash
+# After running the second-terminal setup in section 4
+cosmos_request "$COSMOS_API_URL/measurements/features"
+cosmos_request "$COSMOS_API_URL/measurements/normalize" -H 'Content-Type: application/json' \
+  -d '{"protocol":"10MWT","feature":"speed_10m","unit":"km/h","value":4.32,"source":"demo","provenance":"simulated"}'
+```
+
+The POST returns `walk_10m_speed_ms`, `1.2`, `m/s` and the original observation.
+It performs no database operations. In Python use `normalize_measurement(Measurement.model_validate(payload))`.
+Changing the unit to `mph` returns HTTP 422. Read `detail[0].loc` for the field and
+`detail[0].msg` for the reason. Stored-record errors remain generic.
+
+### M6-2 focused patient reads
+
+| GET path | Response |
+|---|---|
+| `/patients/{patient_id}/assessments` | Ordered clinical assessments only |
+| `/patients/{patient_id}/sessions` | Ordered session records only |
+| `/patients/{patient_id}/history/{stage}` | Overview through the recorded visit, excluding retrospective reports |
+
+Stages are `baseline`, `interim`, `followup` and `single_visit`. An unknown stage returns 422.
+A recognized stage without a unique recorded visit returns 404. The interim response contains
+two checkpoint rows for EXOSTIM_S01 and eight session rows for SIM_P016.
+The existing selector and overview routes remain available. Both route versions enforce client assignments.
 
 ## 1. What the project does
 
@@ -48,7 +103,7 @@ The [SQL schema](../schema/schema.sql) describes nine tables. Counts below come 
 
 | Data | Rows and interpretation | Use |
 |---|---|---|
-| `patient_profiles` | 87 total, including 42 SCI, 25 stroke and 20 healthy controls | Only the 42 SCI profiles appear in the Phase 1 directory. Of those, 27 are measured and 15 simulated. |
+| `patient_profiles` | 87 total, including 42 SCI, 25 stroke and 20 healthy controls | Only the 42 SCI profiles are eligible for the Phase 1 directory. Each API client sees its assigned subset. Of those, 27 are measured and 15 simulated. |
 | `clinical_assessments` | 126 SCI assessments, including 81 measured and 45 simulated | Compare the same patient’s recorded outcomes at three checkpoints. |
 | `rehabilitation_sessions` | 321 SCI rows, including 81 measured checkpoints and 240 simulated sessions | Use session number for order. Three measured rows do not describe every training visit. |
 | `gait_measurements` | 40 rows outside SCI | The current SCI overview has an empty gait list. A future linked gait row is sorted by session number. |
@@ -115,45 +170,41 @@ Work from the repository root. Use the team’s Python 3.11+ environment where a
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-track6.txt
-python -m pytest -q tests/test_contracts.py tests/test_track6_api.py
-python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+python -m pytest -q tests/test_contracts.py tests/test_track6_api.py tests/test_api_protection.py
+# Issue once per credential. Choose the specific patients needed.
+python -m src.api.access demo EXOSTIM_S01 SIM_P016
+export COSMOS_GRANTS_DIR="$HOME/.config/cosmos/grants"
+python -m src.api
 ```
 
 The light installation covers the API, repository and dashboard data helpers. Two producer checks require the optional analysis dependencies or the local paper index. Install [requirements.txt](../requirements.txt) for the full dashboard and cross-track tests. Install packages before going offline.
 
-In a second terminal, inspect the directory and select a patient. These commands print only a count and an abbreviated timeline. The full overview includes free text and should stay local.
+The issuer uses POSIX file permissions and refuses existing credentials. Use a non-identifying client label. The client file holds a secret and the grant holds its digest, expiry and assigned IDs. Keep both outside Git. Expiry defaults to eight hours (`--hours` accepts 1–24). To revoke, stop the server, remove that client's grant and token files, then restart. To rotate, reissue before restarting. Grants load at startup and expiry is checked on every protected request.
+
+In a second terminal from the same directory, use the same environment. The directory should show only EXOSTIM_S01 and SIM_P016. The following shell function passes the header through standard input to keep the token out of command arguments.
 
 ```bash
 source .venv/bin/activate
-python - <<'PY'
-import httpx
-from src.contracts.schemas import PatientOverview
-
-with httpx.Client(base_url="http://127.0.0.1:8000", trust_env=False) as client:
-    print(len(client.get("/patients").raise_for_status().json()))
-    for pid in ("EXOSTIM_S01", "SIM_P016"):
-        response = client.get(f"/patients/{pid}/overview").raise_for_status()
-        view = PatientOverview.model_validate_json(response.content)
-        print(pid, len(view.sessions), [(a.session_number, a.lems) for a in view.assessments])
-PY
-```
-
-Expected output for this database
-
-```text
-42
-EXOSTIM_S01 3 [(1, 24.0), (2, 30.0), (3, 34.0)]
-SIM_P016 16 [(1, 29.8), (8, 33.9), (16, 35.3)]
-```
-
-To run the dashboard against the API, keep Uvicorn open and run the following in the second terminal.
-
-```bash
+export COSMOS_API_URL=http://127.0.0.1:8000/api/v1
+export COSMOS_TOKEN_FILE="$HOME/.config/cosmos/clients/demo.token"
+cosmos_request() {
+    printf 'Authorization: Bearer %s\n' "$(cat "$COSMOS_TOKEN_FILE")" | curl -q --noproxy '*' -sS -H @- "$@"
+}
+curl -q --noproxy '*' -sS http://127.0.0.1:8000/health/ready
+cosmos_request "$COSMOS_API_URL/patients"
 python -m pip install -r requirements.txt
-COSMOS_API_URL=http://127.0.0.1:8000 python -m streamlit run src/ui/app.py --server.address 127.0.0.1
+python -m streamlit run src/ui/app.py --server.address 127.0.0.1
 ```
 
-Leave `COSMOS_API_URL` unset for an in-process read. In API mode validation or connection failure stops the patient panel. It does not silently substitute another record. Both modes still need the local configuration, prior files, maintenance data and prototype recording.
+Use the dashboard on a trusted single-user machine. All browser sessions share one server credential. Local files and Python repository access remain under OS permissions. For an unrestricted offline demo only, set `COSMOS_DIRECT_DEMO=1` in a clean shell with the three API variables above unset. API failures never trigger this mode. Both modes still need local configuration, prior files, maintenance data and prototype recording.
+
+### Operating limits
+
+- The launcher binds one worker to loopback, ignores proxy headers and disables raw access logs. JSON audit events on stderr include a request ID, client label, route template, status and elapsed time. Keep the service offline. Network deployment and individual browser logins are out of scope.
+- Public `/health/live` checks the process. `/health/ready` requires a current grant and readable database schema. The schema at `/openapi.json` requires a token. Missing configuration returns 503 on protected requests. Invalid or expired credentials return 401. Unassigned records return the same 404 as missing records.
+- Use `/api/v1` for new clients. The directory, sessions and assessments accept `limit` (1–100, default 100) and `offset` (0–1,000,000, default 0). The directory filters permissions before paging. Legacy routes reject query parameters.
+- The process allows 600 requests per minute overall and 120 per authenticated client. Respect `Retry-After` for rate limits (429) and busy responses (503). Up to 24 requests enter the application concurrently. Request bodies have a 5-second deadline and a 16 KiB ceiling. POST requires uncompressed JSON.
+- Reads use short-lived read-only SQLite connections with explicit cleanup, a 3-second lock timeout and a progress check against a 4-second deadline. Oversized results (over 5,000 rows per group or 2 MiB of rendered JSON) return 409. Prefer focused, paginated reads.
 
 | Request or failure | Result |
 |---|---|
@@ -180,7 +231,7 @@ For internal use, `PatientIsolatedRepository().get_history_through("SIM_P016", "
 | 8. Expose and consume the API | Added [FastAPI routes](../src/api/main.py), updated [dashboard data access](../src/ui/data_access.py) and connected [Streamlit](../src/ui/app.py). | The directory and overview use a common schema. A response for the wrong ID is rejected before rendering. |
 | 9. Verify behavior | Ran [API tests](../tests/test_track6_api.py), expanded [stress tests](../tests/test_stress_edge_cases.py), rebuilt the local evidence index in a disposable copy and exercised live Uvicorn. | Mutations and generated test assets stay outside the tracked database. |
 
-### Verification record
+### Verification record before API 1.2
 
 - **Live service.** All 42 dashboard bundles matched their in-process equivalents. S01 returned 200, the stroke fixture returned 404 and wildcard or comma-separated IDs returned 422.
 - **Isolation.** Changed S01 session durations to 9,999 minutes in a temporary copy. Confirmed S01 changed and S03’s serialized overview remained byte-for-byte identical. A deliberately cross-linked report failed with a generic error. A mismatched dashboard response was rejected.
@@ -209,3 +260,19 @@ The first pytest command checks Track 6, the second reproduces the wider non-ren
 1. **M6-3** can use `get_session_telemetry(patient_id, session_id)` for session analysis. Return an explicit data-unavailable state for SCI cases without frames. Keep the bench demo separate.
 2. **M6-4** covers forecasting, copilot and device endpoints plus reviewed report writes. Confirm authorization, review state transitions and ownership again at the write boundary. The current dashboard’s prior bands are illustrations derived from group statistics.
 3. **M6-5** must check that another patient’s forecast and plan ranking stay unchanged after a mutation. This delivery verifies isolation at the record and overview level only. It does not establish forecast accuracy, clinical validity or deployment readiness.
+
+## M6-2.5 · Contextual data foundation
+
+The [offline walkthrough](m6-2.5.md) covers session ownership, timestamped
+snapshots, model eligibility, the preliminary report and integration boundaries.
+Start with the [synthetic fixture](m6-2.5-example.json). The new Python service
+uses separate storage. Existing v1 HTTP access and read-only SCI data stay intact.
+See the M6-3 and M6-4 guides for the current bench recording and investigation workflow.
+
+## M6-3 · Session analysis and recording
+
+See [M6-3 setup, API and verification](m6-3.md). This supersedes the pending
+M6-3 entries above. Read-only clinical imports and optional simulation storage
+are separate. Recording requires both a device grant and COSMOS_RECORDINGS.
+The live adapter is a local bench prototype. The manufacturer protocol is
+unconfirmed. Physical integration, AI 2 integration and LLM execution remain open.

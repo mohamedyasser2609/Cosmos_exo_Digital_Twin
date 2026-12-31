@@ -9,17 +9,28 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from src.api.main import app, create_app
+from src.api.main import create_app as build_app
+from src.api.access import Grant, digest
 from src.contracts.schemas import PatientOverview
 from src.db import DEFAULT_DB_PATH, PatientIsolatedRepository, PatientNotFound
 from src.ui import data_access
+
+
+# Existing compatibility checks run as an explicitly authorized demo client.
+HEADERS = {"Authorization": "Bearer test-only"}
+def create_app(path=DEFAULT_DB_PATH):
+    ids = frozenset(p.patient_id for p in PatientIsolatedRepository().list_patients())
+    grant = Grant(actor="fixture", digest=digest("test-only"), patients=ids, expires=4102444800)
+    return build_app(path, grants=(grant,), requests_per_minute=500)
+
+app = create_app()
 
 
 def get(path, application=app):
     """Exercise the real ASGI routing and serialization without a listening port."""
     async def request():
         transport = httpx.ASGITransport(app=application)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1", headers=HEADERS) as client:
             return await client.get(path)
 
     return asyncio.run(request())
@@ -188,3 +199,99 @@ def test_dashboard_rejects_misdirected_or_mixed_responses(monkeypatch):
     mixed["assessments"][0]["patient_id"] = "EXOSTIM_S01"
     with pytest.raises(ValidationError, match="Mixed patient"):
         PatientOverview.model_validate(mixed)
+
+
+@pytest.mark.parametrize("route,section", [
+    ("assessments", "assessments"), ("sessions", "sessions"),
+    ("history/interim", None),
+])
+def test_focused_reads_match_repository_and_reject_ambiguous_ids(route, section):
+    repo = PatientIsolatedRepository()
+    for pid in ("EXOSTIM_S01", "SIM_P016"):
+        response = get(f"/patients/{pid}/{route}")
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-store"
+        if section:
+            assert response.json() == repo.get_overview(pid).model_dump(mode="json")[section]
+        else:
+            history = response.json()
+            assert history == repo.get_history_through(pid, "interim").model_dump(mode="json")
+            assert len(history["sessions"]) == (2 if pid == "EXOSTIM_S01" else 8)
+            assert len(history["assessments"]) == 2
+            assert history["doctor_reports"] == []
+    assert get(f"/patients/SIM_P001/{route}").status_code == 404
+    assert get(f"/patients/EXOSTIM_S01/{route}?patient_id=SIM_P016").status_code == 422
+    assert get(f"/patients/*/{route}").status_code == 422
+
+
+def test_missing_or_invalid_stage_never_returns_full_history():
+    assert get("/patients/EXOSTIM_S01/history/single_visit").status_code == 404
+    assert get("/patients/EXOSTIM_S01/history/typo").status_code == 422
+
+
+OBSERVATION = dict(source="demo", provenance="simulated", protocol="10MWT",
+                   feature="speed_10m", value=4.32, unit="km/h")
+
+
+def normalize(**changes):
+    async def request():
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1", headers=HEADERS) as client:
+            return await client.post("/measurements/normalize", json={**OBSERVATION, **changes})
+
+    return asyncio.run(request())
+
+
+@pytest.mark.parametrize("protocol,alias,unit,value,field,expected,canonical", [
+    ("10MWT", "speed_10m", "km/h", 4.32, "walk_10m_speed_ms", 1.2, "m/s"),
+    ("gait_trial", "gait_speed", "cm/s", 120, "walking_speed_ms", 1.2, "m/s"),
+    ("session_mean", "session_mean_speed", "m/s", 0, "mean_speed_ms", 0, "m/s"),
+    ("6MWT", "6mwt_distance", "cm", 12345, "walk_6m_dist_m", 123.45, "m"),
+    ("TUG", "tug_time", "ms", 12300, "tug_sec", 12.3, "s"),
+    ("10MWT", "walk_10m_speed_ms", "m/s", None, "walk_10m_speed_ms", None, "m/s"),
+])
+def test_normalization_preserves_source(protocol, alias, unit, value, field, expected, canonical):
+    record = dict(OBSERVATION, protocol=protocol, feature=alias, unit=unit, value=value)
+    response = normalize(**record)
+    assert response.status_code == 200
+    assert response.json() == dict(original=record, feature=field, value=expected, unit=canonical)
+
+
+@pytest.mark.parametrize("key,value", [
+    ("feature", "walking_speed"), ("feature", "walking_speed_ms"),
+    ("unit", "mph"), ("unit", "s"), ("value", -1), ("value", True), ("value", "4.32"),
+    ("patient_id", "EXOSTIM_S01"), ("protocol", "unknown"), ("provenance", "unknown"),
+])
+def test_measurement_errors_identify_field_without_echoing_values(key, value):
+    response = normalize(source="private-source", **{key: value})
+    assert response.status_code == 422
+    assert "private-source" not in response.text
+    assert response.headers["cache-control"] == "no-store"
+    error = response.json()["detail"][0]
+    assert error["loc"] == ["body", key]
+    assert error["msg"] and "input" not in error
+
+
+def test_registry_targets_real_contract_fields():
+    from src.contracts.schemas import ClinicalAssessment, GaitMeasurement, RehabilitationSession
+
+    specs = get("/measurements/features").json()
+    assert len(specs) == 5
+    for spec in specs:
+        model = {"gait_trial": GaitMeasurement, "session_mean": RehabilitationSession}.get(
+            spec["protocol"], ClinicalAssessment)
+        assert spec["field"] in model.model_fields
+        assert spec["unit"] in spec["accepted_units"]
+
+
+def test_protocol_and_unit_conflicts_point_to_the_inconsistent_field():
+    response = normalize(protocol="gait_trial")
+    assert response.status_code == 422
+    error = response.json()["detail"][0]
+    assert error["loc"] == ["body", "feature"]
+    assert "walking_speed_ms" in error["msg"]
+    response = normalize(feature="walk_10m_speed_ms", unit="km/h")
+    assert response.status_code == 422
+    error = response.json()["detail"][0]
+    assert error["loc"] == ["body", "unit"]
+    assert "requires m/s" in error["msg"]

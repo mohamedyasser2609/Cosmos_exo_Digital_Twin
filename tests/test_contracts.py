@@ -124,3 +124,28 @@ def test_evidence_search_result_when_local_index_is_available():
     assert len(hits) == 5
     for hit in hits:
         assert schemas.EvidenceChunk.model_validate(hit).doi
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), -0.1])
+def test_measurement_python_boundary_rejects_invalid_values(value):
+    from src.contracts.measurements import Measurement
+
+    with pytest.raises(ValidationError, match="value"):
+        Measurement(source="demo", provenance="simulated", protocol="10MWT",
+                    feature="speed_10m", unit="km/h", value=value)
+
+
+def test_normalized_speed_can_populate_a_clinical_record():
+    from src.contracts.measurements import Measurement, normalize_measurement
+
+    speed = normalize_measurement(Measurement(
+        source="demo", provenance="simulated", protocol="10MWT",
+        feature="10mwt_speed", unit="km/h", value=4.32,
+    ))
+    assessment = schemas.ClinicalAssessment.model_validate({
+        **EXAMPLES["ClinicalAssessment"], speed.feature: speed.value,
+    })
+    assert assessment.walk_10m_speed_ms == pytest.approx(1.2)
+    with pytest.raises(ValidationError, match="expected m/s"):
+        schemas.ForecastResult(**{**EXAMPLES["ForecastResult"],
+                                  "target_metric": speed.feature, "unit": "km/h"})

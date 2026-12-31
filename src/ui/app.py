@@ -129,7 +129,7 @@ def _render_sidebar(patients: list[dict[str, Any]]) -> str:
     st.sidebar.divider()
 
     st.sidebar.subheader("Patient Selector (Isolated N=1)")
-    showcase_only = st.sidebar.checkbox("Prioritize 4 Showcase SCI Cases", value=True)
+    showcase_only = st.sidebar.checkbox("Show only showcase cases", value=False)
     if showcase_only:
         filtered = [p for p in patients if p["patient_id"] in SHOWCASE_PATIENT_LABELS]
         if not filtered:
@@ -419,12 +419,9 @@ def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> 
 
 
 def _render_tab_forecast_plans(bundle: dict[str, Any], priors: dict[str, Any]) -> None:
-    st.subheader("Per-Patient Recovery Trajectory, 80% Literature Ranges & Safe FITT Plans (`AI 2`)")
-    st.info(
-        "**Strict `N = 1` Isolation & Uncertainty Rule:** Forecasts initialize strictly from published/RCT literature priors "
-        "(never other patients' trajectories) and output **80% credible intervals** + published **SCI MCID** thresholds — "
-        "never single-point predictions."
-    )
+    from src.ui.personalized import projection_panel
+    st.subheader("AI 2 · Patient progress and forecasting")
+    projection_panel(bundle)
 
     assessments = bundle["assessments"]
     mcid_rows = compute_mcid_deltas(assessments)
@@ -505,15 +502,15 @@ def _render_tab_forecast_plans(bundle: dict[str, Any], priors: dict[str, Any]) -
         )
         st.dataframe(pd.DataFrame(prior_bands), use_container_width=True, hide_index=True)
         st.caption(
-            "Week-2 Integration: Salma's closed-form Normal-Normal Conjugate Bayesian updater (`M2-3`) "
-            "and Hany's shaded 80% fan charts (`M4-3`) will update these bands as this patient completes sessions."
+            "Group reference ranges are displayed separately and never used to fit the simulation."
         )
 
-    st.markdown("### 3. Safety-Filtered Candidate FITT Plans (`filter_safe_plans` · `requires_clinician_signoff = True`)")
+    st.markdown("### 3. Candidate FITT plans · rule screening only")
+    st.caption("No treatment-effect ranking is available. All options require clinician review.")
     gate = bundle["plan_gate"]
     col_allow, col_block = st.columns(2)
     with col_allow:
-        st.markdown("**Allowed Plans (Pending Clinician Sign-Off)**")
+        st.markdown("**No blocking rule detected · review required**")
         for p in gate["allowed_plans"]:
             st.success(f"**{p['name']}**\n\n{p['evidence_note']} (`requires_clinician_signoff = True`)")
     with col_block:
@@ -635,6 +632,10 @@ def main() -> None:
     _inject_local_css()
 
     api_url = os.getenv("COSMOS_API_URL")
+    if not api_url and (os.getenv("COSMOS_DIRECT_DEMO") != "1"
+                        or os.getenv("COSMOS_TOKEN_FILE") or os.getenv("COSMOS_GRANTS_DIR")):
+        st.error("Configure COSMOS_API_URL for protected access. Direct access disabled.")
+        return
     try:
         patients = list_active_sci_patients(api_url=api_url)
     except (httpx.HTTPError, sqlite3.Error, ValueError):
@@ -666,7 +667,23 @@ def main() -> None:
         ]
     )
 
+    from src.ui.sessions import panel, gait_panel
+
+    # A fragment refresh leaves other tabs and the selected patient untouched.
+    refresh = st.checkbox("Refresh session every 4 seconds", key=selected_id+"refresh") if api_url else False
+
+    movement = tab2.empty()
+
+    @st.fragment(run_every=5 if refresh else None)
+    def session_tabs():
+        result = panel(bundle, api_url)
+        # Replace the whole external container, avoiding duplicate charts on reruns.
+        with movement.container():
+            gait_panel(result)
+
     with tab1:
+        if api_url:
+            session_tabs()
         _render_tab_overview_safety(bundle)
     with tab2:
         _render_tab_gait_3d(bundle, proto_telem)

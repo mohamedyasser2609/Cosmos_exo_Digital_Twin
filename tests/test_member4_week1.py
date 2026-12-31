@@ -130,13 +130,16 @@ def test_m4_2_ui_has_zero_external_cdn_links() -> None:
     assert "https://" not in app_text
 
 
-def test_m4_2_streamlit_app_switches_across_all_4_showcase_cases() -> None:
+def test_m4_2_streamlit_app_switches_across_all_4_showcase_cases(monkeypatch) -> None:
     """Smoke-test src/ui/app.py end-to-end across all 4 showcase SCI patients using AppTest."""
     if not DEFAULT_DB_PATH.is_file():
         pytest.skip("exo_digital_twin.db not present")
 
     from streamlit.testing.v1 import AppTest
 
+    for name in ("COSMOS_API_URL", "COSMOS_TOKEN_FILE", "COSMOS_GRANTS_DIR"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("COSMOS_DIRECT_DEMO", "1")
     at = AppTest.from_file(str(PROJECT_ROOT / "src" / "ui" / "app.py"), default_timeout=20)
     at.run()
     assert not at.exception
@@ -153,3 +156,20 @@ def test_m4_2_streamlit_app_switches_across_all_4_showcase_cases() -> None:
         at.sidebar.selectbox[0].select(pid).run()
         assert not at.exception, f"UI raised exception when switching to {pid}"
         assert at.sidebar.selectbox[0].value == pid
+
+
+def test_dashboard_requires_explicit_access(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    for name in ("COSMOS_API_URL", "COSMOS_TOKEN_FILE", "COSMOS_GRANTS_DIR", "COSMOS_DIRECT_DEMO"):
+        monkeypatch.delenv(name, raising=False)
+    app = AppTest.from_file(str(PROJECT_ROOT / "src" / "ui" / "app.py"))
+    app.run()
+    assert not app.exception and not app.sidebar.selectbox
+    assert "Direct access disabled" in app.error[0].value
+
+    monkeypatch.setenv("COSMOS_DIRECT_DEMO", "1")
+    monkeypatch.setenv("COSMOS_API_URL", "http://127.0.0.1:8000/api/v1")
+    app.run()
+    assert not app.exception and not app.sidebar.selectbox
+    assert "directory unavailable" in app.error[0].value

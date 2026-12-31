@@ -11,6 +11,8 @@ Enforces CEO rules:
 from __future__ import annotations
 
 import json
+import os
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -18,8 +20,10 @@ from typing import Any
 import httpx
 from pydantic import TypeAdapter
 
+from src.api.access import private_text
 from src.contracts.schemas import PatientOverview, PatientSummary, TherapyPlanOption
 from src.db import DEFAULT_DB_PATH, PatientIsolatedRepository, validate_single_patient_id
+from src.clinical.progress import SCI_MCID_THRESHOLDS, compute_mcid_deltas
 from src.clinical.safety_rules import (
     DEFAULT_LIMITS_PATH,
     check_patient,
@@ -39,14 +43,6 @@ SHOWCASE_PATIENT_LABELS: dict[str, str] = {
     "SIM_P016": "SIM_P016 · 16-Session Trajectory (Simulated)",
 }
 
-# Published SCI MCID values (from knowledge/clinical_assessments_manual.json)
-SCI_MCID_THRESHOLDS: dict[str, dict[str, Any]] = {
-    "walk_10m_speed_ms": {"label": "10MWT Speed", "mcid": 0.10, "unit": "m/s", "higher_is_better": True},
-    "walk_6m_dist_m": {"label": "6MWT Distance", "mcid": 45.8, "unit": "m", "higher_is_better": True},
-    "lems": {"label": "LEMS", "mcid": 4.0, "unit": "pts", "higher_is_better": True},
-    "wisci_ii": {"label": "WISCI-II", "mcid": 2.0, "unit": "levels", "higher_is_better": True},
-    "scim_iii": {"label": "SCIM-III", "mcid": 4.0, "unit": "pts", "higher_is_better": True},
-}
 
 # Baseline Week-1 candidate FITT plans for safety-gate preview (full ranker in M2-4)
 WEEK1_SAMPLE_FITT_PLANS: tuple[dict[str, Any], ...] = (
@@ -88,7 +84,26 @@ def _connect(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
 
 
 def _read_api(api_url: str, path: str) -> bytes:
-    response = httpx.get(api_url.rstrip("/") + path, timeout=5, trust_env=False)
+    return local_request(api_url, path)
+
+
+def local_request(api_url: str, path: str, payload=None) -> bytes:
+    if not re.fullmatch(r"http://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?(?:/api/v1)?/?", api_url):
+        raise ValueError("Expected a local Cosmos API URL")
+    token_path = os.getenv("COSMOS_TOKEN_FILE")
+    if not token_path:
+        raise ValueError("Set COSMOS_TOKEN_FILE for API access")
+    try:
+        token = private_text(Path(token_path))
+    except OSError:
+        raise ValueError("Client credential unavailable") from None
+    if not token or not token.isascii() or not token.isprintable():
+        raise ValueError("Invalid API credential")
+    send = httpx.get if payload is None else httpx.post
+    body = {} if payload is None else {"json":payload}
+    response = send(api_url.rstrip("/") + path, **body, timeout=httpx.Timeout(150 if path == "/copilot/ask" else 5, connect=2),
+                         headers={"Authorization": "Bearer " + token},
+                         follow_redirects=False, trust_env=False)
     response.raise_for_status()
     return response.content
 
@@ -234,35 +249,6 @@ def load_sci_priors(priors_path: Path = DEFAULT_PRIORS_PATH) -> dict[str, Any]:
     if not priors_path.is_file():
         return {"source": "unavailable", "provenance": "published_aggregate", "arms": {}}
     return json.loads(priors_path.read_text(encoding="utf-8"))
-
-
-def compute_mcid_deltas(assessments: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Compare a single patient's baseline vs latest assessment against SCI MCID cutoffs."""
-    if not assessments:
-        return []
-    base = assessments[0]
-    latest = assessments[-1]
-    rows: list[dict[str, Any]] = []
-    for col, meta in SCI_MCID_THRESHOLDS.items():
-        v0 = base.get(col)
-        v1 = latest.get(col)
-        delta = (float(v1) - float(v0)) if (v0 is not None and v1 is not None) else None
-        mcid = float(meta["mcid"])
-        reached = bool(delta is not None and delta >= mcid)
-        rows.append(
-            {
-                "metric_key": col,
-                "metric": meta["label"],
-                "unit": meta["unit"],
-                "baseline": v0,
-                "latest": v1,
-                "delta": round(delta, 3) if delta is not None else None,
-                "mcid_threshold": mcid,
-                "meets_mcid": reached,
-                "provenance": latest.get("provenance", base.get("provenance", "measured")),
-            }
-        )
-    return rows
 
 
 def compute_day1_prior_bands(

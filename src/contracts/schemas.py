@@ -56,11 +56,14 @@ class PatientProfile(PatientSummary):
     notes: str | None = None
 
 
+AssessmentStage = Literal["baseline", "interim", "followup", "single_visit"]
+
+
 class ClinicalAssessment(PatientRecord):
     assessment_id: Text
     session_number: StrictInt | None = None
     assessment_date: VisitDate = None
-    assessment_stage: Literal["baseline", "interim", "followup", "single_visit"] | None = None
+    assessment_stage: AssessmentStage | None = None
     fma_le: StrictFloat | None = Field(None, ge=0, le=34)
     bbs: StrictFloat | None = Field(None, ge=0, le=56)
     mas_score: StrictFloat | None = Field(None, ge=0, le=4)
@@ -243,6 +246,7 @@ class TherapyPlanOption(Contract):
 
 
 OUTCOME_UNITS = {
+    "mean_speed_ms": "m/s", "cadence_steps_min": "steps/min",
     "walk_10m_speed_ms": "m/s", "walk_6m_dist_m": "m", "tug_sec": "s",
     "lems": "pts", "scim_iii": "pts", "fma_le": "pts", "bbs": "pts",
     "wisci_ii": "levels", "mas_score": "grade", "fac": "category",
@@ -255,7 +259,8 @@ class ForecastResult(Contract):
     patient_id: PatientID
     target_metric: Text
     unit: Text
-    horizon_weeks: StrictInt | None = Field(None, gt=0, description="Null means next recorded visit")
+    horizon_weeks: StrictInt | None = Field(None, gt=0, description="Null uses visit horizon, default one visit")
+    horizon_visits: StrictInt | None = Field(None, gt=0)
     status: Literal["available", "unavailable", "blocked", "available_research_only",
                     "available_simulated_demo_only"]
     reason_code: Text | None = None
@@ -273,8 +278,13 @@ class ForecastResult(Contract):
 
     @model_validator(mode="after")
     def verify_interval(self):
-        if OUTCOME_UNITS.get(self.target_metric) != self.unit:
-            raise ValueError("Unknown outcome or unit mismatch")
+        if self.horizon_weeks is not None and self.horizon_visits is not None:
+            raise ValueError("Choose either weeks or visits")
+        expected = OUTCOME_UNITS.get(self.target_metric)
+        if expected is None:
+            raise ValueError("Unknown outcome metric")
+        if expected != self.unit:
+            raise ValueError(f"Forecast unit mismatch for {self.target_metric}, expected {expected}")
         low, high = self.ci_lower_80, self.ci_upper_80
         estimates = [x for x in (self.predicted_mean, self.predicted_median) if x is not None]
         if self.status in {"blocked", "unavailable"}:

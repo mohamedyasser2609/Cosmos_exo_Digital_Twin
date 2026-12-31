@@ -1,5 +1,7 @@
 # Cosmos Bionics Exoskeleton Digital Twin & Physiotherapy AI Copilot
 
+[M6-3 session analysis and offline recording guide](docs/m6-3.md)
+
 > **Using Antigravity or an AI Agent on your local PC?** Start by telling your agent: **`Read @docs/AGENT_CONTEXT.md and @docs/TEAM_TASKS_README.md in full`**  
 > - **Full Step-by-Step Member Tasks Guide:** [docs/TEAM_TASKS_README.md](docs/TEAM_TASKS_README.md)  
 > - **Antigravity Local Agent Handoff:** [docs/AGENT_CONTEXT.md](docs/AGENT_CONTEXT.md)  
@@ -122,7 +124,7 @@ Start with the [data flow and local API walkthrough](docs/track6-handoff.md) and
 | Step | Week | Target File(s) | What to Build | Done When |
 | :--- | :---: | :--- | :--- | :--- |
 | **1 · `M6-1`** ⚡ | W1 | `src/contracts/schemas.py`<br>`tests/test_contracts.py` | **Do First:** Freeze Pydantic v2 schemas, explicit units (`m/s`, `m`, `deg`, `Nm`, `C`, `A`), and `Provenance` enum across `PatientProfile`, `GaitSummary`, `SafetyAlert`, `ForecastResult`, `TherapyPlanOption`, `HardwareHealth`, `DoctorReportCreate`. | All tracks import `src.contracts.schemas` with zero key/unit mismatches. |
-| **2 · `M6-2`** ⚡ | W1 | `src/db.py`<br>`src/api/main.py` | Build `PatientIsolatedRepository` requiring a single non-empty `patient_id` on every patient query (rejects wildcards/lists; defaults to `v_sci_*` views). Expose `GET /patients` and `GET /patients/{id}/overview`. | `uvicorn src.api.main:app` serves `EXOSTIM_S01` cleanly and blocks multi-patient queries. |
+| **2 · `M6-2`** ⚡ | W1 | `src/db.py`<br>`src/api/main.py` | Build `PatientIsolatedRepository` requiring a single non-empty `patient_id` on every patient query (rejects wildcards/lists; defaults to `v_sci_*` views). Expose `GET /patients` and `GET /patients/{id}/overview`. | `python -m src.api` with an authorized client serves `EXOSTIM_S01` cleanly and blocks multi-patient queries. |
 | **3 · `M6-3`** | W2 | `src/api/routes_patients.py` | Wire `GET /patients/{id}/session/{sid}/analysis` combining Omar's gait DSP + 50 Hz frames, Salma's MCID deltas, and Track 1's `SafetyAlert` list. | Populates Hany's Tabs 1 & 2 live. |
 | **4 · `M6-4`** | W2 | `src/api/routes_patients.py` | Wire `GET /patients/{id}/forecast`, `POST /copilot/ask`, `GET /hardware/status`, and `POST /patients/{id}/reports` (doctor sign-off persistence). | **Mid-Week-2 Gate:** 1 SCI patient runs end-to-end `DB → AI 1–5 → 3D → Sign-Off`. |
 | **5 · `M6-5`** | W3 | `tests/test_patient_isolation.py` | Mutate `Patient A`'s sessions to extreme values in a temp DB copy and assert **exact `0.000000` difference** on `Patient B`'s Bayesian forecast and plan ranking. | `pytest` passes 100% — mathematical isolation proof for Dr. Mina. |
@@ -154,6 +156,8 @@ exo-digital-twin/
 ---
 
 ## Quick Start
+
+For patient access, follow the [Track 6 local setup](docs/track6-handoff.md#4-m6-2--run-the-system). Issue a scoped credential first, then run `python -m src.api` and configure Streamlit with the local API URL and token file. The dashboard requires explicit opt-in for unrestricted direct demo reads.
 
 ```bash
 # Run unit tests in the project virtual environment

@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.5.1",
+  "session": {
+    "organization_id": "DEMO", "clinician_id": "PT1", "patient_id": "P1",
+    "device_id": "D1", "session_id": "S8", "provenance": "simulated"
+  },
+  "window": {"start": "2026-01-08T09:00:00Z", "end": "2026-01-08T09:30:00Z"},
+  "patient": {
+    "organization_id": "DEMO", "patient_id": "P1", "provenance": "simulated",
+    "condition": "sci", "source": "intake", "observed_at": "2026-01-08T08:55:00Z",
+    "fatigue_0_10": 8, "pain_0_10": 5, "ais_grade": "C"
+  },
+  "device": {
+    "organization_id": "DEMO", "device_id": "D1", "provenance": "simulated",
+    "source": "bench", "observed_at": "2026-01-08T09:20:00Z", "calibration": "verified",
+    "actuators": [{"device_id": "D1", "actuator_id": "K1", "health_pct": 60}]
+  },
+  "therapy": {
+    "setting": "indoor",
+    "prescribed": {"plan_id": "A", "exercise": "walk", "duration_min": 30, "assistance_pct": 50},
+    "delivered": {"plan_id": "A", "exercise": "walk", "duration_min": 25, "assistance_pct": null},
+    "delivery_source": "session_log"
+  },
+  "features": [
+    {
+      "observation_id": "F1", "name": "walking_speed_ms", "protocol": "gait_trial",
+      "method": "timed", "value": 0.4, "unit": "m/s", "observed_at": "2026-01-08T09:25:00Z",
+      "source": "trial", "provenance": "simulated", "quality": "valid"
+    },
+    {
+      "observation_id": "F2", "name": "motor_current_a", "protocol": "motor",
+      "method": "mean", "value": 6.5, "unit": "A", "observed_at": "2026-01-08T09:25:00Z",
+      "source": "gateway", "provenance": "simulated", "quality": "valid"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"device_id":"DEMO_BILATERAL","transport":"simulator","hz":50,
+   "joints":["hip_l","hip_r","knee_l","knee_r","ankle_l","ankle_r"]},
+  {"device_id":"DEMO_RIGHT","transport":"simulator","hz":50,
+   "joints":["knee_r","ankle_r"]},
+  {"device_id":"MQTT_BENCH","transport":"mqtt","hz":50,
+   "joints":["hip_l","hip_r","knee_l","knee_r"]}
+]

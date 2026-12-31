@@ -30,3 +30,6 @@ papers/data/MAT_normalizedData_*.xlsx
 .DS_Store
 __MACOSX/
 .~lock.*#
+
+# Private project-local inference runtime and model weights
+/.cosmos-local/
