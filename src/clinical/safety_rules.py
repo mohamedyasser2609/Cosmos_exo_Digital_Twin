@@ -26,6 +26,81 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_RULES_PATH = PROJECT_ROOT / "knowledge" / "safety_contraindications.json"
 DEFAULT_LIMITS_PATH = PROJECT_ROOT / "config" / "device_limits.yaml"
 
+VALID_SCREENING_STATES = frozenset({"cleared", "contraindicated", "unknown"})
+
+# Clinician-entered screening items required before clearing overground crutch-exo use.
+SCREENING_ITEMS: dict[str, str] = {
+    "bone_density_fracture": "Bone density and fracture history",
+    "cardiovascular_dvt": "Cardiovascular and DVT status",
+    "pressure_sores": "Pressure sores / skin integrity at cuff sites",
+    "range_of_motion": "Hip/knee/ankle range of motion",
+    "autonomic_dysreflexia": "Autonomic dysreflexia status",
+    "blood_pressure_drop_on_standing": "Blood pressure drop on standing (orthostatic)",
+    "arm_shoulder_strength": "Arm and shoulder strength for crutch support",
+    "shoulder_wrist_pain": "Shoulder or wrist pain",
+    "trunk_standing_balance": "Trunk and standing balance",
+    "fall_risk": "Fall risk",
+}
+
+_LEGACY_CONTRA_KEYS: dict[str, tuple[str, ...]] = {
+    "bone_density_fracture": ("severe_osteoporosis", "unhealed_fracture"),
+    "cardiovascular_dvt": ("unstable_cardiovascular", "acute_dvt"),
+    "pressure_sores": ("unhealed_pressure_injury", "skin_breakdown_at_cuff"),
+    "range_of_motion": ("fixed_contracture", "fixed_joint_contracture"),
+    "autonomic_dysreflexia": ("uncontrolled_autonomic_dysreflexia",),
+    "blood_pressure_drop_on_standing": ("severe_orthostatic_hypotension",),
+}
+
+_LEGACY_CONTRA_IDS: dict[str, str] = {
+    "bone_density_fracture": "CONTRA_01",
+    "cardiovascular_dvt": "CONTRA_02",
+    "pressure_sores": "CONTRA_03",
+    "range_of_motion": "CONTRA_04",
+    "autonomic_dysreflexia": "CONTRA_05",
+}
+
+
+def resolve_screening_states(
+    profile: Mapping[str, Any] | None = None,
+    latest_assessment: Mapping[str, Any] | None = None,
+    *,
+    limits_path: Path = DEFAULT_LIMITS_PATH,
+) -> dict[str, str]:
+    """Resolve clinician-entered screening states (cleared | contraindicated | unknown).
+
+    Missing items always resolve to 'unknown'. Never derives screening from LEMS
+    or other functional scores.
+    """
+    prof = dict(profile or {})
+    assess = dict(latest_assessment or {})
+    raw_screening = prof.get("screening") if isinstance(prof.get("screening"), Mapping) else {}
+    explicit_contras = {str(c).upper() for c in (prof.get("contraindications") or [])}
+
+    cfg = load_limits(limits_path)
+    cl_cfg = cfg.get("clinical_thresholds", {})
+    sbp_rise = _to_float(prof.get("sbp_rise_mmhg") or assess.get("sbp_rise_mmhg"))
+    sbp_limit = float(cl_cfg.get("autonomic_dysreflexia_sbp_rise_mmhg", 20.0))
+    high_lesion = is_lesion_at_or_above_t6(prof.get("injury_level"))
+
+    states: dict[str, str] = {}
+    for item in SCREENING_ITEMS:
+        raw_val = raw_screening.get(item) if item in raw_screening else prof.get(item)
+        state = "unknown"
+        if isinstance(raw_val, str) and raw_val.strip().lower() in VALID_SCREENING_STATES:
+            state = raw_val.strip().lower()
+
+        # Legacy explicit contraindication booleans/IDs always mark contraindicated.
+        if any(bool(prof.get(k)) for k in _LEGACY_CONTRA_KEYS.get(item, ())):
+            state = "contraindicated"
+        contra_id = _LEGACY_CONTRA_IDS.get(item)
+        if contra_id and contra_id in explicit_contras:
+            state = "contraindicated"
+        if item == "autonomic_dysreflexia" and high_lesion and sbp_rise is not None and sbp_rise >= sbp_limit:
+            state = "contraindicated"
+
+        states[item] = state
+    return states
+
 
 def load_safety_catalog(rules_path: Path = DEFAULT_RULES_PATH) -> dict[str, dict[str, Any]]:
     """Load CONTRA_* and FLAG_* definitions keyed by rule ID."""
@@ -360,7 +435,104 @@ def check_patient(
                 )
             )
 
+    # --- 3. Clinician-Entered Crutch-Exo Screening Gate ---
+    screening_states = resolve_screening_states(
+        prof, assess, limits_path=limits_path
+    )
+    already_blocked = {a["id"] for a in alerts}
+    for item, state in screening_states.items():
+        if state != "contraindicated":
+            continue
+        legacy_id = _LEGACY_CONTRA_IDS.get(item)
+        if legacy_id and legacy_id in already_blocked:
+            continue
+        if item == "blood_pressure_drop_on_standing" and "CONTRA_02" in already_blocked:
+            continue
+        alerts.append(
+            {
+                "id": f"CONTRA_SCREENING_{item.upper()}",
+                "severity": "block",
+                "blocks_exoskeleton": True,
+                "title": f"Contraindicated: {SCREENING_ITEMS[item]}",
+                "reason": f"Clinician marked {SCREENING_ITEMS[item]} as contraindicated.",
+                "recommendation": "Block exoskeleton use; clinician review required.",
+                "source": "clinical_rule",
+                "requires_clinician_signoff": True,
+            }
+        )
+
+    missing_items = [item for item, state in screening_states.items() if state == "unknown"]
+    if missing_items:
+        missing_labels = [SCREENING_ITEMS[item] for item in missing_items]
+        alerts.append(
+            {
+                "id": "SCREENING_INCOMPLETE",
+                "severity": "block",
+                "blocks_exoskeleton": True,
+                "title": "Screening incomplete, exo not cleared",
+                "reason": (
+                    "Screening incomplete, exo not cleared. Missing/unknown items: "
+                    + ", ".join(missing_labels)
+                    + "."
+                ),
+                "recommendation": "Complete clinician screening for all missing items before exoskeleton use.",
+                "source": "clinical_rule",
+                "missing_items": missing_items,
+                "requires_clinician_signoff": True,
+            }
+        )
+
     return alerts
+
+
+def evaluate_clearance(
+    profile: Mapping[str, Any] | None = None,
+    latest_assessment: Mapping[str, Any] | None = None,
+    gait_metrics: Mapping[str, Any] | None = None,
+    telemetry: Mapping[str, Any] | Iterable[Mapping[str, Any]] | None = None,
+    forecast_history: Iterable[Mapping[str, Any]] | None = None,
+    *,
+    rules_path: Path = DEFAULT_RULES_PATH,
+    limits_path: Path = DEFAULT_LIMITS_PATH,
+) -> dict[str, Any]:
+    """Evaluate alerts, clinician screening completeness, and gait/telemetry presence."""
+    alerts = check_patient(
+        profile=profile,
+        latest_assessment=latest_assessment,
+        gait_metrics=gait_metrics,
+        telemetry=telemetry,
+        forecast_history=forecast_history,
+        rules_path=rules_path,
+        limits_path=limits_path,
+    )
+    screening = resolve_screening_states(profile, latest_assessment, limits_path=limits_path)
+    missing_items = [item for item, state in screening.items() if state == "unknown"]
+    contraindicated_items = [item for item, state in screening.items() if state == "contraindicated"]
+
+    non_screening_blocks = [
+        a for a in alerts if a.get("blocks_exoskeleton") and a.get("id") != "SCREENING_INCOMPLETE"
+    ]
+    if non_screening_blocks:
+        clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
+    elif missing_items:
+        clearance = {"level": "screening_incomplete", "label": "Screening incomplete, exo not cleared"}
+    elif alerts or is_lesion_at_or_above_t6((profile or {}).get("injury_level")):
+        clearance = {"level": "caution", "label": "PROCEED WITH PRECAUTIONS"}
+    else:
+        clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
+
+    telem_rows = (
+        [telemetry] if isinstance(telemetry, Mapping) else list(telemetry or [])
+    ) if telemetry is not None else []
+    return {
+        "clearance": clearance,
+        "screening": screening,
+        "missing_screening_items": missing_items,
+        "contraindicated_screening_items": contraindicated_items,
+        "gait_status": "recorded" if gait_metrics else "not recorded",
+        "telemetry_status": "recorded" if telem_rows else "not recorded",
+        "alerts": alerts,
+    }
 
 
 def filter_safe_plans(

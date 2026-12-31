@@ -14,6 +14,7 @@ from src.ai.plan_ranker import (
     SciPlanRanker,
     load_sci_fitt_catalog,
 )
+from src.clinical.safety_rules import SCREENING_ITEMS
 
 
 def _complete_measured_context(
@@ -29,6 +30,7 @@ def _complete_measured_context(
         "condition": "sci",
         "provenance": "measured",
         "injury_level": "T10",
+        "screening": {item: "cleared" for item in SCREENING_ITEMS},
     }
     if profile_overrides:
         profile.update(profile_overrides)

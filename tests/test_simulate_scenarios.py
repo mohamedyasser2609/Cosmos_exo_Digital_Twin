@@ -57,9 +57,12 @@ def test_four_session_ids_are_unique():
 
 
 def test_normal_walk_has_no_alerts_and_low_metrics():
-    # Verify normal walk triggers zero safety alerts and stays below 15% asymmetry and fatigue drop
+    # Verify normal walk triggers zero non-screening safety alerts and stays below 15% asymmetry and fatigue drop
     df = make_normal_walk()
-    alerts = check_patient(telemetry=df.to_dict(orient="records"))
+    alerts = [
+        a for a in check_patient(telemetry=df.to_dict(orient="records"))
+        if a["id"] != "SCREENING_INCOMPLETE"
+    ]
     assert alerts == []
     assert compute_asymmetry_pct(df) < 15.0
     assert compute_fatigue_drop_pct(df) < 15.0
@@ -166,34 +169,46 @@ def test_load_scenarios_stores_expected_gait_measurements(tmp_path):
 
 
 def test_db_normal_scenario_returns_no_flags(tmp_path):
-    # Verify normal session loaded from SQLite triggers zero safety flags
+    # Verify normal session loaded from SQLite triggers zero non-screening safety flags
     db_path = _create_temp_db(tmp_path)
     load_scenarios(db_path)
-    alerts = evaluate_scenario_from_db(db_path, "SIM_NORM_S01")
+    alerts = [
+        a for a in evaluate_scenario_from_db(db_path, "SIM_NORM_S01")
+        if a["id"] != "SCREENING_INCOMPLETE"
+    ]
     assert [a["id"] for a in alerts] == []
 
 
 def test_db_asymmetry_scenario_returns_only_flag_asymmetry(tmp_path):
-    # Verify asymmetry session loaded from SQLite triggers ONLY FLAG_ASYMMETRY and no others
+    # Verify asymmetry session loaded from SQLite triggers ONLY FLAG_ASYMMETRY (excluding screening gate)
     db_path = _create_temp_db(tmp_path)
     load_scenarios(db_path)
-    alerts = evaluate_scenario_from_db(db_path, "SIM_ASYM_S01")
+    alerts = [
+        a for a in evaluate_scenario_from_db(db_path, "SIM_ASYM_S01")
+        if a["id"] != "SCREENING_INCOMPLETE"
+    ]
     assert [a["id"] for a in alerts] == ["FLAG_ASYMMETRY"]
 
 
 def test_db_fatigue_scenario_returns_only_flag_fatigue(tmp_path):
-    # Verify fatigue session loaded from SQLite triggers ONLY FLAG_FATIGUE and no others
+    # Verify fatigue session loaded from SQLite triggers ONLY FLAG_FATIGUE (excluding screening gate)
     db_path = _create_temp_db(tmp_path)
     load_scenarios(db_path)
-    alerts = evaluate_scenario_from_db(db_path, "SIM_FATIGUE_S01")
+    alerts = [
+        a for a in evaluate_scenario_from_db(db_path, "SIM_FATIGUE_S01")
+        if a["id"] != "SCREENING_INCOMPLETE"
+    ]
     assert [a["id"] for a in alerts] == ["FLAG_FATIGUE"]
 
 
 def test_db_thermal_scenario_returns_only_flag_actuator_thermal_current(tmp_path):
-    # Verify thermal session loaded from SQLite triggers ONLY FLAG_ACTUATOR_THERMAL_CURRENT and no others
+    # Verify thermal session loaded from SQLite triggers ONLY FLAG_ACTUATOR_THERMAL_CURRENT (excluding screening gate)
     db_path = _create_temp_db(tmp_path)
     load_scenarios(db_path)
-    alerts = evaluate_scenario_from_db(db_path, "SIM_THERMAL_S01")
+    alerts = [
+        a for a in evaluate_scenario_from_db(db_path, "SIM_THERMAL_S01")
+        if a["id"] != "SCREENING_INCOMPLETE"
+    ]
     assert [a["id"] for a in alerts] == ["FLAG_ACTUATOR_THERMAL_CURRENT"]
 
 

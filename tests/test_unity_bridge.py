@@ -19,7 +19,7 @@ def test_demo_bundle_contains_all_four_clinical_hardware_scenarios() -> None:
     normal = by_id["normal"]
     assert normal["sampling_hz"] == 50.0
     assert normal["angle_domain"] == "robot_actuator"
-    assert normal["alerts"] == []
+    assert [a for a in normal["alerts"] if a["id"] != "SCREENING_INCOMPLETE"] == []
     assert all(f["alert_level"] == "nominal" for f in normal["frames"])
 
     thermal = by_id["thermal_fault"]

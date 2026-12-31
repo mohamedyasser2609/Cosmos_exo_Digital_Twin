@@ -257,9 +257,17 @@ def _render_tab_overview_safety(bundle: dict[str, Any]) -> None:
             "Monitor closely for Autonomic Dysreflexia (`CONTRA_05`: immediate stop if SBP rises >= 20 mmHg above baseline)."
         )
 
+    clearance = bundle.get("clearance", {})
+    if bundle.get("is_demo"):
+        st.warning(bundle.get("demo_notice", "DEMO, made-up data, not a clinical clearance"))
+    st.caption(
+        f"Clearance: **{clearance.get('label', 'Screening incomplete, exo not cleared')}** | "
+        f"Gait: **{bundle.get('gait_status', 'not recorded')}** | "
+        f"Telemetry: **{bundle.get('telemetry_status', 'not recorded')}**"
+    )
     if not alerts:
         st.success(
-            "No active `CONTRA_01..05` contraindications or `FLAG_*` precautions triggered from current profile and assessments. "
+            "All screening items cleared and no active `CONTRA_01..05` or `FLAG_*` precautions triggered. "
             "Clinician sign-off still required before initiating exoskeleton gait training."
         )
     else:

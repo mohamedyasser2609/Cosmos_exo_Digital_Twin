@@ -163,12 +163,15 @@ function renderPatientList() {
     return hay.includes(q);
   });
 
+  const demoList = state.demoPatients || [];
+  const allPatients = [...filtered, ...demoList.filter((d) => !q || d.patient_id.toLowerCase().includes(q))];
+
   document.getElementById("patient-count-chip").textContent = String(state.patients.length);
-  listEl.innerHTML = filtered
+  listEl.innerHTML = allPatients
     .map((p) => {
       const active = p.patient_id === state.selectedId ? "active" : "";
       const isSim = String(p.provenance || "").toLowerCase().includes("simulated");
-      const typeTag = isSim ? "Simulated" : "Clinical";
+      const typeTag = p.is_demo ? "DEMO" : isSim ? "Simulated" : "Clinical";
       return `
         <button class="patient-item ${active}" type="button" data-pid="${esc(p.patient_id)}">
           <div class="patient-item-top">
@@ -220,7 +223,9 @@ function renderHero() {
   const provPill = document.getElementById("hero-provenance-pill");
   const isSim = String(prof.provenance || "").toLowerCase().includes("simulated");
   provPill.className = `pill ${isSim ? "pill-amber" : "pill-soft"}`;
-  provPill.textContent = humanProvenance(prof.provenance);
+  provPill.textContent = ov.is_demo
+    ? ov.demo_notice || "DEMO, made-up data, not a clinical clearance"
+    : humanProvenance(prof.provenance);
 
   const t6Pill = document.getElementById("hero-t6-pill");
   t6Pill.classList.toggle("hidden", !ov.t6_vigil);
@@ -233,12 +238,15 @@ function renderHero() {
   if (prof.time_since_onset_days != null) parts.push(`${prof.time_since_onset_days} days post-injury`);
   document.getElementById("hero-meta").textContent = parts.join("  ·  ");
 
-  const cl = ov.clearance || { level: "clear" };
+  const cl = ov.clearance || { level: "screening_incomplete" };
   const clEl = document.getElementById("hero-clearance");
-  clEl.className = `clearance-badge clearance-${cl.level}`;
+  const badgeLevel = cl.level === "screening_incomplete" ? "hold" : cl.level;
+  clEl.className = `clearance-badge clearance-${badgeLevel}`;
   const friendlyClearance =
     cl.level === "hold"
       ? "Exoskeleton Session on Hold"
+      : cl.level === "screening_incomplete"
+      ? "Screening incomplete, exo not cleared"
       : cl.level === "caution"
       ? "Proceed with Precautions"
       : "Ready for Exoskeleton";
@@ -1009,6 +1017,7 @@ async function boot() {
 
   const pData = await apiJson("/api/patients");
   state.patients = pData.patients || [];
+  state.demoPatients = pData.demo_patients || [];
   const defaultPid = (state.patients.find((p) => p.patient_id === "EXOSTIM_S01") || state.patients[0])?.patient_id;
   if (defaultPid) {
     await selectPatient(defaultPid);

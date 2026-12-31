@@ -18,6 +18,7 @@ from typing import Any
 from src.clinical.safety_rules import (
     DEFAULT_LIMITS_PATH,
     check_patient,
+    evaluate_clearance,
     filter_safe_plans,
     is_lesion_at_or_above_t6,
     load_limits,
@@ -27,6 +28,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "exo_digital_twin.db"
 DEFAULT_PRIORS_PATH = PROJECT_ROOT / "data" / "processed" / "sci_active" / "sci_exostim_priors_by_arm.json"
 DEFAULT_MANUAL_PATH = PROJECT_ROOT / "knowledge" / "clinical_assessments_manual.json"
+DEFAULT_SCREENING_DEMOS_PATH = PROJECT_ROOT / "data" / "demo" / "crutch_exo_screening_demos.json"
+DEMO_SCREENING_LABEL = "DEMO, made-up data, not a clinical clearance"
 
 SHOWCASE_PATIENT_LABELS: dict[str, str] = {
     "EXOSTIM_S01": "EXOSTIM_S01 · Real Fast Responder (Measured)",
@@ -118,17 +121,80 @@ def list_active_sci_patients(db_path: Path = DEFAULT_DB_PATH) -> list[dict[str, 
     return rows
 
 
+def list_screening_demo_patients(
+    demos_path: Path = DEFAULT_SCREENING_DEMOS_PATH,
+) -> list[dict[str, Any]]:
+    """Return the three isolated screening-demo patient summaries (never from SQLite)."""
+    if not demos_path.is_file():
+        return []
+    raw = json.loads(demos_path.read_text(encoding="utf-8"))
+    out: list[dict[str, Any]] = []
+    for pid, entry in (raw.get("patients") or {}).items():
+        prof = dict(entry.get("profile") or {})
+        out.append(
+            {
+                "patient_id": pid,
+                "condition": prof.get("condition", "sci"),
+                "age": prof.get("age"),
+                "sex": prof.get("sex"),
+                "injury_level": prof.get("injury_level"),
+                "ais_grade": prof.get("ais_grade"),
+                "source_dataset": prof.get("source_dataset"),
+                "provenance": prof.get("provenance", "simulated"),
+                "is_demo": True,
+                "demo_notice": raw.get("demo_notice", DEMO_SCREENING_LABEL),
+            }
+        )
+    return out
+
+
 def load_single_sci_patient_bundle(
     patient_id: str,
     *,
     db_path: Path = DEFAULT_DB_PATH,
     limits_path: Path = DEFAULT_LIMITS_PATH,
+    demos_path: Path = DEFAULT_SCREENING_DEMOS_PATH,
 ) -> dict[str, Any]:
     """
     Load all Phase-1 SCI clinical records for ONE `patient_id` only (`WHERE patient_id = ?`),
     evaluate `src.clinical.safety_rules.check_patient`, and filter candidate FITT plans.
     """
     pid = validate_single_patient_id(patient_id)
+    if demos_path.is_file():
+        raw_demos = json.loads(demos_path.read_text(encoding="utf-8"))
+        demo_entry = (raw_demos.get("patients") or {}).get(pid)
+        if demo_entry is not None:
+            prof = dict(demo_entry["profile"])
+            assessments = [dict(a) for a in demo_entry.get("assessments") or []]
+            gait_rows = [dict(g) for g in demo_entry.get("gait_measurements") or []]
+            patient_telemetry = [dict(t) for t in demo_entry.get("telemetry") or []]
+            latest_assessment = assessments[-1] if assessments else {}
+            latest_gait = gait_rows[-1] if gait_rows else None
+            clearance_info = evaluate_clearance(
+                profile=prof,
+                latest_assessment=latest_assessment,
+                gait_metrics=latest_gait,
+                telemetry=patient_telemetry if patient_telemetry else None,
+                limits_path=limits_path,
+            )
+            alerts = clearance_info["alerts"]
+            return {
+                "patient_id": pid,
+                "profile": prof,
+                "assessments": assessments,
+                "sessions": [],
+                "gait_measurements": gait_rows,
+                "patient_telemetry": patient_telemetry,
+                "doctor_reports": [],
+                "t6_vigil": is_lesion_at_or_above_t6(prof.get("injury_level")),
+                "clearance": clearance_info["clearance"],
+                "gait_status": clearance_info["gait_status"],
+                "telemetry_status": clearance_info["telemetry_status"],
+                "alerts": alerts,
+                "plan_gate": filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, alerts),
+                "is_demo": True,
+                "demo_notice": raw_demos.get("demo_notice", DEMO_SCREENING_LABEL),
+            }
     con = _connect(db_path)
     try:
         prof_row = con.execute(
@@ -211,13 +277,14 @@ def load_single_sci_patient_bundle(
         assess_for_safety["mas_score"] = max_mas
 
     latest_gait = gait_rows[-1] if gait_rows else None
-    alerts = check_patient(
+    clearance_info = evaluate_clearance(
         profile=profile,
         latest_assessment=assess_for_safety,
         gait_metrics=latest_gait,
         telemetry=patient_telemetry if patient_telemetry else None,
         limits_path=limits_path,
     )
+    alerts = clearance_info["alerts"]
     plan_gate = filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, alerts)
 
     return {
@@ -229,6 +296,9 @@ def load_single_sci_patient_bundle(
         "patient_telemetry": patient_telemetry,
         "doctor_reports": doctor_reports,
         "t6_vigil": is_lesion_at_or_above_t6(profile.get("injury_level")),
+        "clearance": clearance_info["clearance"],
+        "gait_status": clearance_info["gait_status"],
+        "telemetry_status": clearance_info["telemetry_status"],
         "alerts": alerts,
         "plan_gate": plan_gate,
     }

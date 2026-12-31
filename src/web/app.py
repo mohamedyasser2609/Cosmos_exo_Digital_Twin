@@ -38,6 +38,7 @@ from src.ui.data_access import (
     compute_day1_prior_bands,
     compute_mcid_deltas,
     list_active_sci_patients,
+    list_screening_demo_patients,
     load_device_limits,
     load_maintenance_events,
     load_prototype_telemetry_sessions,
@@ -124,7 +125,11 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     "showcase_label": SHOWCASE_PATIENT_LABELS.get(pid),
                 }
             )
-        return {"count": len(enriched), "patients": enriched}
+        return {
+            "count": len(enriched),
+            "patients": enriched,
+            "demo_patients": list_screening_demo_patients(),
+        }
 
     @app.get("/api/patients/{patient_id}/overview")
     def get_patient_overview(patient_id: str) -> dict[str, Any]:
@@ -140,14 +145,18 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         mcid = compute_mcid_deltas(bundle["assessments"])
         day1_bands = compute_day1_prior_bands(bundle["assessments"], priors, arm="tscs")
 
-        # Overall traffic-light clearance derived strictly from safety_rules.py alerts
-        alerts = bundle["alerts"]
-        if any(a.get("blocks_exoskeleton") for a in alerts):
-            clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
-        elif alerts or bundle["t6_vigil"]:
-            clearance = {"level": "caution", "label": "PROCEED WITH PRECAUTIONS"}
-        else:
-            clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
+        # Overall traffic-light clearance derived strictly from safety_rules.py
+        clearance = bundle.get("clearance")
+        if not clearance:
+            alerts = bundle["alerts"]
+            if any(a.get("blocks_exoskeleton") and a.get("id") != "SCREENING_INCOMPLETE" for a in alerts):
+                clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
+            elif any(a.get("id") == "SCREENING_INCOMPLETE" for a in alerts):
+                clearance = {"level": "screening_incomplete", "label": "Screening incomplete, exo not cleared"}
+            elif alerts or bundle["t6_vigil"]:
+                clearance = {"level": "caution", "label": "PROCEED WITH PRECAUTIONS"}
+            else:
+                clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
 
         return {
             **bundle,
