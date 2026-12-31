@@ -144,10 +144,7 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-        priors = load_sci_priors()
-        mcid = compute_mcid_deltas(bundle["assessments"])
-        day1_bands = compute_day1_prior_bands(bundle["assessments"], priors, arm="tscs")
-        day1_bands_sham = compute_day1_prior_bands(bundle["assessments"], priors, arm="sham")
+        mcid = _sanitize_mcid_rows(compute_mcid_deltas(bundle["assessments"]), bundle["assessments"])
 
         ai2_forecast: dict[str, Any] = {}
         try:
@@ -173,8 +170,6 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             **bundle,
             "clearance": clearance,
             "mcid_deltas": mcid,
-            "day1_prior_bands": day1_bands,
-            "day1_prior_bands_sham": day1_bands_sham,
             "ai2_forecast": ai2_forecast,
             "has_patient_telemetry": bool(patient_telem_sid),
             "patient_telemetry_session_id": patient_telem_sid,
@@ -326,35 +321,27 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
 
     @app.get("/api/telemetry/live-stream")
     async def get_live_telemetry_stream(
-        patient_id: str = Query(default="EXOSTIM_S01"),
+        patient_id: str = Query(default="DEMO_LIVE_SIM"),
         max_ticks: int = Query(default=0, ge=0, le=200),
         interval_ms: int = Query(default=140, ge=0, le=1000),
     ) -> StreamingResponse:
         """
-        Stream realistic rolling 50 Hz exoskeleton gait + motor telemetry over SSE,
-        running live AI 1 (DSP), AI 3 (motor health), and AI 4 (safety) per tick.
+        Stream synthetic 50 Hz exoskeleton bench demo telemetry over SSE.
+        Rejects any real study ID (EXOSTIM_*) or SIM_P016 so simulated streams are never attached to patient records.
         """
         pid = _require_pid(patient_id)
-        try:
-            bundle = load_single_sci_patient_bundle(pid, db_path=_db())
-        except KeyError as exc:
-            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        if not pid.startswith("DEMO_"):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Simulated live streams cannot be attached to patient records ({pid!r}). "
+                    "Use an explicit DEMO_* bench ID such as 'DEMO_LIVE_SIM'."
+                ),
+            )
 
-        assessments = bundle.get("assessments") or []
-        latest_assess = assessments[-1] if assessments else {}
-        max_mas = max(
-            (float(a["mas_score"]) for a in assessments if a.get("mas_score") is not None),
-            default=None,
-        )
-        assess_for_safety = dict(latest_assess)
-        if max_mas is not None and (
-            assess_for_safety.get("mas_score") is None or float(assess_for_safety["mas_score"]) < max_mas
-        ):
-            assess_for_safety["mas_score"] = max_mas
-        mas = float(assess_for_safety.get("mas_score") or 0.0)
-        lems = float(latest_assess.get("lems") or 30.0)
-        profile = bundle.get("profile") or {}
-        t6_vigil = bool(bundle.get("t6_vigil"))
+        # Fixed synthetic bench parameters (never reads any real patient from SQLite)
+        profile: dict[str, Any] = {"patient_id": pid, "condition": "simulated_bench", "provenance": "simulated"}
+        assess_for_safety: dict[str, Any] = {}
 
         async def _event_generator() -> AsyncIterator[str]:
             fs = 50.0
@@ -363,10 +350,10 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             sample_idx = 0
             phase_l = 0.0     # Incremental phase integration prevents t * f'(t) frequency explosion
             rng = random.Random()
-            # 1 stride = 2 steps -> 0.82 Hz = 98.4 steps/min (or 0.70 Hz = 84.0 steps/min for low LEMS)
-            base_stride_hz = 0.70 if lems < 20 else 0.82
-            base_temp = 38.8 + (1.4 if mas >= 3.0 else 0.0)
-            asym_bias = 0.14 if mas >= 3.0 else 0.02
+            # 1 stride = 2 steps -> 0.82 Hz = 98.4 steps/min
+            base_stride_hz = 0.82
+            base_temp = 38.8
+            asym_bias = 0.02
 
             # Seed initial 5-second rolling buffer
             buf: list[dict[str, Any]] = []
@@ -391,10 +378,9 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                 ph_r = (ph_l + 0.5) % 1.0
 
                 # Realistic gait angles + mild breath/noise
-                rom_scale = 0.84 if mas >= 3.0 else 1.0
-                hip_l = 6.0 + 18.0 * rom_scale * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.5, 0.5)
+                hip_l = 6.0 + 18.0 * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.5, 0.5)
                 hip_r = 6.0 + 18.0 * math.cos(2.0 * math.pi * ph_r) + rng.uniform(-0.5, 0.5)
-                knee_l = 4.0 + (48.0 * rom_scale) * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
+                knee_l = 4.0 + 48.0 * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
                 knee_r = 4.0 + 54.0 * math.exp(-0.5 * ((ph_r - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
 
                 stance_l = min(0.74, 0.60 + asym_bias + 0.015 * math.sin(tick * 0.18))
@@ -410,7 +396,7 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
 
                 return {
                     "patient_id": pid,
-                    "session_id": f"{pid}_LIVE_STREAM",
+                    "session_id": pid,
                     "timestamp_sec": round(t, 3),
                     "robot_hip_angle_l_deg": round(hip_l, 2),
                     "robot_hip_angle_r_deg": round(hip_r, 2),
@@ -438,7 +424,7 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     buf = buf[-window_len:]
 
                 df = pd.DataFrame(buf)
-                payload = build_unity_payload(df, scenario_id=f"{pid}_live", label=f"Live Stream · {pid}")
+                payload = build_unity_payload(df, scenario_id=pid, label=f"Simulated Bench Demo ({pid})")
                 # Attach monotonic 50 Hz sample index 'k' and timestamp 'ts' so browser interpolates at 60fps
                 k_col = df["sample_idx"].tolist()
                 ts_col = df["timestamp_sec"].tolist()
@@ -455,15 +441,16 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                 )
                 live_plan_gate = filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, live_alerts)
                 if any(a.get("blocks_exoskeleton") for a in live_alerts):
-                    live_clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
-                elif live_alerts or t6_vigil:
-                    live_clearance = {"level": "caution", "label": "PROCEED WITH PRECAUTIONS"}
+                    live_clearance = {"level": "hold", "label": "BENCH DEMO HOLD"}
+                elif live_alerts:
+                    live_clearance = {"level": "caution", "label": "BENCH DEMO CAUTION"}
                 else:
-                    live_clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
+                    live_clearance = {"level": "clear", "label": "BENCH DEMO NOMINAL"}
 
                 packet = {
                     "tick": tick,
                     "patient_id": pid,
+                    "linked_to_patient": False,
                     "sampling_hz": payload["sampling_hz"],
                     "gait_summary": payload["gait_summary"],
                     "frames": payload["frames"],
@@ -471,7 +458,7 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     "live_alerts": live_alerts,
                     "live_clearance": live_clearance,
                     "live_plan_gate": live_plan_gate,
-                    "source_tag": "live_stream_simulated",
+                    "source_tag": "live_stream_simulated_bench",
                 }
                 yield f"data: {json.dumps(packet)}\n\n"
                 if max_ticks and tick >= max_ticks:
@@ -520,6 +507,42 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         return {"query": q.strip(), "count": len(hits), "hits": hits}
 
     return app
+
+
+def _sanitize_mcid_rows(
+    mcid_rows: list[dict[str, Any]],
+    assessments: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Never compute a numeric MCID delta or mark Goal Met from a 0.0 walking non-completion placeholder.
+    """
+    walking_zero_keys = {"walk_10m_speed_ms", "walk_6m_dist_m"}
+    out: list[dict[str, Any]] = []
+    for row in mcid_rows:
+        item = dict(row)
+        key = item.get("metric_key")
+        if key in walking_zero_keys:
+            v0 = item.get("baseline")
+            v1 = item.get("latest")
+            b_zero = v0 is not None and float(v0) <= 0.0
+            l_zero = v1 is not None and float(v1) <= 0.0
+            if b_zero and l_zero:
+                item["delta"] = None
+                item["meets_mcid"] = False
+                item["non_completion_state"] = "unable"
+                item["status_label"] = "Unable to complete"
+            elif b_zero and v1 is not None and float(v1) > 0.0:
+                item["delta"] = None
+                item["meets_mcid"] = False
+                item["non_completion_state"] = "became_able"
+                item["status_label"] = "Became able to complete"
+            elif l_zero:
+                item["delta"] = None
+                item["meets_mcid"] = False
+                item["non_completion_state"] = "unable"
+                item["status_label"] = "Unable to complete"
+        out.append(item)
+    return out
 
 
 def _safe_score_joints(df: pd.DataFrame) -> dict[str, Any]:

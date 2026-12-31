@@ -6,7 +6,6 @@ const state = {
   overview: null,
   diagnosis: null,
   activeMetric: "lems",
-  priorArm: "tscs",
   scenarioKey: "normal",
   replayData: null,
   hwData: null,
@@ -104,11 +103,27 @@ const METRIC_META = {
 };
 
 const DRAWER_TITLES = {
-  assessments: { eyebrow: "Progress & Scales", title: "All 6 Clinical Scales & Literature Ranges" },
+  assessments: { eyebrow: "Progress & Scales", title: "All 6 Clinical Scales & Visit History" },
   gait: { eyebrow: "AI 3 & AI 1", title: "Joint Motor Health & Stepping Biomechanics" },
   evidence: { eyebrow: "AI 4 & AI 5", title: "Rehabilitation Evidence & Clinical Q&A" },
   history: { eyebrow: "Documentation", title: "Physiotherapist Sign-Off Log & Cited Studies" },
 };
+
+const WALKING_ZERO_KEYS = new Set(["walk_10m_speed_ms", "walk_6m_dist_m"]);
+
+function isNonCompletion(key, val) {
+  if (val === null || val === undefined || val === "") return false;
+  const num = Number(val);
+  if (Number.isNaN(num)) return false;
+  if (WALKING_ZERO_KEYS.has(key)) return num <= 0.0;
+  if (key === "tug_sec") return Math.abs(num - 152.4) < 0.05;
+  return false;
+}
+
+function formatClinicalOutcome(key, val, dec, unit) {
+  if (isNonCompletion(key, val)) return "Unable to complete";
+  return `${fmt(val, dec)}${unit ? " " + unit : ""}`;
+}
 
 function esc(val) {
   return String(val ?? "")
@@ -400,8 +415,10 @@ function renderHeroAndMetrics() {
     {
       key: "walk_10m_speed_ms",
       label: "10m Walk Speed",
-      val: latest.walk_10m_speed_ms != null && Number(latest.walk_10m_speed_ms) > 0 ? fmt(latest.walk_10m_speed_ms, 2) : "0.0",
-      unit: "m/s",
+      val: isNonCompletion("walk_10m_speed_ms", latest.walk_10m_speed_ms)
+        ? "Unable"
+        : fmt(latest.walk_10m_speed_ms, 2),
+      unit: isNonCompletion("walk_10m_speed_ms", latest.walk_10m_speed_ms) ? "" : "m/s",
     },
     { key: "wisci_ii", label: "Walking Level", val: fmt(latest.wisci_ii, 0), unit: "/20" },
     { key: "scim_iii", label: "Daily Function", val: fmt(latest.scim_iii, 0), unit: "/100" },
@@ -412,7 +429,11 @@ function renderHeroAndMetrics() {
       const active = it.key === state.activeMetric ? "active" : "";
       const m = mcidMap[it.key];
       let pill = `<span class="pill pill-soft">Base</span>`;
-      if (m && m.delta != null) {
+      if (m && m.non_completion_state === "became_able") {
+        pill = `<span class="pill pill-sage">Became able</span>`;
+      } else if (m && m.non_completion_state === "unable") {
+        pill = `<span class="pill pill-amber">Unable</span>`;
+      } else if (m && m.delta != null) {
         pill = m.meets_mcid
           ? `<span class="pill pill-green">Goal</span>`
           : m.delta > 0
@@ -443,9 +464,12 @@ function renderHeroAndMetrics() {
   // Secondary outcomes (6-Min Walk + MAS Spasticity) as compact clickable pills
   const masVal = fmt(latest.mas_score, 1);
   const masTone = Number(latest.mas_score || 0) >= 3 ? "pill-orange" : "pill-soft";
+  const walk6Text = isNonCompletion("walk_6m_dist_m", latest.walk_6m_dist_m)
+    ? "Unable to complete"
+    : `${fmt(latest.walk_6m_dist_m, 0)} m`;
   document.getElementById("secondary-outcomes-pills").innerHTML = `
     <button type="button" class="pill pill-soft" style="cursor:pointer" data-plot-metric="walk_6m_dist_m">
-      6-Min Walk: ${esc(fmt(latest.walk_6m_dist_m, 0))} m
+      6-Min Walk: ${esc(walk6Text)}
     </button>
     <button type="button" class="pill ${masTone}" style="cursor:pointer" data-plot-metric="mas_score">
       Spasticity (MAS): ${esc(masVal)} / 4
@@ -573,26 +597,33 @@ function renderOverviewTrajectoryCard() {
   const fcPts = getAi2Projection(state.activeMetric);
 
   document.getElementById("overview-chart-title").textContent = fcPts.length
-    ? `${meta.shortLabel} & 8-Week Forecast`
+    ? `${meta.shortLabel} & 8-Week Prototype`
     : `${meta.shortLabel} Trend`;
   document.getElementById("overview-chart-sub").textContent = fcPts.length
-    ? `Observed visits + N=1 AI 2 projection (dashed)`
+    ? `Prototype (assumption-based, zero-drift — not clinically validated)`
     : `Observed visits across assessments`;
 
   drawSmoothTrajectorySvg("overview-trajectory-chart", state.activeMetric, {
     height: 175,
-    arm: state.priorArm,
   });
 
   const assessments = (state.overview && state.overview.assessments) || [];
   const pts = assessments
     .map((a) => (a[state.activeMetric] != null ? Number(a[state.activeMetric]) : null))
     .filter((v) => v !== null && !Number.isNaN(v));
-  const latestStr = pts.length ? `${fmt(pts[pts.length - 1], meta.dec)} ${meta.unit}` : "—";
+  const latestRaw = pts.length ? pts[pts.length - 1] : null;
+  const latestStr =
+    latestRaw === null
+      ? "—"
+      : isNonCompletion(state.activeMetric, latestRaw)
+      ? "Unable to complete"
+      : `${fmt(latestRaw, meta.dec)} ${meta.unit}`;
   const proj8 = fcPts.find((p) => p.weeks === 8) || fcPts[fcPts.length - 1];
   const projStr = proj8 ? `${fmt(proj8.val, meta.dec)} ${meta.unit}` : "—";
   const mcidRow = ((state.overview && state.overview.mcid_deltas) || []).find((r) => r.metric_key === state.activeMetric);
-  const statusStr = mcidRow ? (mcidRow.meets_mcid ? "Goal Met" : "In Progress") : "Tracked";
+  const statusStr = mcidRow
+    ? mcidRow.status_label || (mcidRow.meets_mcid ? "Goal Met" : "In Progress")
+    : "Tracked";
 
   document.getElementById("trajectory-chips").innerHTML = `
     <div class="frosted-stat-chip">
@@ -600,7 +631,7 @@ function renderOverviewTrajectoryCard() {
       <div class="frosted-stat-val">${esc(latestStr)}</div>
     </div>
     <div class="frosted-stat-chip">
-      <div class="frosted-stat-label">8w AI 2 Est</div>
+      <div class="frosted-stat-label">8w Prototype (Zero-Drift)</div>
       <div class="frosted-stat-val" style="color:var(--accent-orange)">${esc(projStr)}</div>
     </div>
     <div class="frosted-stat-chip">
@@ -614,7 +645,7 @@ function drawSmoothTrajectorySvg(containerId, metricKey, opts) {
   const wrap = document.getElementById(containerId);
   if (!wrap || !state.overview) return;
 
-  const { height = 185, arm = "tscs" } = opts || {};
+  const { height = 185 } = opts || {};
   const assessments = state.overview.assessments || [];
   const meta = METRIC_META[metricKey] || METRIC_META.lems;
 
@@ -634,13 +665,11 @@ function drawSmoothTrajectorySvg(containerId, metricKey, opts) {
 
   const fcPts = getAi2Projection(metricKey);
   const allPts = [...obsPts, ...fcPts];
-  const bandList = arm === "sham" ? state.overview.day1_prior_bands_sham || [] : state.overview.day1_prior_bands || [];
-  const band = bandList.find((b) => b.metric_key === metricKey);
 
   const allVals = allPts.map((p) => p.val);
   fcPts.forEach((p) => allVals.push(p.lo, p.hi));
-  if (band) allVals.push(band.ci_lower_80, band.ci_upper_80);
-  const mcidTarget = meta.mcid ? obsPts[0].val + meta.mcid : null;
+  const firstValid = !isNonCompletion(metricKey, obsPts[0].val);
+  const mcidTarget = meta.mcid && firstValid ? obsPts[0].val + meta.mcid : null;
   if (mcidTarget !== null) allVals.push(mcidTarget);
 
   const minV = Math.min(...allVals);
@@ -1151,19 +1180,6 @@ async function loadClinicalReport(useCache = true) {
 }
 
 /* ---------- Drawer & Shared Handlers ---------- */
-function setupPriorArmToggle() {
-  document.querySelectorAll("[data-arm]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.priorArm = btn.getAttribute("data-arm");
-      document.querySelectorAll("[data-arm]").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-arm") === state.priorArm);
-      });
-      renderOverviewTrajectoryCard();
-      renderAssessmentsDrawer();
-    });
-  });
-}
-
 function renderAssessmentsDrawer() {
   if (!state.overview) return;
   const pillsWrap = document.getElementById("drawer-metric-pills");
@@ -1180,7 +1196,7 @@ function renderAssessmentsDrawer() {
     });
   });
 
-  drawSmoothTrajectorySvg("drawer-trajectory-chart", state.activeMetric, { height: 220, arm: state.priorArm });
+  drawSmoothTrajectorySvg("drawer-trajectory-chart", state.activeMetric, { height: 220 });
 
   const assessments = state.overview.assessments || [];
   const first = assessments[0] || {};
@@ -1191,15 +1207,24 @@ function renderAssessmentsDrawer() {
     .map(([k, meta]) => {
       const m = mcidMap[k];
       let pill = `<span class="pill pill-soft">Recorded</span>`;
-      let sub = `Baseline: ${fmt(first[k], meta.dec)} ${meta.unit}`;
-      if (m && m.delta != null) {
+      let sub = `Baseline: ${formatClinicalOutcome(k, first[k], meta.dec, meta.unit)}`;
+      if (m && m.non_completion_state === "became_able") {
+        pill = `<span class="pill pill-sage">Became able to complete</span>`;
+        sub = `Unable to complete → ${fmt(m.latest, meta.dec)} ${meta.unit}`;
+      } else if (m && m.non_completion_state === "unable") {
+        pill = `<span class="pill pill-amber">Unable to complete</span>`;
+        sub = `Could not complete walking test (0.0 placeholder)`;
+      } else if (m && m.delta != null) {
         pill = m.meets_mcid ? `<span class="pill pill-green">Goal Met</span>` : `<span class="pill pill-soft">Goal +${meta.mcid}</span>`;
         sub = `${fmt(m.baseline, meta.dec)} → ${fmt(m.latest, meta.dec)} (${m.delta >= 0 ? "+" : ""}${fmt(m.delta, meta.dec)} ${meta.unit})`;
       }
+      const valDisplay = isNonCompletion(k, latest[k])
+        ? "Unable to complete"
+        : `${esc(fmt(latest[k], meta.dec))} <small style="font-size:12px;color:var(--text-muted)">${esc(meta.maxLabel)}</small>`;
       return `
         <div class="detail-box">
           <div class="detail-box-top"><span>${esc(meta.label)}</span>${pill}</div>
-          <div class="detail-box-val">${esc(fmt(latest[k], meta.dec))} <small style="font-size:12px;color:var(--text-muted)">${esc(meta.maxLabel)}</small></div>
+          <div class="detail-box-val">${valDisplay}</div>
           <div class="detail-box-sub">${esc(sub)}</div>
         </div>
       `;
@@ -1215,8 +1240,8 @@ function renderAssessmentsDrawer() {
             (a) => `<tr>
               <td><strong>${esc(humanStage(a.assessment_stage, a.session_number))}</strong></td>
               <td>${fmt(a.lems, 0)} / 50</td>
-              <td>${fmt(a.walk_10m_speed_ms, 2)} m/s</td>
-              <td>${fmt(a.walk_6m_dist_m, 1)} m</td>
+              <td>${esc(formatClinicalOutcome("walk_10m_speed_ms", a.walk_10m_speed_ms, 2, "m/s"))}</td>
+              <td>${esc(formatClinicalOutcome("walk_6m_dist_m", a.walk_6m_dist_m, 1, "m"))}</td>
               <td>Lvl ${fmt(a.wisci_ii, 0)}</td>
               <td>${fmt(a.scim_iii, 0)}</td>
               <td>${fmt(a.mas_score, 1)}</td>
@@ -1295,11 +1320,14 @@ async function loadHardwareDiagnostics() {
     const hw = await apiJson("/api/hardware/overview");
     state.hwData = hw;
     const splitA = (hw.cwru_metrics && hw.cwru_metrics.split_a) || hw.cwru_metrics || {};
-    const macroF1 = splitA.macro_f1 ?? splitA.Macro_F1 ?? 0.9039;
+    const splitB = (hw.cwru_metrics && hw.cwru_metrics.split_b) || {};
+    const macroF1A = splitA.macro_f1 ?? splitA.Macro_F1 ?? 0.9039;
+    const macroF1B = splitB.macro_f1 ?? 0.5368;
+    const irF1B = (splitB.per_class && splitB.per_class.IR && splitB.per_class.IR.f1) ?? 0.0;
     document.getElementById("cwru-benchmark-box").innerHTML = `
       <div class="precaution-card">
-        <div class="precaution-head"><span>Bearing Vibration Benchmark (CWRU)</span><span class="pill pill-soft">Macro-F1 ${fmt(macroF1, 3)}</span></div>
-        <div class="precaution-body">Transferable bearing fault benchmark — separate from clinical patient records.</div>
+        <div class="precaution-head"><span>Offline industrial bearing benchmark (CWRU) — does not transfer to exoskeleton hardware</span><span class="pill pill-soft">Split (a) ${fmt(macroF1A, 4)} · Split (b) ${fmt(macroF1B, 4)}</span></div>
+        <div class="precaution-body">Split (a) file-split Macro-F1: ${fmt(macroF1A, 4)} · Split (b) unseen fault-size Macro-F1: ${fmt(macroF1B, 4)} (inner-race IR F1: ${fmt(irF1B, 2)}). Separate from clinical patient records.</div>
       </div>
     `;
     const evRows = hw.maintenance_events || [];
@@ -1510,11 +1538,8 @@ function stopLiveStream() {
     btn.classList.remove("btn-live-active");
     btn.textContent = "Live Stream";
   }
-  if (wasLive && state.overview) {
-    syncClearanceBanner();
-    renderPrecautionsAndPlans();
-    renderAiInsightCard();
-  }
+  const banner = document.getElementById("live-stream-banner");
+  if (banner) banner.classList.add("hidden");
   updateSignalOrbState();
 }
 
@@ -1532,21 +1557,27 @@ function toggleLiveStream() {
   btn.classList.add("btn-live-active");
   btn.textContent = "Stop Live";
 
+  const banner = document.getElementById("live-stream-banner");
+  if (banner) {
+    banner.textContent = "Simulated bench demo (DEMO_LIVE_SIM) — not linked to the selected patient";
+    banner.classList.remove("hidden");
+  }
+
   const gaitPill = document.getElementById("gait-source-pill");
   const motorPill = document.getElementById("motor-source-pill");
   if (gaitPill) {
-    gaitPill.className = "pill pill-sage";
-    gaitPill.textContent = "LIVE STREAM (SIM)";
+    gaitPill.className = "pill pill-amber";
+    gaitPill.textContent = "DEMO_LIVE_SIM (BENCH)";
   }
   if (motorPill) {
-    motorPill.className = "pill pill-sage";
-    motorPill.textContent = "LIVE STREAM (SIM)";
+    motorPill.className = "pill pill-amber";
+    motorPill.textContent = "DEMO_LIVE_SIM (BENCH)";
   }
 
   state.liveSamples.clear();
   state.liveMaxK = -1;
   state.liveHeadK = 0;
-  const es = new EventSource(`/api/telemetry/live-stream?patient_id=${encodeURIComponent(state.selectedId)}`);
+  const es = new EventSource("/api/telemetry/live-stream?patient_id=DEMO_LIVE_SIM");
   state.liveSource = es;
   updateSignalOrbState();
   es.onmessage = (ev) => {
@@ -1573,23 +1604,6 @@ function toggleLiveStream() {
         state.liveHeadK = Math.max(0, state.liveMaxK - 11);
       }
 
-      if (data.live_clearance) {
-        const prevKey = state.liveSafety
-          ? `${state.liveSafety.clearance.level}:${(state.liveSafety.alerts || []).map((a) => a.id).join(",")}`
-          : "";
-        const nextKey = `${data.live_clearance.level}:${(data.live_alerts || []).map((a) => a.id).join(",")}`;
-        state.liveSafety = {
-          alerts: data.live_alerts || [],
-          clearance: data.live_clearance,
-          plan_gate: data.live_plan_gate || null,
-        };
-        if (prevKey !== nextKey) {
-          syncClearanceBanner();
-          renderPrecautionsAndPlans();
-          renderAiInsightCard();
-        }
-      }
-
       if (prefersReducedMotion()) {
         renderSmoothSteppingCard(data);
       } else {
@@ -1600,7 +1614,6 @@ function toggleLiveStream() {
       if (!document.getElementById("detail-drawer").classList.contains("hidden")) {
         renderGaitDrawer(data);
       }
-      updateHeroReadinessScore();
     } catch (_err) {
       // Ignore malformed tick
     }
@@ -1614,7 +1627,6 @@ async function boot() {
   setupThemeAndActions();
   setupDrawer();
   setupTooltip();
-  setupPriorArmToggle();
   setupSignoffSegmented();
 
   document.getElementById("showcase-only-toggle").addEventListener("change", renderPatientList);

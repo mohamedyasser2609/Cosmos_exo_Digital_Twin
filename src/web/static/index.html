@@ -153,10 +153,10 @@
             <article class="glass-card tint-mint-card chart-feature-card">
               <div class="feature-card-head">
                 <div>
-                  <h2 id="overview-chart-title">Leg Strength &amp; 8-Week Forecast</h2>
-                  <p id="overview-chart-sub" class="feature-sub">Observed visits + N=1 projected trajectory</p>
+                  <h2 id="overview-chart-title">Leg Strength &amp; 8-Week Prototype</h2>
+                  <p id="overview-chart-sub" class="feature-sub">Prototype (assumption-based, zero-drift — not clinically validated)</p>
                 </div>
-                <button type="button" class="card-action-link" data-open-drawer="assessments" title="Expand scales &amp; prior ranges">Scales &rarr;</button>
+                <button type="button" class="card-action-link" data-open-drawer="assessments" title="Expand scales &amp; assessment history">Scales &rarr;</button>
               </div>
               <div id="overview-trajectory-chart" class="feature-chart-stage"></div>
               <div id="trajectory-chips" class="feature-bottom-chips"></div>
@@ -173,7 +173,7 @@
                   <p id="gait-sub-caption" class="feature-sub">Left &amp; right knee flexion smoothness</p>
                 </div>
                 <div class="feature-controls" data-no-drawer>
-                  <button type="button" id="live-stream-btn" class="btn btn-glass btn-sm" title="Stream live synthetic 50 Hz data for this patient">
+                  <button type="button" id="live-stream-btn" class="btn btn-glass btn-sm" title="Stream synthetic 50 Hz bench demo (DEMO_LIVE_SIM)">
                     Live Stream
                   </button>
                   <select id="cockpit-scenario-select" class="glass-select" aria-label="Preview session scenario">
@@ -183,6 +183,9 @@
                     <option value="thermal">Overheating</option>
                   </select>
                 </div>
+              </div>
+              <div id="live-stream-banner" class="precaution-card precaution-warn hidden" role="status">
+                Simulated bench demo (DEMO_LIVE_SIM) — not linked to the selected patient
               </div>
               <div id="gait-waveform-wrap" class="feature-chart-stage"></div>
               <div id="gait-chips" class="feature-bottom-chips"></div>
@@ -329,10 +332,6 @@
       <section class="drawer-pane active" id="drawer-pane-assessments">
         <div class="drawer-control-bar glass-subtle">
           <div class="metric-tabs" id="drawer-metric-pills"></div>
-          <div class="arm-toggle" id="prior-arm-toggle" title="Published EXOSTIM RCT Day-1 80% reference band">
-            <button type="button" class="arm-btn active" data-arm="tscs">Exo + tSCS Prior</button>
-            <button type="button" class="arm-btn" data-arm="sham">Exo + Sham Prior</button>
-          </div>
         </div>
 
         <div id="drawer-trajectory-chart" class="drawer-chart-box glass-subtle"></div>

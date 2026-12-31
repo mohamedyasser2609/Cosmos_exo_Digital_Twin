@@ -30,3 +30,6 @@ papers/data/MAT_normalizedData_*.xlsx
 .DS_Store
 __MACOSX/
 .~lock.*#
+
+# Trained model binaries (keep locally; do not commit to git)
+models/*.joblib

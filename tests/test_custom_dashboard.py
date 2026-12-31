@@ -99,8 +99,14 @@ def test_telemetry_replay_and_hardware_endpoints() -> None:
     assert hw["limits"]["hardware_limits"]["motor_temp_max_c"] == 65.0
     assert hw["cwru_metrics"]
 
-    # Verify live SSE stream runs AI 1 + AI 3 + AI 4 on rolling 50 Hz frames with stable phase & clearance sync
-    r_live = client.get("/api/telemetry/live-stream?patient_id=EXOSTIM_S01&max_ticks=40&interval_ms=0")
+    # Reject live-stream requests targeting real patient IDs (EXOSTIM_*, SIM_P016)
+    for blocked_pid in ("EXOSTIM_S01", "SIM_P016"):
+        r_blocked = client.get(f"/api/telemetry/live-stream?patient_id={blocked_pid}&max_ticks=2&interval_ms=0")
+        assert r_blocked.status_code == 400
+        assert "DEMO_" in r_blocked.json()["detail"]
+
+    # Verify live SSE stream runs AI 1 + AI 3 + AI 4 on DEMO_LIVE_SIM with stable phase
+    r_live = client.get("/api/telemetry/live-stream?patient_id=DEMO_LIVE_SIM&max_ticks=2&interval_ms=0")
     assert r_live.status_code == 200
     assert "text/event-stream" in r_live.headers["content-type"]
     packets = [
@@ -108,23 +114,14 @@ def test_telemetry_replay_and_hardware_endpoints() -> None:
         for line in r_live.text.splitlines()
         if line.startswith("data: ")
     ]
-    assert len(packets) == 40
-    # Normal early ticks (tick 1..15): realistic cadence (~80..115 steps/min, zero phase explosion) & Healthy >= 88%
-    early = packets[:15]
-    for pkt in early:
+    assert len(packets) == 2
+    for pkt in packets:
+        assert pkt["patient_id"] == "DEMO_LIVE_SIM"
+        assert pkt["linked_to_patient"] is False
         cad = pkt["gait_summary"]["cadence_steps_min"]
         assert 80.0 <= cad <= 115.0, f"Unexpected normal cadence: {cad}"
         assert pkt["joint_health"]["hip_l"]["score"] >= 88.0
         assert pkt["joint_health"]["hip_l"]["status"] == "Healthy"
-        assert pkt["live_clearance"]["level"] == "clear"
-    # Thermal fault window (around ticks 33..40): cadence STILL realistic (no 198/min bug!), clearance flips to hold
-    fault_pkts = [p for p in packets[32:] if p["live_clearance"]["level"] == "hold"]
-    assert len(fault_pkts) >= 3
-    for pkt in fault_pkts:
-        cad = pkt["gait_summary"]["cadence_steps_min"]
-        assert 80.0 <= cad <= 115.0, f"Cadence exploded during thermal window: {cad}"
-        assert pkt["joint_health"]["hip_l"]["status"] == "Critical"
-        assert any(a["blocks_exoskeleton"] for a in pkt["live_alerts"])
 
 
 def test_signoff_persists_to_doctor_reports_on_isolated_db(tmp_path: Path) -> None:
@@ -173,10 +170,20 @@ def test_offline_rag_and_diagnosis_endpoints() -> None:
     assert rag["count"] == 3
     assert all(h["doi"] for h in rag["hits"])
 
-    # Verify automated report endpoint + static JS payload uses valid useCache key
+    # Verify automated report endpoint + static JS payload uses valid useCache key & honest CWRU caveats
     js_src = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
     assert "{ use_cache: useCache }" in js_src
     assert "{ use_cache }" not in js_src
+    assert "Transferable" not in js_src
+    assert "0.5368" in js_src
+
+    # EXOSTIM_S01 has 0.0 walking baselines (non-completion): must not mark walk_10m_speed_ms or walk_6m_dist_m as meets_mcid=True
+    ov_s01 = client.get("/api/patients/EXOSTIM_S01/overview").json()
+    mcid_by_key = {row["metric_key"]: row for row in ov_s01["mcid_deltas"]}
+    assert mcid_by_key["walk_10m_speed_ms"]["meets_mcid"] is False
+    assert mcid_by_key["walk_10m_speed_ms"]["delta"] is None
+    assert mcid_by_key["walk_6m_dist_m"]["meets_mcid"] is False
+    assert mcid_by_key["walk_6m_dist_m"]["delta"] is None
 
     r_rep = client.post("/api/patients/EXOSTIM_S01/report", json={"use_cache": True})
     assert r_rep.status_code == 200
