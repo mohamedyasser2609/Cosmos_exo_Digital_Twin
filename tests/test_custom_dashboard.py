@@ -191,3 +191,44 @@ def test_offline_rag_and_diagnosis_endpoints() -> None:
     assert rep["patient_id"] == "EXOSTIM_S01"
     assert rep["report_markdown"]
     assert len(rep["cited_dois"]) >= 1
+
+
+def test_personalized_forecast_endpoint_measured_unavailable_and_simulated_deterministic() -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    client = TestClient(create_app())
+
+    # (a) Real measured patient must return explicit unavailable contract (no invented forecast)
+    r_meas = client.get("/api/patients/EXOSTIM_S01/personalized-forecast")
+    assert r_meas.status_code == 200
+    meas = r_meas.json()
+    assert meas["patient_id"] == "EXOSTIM_S01"
+    assert meas["status"] == "unavailable"
+    assert meas["reason_code"] == "no_validated_measured_model"
+    assert meas["forecast"]["status"] == "unavailable"
+    assert meas["forecast"]["reason_code"] == "no_validated_measured_model"
+    assert meas["forecast"]["predicted_mean"] is None
+    assert meas["llm_driven"] is False
+    assert meas["clinically_validated"] is False
+
+    # (b) Simulated longitudinal patient returns deterministic simulated-only forecast across repeated calls
+    r_sim_1 = client.get("/api/patients/SIM_P016/personalized-forecast")
+    r_sim_2 = client.get("/api/patients/SIM_P016/personalized-forecast")
+    assert r_sim_1.status_code == 200
+    assert r_sim_2.status_code == 200
+    sim_1 = r_sim_1.json()
+    sim_2 = r_sim_2.json()
+    assert sim_1 == sim_2
+    assert sim_1["patient_id"] == "SIM_P016"
+    assert sim_1["simulated_only"] is True
+    assert sim_1["clinically_validated"] is False
+    assert sim_1["llm_driven"] is False
+    assert sim_1["contextual"] is False
+    assert sim_1["forecast"]["status"] == "available_simulated_demo_only"
+    assert sim_1["forecast"]["input_provenance"] == "simulated"
+    assert sim_1["forecast"]["predicted_mean"] is not None
+
+    # Invalid / wildcard / non-SCI IDs are rejected
+    assert client.get("/api/patients/EXOSTIM_*/personalized-forecast").status_code == 400
+    assert client.get("/api/patients/SIM_P001/personalized-forecast").status_code in (400, 404)

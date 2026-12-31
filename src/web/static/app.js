@@ -1674,10 +1674,11 @@ function renderPrecautionsAndPlans() {
     const planInput = document.getElementById("signoff-plan");
     if (planInput) planInput.value = allowed[0].name;
   }
-  const allowedHtml = allowed.map((p) => `<button type="button" class="plan-option ${p.name === state.selectedPlanName ? "selected" : ""}" data-plan-name="${esc(p.name)}"><div class="plan-option-top"><span>${esc(p.name)}</span><span class="pill pill-green">Eligible</span></div><div class="plan-option-sub">${esc(p.fitt || p.evidence_note || "")}</div></button>`).join("");
+  const planSubtitle = `<div class="muted-state" style="font-size:12px;margin-bottom:6px;">Draft options filtered by safety rules — physiotherapist chooses</div>`;
+  const allowedHtml = allowed.map((p) => `<button type="button" class="plan-option ${p.name === state.selectedPlanName ? "selected" : ""}" data-plan-name="${esc(p.name)}"><div class="plan-option-top"><span>${esc(p.name)}</span><span class="pill pill-green">Draft · Eligible</span></div><div class="plan-option-sub">${esc(p.fitt || p.evidence_note || "")}</div></button>`).join("");
   const blockedHtml = blocked.length ? `<div class="muted-state" style="font-size:12px;padding-top:4px;"><strong>On hold (${blocked.length}):</strong> ${esc(blocked.map((b) => b.name).join(" · "))}</div>` : "";
   const planBox = document.getElementById("plan-gate-box");
-  planBox.innerHTML = allowedHtml + blockedHtml;
+  planBox.innerHTML = planSubtitle + allowedHtml + blockedHtml;
   planBox.querySelectorAll(".plan-option").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.selectedPlanName = btn.getAttribute("data-plan-name");

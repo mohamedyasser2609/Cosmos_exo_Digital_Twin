@@ -233,6 +233,7 @@ class SafetyAlert(Contract):
     recommendation: Text
     source: Literal["clinical_rule", "simulated_hw_limit"]
     requires_clinician_signoff: Literal[True]
+    missing_items: tuple[Text, ...] = ()
 
 
 class TherapyPlanOption(Contract):

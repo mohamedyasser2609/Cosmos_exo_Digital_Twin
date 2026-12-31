@@ -8,6 +8,7 @@ import pytest
 
 from src.ai.a2_ranker import A2PlanRanker, PlanComparisonScore, SafetyContext
 from src.ai.history import forecast_speed, speed_feedback
+from src.clinical.safety_rules import SCREENING_ITEMS
 from src.db import DEFAULT_DB_PATH, PatientIsolatedRepository
 
 CATALOG = Path(__file__).resolve().parents[1] / "knowledge" / "fitt_plans_sci.json"
@@ -28,7 +29,11 @@ def snapshot(repo, pid):
     # Duration distance is a test stimulus only. It cannot rank clinical benefit.
     plans = json.loads(CATALOG.read_text())["plans"]
     context = SafetyContext(
-        patient_id=pid, profile=profile.model_dump(mode="json"),
+        patient_id=pid,
+        profile={
+            **profile.model_dump(mode="json"),
+            "screening": {item: "cleared" for item in SCREENING_ITEMS},
+        },
         latest_assessment=repo.get_assessments(pid)[-1].model_dump(mode="json"),
         gait_metrics=dict(provenance="simulated", symmetry_index=5.,
                           fatigue_drop_pct=2., consecutive_below_ci=0),

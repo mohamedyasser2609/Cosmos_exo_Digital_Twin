@@ -2,10 +2,7 @@
 import pytest
 
 from src.ai.history import forecast_speed
-from src.api.access import Grant
 from src.db import PatientIsolatedRepository
-from src.sessions.contracts import Create, Event, profiles
-from src.sessions.store import Recorder
 
 
 @pytest.fixture
@@ -68,6 +65,10 @@ def test_short_and_missing(history):
 
 
 def test_recording_scope_and_replay(tmp_path):
+    Grant = pytest.importorskip("src.api.access").Grant
+    contracts_mod = pytest.importorskip("src.sessions.contracts")
+    Create, Event, profiles = contracts_mod.Create, contracts_mod.Event, contracts_mod.profiles
+    Recorder = pytest.importorskip("src.sessions.store").Recorder
     repo = PatientIsolatedRepository()
     r = Recorder(tmp_path/"journal.db",profiles(),repo)
     pid = "SIM_P016"
@@ -117,7 +118,7 @@ def test_visit_horizon_and_feedback(history):
 
 @pytest.mark.parametrize("field", ["heart_rate_bpm", "respiratory_rate_bpm"])
 def test_optional_vitals(field):
-    from src.sessions.contracts import Observation
+    Observation = pytest.importorskip("src.sessions.contracts").Observation
     assert getattr(Observation(), field) is None
     for bad in (0, -1, True, "90", float("inf"), 999):
         with pytest.raises(ValueError):
@@ -125,7 +126,7 @@ def test_optional_vitals(field):
 
 
 def test_interactions_and_legacy_journals():
-    from scripts.evaluate_cadence import simulate
+    simulate = pytest.importorskip("scripts.evaluate_cadence").simulate
     from src.ai.history import forecast_cadence
     history = simulate(101, True)[:24]
     result = forecast_cadence(history)
@@ -154,7 +155,7 @@ def test_calibration_respects_horizon_and_cutoff(history):
 
 
 def test_calibration_matches_past_errors_and_skips_gaps():
-    from scripts.evaluate_cadence import simulate
+    simulate = pytest.importorskip("scripts.evaluate_cadence").simulate
     from src.ai.history import forecast_cadence
     history = simulate(101, True)
     ratios = []

@@ -13,17 +13,19 @@
     {
       "plan_id": "SCI_PLAN_01",
       "name": "High-Frequency Overground Exoskeleton Gait Training",
+      "review_status": "Draft, not reviewed by a physiotherapist",
       "condition": "sci",
       "uses_exoskeleton": true,
       "fitt": {
         "frequency": "5 sessions/week",
-        "intensity": "Moderate-to-high stepping intensity (40-60% exoskeleton assist, target RPE 13-15)",
+        "intensity": "Moderate-to-high stepping intensity (start at 100% assist, lower gradually as tolerated; target RPE 13-15)",
         "time": "45 minutes continuous/semi-continuous stepping",
         "type": "Overground powered exoskeleton task-specific gait training"
       },
       "sessions_per_week": 5,
       "session_duration_min": 45,
-      "exo_assist_pct_range": [40, 60],
+      "exo_assist_pct_range": null,
+      "assistance_guidance": "Start at 100%, lower gradually as tolerated; physiotherapist decides",
       "target_rpe_range": [13, 15],
       "protocol_features": {
         "interval_rest_bouts": false,
@@ -37,26 +39,30 @@
         "FLAG_PLATEAU": "Review dosage progression or adjunctive modality if walking speed plateaus."
       },
       "source_refs": [
-        "doi:10.1097/npt.0000000000000303",
+        "doi:10.3389/frobt.2020.00093",
+        "doi:10.1186/s12984-019-0585-x",
         "knowledge/safety_contraindications.json"
       ],
+      "evidence_note": "Supports feasibility of walking in an exoskeleton; does not validate this plan's dose",
       "plan_effects_available": false,
       "validated_8_week_effect": null
     },
     {
       "plan_id": "SCI_PLAN_02",
       "name": "Standard Overground Exoskeleton Interval-Rest Protocol",
+      "review_status": "Draft, not reviewed by a physiotherapist",
       "condition": "sci",
       "uses_exoskeleton": true,
       "fitt": {
         "frequency": "3 sessions/week",
-        "intensity": "Moderate intensity (50-70% exoskeleton assist, target RPE 11-13 with scheduled rest bouts)",
+        "intensity": "Moderate intensity (start at 100% assist, lower gradually as tolerated; target RPE 11-13 with scheduled rest bouts)",
         "time": "30-45 minutes total (short 5-8 min walking bouts with seated/standing recovery)",
         "type": "Overground powered exoskeleton gait training with fatigue-paced intervals"
       },
       "sessions_per_week": 3,
       "session_duration_min": 35,
-      "exo_assist_pct_range": [50, 70],
+      "exo_assist_pct_range": null,
+      "assistance_guidance": "Start at 100%, lower gradually as tolerated; physiotherapist decides",
       "target_rpe_range": [11, 13],
       "protocol_features": {
         "interval_rest_bouts": true,
@@ -70,15 +76,18 @@
         "FLAG_PLATEAU": "Suitable baseline structure for clinician-supervised progression."
       },
       "source_refs": [
-        "doi:10.1097/npt.0000000000000303",
+        "doi:10.3389/frobt.2020.00093",
+        "doi:10.1186/s12984-019-0585-x",
         "knowledge/safety_contraindications.json"
       ],
+      "evidence_note": "Supports feasibility of walking in an exoskeleton; does not validate this plan's dose",
       "plan_effects_available": false,
       "validated_8_week_effect": null
     },
     {
       "plan_id": "SCI_PLAN_03",
       "name": "Low-Cadence Torque-Limited Exoskeleton + Tone Management",
+      "review_status": "Draft, not reviewed by a physiotherapist",
       "condition": "sci",
       "uses_exoskeleton": true,
       "fitt": {
@@ -111,14 +120,16 @@
     },
     {
       "plan_id": "SCI_PLAN_04",
-      "name": "Exoskeleton Gait + Transcutaneous Spinal Cord Stimulation (tSCS) Protocol",
+      "name": "Lokomat with body-weight support (EXOSTIM study) + Transcutaneous Spinal Cord Stimulation (tSCS) Protocol",
+      "review_status": "Draft, not reviewed by a physiotherapist",
+      "device_modality": "Lokomat with body-weight support (EXOSTIM study)",
       "condition": "sci",
       "uses_exoskeleton": true,
       "fitt": {
         "frequency": "4 sessions/week",
         "intensity": "Moderate stepping intensity (50-70% exoskeleton assist paired with clinician-configured tSCS)",
         "time": "45-60 minutes",
-        "type": "Robotic exoskeleton gait training combined with transcutaneous spinal cord stimulation"
+        "type": "Lokomat with body-weight support (EXOSTIM study) combined with transcutaneous spinal cord stimulation"
       },
       "sessions_per_week": 4,
       "session_duration_min": 60,
@@ -146,6 +157,7 @@
     {
       "plan_id": "SCI_PLAN_05",
       "name": "Non-Exoskeleton Seated Balance, Core & Upper-Limb Conditioning",
+      "review_status": "Draft, not reviewed by a physiotherapist",
       "condition": "sci",
       "uses_exoskeleton": false,
       "fitt": {

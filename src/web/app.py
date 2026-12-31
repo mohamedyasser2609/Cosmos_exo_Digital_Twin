@@ -33,8 +33,10 @@ from pydantic import BaseModel, Field
 from src.ai.a2_context import analyze_patient_context
 from src.ai.a2_data import A2DataLoader
 from src.ai.a2_service import A2Service
+from src.ai.history import forecast_speed
 from src.clinical.diagnosis_support import analyze_clinical_patterns, diagnose_patient_from_db
 from src.clinical.safety_rules import check_patient, filter_safe_plans
+from src.db import PatientIsolatedRepository, PatientNotFound
 from src.gait.telemetry_features import analyze_session
 from src.gait.unity_bridge import build_demo_bundle, build_unity_payload
 from src.maintenance.motor_health import score_joint_health
@@ -197,6 +199,52 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             "a2_context": a2_context,
             "patient_device_data": patient_device_data,
             "requires_clinician_signoff": True,
+        }
+
+    @app.get("/api/patients/{patient_id}/personalized-forecast")
+    def get_personalized_forecast(
+        patient_id: str,
+        visit_cutoff: int | None = Query(default=None, ge=1),
+    ) -> dict[str, Any]:
+        """
+        Deterministic, Qwen-independent patient-local speed forecast (Track 6 core).
+        Returns explicit unavailable contract (`no_validated_measured_model`) for measured EXOSTIM_* patients,
+        and an experimental simulated-only local trend projection (`contextual=False`) for SIM_* patients
+        with >= 6 eligible longitudinal visits.
+        """
+        pid = _require_pid(patient_id)
+        repo = PatientIsolatedRepository(db_path=_db())
+        try:
+            profile = repo.get_patient(pid)
+            sessions = repo.get_sessions(pid)
+        except PatientNotFound as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        cutoff = visit_cutoff if visit_cutoff is not None else max((s.session_number for s in sessions), default=1)
+        try:
+            projection = forecast_speed(
+                profile,
+                sessions,
+                cutoff,
+                horizon=1,
+                contextual=False,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        payload = projection.model_dump(mode="json")
+        return {
+            **payload,
+            "patient_id": pid,
+            "policy": "deterministic_local_trend_only",
+            "contextual": False,
+            "llm_driven": False,
+            "clinically_validated": False,
+            "simulated_only": profile.provenance == "simulated",
+            "status": projection.forecast.status,
+            "reason_code": projection.forecast.reason_code,
         }
 
     def _get_demo_bundle(pid: str) -> dict[str, Any] | None:
