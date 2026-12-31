@@ -1,0 +1,22 @@
+# Bearing Generalisation Experiment Protocol
+
+- **Target:** Healthy (`0`) versus Damaged (`1`).
+  - **CWRU:** `Normal` is Healthy (`0`); `IR`, `B`, and `OR` are Damaged (`1`).
+  - **Paderborn:** `K0xx` bearings (`K001`–`K004`) are Healthy (`0`); `KAxx` and `KIxx` bearings are Damaged (`1`). `KB` bearings are not used.
+- **Signals:**
+  - **CWRU:** Loaded with the existing functions in `src/maintenance/bearing_classifier.py` (`list_cwru_files`, `load_signal`, `make_windows`, `extract_features`).
+  - **Paderborn:** Channel `Y[6]` (`"vibration_1"`), resampled to `12 kHz` with `scipy.signal.resample_poly(x, 3, 16)`, sliced into non-overlapping `2,048`-sample windows (`make_windows`), using **all** windows (no subsampling).
+- **Model:** `RandomForestClassifier(n_estimators=200, class_weight="balanced", random_state=42)`, identical to the CWRU model. No other model, no hyperparameter tuning, and one run per setting.
+- **Feature Versions:**
+  - **Version A (`12` features):** Original `12` features from `bearing_classifier.py` (`mean`, `std`, `rms`, `peak_to_peak`, `skewness`, `kurtosis`, `crest_factor`, `shape_factor`, `dominant_freq_hz`, `spectral_centroid_hz`, `spectral_entropy`, `energy_ratio_above_3khz`).
+  - **Version B (`8` scale-independent features):** Z-score each window (subtract its mean, divide by its standard deviation) before extracting features, then drop `mean`, `std`, `rms`, and `peak_to_peak`, keeping the other `8` features (`skewness`, `kurtosis`, `crest_factor`, `shape_factor`, `dominant_freq_hz`, `spectral_centroid_hz`, `spectral_entropy`, `energy_ratio_above_3khz`).
+- **Splits (the unit of splitting is always the whole bearing or the whole file, never a window):**
+  - **S1 (CWRU -> Paderborn):** Train on all `161` CWRU files; test on all `12` Paderborn bearings.
+  - **S2 (Paderborn -> CWRU):** Train on all `12` Paderborn bearings; test on all `161` CWRU files.
+  - **S3 (Within Paderborn, bearing-disjoint, artificial -> real):** Train on `K001`, `K002`, `KA01`, `KA03`, `KI01`, `KI03`; test on `K003`, `K004`, `KA04`, `KA16`, `KI04`, `KI18`.
+- **Metrics (for each of the 6 runs = 3 splits x 2 feature versions):**
+  - Balanced accuracy, Healthy recall, Damaged recall, confusion matrix, and train/test window counts per class (plain accuracy is not reported as the headline).
+  - Per-bearing table (for Paderborn test sets in S1 and S3) or per-fault-class table (for CWRU test set in S2): fraction of windows predicted Damaged (`1`).
+- **Success Rule (fixed in advance):**
+  - **"generalises"** if Healthy recall `>= 0.80` AND Damaged recall `>= 0.80` on the unseen test set; otherwise **"does not generalise yet"**.
+- **Reporting:** Everything is reported, including failures.
