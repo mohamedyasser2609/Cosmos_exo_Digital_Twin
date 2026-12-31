@@ -1,0 +1,237 @@
+{
+  "registry_version": 1,
+  "generated_at_utc": "2026-12-31T04:21:44.206165+00:00",
+  "method": "Zenodo public record API and per-file content URLs",
+  "datasets": [
+    {
+      "record_id": 10995944,
+      "doi": "10.5281/zenodo.10995944",
+      "title": "Transcutaneous spinal cord stimulation enhances motor score and gait recovery in incomplete spinal cord injury. A double-blind randomized controlled trial",
+      "publication_date": "2024-04-19",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "Comino Suárez, Natalia",
+          "affiliation": "Universidad de Castilla-La Mancha",
+          "orcid": "0000-0003-0776-1948"
+        },
+        {
+          "name": "Moreno, Juan C",
+          "affiliation": null,
+          "orcid": "0000-0001-9561-7764"
+        },
+        {
+          "name": "Megía-García, Álvaro",
+          "affiliation": null,
+          "orcid": "0000-0001-7846-4284"
+        },
+        {
+          "name": "del-Ama, Antonio J.",
+          "affiliation": null,
+          "orcid": "0000-0001-6215-2593"
+        },
+        {
+          "name": "Serrano-Muñoz, Diego",
+          "affiliation": null,
+          "orcid": "0000-0002-7521-5087"
+        },
+        {
+          "name": "Avendaño-Coy, Juan",
+          "affiliation": null,
+          "orcid": "0000-0002-8760-3490"
+        },
+        {
+          "name": "Gil-Agundo, Ángel",
+          "affiliation": null,
+          "orcid": "0000-0001-5082-4225"
+        },
+        {
+          "name": "Alcobendas-Maesto, Mónica",
+          "affiliation": null,
+          "orcid": "0000-0002-2318-6560"
+        },
+        {
+          "name": "López-López, Esther",
+          "affiliation": null
+        },
+        {
+          "name": "Gómez-Soriano, Julio",
+          "affiliation": "Universidad de Castilla-La Mancha - Campus de Toledo",
+          "orcid": "0000-0002-5542-4105"
+        }
+      ],
+      "source_record_url": "https://zenodo.org/records/10995944",
+      "dataset_description": "<p><strong><span>Background: </span></strong><span>Although transcutaneous spinal cord stimulation (tSCS) has been suggested as a safe and feasible intervention for gait rehabilitation, no studies have determined its effectiveness compared to sham stimulation.</span></p>\n<p><strong><span>Objective: </span></strong><span>To determine the effectiveness of tSCS combined with robotic-assisted gait training (RAGT) on lower limb muscle strength and walking function in incomplete spinal cord injury (iSCI) participants.</span></p>\n<p><strong><span>Methods: </span></strong><span>A randomized, double-blind, sham-controlled clinical trial was designed. Twenty-seven subacute iSCI participants were randomly allocated to tSCS or sham-tSCS group. The intervention consisted of 20 sessions of standard Lokomat walking training enhanced with tSCS. Primary outcomes were the lower extremity motor score (LEMS) and dynamometry. Secondary outcomes included the 10-Meter Walk Test (10MWT), the Timed Up and Go test (TUG), the 6-Minute Walk test (6MWT), the Spinal Cord Independence Measure III (SCIM III) and the Walking Index for Spinal Cord Injury II (WISCI-II). Assessments were performed before and after the intervention and at 1-month follow-up.</span></p>\n<p><strong><span>Results: </span></strong><span>Although no significant differences between groups were detected after the intervention, the tSCS group showed greater effects than the sham-tSCS group for LEMS (3.4 points; p=0.033), 10MWT (37.5s; p=0.030), TUG (47.7s; p=0.009), and WISCI-II (3.4 points; p=0.023) at the 1-month follow-up. Furthermore, the percentage of subjects who were able to walk at the follow-up was greater in the tSCS group (85.7%) compared to the sham group (43.1%; p=0.029).</span></p>\n<p><strong><span>Conclusions:</span></strong><span> The combination of standard RAGT with tSCS for 20 sessions was effective for LEMS and gait recovery in subacute iSCI participants after one month of follow-up.</span></p>\n<p><strong><span>Key words: </span></strong><span>Spinal cord injury; Transcutaneous spinal cord stimulation; Lokomat; Robotic-assisted gait training; Motor function; </span><span>Gait rehabilitation.</span></p>",
+      "files": [
+        {
+          "filename": "PUBLIC DATASET EXOSTIM_clean.xlsx",
+          "local_path": "data/raw/real_sci_acquired/zenodo_10995944/PUBLIC DATASET EXOSTIM_clean.xlsx",
+          "source_url": "https://zenodo.org/api/records/10995944/files/PUBLIC%20DATASET%20EXOSTIM_clean.xlsx/content",
+          "source_record_url": "https://zenodo.org/records/10995944",
+          "downloaded_at_utc": "2026-12-31T02:07:27.628365+00:00",
+          "download_date_basis": "downloaded_by_script",
+          "size_bytes": 53403,
+          "zenodo_checksum": "md5:b6b3c2c0e4dc7420ae4f27bda74b1b16",
+          "md5": "b6b3c2c0e4dc7420ae4f27bda74b1b16",
+          "sha256": "154f558941c39b97900292595eb34d4e4321ae655f956720fa8b5958d51dd7e0"
+        }
+      ]
+    },
+    {
+      "record_id": 14713156,
+      "doi": "10.5281/zenodo.14713156",
+      "title": "Recovery After Thoracic Spinal Cord Injury: Walking Rehabilitation in Humans and Stem Cell Therapy with Rehabilitation in Non-Human Primates",
+      "publication_date": "2025-01-21",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "Li, Jing",
+          "affiliation": null
+        },
+        {
+          "name": "Zhou, Libing",
+          "affiliation": null
+        }
+      ],
+      "source_record_url": "https://zenodo.org/records/14713156",
+      "dataset_description": "<p><span>The therapeutic effects of single interventions for spinal cord injury are limited by significant inter-individual variability. We evaluated one year of locomotor rehabilitation in 15 patients with complete thoracic SCI, observing moderate improvements in AIS grades, L2 motor scores, WISCI, and SCIM, but no notable changes in Ashworth or sensory scores. To explore a feasible combination therapy, we developed a monkey contusion SCI model, which induced hind limb paralysis and electrophysiological deficits. Subacute transplantation of human adipose tissue-derived mesenchymal stem cells (ADMSCs) combined with body-supported walking training significantly improved functional recovery, as evidenced by gait analysis, von Frey tests, and electrophysiology. ADMSC transplantation reduced inflammatory markers, lesion cavity volume, neuronal loss, and axon demyelination, while enhancing corticospinal axon preservation and spinal motor network connectivity. Rehabilitation and ADMSC transplantation synergistically improved gait parameters, including knee stability, suggesting this combined approach may be a promising therapeutic strategy for SCI patients.</span></p>",
+      "files": [
+        {
+          "filename": "Data file S1.xlsx",
+          "local_path": "data/raw/real_sci_acquired/zenodo_14713156/Data file S1.xlsx",
+          "source_url": "https://zenodo.org/api/records/14713156/files/Data%20file%20S1.xlsx/content",
+          "source_record_url": "https://zenodo.org/records/14713156",
+          "downloaded_at_utc": "2026-12-31T02:07:28.313851+00:00",
+          "download_date_basis": "downloaded_by_script",
+          "size_bytes": 126669,
+          "zenodo_checksum": "md5:852600a2724c4efd723d18ea8461608f",
+          "md5": "852600a2724c4efd723d18ea8461608f",
+          "sha256": "000dd215bacc9e082699601843b49c1e511046d73cb1cbdc743bd60fec8c4080"
+        }
+      ]
+    },
+    {
+      "record_id": 21930798,
+      "doi": "10.5281/zenodo.21930798",
+      "title": "Changes in Spinal Cord Excitability and Spasticity after Transcutaneous Spinal Cord Stimulation in Incomplete Spinal Cord Injury - Dataset",
+      "publication_date": "2026-08-14",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "Hernandez Navarro, Agustin",
+          "affiliation": "Institut Guttmann",
+          "orcid": "0009-0004-5485-413X"
+        },
+        {
+          "name": "Kumru, Hatice",
+          "affiliation": null,
+          "orcid": "0000-0002-0501-1660"
+        },
+        {
+          "name": "Yurtseven, Muhammed",
+          "affiliation": "İstanbul Gelişim Üniversitesi",
+          "orcid": "0000-0001-7043-7855"
+        },
+        {
+          "name": "Arslantaş, Öykü",
+          "affiliation": null,
+          "orcid": "0009-0006-3654-2049"
+        },
+        {
+          "name": "Wright, Mark",
+          "affiliation": null,
+          "orcid": "0000-0001-8205-8246"
+        },
+        {
+          "name": "García-Alén, Loreto",
+          "affiliation": null,
+          "orcid": "0000-0001-9910-9476"
+        }
+      ],
+      "source_record_url": "https://zenodo.org/records/21930798",
+      "dataset_description": "<p>De-identified dataset supporting the article \"Changes in Spinal Cord Excitability&nbsp;and Spasticity after Transcutaneous Spinal Cord Stimulation in Incomplete Spinal&nbsp;Cord Injury\" (Brain Sciences, 2026). Controlled partial-crossover study of 26 adults&nbsp;with subacute-chronic incomplete spinal cord injury (SCI). Institut Guttmann,&nbsp;Badalona, Spain.</p>",
+      "files": [
+        {
+          "filename": "tSCS_dataset_tidy_v2.csv",
+          "local_path": "data/raw/real_sci_acquired/zenodo_21930798/tSCS_dataset_tidy_v2.csv",
+          "source_url": "https://zenodo.org/api/records/21930798/files/tSCS_dataset_tidy_v2.csv/content",
+          "source_record_url": "https://zenodo.org/records/21930798",
+          "downloaded_at_utc": "2026-12-31T02:07:29.146919+00:00",
+          "download_date_basis": "downloaded_by_script",
+          "size_bytes": 13493,
+          "zenodo_checksum": "md5:5f5d3efc0418e007e8a962f3fe895175",
+          "md5": "5f5d3efc0418e007e8a962f3fe895175",
+          "sha256": "0c2b1b5107eaabb89facbc4e08ea3de98a1eca098017f568b6ff80db287d8d4c"
+        },
+        {
+          "filename": "tSCS_dataset_README.txt",
+          "local_path": "data/raw/real_sci_acquired/zenodo_21930798/tSCS_dataset_README.txt",
+          "source_url": "https://zenodo.org/api/records/21930798/files/tSCS_dataset_README.txt/content",
+          "source_record_url": "https://zenodo.org/records/21930798",
+          "downloaded_at_utc": "2026-12-31T02:07:29.368835+00:00",
+          "download_date_basis": "downloaded_by_script",
+          "size_bytes": 3877,
+          "zenodo_checksum": "md5:547a26f345ad9695173c83a4f1125fd3",
+          "md5": "547a26f345ad9695173c83a4f1125fd3",
+          "sha256": "5b4dfe18ef8654ab6be004852cf153b8df1cb640ca894de72376d7a15f4df922"
+        }
+      ]
+    },
+    {
+      "record_id": 24371659,
+      "doi": "10.5281/zenodo.24371659",
+      "title": "Rehab-Immersive HNPT final study: immersive VR session results and pre-post clinical assessments in people with cervical spinal cord injury and healthy controls",
+      "publication_date": "2026-11-19",
+      "access_right": "open",
+      "license": "cc-by-4.0",
+      "creators": [
+        {
+          "name": "de los Reyes-Guzmán, Ana",
+          "affiliation": "Hospital Nacional de Parapléjicos",
+          "orcid": "0000-0003-2905-2405"
+        },
+        {
+          "name": "Albusac, Javier",
+          "affiliation": "University of Castilla-La Mancha",
+          "orcid": "0000-0003-1889-3065"
+        },
+        {
+          "name": "González-Morcillo, Carlos",
+          "affiliation": "University of Castilla-La Mancha",
+          "orcid": "0000-0002-8568-9542"
+        }
+      ],
+      "source_record_url": "https://zenodo.org/records/24371659",
+      "dataset_description": "<p>Aggregated results of the final functional and usability study of the <strong>REHAB-IMMERSIVE</strong> platform, an immersive virtual reality (VR) system for upper-limb rehabilitation. The study was carried out at the Hospital Nacional de Parapléjicos de Toledo (HNPT), Spain, with six people with cervical spinal cord injury (S1 to S6) and five healthy controls (C1 to C5).</p>\n<p>The dataset includes:</p>\n<ol>\n<li><strong>Ethics approval.</strong> Favourable opinion of the Clinical Research Ethics Committee (CEIm) of the Complejo Hospitalario Universitario de Toledo (study Id. 2228, 26 March 2025) for the functional and usability study of the REHAB-IMMERSIVE platform.</li>\n<li><strong>Immersive VR session results.</strong> Per-session results for every participant in three applications: Handball (session, time, ball speed and frequency, balls launched, balls stopped and success rate), Box and Block (session, velocity-related kinematic variables, blocks transferred and correct transfers) and Explorer (session, time to complete each figure and figure size).</li>\n<li><strong>Pre-post intervention assessments.</strong> Clinical assessments before (T0) and after (T1) the intervention: real Box and Block Test, Jebsen-Taylor Hand Function Test, GRASSP, MoCA, Beck Depression Inventory (BDI), Fatigue Severity Scale (FSS) and the QUEST usability and satisfaction scale.</li>\n</ol>\n<p>Participants are identified only by pseudonymous codes and the files contain no direct personal data. The raw recordings of the experimental sessions are not shared because they belong to a patient sample collected directly in a clinical centre. The README.md file describes every file and column.</p>\n<p>This work was funded by MICIU/AEI/10.13039/501100011033 through grants PID2020-117361RB-C21 and PID2020-117361RB-C22 (Rehab-Immersive).</p>",
+      "files": [
+        {
+          "filename": "PrePost_assessments_patients.xlsx",
+          "local_path": "data/raw/real_sci_acquired/zenodo_24371659/PrePost_assessments_patients.xlsx",
+          "source_url": "https://zenodo.org/api/records/24371659/files/PrePost_assessments_patients.xlsx/content",
+          "source_record_url": "https://zenodo.org/records/24371659",
+          "downloaded_at_utc": "2026-12-31T02:07:31.294649+00:00",
+          "download_date_basis": "downloaded_by_script",
+          "size_bytes": 467121,
+          "zenodo_checksum": "md5:35d1ea890f449e9b83cb005f05686da5",
+          "md5": "35d1ea890f449e9b83cb005f05686da5",
+          "sha256": "ca8a5ba3042045b0dca90b757911fef068d7774e741bc5c11c9dcd90f6307885"
+        },
+        {
+          "filename": "README.md",
+          "local_path": "data/raw/real_sci_acquired/zenodo_24371659/README.md",
+          "source_url": "https://zenodo.org/api/records/24371659/files/README.md/content",
+          "source_record_url": "https://zenodo.org/records/24371659",
+          "downloaded_at_utc": "2026-12-31T02:07:31.844224+00:00",
+          "download_date_basis": "downloaded_by_script",
+          "size_bytes": 6259,
+          "zenodo_checksum": "md5:92c37a3d86c82a465c0d82425bc5fb71",
+          "md5": "92c37a3d86c82a465c0d82425bc5fb71",
+          "sha256": "236738c136cc05fbf2960a97fe805c9859ee4a7b24b1ad4784e0a01bf0800e3d"
+        }
+      ]
+    }
+  ]
+}

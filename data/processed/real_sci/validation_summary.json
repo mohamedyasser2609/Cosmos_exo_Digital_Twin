@@ -1,0 +1,157 @@
+{
+  "validation_version": 1,
+  "provenance_registry_sha256": "157c98cc2d22b7c70361adee4b70295d9a5defebc0d9c3e41f862ebb992a658c",
+  "datasets": {
+    "exostim": {
+      "classification": "publicly_downloadable_patient_level_data",
+      "patient_count": 27,
+      "source_observation_cells": 567,
+      "normalized_rows": 567,
+      "eligible_observed_rows": 423,
+      "outcomes": [
+        "lems",
+        "mas_score",
+        "scim_iii",
+        "tug_sec",
+        "walk_10m_speed_ms",
+        "walk_6m_dist_m",
+        "wisci_ii"
+      ],
+      "assessment_stages": [
+        "baseline",
+        "followup",
+        "interim"
+      ],
+      "source_status_counts": {
+        "last_result_carry_forward": 21,
+        "non_completion": 123,
+        "observed": 423
+      },
+      "exact_assessment_dates_present": false,
+      "repeated_assessments_within_patient": true
+    },
+    "guttmann_tscs": {
+      "classification": "publicly_downloadable_patient_level_data",
+      "patient_count": 26,
+      "record_count": 88,
+      "conditions": [
+        "control",
+        "tSCS"
+      ],
+      "timepoints": [
+        "post",
+        "pre"
+      ],
+      "outcome_columns_present": [
+        "lems",
+        "mas_overall",
+        "total_motor_score"
+      ],
+      "assessment_repeated_within_patient": true
+    },
+    "hnpt_rehab_immersive": {
+      "xlsx_valid": true,
+      "worksheet_count": 7,
+      "sheet_names": [
+        "MOCA",
+        "Jebsen_Taylor",
+        "BBT",
+        "BDI",
+        "GRASSP",
+        "FSS",
+        "QUEST-QUEBEC"
+      ],
+      "classification": "publicly_downloadable_patient_level_data",
+      "a2_suitability": "not_suitable",
+      "patient_count": 6,
+      "population": "cervical SCI participants; healthy controls excluded",
+      "timepoints": [
+        "T0",
+        "T1"
+      ],
+      "assessment_tables_with_patient_ids": 6,
+      "patient_level": true,
+      "primary_relevance": "upper-limb rehabilitation; no A2 gait targets"
+    },
+    "thoracic_rehabilitation": {
+      "xlsx_valid": true,
+      "worksheet_count": 58,
+      "sheet_names": [
+        "Fig.1B",
+        "Fig.1C",
+        "Fig.1D",
+        "Fig.1E",
+        "Fig.1I",
+        "Fig.1J",
+        "Fig.1K",
+        "Fig.1L",
+        "Fig.1M",
+        "Fig.1N",
+        "Fig.1O",
+        "Fig.1P",
+        "Fig.2C",
+        "Fig.2F",
+        "Fig. 2G",
+        "Fig.3C",
+        "Fig.3E",
+        "Fig.4E",
+        "Fig.4G",
+        "Fig.4K",
+        "Fig.4L",
+        "Fig.4M",
+        "Fig.4N",
+        "Fig.4O",
+        "Fig.4P",
+        "Fig.4Q",
+        "Fig.4R",
+        "Fig.5C",
+        "Fig.5D",
+        "Fig.5E",
+        "Fig.5F",
+        "Fig.5G",
+        "Fig.5H",
+        "Fig.5J",
+        "Fig.5L",
+        "Fig.6D",
+        "Fig.6E",
+        "Fig.6F",
+        "Fig.6I",
+        "Fig.6J",
+        "Fig.6K",
+        "Fig.6L",
+        "Fig.7K",
+        "Fig.7L",
+        "Fig.8A",
+        "Fig.8B",
+        "Fig.8C",
+        "Fig.8D",
+        "Fig.8E",
+        "fig.S1A",
+        "fig.S1B",
+        "fig.S4",
+        "fig.S7C",
+        "fig.S7D",
+        "fig.S7E",
+        "fig.S7F",
+        "fig.S7G",
+        "fig.S8"
+      ],
+      "classification": "published_aggregate_data_only",
+      "patient_level": false,
+      "source_description_patient_count": 15,
+      "forecasting_eligible": false,
+      "reason": "supplement workbook contains figure/statistical tables, not patient rows"
+    }
+  },
+  "forecasting_sufficiency": {
+    "sufficient_for_clinical_validation": false,
+    "best_candidate": "EXOSTIM (27 patients; 3 labeled stages; 1-month follow-up)",
+    "limitations": [
+      "small single-trial cohort",
+      "only 27 patients and sparse follow-up",
+      "no exact assessment dates",
+      "source-status exclusions reduce outcome-specific counts",
+      "no external cohort in the acquired data"
+    ]
+  }
+}

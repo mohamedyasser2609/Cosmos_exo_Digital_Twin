@@ -1,0 +1,224 @@
+{
+  "evaluation_type": "real_measured_data_internal_holdout",
+  "source_dataset": "zenodo_10995944_exostim_sci_rct",
+  "source_status_filter": "observed only; carried-forward/noncompletion excluded",
+  "outcome_origin": "post_intervention",
+  "target_timepoint": "one_month_followup",
+  "split_method": "deterministic SHA-256 patient-level 80/20 split",
+  "seed": 20261231,
+  "patients_total": 27,
+  "training_patients": 21,
+  "test_patients": 6,
+  "patient_overlap_between_splits": 0,
+  "repeated_assessments_kept_in_one_split": true,
+  "intervention_arms_kept_separate_for_mean_change": true,
+  "confidence_interval_method": "2,000 patient bootstrap samples; 95% percentile interval for test MAE/RMSE only when n>=10; conditional on fixed training predictions",
+  "clinical_validation_claimed": false,
+  "external_validation": false,
+  "outcomes": [
+    {
+      "outcome": "lems",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 5,
+      "training_patient_count_with_eligible_pairs": 19,
+      "test_patient_count_by_intervention": {
+        "sham": 2,
+        "tscs": 3
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": false,
+      "status": "exploratory_internal_patient_holdout",
+      "no_change_baseline": {
+        "mae": 3.8,
+        "rmse": 4.449719092257398
+      },
+      "no_change_baseline_ci": null,
+      "training_mean_followup_change_by_intervention": {
+        "sham": {
+          "training_patient_count": 9,
+          "mean_change": 1.1111111111111112
+        },
+        "tscs": {
+          "training_patient_count": 10,
+          "mean_change": 2.8
+        }
+      },
+      "mean_change_forecast_patient_count": 5,
+      "mean_change_forecast": {
+        "mae": 2.120000000000002,
+        "rmse": 2.663757672588032
+      },
+      "mean_change_forecast_ci": null
+    },
+    {
+      "outcome": "scim_iii",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 5,
+      "training_patient_count_with_eligible_pairs": 19,
+      "test_patient_count_by_intervention": {
+        "sham": 2,
+        "tscs": 3
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": false,
+      "status": "exploratory_internal_patient_holdout",
+      "no_change_baseline": {
+        "mae": 5.0,
+        "rmse": 6.308724118235001
+      },
+      "no_change_baseline_ci": null,
+      "training_mean_followup_change_by_intervention": {
+        "sham": {
+          "training_patient_count": 9,
+          "mean_change": 2.4444444444444446
+        },
+        "tscs": {
+          "training_patient_count": 10,
+          "mean_change": 2.6
+        }
+      },
+      "mean_change_forecast_patient_count": 5,
+      "mean_change_forecast": {
+        "mae": 5.057777777777775,
+        "rmse": 5.862641716942504
+      },
+      "mean_change_forecast_ci": null
+    },
+    {
+      "outcome": "walk_10m_speed_ms",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 3,
+      "training_patient_count_with_eligible_pairs": 10,
+      "test_patient_count_by_intervention": {
+        "sham": 1,
+        "tscs": 2
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": false,
+      "status": "exploratory_internal_patient_holdout",
+      "no_change_baseline": {
+        "mae": 0.09300000000000001,
+        "rmse": 0.1094851588115942
+      },
+      "no_change_baseline_ci": null,
+      "training_mean_followup_change_by_intervention": {
+        "sham": {
+          "training_patient_count": 3,
+          "mean_change": 0.2456666666666667
+        },
+        "tscs": {
+          "training_patient_count": 7,
+          "mean_change": 0.1112857142857143
+        }
+      },
+      "mean_change_forecast_patient_count": 3,
+      "mean_change_forecast": {
+        "mae": 0.10822222222222226,
+        "rmse": 0.1555087279694576
+      },
+      "mean_change_forecast_ci": null
+    },
+    {
+      "outcome": "walk_6m_dist_m",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 3,
+      "training_patient_count_with_eligible_pairs": 10,
+      "test_patient_count_by_intervention": {
+        "sham": 1,
+        "tscs": 2
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": false,
+      "status": "exploratory_internal_patient_holdout",
+      "no_change_baseline": {
+        "mae": 30.383333333333336,
+        "rmse": 36.97599446487771
+      },
+      "no_change_baseline_ci": null,
+      "training_mean_followup_change_by_intervention": {
+        "sham": {
+          "training_patient_count": 3,
+          "mean_change": 42.833333333333336
+        },
+        "tscs": {
+          "training_patient_count": 7,
+          "mean_change": 25.5
+        }
+      },
+      "mean_change_forecast_patient_count": 3,
+      "mean_change_forecast": {
+        "mae": 27.227777777777778,
+        "rmse": 29.244279275960462
+      },
+      "mean_change_forecast_ci": null
+    },
+    {
+      "outcome": "tug_sec",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 3,
+      "training_patient_count_with_eligible_pairs": 10,
+      "test_patient_count_by_intervention": {
+        "sham": 1,
+        "tscs": 2
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": false,
+      "status": "exploratory_internal_patient_holdout",
+      "no_change_baseline": {
+        "mae": 9.133333333333331,
+        "rmse": 10.74864332524497
+      },
+      "no_change_baseline_ci": null,
+      "training_mean_followup_change_by_intervention": {
+        "sham": {
+          "training_patient_count": 3,
+          "mean_change": -15.899999999999999
+        },
+        "tscs": {
+          "training_patient_count": 7,
+          "mean_change": -6.492857142857143
+        }
+      },
+      "mean_change_forecast_patient_count": 3,
+      "mean_change_forecast": {
+        "mae": 8.904761904761902,
+        "rmse": 9.90033841241157
+      },
+      "mean_change_forecast_ci": null
+    },
+    {
+      "outcome": "wisci_ii",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 5,
+      "training_patient_count_with_eligible_pairs": 19,
+      "test_patient_count_by_intervention": {
+        "sham": 2,
+        "tscs": 3
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": true,
+      "status": "ordinal_no_change_baseline_only",
+      "no_change_exact_category_accuracy": 0.4,
+      "no_change_mean_absolute_category_error": 3.4,
+      "mean_change_model_status": "not_evaluated_no_validated_ordinal_transition_model",
+      "confidence_interval": null
+    },
+    {
+      "outcome": "mas_score",
+      "horizon": "post_intervention_to_one_month_followup",
+      "test_patient_count": 5,
+      "training_patient_count_with_eligible_pairs": 19,
+      "test_patient_count_by_intervention": {
+        "sham": 2,
+        "tscs": 3
+      },
+      "patient_level_split": true,
+      "ordinal_outcome": true,
+      "status": "ordinal_no_change_baseline_only",
+      "no_change_exact_category_accuracy": 0.8,
+      "no_change_mean_absolute_category_error": 0.2,
+      "mean_change_model_status": "not_evaluated_no_validated_ordinal_transition_model",
+      "confidence_interval": null
+    }
+  ]
+}
