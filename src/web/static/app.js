@@ -6,13 +6,21 @@ const state = {
   overview: null,
   diagnosis: null,
   activeMetric: "lems",
-  scenarioKey: "normal",
+  scenarioKey: "",
   replayData: null,
   hwData: null,
   latestCitations: [],
   selectedPlanName: "",
   ragLoadedOnce: false,
 };
+
+const NO_DEVICE_MSG = "No device data recorded for this patient";
+const INSUFFICIENT_DATA_MSG = "Not enough data";
+
+function isScenarioPreviewBlocked(patientId) {
+  const pid = String(patientId || "").trim().toUpperCase();
+  return pid.startsWith("EXOSTIM_") || pid === "SIM_P016";
+}
 
 const METRIC_META = {
   lems: { label: "Leg Muscle Strength (LEMS)", shortLabel: "Leg Strength", maxLabel: "/ 50", unit: "pts", mcid: 4.0, dec: 0 },
@@ -62,10 +70,11 @@ function humanSex(sex) {
 }
 
 function humanProvenance(prov) {
-  const k = String(prov || "").toLowerCase();
+  const k = String(prov || "").trim().toLowerCase();
+  if (!k || k === "unknown") return "unknown";
   if (k === "measured") return "Clinical Trial Record";
   if (k.includes("simulated")) return "Simulated Case";
-  return "Clinical Record";
+  return String(prov);
 }
 
 async function apiJson(url, opts = {}) {
@@ -191,8 +200,73 @@ function renderPatientList() {
   });
 }
 
+function clearPatientView(errorMessage = "") {
+  state.overview = null;
+  state.diagnosis = null;
+  state.latestCitations = [];
+  state.selectedPlanName = "";
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  const setHtml = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
+
+  setText("hero-patient-id", state.selectedId || "—");
+  const provPill = document.getElementById("hero-provenance-pill");
+  if (provPill) {
+    provPill.className = "pill pill-soft";
+    provPill.textContent = "—";
+  }
+  const t6Pill = document.getElementById("hero-t6-pill");
+  if (t6Pill) t6Pill.classList.add("hidden");
+
+  setText(
+    "hero-meta",
+    errorMessage ? `Unable to load patient record: ${errorMessage}` : "Loading clinical profile..."
+  );
+
+  const clEl = document.getElementById("hero-clearance");
+  if (clEl) clEl.className = "clearance-badge clearance-pending";
+  setText("hero-clearance-text", errorMessage ? "Unavailable" : "Checking Readiness");
+
+  const emptyNote = errorMessage
+    ? `<div class="muted-state">Patient record unavailable.</div>`
+    : `<div class="muted-state">Loading patient record...</div>`;
+  const emptyChart = errorMessage
+    ? `<div class="muted-state" style="padding:32px;text-align:center;">Patient record unavailable.</div>`
+    : `<div class="muted-state" style="padding:32px;text-align:center;">Loading patient record...</div>`;
+
+  setHtml("headline-metrics", "");
+  setText("overview-chart-title", "Functional Recovery");
+  setHtml("overview-trajectory-chart", emptyChart);
+  setHtml("drawer-metric-pills", "");
+  setHtml("drawer-trajectory-chart", emptyChart);
+  setHtml("all-scales-grid", "");
+  setHtml("visits-table-wrap", "");
+
+  clearDeviceReadings();
+
+  setHtml("safety-alerts-box", emptyNote);
+  setHtml("plan-gate-box", "");
+  const signoffPlan = document.getElementById("signoff-plan");
+  if (signoffPlan) signoffPlan.value = "";
+  setText("signoff-feedback", "");
+
+  setHtml("ai5-report-body", emptyNote);
+  setHtml("ai5-citations-strip", "");
+  setHtml("drawer-citations-detail", `<div class="muted-state">No cited studies attached to the current summary yet.</div>`);
+  setHtml("signoff-history", emptyNote);
+  setHtml("clinical-findings-box", emptyNote);
+  setHtml("qa-answer-box", `<div class="muted-state">Answers use only this patient's chart and peer-reviewed SCI studies.</div>`);
+}
+
 async function selectPatient(patientId) {
   state.selectedId = patientId;
+  clearPatientView();
   renderPatientList();
   try {
     const [overview, diagnosis] = await Promise.all([
@@ -208,9 +282,16 @@ async function selectPatient(patientId) {
     renderPrecautionsAndPlans();
     renderClinicalFindingsDrawer();
     renderSignoffHistory();
+    if (overview.patient_device_data) {
+      state.replayData = overview.patient_device_data;
+      renderGaitOverview(overview.patient_device_data);
+      renderGaitDrawer(overview.patient_device_data);
+    } else {
+      clearDeviceReadings();
+    }
     loadClinicalReport(true);
   } catch (err) {
-    document.getElementById("hero-meta").textContent = `Unable to load patient record: ${err.message}`;
+    clearPatientView(err.message);
   }
 }
 
@@ -246,10 +327,10 @@ function renderHero() {
     cl.level === "hold"
       ? "Exoskeleton Session on Hold"
       : cl.level === "screening_incomplete"
-      ? "Screening incomplete, exo not cleared"
-      : cl.level === "caution"
-      ? "Proceed with Precautions"
-      : "Ready for Exoskeleton";
+        ? "Screening incomplete, exo not cleared"
+        : cl.level === "caution"
+          ? "Proceed with Precautions"
+          : "Ready for Exoskeleton";
   document.getElementById("hero-clearance-text").textContent = friendlyClearance;
 }
 
@@ -338,9 +419,7 @@ function drawTrajectorySvg(containerId, metricKey, heightPx) {
     return;
   }
 
-  const band = (state.overview.day1_prior_bands || []).find((b) => b.metric_key === metricKey);
   const allVals = pts.map((p) => p.val);
-  if (band) allVals.push(band.ci_lower_80, band.ci_upper_80);
   const mcidTarget = meta.mcid ? pts[0].val + meta.mcid : null;
   if (mcidTarget !== null) allVals.push(mcidTarget);
 
@@ -363,13 +442,6 @@ function drawTrajectorySvg(containerId, metricKey, heightPx) {
     const y = yOf(val);
     svg += `<line x1="${ML}" y1="${y}" x2="${W - MR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="3,4"/>`;
     svg += `<text x="${ML - 8}" y="${y + 4}" text-anchor="end" fill="var(--chart-axis)" font-size="11">${val.toFixed(meta.dec)}</text>`;
-  }
-
-  if (band && pts.length >= 2) {
-    const x0 = xOf(0), xEnd = xOf(pts.length - 1);
-    const yBase = yOf(pts[0].val);
-    const yLo = yOf(band.ci_lower_80), yHi = yOf(band.ci_upper_80);
-    svg += `<polygon points="${x0},${yBase} ${xEnd},${yHi} ${xEnd},${yLo}" fill="var(--chart-band-fill)" stroke="var(--chart-band-stroke)" stroke-width="1"/>`;
   }
 
   if (mcidTarget !== null) {
@@ -460,8 +532,8 @@ function renderAssessmentsDrawer() {
       </thead>
       <tbody>
         ${assessments
-          .map(
-            (a) => `
+      .map(
+        (a) => `
           <tr>
             <td><strong>${esc(humanStage(a.assessment_stage, a.session_number))}</strong></td>
             <td>${fmt(a.lems, 0)} / 50</td>
@@ -471,15 +543,93 @@ function renderAssessmentsDrawer() {
             <td>${fmt(a.scim_iii, 0)}</td>
             <td>${fmt(a.mas_score, 1)}</td>
           </tr>`
-          )
-          .join("")}
+      )
+      .join("")}
       </tbody>
     </table>
   `;
 }
 
 /* ---------- Card 2 & Drawer Pane 2: Stepping Balance & Device Check ---------- */
+function isFiniteNumber(val) {
+  if (val === null || val === undefined || val === "") return false;
+  const num = Number(val);
+  return Number.isFinite(num);
+}
+
+function isSimulatedDeviceData(data) {
+  if (!data) return false;
+  return (
+    String(data.provenance || "").toLowerCase().includes("simulated") ||
+    String(data.source_tag || "").toLowerCase().includes("simulated")
+  );
+}
+
+function deviceSourceBadge(prov, isSim) {
+  if (isSim) return { label: "Simulated", isSim: true };
+  const p = String(prov || "").trim().toLowerCase();
+  if (!p || p === "unknown") return { label: "unknown", isSim: false };
+  return { label: "", isSim: false };
+}
+
+function setSourcePill(id, label, isSim) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!label) {
+    el.textContent = "";
+    el.className = "pill pill-soft hidden";
+    return;
+  }
+  el.textContent = label;
+  el.className = `pill ${isSim ? "pill-amber" : "pill-soft"}`;
+}
+
+function clearDeviceReadings(message = NO_DEVICE_MSG) {
+  state.scenarioKey = "";
+  state.replayData = null;
+
+  const blocked = isScenarioPreviewBlocked(state.selectedId);
+  const cSel = document.getElementById("cockpit-scenario-select");
+  const dSel = document.getElementById("drawer-scenario-select");
+  if (cSel) {
+    cSel.value = "";
+    cSel.disabled = blocked;
+    cSel.title = blocked ? "Scenario preview disabled for this patient chart" : "";
+  }
+  if (dSel) {
+    dSel.value = "";
+    dSel.disabled = blocked;
+    dSel.title = blocked ? "Scenario preview disabled for this patient chart" : "";
+  }
+
+  setSourcePill("gait-source-pill", "", false);
+  setSourcePill("drawer-gait-source-pill", "", false);
+  setSourcePill("drawer-hw-source-pill", "", false);
+
+  const pairEl = document.getElementById("gait-readiness-pair");
+  if (pairEl) pairEl.innerHTML = `<div class="muted-state">${message}</div>`;
+
+  const capEl = document.getElementById("gait-cadence-caption");
+  if (capEl) capEl.textContent = "—";
+
+  const waveEl = document.getElementById("gait-waveform-wrap");
+  if (waveEl) waveEl.innerHTML = `<div class="muted-state" style="padding:32px;text-align:center;">${message}</div>`;
+
+  const gaitMetricsEl = document.getElementById("drawer-gait-metrics");
+  if (gaitMetricsEl) gaitMetricsEl.innerHTML = `<div class="muted-state">${message}</div>`;
+
+  const gaugesEl = document.getElementById("hw-gauges-grid");
+  if (gaugesEl) gaugesEl.innerHTML = `<div class="muted-state">${message}</div>`;
+
+  const hwWaveEl = document.getElementById("hw-waveform-wrap");
+  if (hwWaveEl) hwWaveEl.innerHTML = `<div class="muted-state" style="padding:24px;text-align:center;">${message}</div>`;
+}
+
 async function loadScenarioReplay(scenarioKey) {
+  if (isScenarioPreviewBlocked(state.selectedId) || !scenarioKey) {
+    clearDeviceReadings();
+    return;
+  }
   state.scenarioKey = scenarioKey;
   const cSel = document.getElementById("cockpit-scenario-select");
   const dSel = document.getElementById("drawer-scenario-select");
@@ -496,6 +646,7 @@ async function loadScenarioReplay(scenarioKey) {
     renderGaitOverview(data);
     renderGaitDrawer(data);
   } catch (err) {
+    clearDeviceReadings();
     document.getElementById("gait-cadence-caption").textContent = "Session preview unavailable";
   }
 }
@@ -503,22 +654,54 @@ async function loadScenarioReplay(scenarioKey) {
 function renderGaitOverview(data) {
   const frames = (data && data.frames) || [];
   const gs = (data && data.gait_summary) || {};
-  const asym = Number(gs.symmetry_index || 0);
-  const fatigue = Number(gs.fatigue_drop_pct || 0);
-  const peakTemp = frames.length ? Math.max(...frames.map((f) => Number(f.motor_temp_c || 0))) : 0;
-  const hasCriticalHw = frames.some((f) => f.alert_level === "critical") || peakTemp >= 65;
+  const isSim = isSimulatedDeviceData(data);
+  const gaitProv = data && data.gait_provenance;
+  const isGaitSim = isSim || String(gaitProv || "").toLowerCase().includes("simulated");
+  const gaitBadge = deviceSourceBadge(gaitProv ?? (data && data.provenance), isGaitSim);
+  setSourcePill("gait-source-pill", gaitBadge.label, gaitBadge.isSim);
+
+  if (data && data.insufficient_data) {
+    document.getElementById("gait-readiness-pair").innerHTML = `<div class="muted-state">${INSUFFICIENT_DATA_MSG}</div>`;
+    document.getElementById("gait-cadence-caption").textContent = "—";
+    document.getElementById("gait-waveform-wrap").innerHTML =
+      `<div class="muted-state" style="padding:32px;text-align:center;">${INSUFFICIENT_DATA_MSG}</div>`;
+    return;
+  }
+
+  const hasAsym = isFiniteNumber(gs.symmetry_index);
+  const asym = hasAsym ? Number(gs.symmetry_index) : null;
+  const hasFatigue = isFiniteNumber(gs.fatigue_drop_pct);
+  const fatigue = hasFatigue ? Number(gs.fatigue_drop_pct) : null;
+  const validTemps = frames
+    .map((f) => f.motor_temp_c)
+    .filter((t) => isFiniteNumber(t))
+    .map(Number);
+  const validCurrents = frames
+    .map((f) => f.motor_current_a)
+    .filter((c) => isFiniteNumber(c))
+    .map(Number);
+  const peakTemp = validTemps.length ? Math.max(...validTemps) : null;
+  const hasUnknownHw =
+    frames.some((f) => f.alert_level === "unknown") ||
+    validTemps.length < frames.length ||
+    validCurrents.length < frames.length;
+  const hasCriticalHw = frames.some((f) => f.alert_level === "critical") || (peakTemp !== null && peakTemp >= 65);
 
   let stepCls = "";
   let stepStatus = "Balanced Stepping";
-  let stepSub = `${fmt(gs.cadence_steps_min, 0)} steps/min · Left/Right diff ${fmt(asym, 1)}%`;
-  if (asym > 15) {
+  const cadText = isFiniteNumber(gs.cadence_steps_min) ? `${fmt(gs.cadence_steps_min, 0)} steps/min` : "not available";
+  const asymText = hasAsym ? `${fmt(asym, 1)}%` : "not available";
+  let stepSub = `${cadText} · Left/Right diff ${asymText}`;
+  if (hasAsym && asym > 15) {
     stepCls = "tile-warn";
     stepStatus = "Left / Right Asymmetry";
     stepSub = `${fmt(asym, 1)}% stance difference — check limb loading & cuff fit`;
-  } else if (fatigue > 15 || state.scenarioKey === "fatigue") {
+  } else if ((hasFatigue && fatigue > 15) || state.scenarioKey === "fatigue") {
     stepCls = "tile-warn";
     stepStatus = "Late-Session Fatigue";
     stepSub = `Cadence & range of motion tapering — consider rest interval`;
+  } else if (!hasAsym || !isFiniteNumber(gs.cadence_steps_min)) {
+    stepStatus = "Stepping Data Incomplete";
   }
 
   let devCls = "";
@@ -527,7 +710,14 @@ function renderGaitOverview(data) {
   if (hasCriticalHw) {
     devCls = "tile-hold";
     devStatus = "Pause Session · Motor Warm";
-    devSub = `Actuator safety threshold reached (${fmt(peakTemp, 0)} °C) — cool down`;
+    devSub = `Actuator safety threshold reached (${peakTemp !== null ? fmt(peakTemp, 0) : "—"} °C) — cool down`;
+  } else if (hasUnknownHw) {
+    devCls = "tile-warn";
+    devStatus = "Motor Status Unknown";
+    devSub =
+      validTemps.length < frames.length
+        ? `Motor temperature not recorded — alert level unknown`
+        : `Motor current not recorded — alert level unknown`;
   }
 
   document.getElementById("gait-readiness-pair").innerHTML = `
@@ -543,11 +733,13 @@ function renderGaitOverview(data) {
     </div>
   `;
 
-  document.getElementById("gait-cadence-caption").textContent =
-    `Knee ROM ${fmt(gs.knee_rom_deg, 0)}° · Hip ROM ${fmt(gs.hip_rom_deg, 0)}°`;
+  const kneeCap = isFiniteNumber(gs.knee_rom_deg) ? `${fmt(gs.knee_rom_deg, 0)}°` : "not available";
+  const hipCap = isFiniteNumber(gs.hip_rom_deg) ? `${fmt(gs.hip_rom_deg, 0)}°` : "not available";
+  document.getElementById("gait-cadence-caption").textContent = `Knee ROM ${kneeCap} · Hip ROM ${hipCap}`;
 
   const wrap = document.getElementById("gait-waveform-wrap");
-  if (!frames.length) {
+  const hasKnee = frames.some((f) => isFiniteNumber(f.knee_l) || isFiniteNumber(f.knee_r));
+  if (!frames.length || !hasKnee) {
     wrap.innerHTML = `<div class="muted-state" style="padding:32px;text-align:center;">No stepping curve recorded.</div>`;
     return;
   }
@@ -556,14 +748,23 @@ function renderGaitOverview(data) {
   const slice = frames.slice(0, Math.min(frames.length, 220));
   const W = 560, H = 175, ML = 36, MR = 16, MT = 22, MB = 22;
   const cw = W - ML - MR, ch = H - MT - MB;
-  const allVals = slice.flatMap((f) => [Number(f.knee_l || 0), Number(f.knee_r || 0)]);
+  const allVals = slice
+    .flatMap((f) => [f.knee_l, f.knee_r])
+    .filter((v) => isFiniteNumber(v))
+    .map(Number);
   const minV = Math.min(...allVals, -5);
   const maxV = Math.max(...allVals, 60);
   const xOf = (i) => ML + (i / Math.max(slice.length - 1, 1)) * cw;
   const yOf = (v) => MT + ch - ((v - minV) / Math.max(maxV - minV, 1e-6)) * ch;
 
-  const ptsKneeL = slice.map((f, i) => `${xOf(i)},${yOf(Number(f.knee_l || 0))}`).join(" ");
-  const ptsKneeR = slice.map((f, i) => `${xOf(i)},${yOf(Number(f.knee_r || 0))}`).join(" ");
+  const ptsKneeL = slice
+    .map((f, i) => (isFiniteNumber(f.knee_l) ? `${xOf(i)},${yOf(Number(f.knee_l))}` : null))
+    .filter(Boolean)
+    .join(" ");
+  const ptsKneeR = slice
+    .map((f, i) => (isFiniteNumber(f.knee_r) ? `${xOf(i)},${yOf(Number(f.knee_r))}` : null))
+    .filter(Boolean)
+    .join(" ");
 
   wrap.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Left and right knee stepping motion">
@@ -580,25 +781,51 @@ function renderGaitOverview(data) {
 
 function renderGaitDrawer(data) {
   const gs = (data && data.gait_summary) || {};
+  const isSim = isSimulatedDeviceData(data);
+  const gaitProv = data && data.gait_provenance;
+  const isGaitSim = isSim || String(gaitProv || "").toLowerCase().includes("simulated");
+  const gaitBadge = deviceSourceBadge(gaitProv ?? (data && data.provenance), isGaitSim);
+  const hwBadge = deviceSourceBadge(data && data.provenance, isSim);
+  setSourcePill("drawer-gait-source-pill", gaitBadge.label, gaitBadge.isSim);
+  setSourcePill("drawer-hw-source-pill", hwBadge.label, hwBadge.isSim);
+
+  if (data && data.insufficient_data) {
+    document.getElementById("drawer-gait-metrics").innerHTML = `<div class="muted-state">${INSUFFICIENT_DATA_MSG}</div>`;
+    document.getElementById("hw-gauges-grid").innerHTML = `<div class="muted-state">${INSUFFICIENT_DATA_MSG}</div>`;
+    document.getElementById("hw-waveform-wrap").innerHTML =
+      `<div class="muted-state" style="padding:24px;text-align:center;">${INSUFFICIENT_DATA_MSG}</div>`;
+    return;
+  }
+
+  const cadVal = isFiniteNumber(gs.cadence_steps_min)
+    ? `${fmt(gs.cadence_steps_min, 1)} <small style="font-size:12px;color:var(--text-muted)">steps/min</small>`
+    : "not available";
+  const symVal = isFiniteNumber(gs.symmetry_index) ? `${fmt(gs.symmetry_index, 1)}%` : "not available";
+  const symSub = isFiniteNumber(gs.symmetry_index)
+    ? (Number(gs.symmetry_index) <= 15 ? "Within 15% balanced threshold" : "Above 15% — review limb loading")
+    : "not available";
+  const hipVal = isFiniteNumber(gs.hip_rom_deg) ? `${fmt(gs.hip_rom_deg, 1)}°` : "not available";
+  const kneeVal = isFiniteNumber(gs.knee_rom_deg) ? `${fmt(gs.knee_rom_deg, 1)}°` : "not available";
+
   document.getElementById("drawer-gait-metrics").innerHTML = `
     <div class="detail-box">
       <div class="detail-box-top"><span>Stepping Cadence</span></div>
-      <div class="detail-box-val">${fmt(gs.cadence_steps_min, 1)} <small style="font-size:12px;color:var(--text-muted)">steps/min</small></div>
+      <div class="detail-box-val">${cadVal}</div>
       <div class="detail-box-sub">Rhythmic stepping pace</div>
     </div>
     <div class="detail-box">
       <div class="detail-box-top"><span>Left / Right Symmetry</span></div>
-      <div class="detail-box-val">${fmt(gs.symmetry_index, 1)}%</div>
-      <div class="detail-box-sub">${Number(gs.symmetry_index || 0) <= 15 ? "Within 15% balanced threshold" : "Above 15% — review limb loading"}</div>
+      <div class="detail-box-val">${symVal}</div>
+      <div class="detail-box-sub">${symSub}</div>
     </div>
     <div class="detail-box">
       <div class="detail-box-top"><span>Hip Range of Motion</span></div>
-      <div class="detail-box-val">${fmt(gs.hip_rom_deg, 1)}°</div>
+      <div class="detail-box-val">${hipVal}</div>
       <div class="detail-box-sub">Target &ge; 25° for assisted walking</div>
     </div>
     <div class="detail-box">
       <div class="detail-box-top"><span>Knee Range of Motion</span></div>
-      <div class="detail-box-val">${fmt(gs.knee_rom_deg, 1)}°</div>
+      <div class="detail-box-val">${kneeVal}</div>
       <div class="detail-box-sub">Target &ge; 40° swing clearance</div>
     </div>
   `;
@@ -610,32 +837,56 @@ function renderGaitDrawer(data) {
     ["knee_l", "Left Knee Motor"],
     ["knee_r", "Right Knee Motor"],
   ];
-  document.getElementById("hw-gauges-grid").innerHTML = joints
-    .map(([jk, label]) => {
+  const gaugesGrid = document.getElementById("hw-gauges-grid");
+  if (jh.unavailable_reason) {
+    gaugesGrid.innerHTML = `<div class="muted-state">${esc(jh.unavailable_reason)}</div>`;
+  } else {
+    gaugesGrid.innerHTML = joints
+      .map(([jk, label]) => {
       const info = jh[jk] || {};
-      const sc = info.health_score_pct ?? info.health_score ?? "—";
-      const num = Number(sc);
+      const sc = info.score ?? "—";
+      const hasScore = isFiniteNumber(sc);
+      const num = hasScore ? Number(sc) : NaN;
       const errActive = (info.unsafe_error_codes || []).length > 0;
-      const cls = errActive || num < 50 ? "pill-red" : num < 80 ? "pill-amber" : "pill-green";
-      const humanCond = errActive || num < 50 ? "Check Required" : num < 80 ? "Monitor" : "Normal";
+      const cls = !hasScore
+        ? "pill-soft"
+        : errActive || num < 50
+          ? "pill-red"
+          : num < 80
+            ? "pill-amber"
+            : "pill-green";
+      const humanCond = !hasScore
+        ? "Unknown"
+        : errActive || num < 50
+          ? "Check Required"
+          : num < 80
+            ? "Monitor"
+            : "Normal";
+      const tempText = isFiniteNumber(info.peak_temp_c) ? `${fmt(info.peak_temp_c, 0)} °C` : "not available";
       const sub = errActive
         ? "Safety fault code active — pause device"
-        : `Peak ${fmt(info.peak_temp_c, 0)} °C · Condition ${fmt(sc, 0)}%`;
+        : `Peak ${tempText} · Condition ${hasScore ? `${fmt(sc, 0)}%` : "—"}`;
+      const vibNote = info.vibration_imputed
+        ? `<div class="detail-box-sub">vibration not recorded, typical value assumed</div>`
+        : "";
       return `
         <div class="detail-box">
           <div class="detail-box-top">
             <span>${label}</span>
             <span class="pill ${cls}">${humanCond}</span>
           </div>
-          <div class="detail-box-val">${fmt(sc, 0)}%</div>
+          <div class="detail-box-val">${hasScore ? `${fmt(sc, 0)}%` : "—"}</div>
           <div class="detail-box-sub">${esc(sub)}</div>
+          ${vibNote}
         </div>
       `;
     })
     .join("");
+  }
 
   // Optional Engineering Temperature Curve inside collapsed <details>
   const frames = (data && data.frames) || [];
+  const hwWaveWrap = document.getElementById("hw-waveform-wrap");
   if (frames.length) {
     const W = 540, H = 170, ML = 40, MR = 20, MT = 18, MB = 24;
     const cw = W - ML - MR, ch = H - MT - MB;
@@ -644,10 +895,16 @@ function renderGaitDrawer(data) {
     const step = Math.max(1, Math.floor(frames.length / 120));
     const pts = [];
     for (let i = 0; i < frames.length; i += step) {
-      pts.push(`${xOf(i)},${yTemp(Number(frames[i].motor_temp_c || 40))}`);
+      if (isFiniteNumber(frames[i].motor_temp_c)) {
+        pts.push(`${xOf(i)},${yTemp(Number(frames[i].motor_temp_c))}`);
+      }
+    }
+    if (!pts.length) {
+      hwWaveWrap.innerHTML = `<div class="muted-state" style="padding:24px;text-align:center;">Motor temperature not recorded</div>`;
+      return;
     }
     const yLim = yTemp(65);
-    document.getElementById("hw-waveform-wrap").innerHTML = `
+    hwWaveWrap.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
         <line x1="${ML}" y1="${yLim}" x2="${W - MR}" y2="${yLim}" stroke="var(--red-hold)" stroke-dasharray="5,4" stroke-width="1.5"/>
         <text x="${W - MR}" y="${yLim - 5}" text-anchor="end" fill="var(--red-hold)" font-size="11" font-weight="600">Safety Cutoff 65 °C</text>
@@ -655,6 +912,8 @@ function renderGaitDrawer(data) {
         <text x="${ML}" y="${H - 6}" fill="var(--chart-axis)" font-size="11">Motor Temperature (°C)</text>
       </svg>
     `;
+  } else {
+    hwWaveWrap.innerHTML = `<div class="muted-state" style="padding:24px;text-align:center;">${NO_DEVICE_MSG}</div>`;
   }
 }
 
@@ -681,17 +940,17 @@ async function loadHardwareDiagnostics() {
         <thead><tr><th>Event</th><th>Status</th><th>Temp</th><th>Load</th><th>Note</th></tr></thead>
         <tbody>
           ${evRows
-            .slice(0, 10)
-            .map(
-              (e) => `<tr>
+        .slice(0, 10)
+        .map(
+          (e) => `<tr>
                 <td>${esc(e.event_id)}</td>
                 <td><span class="pill ${e.severity === "critical" ? "pill-red" : e.severity === "warning" ? "pill-amber" : "pill-green"}">${esc(e.severity)}</span></td>
                 <td>${fmt(e.motor_temp_c, 1)} °C</td>
                 <td>${fmt(e.motor_current_a, 1)} A</td>
                 <td>${esc(e.fault_label)}</td>
               </tr>`
-            )
-            .join("")}
+        )
+        .join("")}
         </tbody>
       </table>
     `;
@@ -1021,8 +1280,9 @@ async function boot() {
   const defaultPid = (state.patients.find((p) => p.patient_id === "EXOSTIM_S01") || state.patients[0])?.patient_id;
   if (defaultPid) {
     await selectPatient(defaultPid);
+  } else {
+    clearDeviceReadings();
   }
-  await loadScenarioReplay("normal");
 }
 
 boot();

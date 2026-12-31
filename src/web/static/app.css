@@ -420,6 +420,11 @@ body {
   color: var(--red-text);
 }
 
+.clearance-pending {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
 /* ---------- Soft Pills & Buttons ---------- */
 .pill {
   display: inline-flex;
