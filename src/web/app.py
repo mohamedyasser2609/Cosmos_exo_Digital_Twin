@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, AsyncIterator, Literal
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -35,7 +35,13 @@ from src.ai.a2_data import A2DataLoader
 from src.ai.a2_service import A2Service
 from src.ai.history import forecast_speed
 from src.clinical.diagnosis_support import analyze_clinical_patterns, diagnose_patient_from_db
-from src.clinical.safety_rules import check_patient, filter_safe_plans
+from src.clinical.safety_rules import (
+    SCREENING_ITEMS,
+    check_patient,
+    evaluate_clearance,
+    filter_safe_plans,
+    is_lesion_at_or_above_t6,
+)
 from src.db import PatientIsolatedRepository, PatientNotFound
 from src.gait.telemetry_features import analyze_session
 from src.gait.unity_bridge import build_demo_bundle, build_unity_payload
@@ -69,6 +75,259 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 SCENARIOS_DIR = PROJECT_ROOT / "data" / "simulated" / "scenarios"
 CWRU_METRICS_PATH = PROJECT_ROOT / "models" / "cwru_metrics.json"
 
+LIVE_DEMO_NOTICE = "Simulated Live Demo — synthetic stream fixture, not a real patient"
+
+_CLEARED_SCREENING: dict[str, str] = {item: "cleared" for item in SCREENING_ITEMS}
+
+LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
+    "DEMO_LIVE_NORMAL": {
+        "scenario": "normal",
+        "label": "Simulated Live Demo · Steady Normal Gait",
+        "profile": {
+            "patient_id": "DEMO_LIVE_NORMAL",
+            "condition": "sci",
+            "age": 42,
+            "sex": "M",
+            "injury_level": "T10",
+            "ais_grade": "D",
+            "time_since_onset_days": 90,
+            "source_dataset": "simulated_live_demo",
+            "provenance": "simulated",
+            "screening": dict(_CLEARED_SCREENING),
+        },
+        "assessments": [
+            {
+                "assessment_id": "DEMO_LIVE_NORMAL_A1",
+                "patient_id": "DEMO_LIVE_NORMAL",
+                "session_number": 1,
+                "assessment_stage": "baseline",
+                "lems_score": 30.0,
+                "walk_10m_speed_ms": 0.45,
+                "walk_6m_dist_m": 145.0,
+                "wisci_ii_score": 13,
+                "scim_iii_score": 74,
+                "mas_score": 1.0,
+                "tug_sec": 24.0,
+                "provenance": "simulated",
+            },
+            {
+                "assessment_id": "DEMO_LIVE_NORMAL_A2",
+                "patient_id": "DEMO_LIVE_NORMAL",
+                "session_number": 12,
+                "assessment_stage": "live_demo",
+                "lems_score": 36.0,
+                "walk_10m_speed_ms": 0.62,
+                "walk_6m_dist_m": 195.0,
+                "wisci_ii_score": 16,
+                "scim_iii_score": 82,
+                "mas_score": 1.0,
+                "tug_sec": 18.5,
+                "provenance": "simulated",
+            },
+        ],
+    },
+    "DEMO_LIVE_THERMAL": {
+        "scenario": "thermal",
+        "label": "Simulated Live Demo · Right-Knee Thermal / Overcurrent Fault",
+        "profile": {
+            "patient_id": "DEMO_LIVE_THERMAL",
+            "condition": "sci",
+            "age": 48,
+            "sex": "F",
+            "injury_level": "T8",
+            "ais_grade": "C",
+            "time_since_onset_days": 110,
+            "source_dataset": "simulated_live_demo",
+            "provenance": "simulated",
+            "screening": dict(_CLEARED_SCREENING),
+        },
+        "assessments": [
+            {
+                "assessment_id": "DEMO_LIVE_THERMAL_A1",
+                "patient_id": "DEMO_LIVE_THERMAL",
+                "session_number": 1,
+                "assessment_stage": "baseline",
+                "lems_score": 25.0,
+                "walk_10m_speed_ms": 0.32,
+                "walk_6m_dist_m": 95.0,
+                "wisci_ii_score": 10,
+                "scim_iii_score": 64,
+                "mas_score": 1.5,
+                "tug_sec": 34.0,
+                "provenance": "simulated",
+            },
+            {
+                "assessment_id": "DEMO_LIVE_THERMAL_A2",
+                "patient_id": "DEMO_LIVE_THERMAL",
+                "session_number": 10,
+                "assessment_stage": "live_demo",
+                "lems_score": 30.0,
+                "walk_10m_speed_ms": 0.44,
+                "walk_6m_dist_m": 130.0,
+                "wisci_ii_score": 13,
+                "scim_iii_score": 70,
+                "mas_score": 1.5,
+                "tug_sec": 28.0,
+                "provenance": "simulated",
+            },
+        ],
+    },
+    "DEMO_LIVE_ASYMMETRY": {
+        "scenario": "asymmetry",
+        "label": "Simulated Live Demo · Persistent Gait Asymmetry + Spasticity",
+        "profile": {
+            "patient_id": "DEMO_LIVE_ASYMMETRY",
+            "condition": "sci",
+            "age": 51,
+            "sex": "M",
+            "injury_level": "T11",
+            "ais_grade": "D",
+            "time_since_onset_days": 140,
+            "source_dataset": "simulated_live_demo",
+            "provenance": "simulated",
+            "screening": dict(_CLEARED_SCREENING),
+        },
+        "assessments": [
+            {
+                "assessment_id": "DEMO_LIVE_ASYMMETRY_A1",
+                "patient_id": "DEMO_LIVE_ASYMMETRY",
+                "session_number": 1,
+                "assessment_stage": "baseline",
+                "lems_score": 26.0,
+                "walk_10m_speed_ms": 0.31,
+                "walk_6m_dist_m": 88.0,
+                "wisci_ii_score": 11,
+                "scim_iii_score": 65,
+                "mas_score": 3.0,
+                "tug_sec": 35.0,
+                "provenance": "simulated",
+            },
+            {
+                "assessment_id": "DEMO_LIVE_ASYMMETRY_A2",
+                "patient_id": "DEMO_LIVE_ASYMMETRY",
+                "session_number": 8,
+                "assessment_stage": "live_demo",
+                "lems_score": 28.0,
+                "walk_10m_speed_ms": 0.38,
+                "walk_6m_dist_m": 105.0,
+                "wisci_ii_score": 12,
+                "scim_iii_score": 68,
+                "mas_score": 3.0,
+                "tug_sec": 32.0,
+                "provenance": "simulated",
+            },
+        ],
+    },
+    "DEMO_LIVE_FATIGUE": {
+        "scenario": "fatigue",
+        "label": "Simulated Live Demo · Progressive Fatigue Drop (Motion Proxy)",
+        "profile": {
+            "patient_id": "DEMO_LIVE_FATIGUE",
+            "condition": "sci",
+            "age": 45,
+            "sex": "F",
+            "injury_level": "T9",
+            "ais_grade": "C",
+            "time_since_onset_days": 75,
+            "source_dataset": "simulated_live_demo",
+            "provenance": "simulated",
+            "screening": dict(_CLEARED_SCREENING),
+        },
+        "assessments": [
+            {
+                "assessment_id": "DEMO_LIVE_FATIGUE_A1",
+                "patient_id": "DEMO_LIVE_FATIGUE",
+                "session_number": 1,
+                "assessment_stage": "baseline",
+                "lems_score": 27.0,
+                "walk_10m_speed_ms": 0.39,
+                "walk_6m_dist_m": 112.0,
+                "wisci_ii_score": 12,
+                "scim_iii_score": 69,
+                "mas_score": 1.5,
+                "tug_sec": 29.5,
+                "provenance": "simulated",
+            },
+            {
+                "assessment_id": "DEMO_LIVE_FATIGUE_A2",
+                "patient_id": "DEMO_LIVE_FATIGUE",
+                "session_number": 9,
+                "assessment_stage": "live_demo",
+                "lems_score": 31.0,
+                "walk_10m_speed_ms": 0.48,
+                "walk_6m_dist_m": 140.0,
+                "wisci_ii_score": 14,
+                "scim_iii_score": 74,
+                "mas_score": 1.5,
+                "tug_sec": 25.0,
+                "provenance": "simulated",
+            },
+        ],
+    },
+}
+
+LIVE_STREAM_ALLOWED_IDS: frozenset[str] = frozenset((*LIVE_DEMO_FIXTURES.keys(), "DEMO_LIVE_SIM"))
+
+
+def _list_live_demo_patients() -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for pid, entry in LIVE_DEMO_FIXTURES.items():
+        prof = entry["profile"]
+        out.append(
+            {
+                "patient_id": pid,
+                "condition": prof["condition"],
+                "age": prof["age"],
+                "sex": prof["sex"],
+                "injury_level": prof["injury_level"],
+                "ais_grade": prof["ais_grade"],
+                "source_dataset": prof["source_dataset"],
+                "provenance": "simulated",
+                "is_demo": True,
+                "supports_live_stream": True,
+                "demo_category": "live_sim",
+                "demo_notice": LIVE_DEMO_NOTICE,
+                "showcase_label": entry["label"],
+            }
+        )
+    return out
+
+
+def _build_live_demo_bundle(pid: str) -> dict[str, Any] | None:
+    entry = LIVE_DEMO_FIXTURES.get(pid)
+    if entry is None:
+        return None
+    prof = {**entry["profile"], "screening": dict(entry["profile"]["screening"])}
+    assessments = [dict(a) for a in entry["assessments"]]
+    latest_assessment = assessments[-1] if assessments else {}
+    clearance_info = evaluate_clearance(
+        profile=prof,
+        latest_assessment=latest_assessment,
+        gait_metrics=None,
+        telemetry=None,
+        limits_path=DEFAULT_LIMITS_PATH,
+    )
+    alerts = clearance_info["alerts"]
+    return {
+        "patient_id": pid,
+        "profile": prof,
+        "assessments": assessments,
+        "sessions": [],
+        "gait_measurements": [],
+        "patient_telemetry": [],
+        "doctor_reports": [],
+        "t6_vigil": is_lesion_at_or_above_t6(prof.get("injury_level")),
+        "clearance": clearance_info["clearance"],
+        "gait_status": clearance_info["gait_status"],
+        "telemetry_status": clearance_info["telemetry_status"],
+        "alerts": alerts,
+        "plan_gate": filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, alerts),
+        "is_demo": True,
+        "supports_live_stream": True,
+        "demo_category": "live_sim",
+        "demo_notice": LIVE_DEMO_NOTICE,
+    }
+
 
 class ReportRequest(BaseModel):
     assessment_stage: str | None = None
@@ -101,6 +360,14 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
 
     if STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @app.middleware("http")
+    async def _no_store_frontend_cache(request: Request, call_next):
+        response = await call_next(request)
+        path = request.url.path
+        if path == "/" or path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
     def _db() -> Path:
         return Path(app.state.db_path)
@@ -142,21 +409,29 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     "showcase_label": SHOWCASE_PATIENT_LABELS.get(pid),
                 }
             )
+        screening_demos = [
+            {**d, "supports_live_stream": False, "demo_category": "screening"}
+            for d in list_screening_demo_patients()
+        ]
         return {
             "count": len(enriched),
             "patients": enriched,
-            "demo_patients": list_screening_demo_patients(),
+            "demo_patients": [*screening_demos, *_list_live_demo_patients()],
         }
 
     @app.get("/api/patients/{patient_id}/overview")
     def get_patient_overview(patient_id: str) -> dict[str, Any]:
         pid = _require_pid(patient_id)
-        try:
-            bundle = load_single_sci_patient_bundle(pid, db_path=_db())
-        except KeyError as exc:
-            raise HTTPException(status_code=404, detail=str(exc)) from exc
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        live_bundle = _build_live_demo_bundle(pid)
+        if live_bundle is not None:
+            bundle = live_bundle
+        else:
+            try:
+                bundle = load_single_sci_patient_bundle(pid, db_path=_db())
+            except KeyError as exc:
+                raise HTTPException(status_code=404, detail=str(exc)) from exc
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
 
         mcid = _sanitize_mcid_rows(compute_mcid_deltas(bundle["assessments"]), bundle["assessments"])
         patient_device_data = _build_patient_device_payload(bundle)
@@ -248,6 +523,9 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         }
 
     def _get_demo_bundle(pid: str) -> dict[str, Any] | None:
+        live_bundle = _build_live_demo_bundle(pid)
+        if live_bundle is not None:
+            return live_bundle
         try:
             bundle = load_single_sci_patient_bundle(pid, db_path=_db())
         except (KeyError, ValueError):
@@ -471,22 +749,29 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         interval_ms: int = Query(default=140, ge=0, le=1000),
     ) -> StreamingResponse:
         """
-        Stream synthetic 50 Hz exoskeleton bench demo telemetry over SSE.
-        Rejects any real study ID (EXOSTIM_*) or SIM_P016 so simulated streams are never attached to patient records.
+        Stream synthetic 50 Hz exoskeleton demo telemetry over SSE for the 4 DEMO_LIVE_* demo patients
+        (plus legacy alias DEMO_LIVE_SIM -> DEMO_LIVE_NORMAL).
+        Rejects any real study ID (EXOSTIM_*), SIM_P016, or screening-only demo ID with HTTP 400.
         """
         pid = _require_pid(patient_id)
-        if not pid.startswith("DEMO_"):
+        if pid not in LIVE_STREAM_ALLOWED_IDS:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Simulated live streams cannot be attached to patient records ({pid!r}). "
-                    "Use an explicit DEMO_* bench ID such as 'DEMO_LIVE_SIM'."
+                    f"Simulated live streams are only allowed for DEMO_LIVE_* demo patients ({pid!r} rejected). "
+                    "Select DEMO_LIVE_NORMAL, DEMO_LIVE_THERMAL, DEMO_LIVE_ASYMMETRY, or DEMO_LIVE_FATIGUE."
                 ),
             )
 
-        # Fixed synthetic bench parameters (never reads any real patient from SQLite)
-        profile: dict[str, Any] = {"patient_id": pid, "condition": "simulated_bench", "provenance": "simulated"}
-        assess_for_safety: dict[str, Any] = {}
+        canonical_pid = "DEMO_LIVE_NORMAL" if pid == "DEMO_LIVE_SIM" else pid
+        fixture = LIVE_DEMO_FIXTURES[canonical_pid]
+        scenario = fixture["scenario"]
+        profile: dict[str, Any] = {
+            **fixture["profile"],
+            "patient_id": pid,
+            "screening": dict(fixture["profile"]["screening"]),
+        }
+        assess_for_safety: dict[str, Any] = dict(fixture["assessments"][-1])
 
         async def _event_generator() -> AsyncIterator[str]:
             fs = 50.0
@@ -494,44 +779,81 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             chunk_n = 7       # 7 samples @ 50 Hz = 0.140s exact 1:1 real-time match with interval_ms=140
             sample_idx = 0
             phase_l = 0.0     # Incremental phase integration prevents t * f'(t) frequency explosion
-            rng = random.Random()
-            base_stride_hz = 0.82
-            base_temp = 38.8
-            asym_bias = 0.02
+            rng = random.Random(hash(canonical_pid) & 0xFFFFFFFF)
 
             buf: list[dict[str, Any]] = []
 
             def _thermal_envelope(tick: int) -> float:
-                pos = tick % 120
-                if pos < 31 or pos > 48:
+                if scenario != "thermal":
                     return 0.0
-                if pos < 33:
-                    return (pos - 31) / 2.0
-                if pos <= 43:
+                pos = tick % 60
+                if pos < 4:
+                    return 0.18 + 0.08 * pos
+                if pos < 10:
+                    return min(1.0, 0.42 + 0.11 * (pos - 4))
+                if pos <= 28:
                     return 1.0
-                return max(0.0, (48 - pos) / 5.0)
+                if pos <= 38:
+                    return max(0.0, (38 - pos) / 10.0)
+                return 0.05
+
+            def _fatigue_factor(tick: int) -> float:
+                if scenario != "fatigue":
+                    return 0.0
+                # Smooth progressive fatigue cycle (0.0 -> 0.45 decay)
+                pos = tick % 70
+                if pos <= 50:
+                    return min(0.45, 0.06 + (pos / 50.0) * 0.39)
+                return max(0.06, 0.45 - ((pos - 50) / 20.0) * 0.39)
 
             def _make_sample(idx: int, tick: int) -> dict[str, Any]:
                 nonlocal phase_l
                 t = idx / fs
-                stride_hz = base_stride_hz + 0.025 * math.sin(tick * 0.14)
+                fat = _fatigue_factor(tick)
+
+                if scenario == "asymmetry":
+                    stride_hz = 0.72 + 0.015 * math.sin(tick * 0.12)
+                    stance_l = 0.695
+                    stance_r = 0.515
+                    hip_amp_l, hip_amp_r = 18.0, 14.0
+                    knee_amp_l, knee_amp_r = 52.0, 31.0
+                    base_temp, base_curr = 40.5, 4.4
+                elif scenario == "thermal":
+                    stride_hz = 0.78 + 0.015 * math.sin(tick * 0.12)
+                    stance_l, stance_r = 0.60, 0.60
+                    hip_amp_l = hip_amp_r = 17.5
+                    knee_amp_l = knee_amp_r = 49.0
+                    base_temp, base_curr = 46.5, 5.4
+                elif scenario == "fatigue":
+                    # Starts strong (~96 steps/min = 0.80 Hz) then progressively drops cadence and ROM
+                    stride_hz = max(0.52, 0.80 * (1.0 - 0.55 * fat))
+                    stance_l = stance_r = min(0.68, 0.60 + 0.12 * fat)
+                    hip_amp_l = hip_amp_r = 18.5 * (1.0 - 0.62 * fat)
+                    knee_amp_l = knee_amp_r = 52.0 * (1.0 - 0.65 * fat)
+                    base_temp, base_curr = 41.0 + 4.5 * fat, 4.1 + 1.4 * fat
+                else:
+                    # Steady balanced normal gait (~98 steps/min = 0.817 Hz), <3% asymmetry, 38-40 C
+                    stride_hz = 0.817 + 0.012 * math.sin(tick * 0.12)
+                    stance_l, stance_r = 0.605, 0.598
+                    hip_amp_l = hip_amp_r = 18.0
+                    knee_amp_l = knee_amp_r = 51.0
+                    base_temp, base_curr = 38.8, 3.6
+
                 phase_l = (phase_l + (stride_hz / fs)) % 1.0
                 ph_l = phase_l
                 ph_r = (ph_l + 0.5) % 1.0
 
-                hip_l = 6.0 + 18.0 * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.5, 0.5)
-                hip_r = 6.0 + 18.0 * math.cos(2.0 * math.pi * ph_r) + rng.uniform(-0.5, 0.5)
-                knee_l = 4.0 + 48.0 * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
-                knee_r = 4.0 + 54.0 * math.exp(-0.5 * ((ph_r - 0.80) / 0.09) ** 2) + rng.uniform(-0.6, 0.6)
+                hip_l = 6.0 + hip_amp_l * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.35, 0.35)
+                hip_r = 6.0 + hip_amp_r * math.cos(2.0 * math.pi * ph_r) + rng.uniform(-0.35, 0.35)
+                knee_l = 4.0 + knee_amp_l * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.4, 0.4)
+                knee_r = 4.0 + knee_amp_r * math.exp(-0.5 * ((ph_r - 0.80) / 0.09) ** 2) + rng.uniform(-0.4, 0.4)
 
-                stance_l = min(0.74, 0.60 + asym_bias + 0.015 * math.sin(tick * 0.18))
-                stance_r = 0.60 - asym_bias * 0.5
                 fp_l = 610.0 * math.sin(math.pi * ph_l / stance_l) if ph_l < stance_l else 0.0
                 fp_r = 610.0 * math.sin(math.pi * ph_r / stance_r) if ph_r < stance_r else 0.0
 
                 env = _thermal_envelope(tick)
-                temp = base_temp + 1.2 * math.sin(tick * 0.12) + (29.0 * env) + rng.uniform(-0.22, 0.22)
-                curr = 3.55 + 1.05 * abs(math.sin(2.0 * math.pi * ph_l)) + (7.8 * env) + rng.uniform(-0.10, 0.10)
+                temp = base_temp + 0.6 * math.sin(tick * 0.10) + (25.5 * env) + rng.uniform(-0.15, 0.15)
+                curr = base_curr + 0.9 * abs(math.sin(2.0 * math.pi * ph_l)) + (7.6 * env) + rng.uniform(-0.08, 0.08)
                 err = "WARN_THERMAL_DRIFT" if temp > 65.0 else ("WARN_OVERCURRENT" if curr > 12.0 else "NONE")
 
                 return {
@@ -564,7 +886,7 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     buf = buf[-window_len:]
 
                 df = pd.DataFrame(buf)
-                payload = build_unity_payload(df, scenario_id=pid, label=f"Simulated Bench Demo ({pid})")
+                payload = build_unity_payload(df, scenario_id=pid, label=fixture["label"])
                 k_col = df["sample_idx"].tolist()
                 ts_col = df["timestamp_sec"].tolist()
                 for i_f, frame in enumerate(payload["frames"]):
@@ -578,17 +900,22 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     telemetry=buf,
                     limits_path=DEFAULT_LIMITS_PATH,
                 )
+                if scenario == "fatigue":
+                    for a in live_alerts:
+                        if a.get("id") == "FLAG_FATIGUE":
+                            a["title"] = f"{a.get('title', 'Intra-session fatigue')} (motion-based fatigue proxy)"
                 live_plan_gate = filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, live_alerts)
                 if any(a.get("blocks_exoskeleton") for a in live_alerts):
-                    live_clearance = {"level": "hold", "label": "BENCH DEMO HOLD"}
+                    live_clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
                 elif live_alerts:
-                    live_clearance = {"level": "caution", "label": "BENCH DEMO CAUTION"}
+                    live_clearance = {"level": "caution", "label": "PROCEED WITH PRECAUTIONS"}
                 else:
-                    live_clearance = {"level": "clear", "label": "BENCH DEMO NOMINAL"}
+                    live_clearance = {"level": "clear", "label": "CLEAR FOR EXOSKELETON"}
 
                 packet = {
                     "tick": tick,
                     "patient_id": pid,
+                    "scenario": scenario,
                     "linked_to_patient": False,
                     "provenance": "simulated",
                     "gait_provenance": "simulated",

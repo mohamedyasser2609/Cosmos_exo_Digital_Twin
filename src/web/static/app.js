@@ -314,6 +314,23 @@ function closeDrawer() {
 }
 
 /* ---------- Patient List ---------- */
+function isLiveDemoPatient(pid) {
+  if (!pid) return false;
+  const demo = (state.demoPatients || []).find((d) => d.patient_id === pid);
+  if (demo) return Boolean(demo.supports_live_stream);
+  return String(pid).startsWith("DEMO_LIVE_");
+}
+
+function updateLiveStreamButtonState() {
+  const btn = document.getElementById("live-stream-btn");
+  if (!btn) return;
+  const allowed = isLiveDemoPatient(state.selectedId);
+  btn.disabled = !allowed;
+  btn.title = allowed
+    ? `Start simulated 50 Hz live telemetry stream for ${state.selectedId}`
+    : "Select a Simulated Live Demo patient to run Live Stream";
+}
+
 function renderPatientList() {
   const toggleEl = document.getElementById("showcase-only-toggle");
   const searchEl = document.getElementById("patient-search");
@@ -330,30 +347,44 @@ function renderPatientList() {
     return hay.includes(q);
   });
 
-  const demoList = state.demoPatients || [];
-  const allPatients = [...filtered, ...demoList.filter((d) => !q || d.patient_id.toLowerCase().includes(q))];
+  const demoList = (state.demoPatients || []).filter((d) => {
+    if (!q) return true;
+    const hay = `${d.patient_id} ${d.injury_level || ""} ${d.ais_grade || ""} ${d.showcase_label || ""}`.toLowerCase();
+    return hay.includes(q);
+  });
 
   const countEl = document.getElementById("patient-count-chip");
   if (countEl) countEl.textContent = String(state.patients.length);
 
-  listEl.innerHTML = allPatients
-    .map((p) => {
-      const active = p.patient_id === state.selectedId ? "active" : "";
-      const isSim = String(p.provenance || "").toLowerCase().includes("simulated");
-      const typeTag = p.is_demo ? "DEMO" : isSim ? "Simulated" : "Clinical";
-      return `
-        <button class="patient-item ${active}" type="button" data-pid="${esc(p.patient_id)}">
-          <div class="patient-item-top">
-            <span class="patient-item-id">${esc(p.patient_id)}</span>
-            <span class="patient-type-tag">${typeTag}</span>
-          </div>
-          <div class="patient-item-meta">
-            Level ${esc(p.injury_level || "—")} &middot; AIS ${esc(p.ais_grade || "—")} &middot; ${esc(p.age ?? "—")}y
-          </div>
-        </button>
-      `;
-    })
-    .join("");
+  const renderItem = (p) => {
+    const active = p.patient_id === state.selectedId ? "active" : "";
+    const isSim = String(p.provenance || "").toLowerCase().includes("simulated");
+    const isLiveDemo = Boolean(p.supports_live_stream || String(p.patient_id || "").startsWith("DEMO_LIVE_"));
+    let typeTag = isSim ? "Simulated" : "Clinical";
+    let tagCls = "";
+    if (p.is_demo) {
+      typeTag = isLiveDemo ? "Live Sim" : "Screening Demo";
+      tagCls = isLiveDemo ? "tag-live" : "tag-screening";
+    }
+    return `
+      <button class="patient-item ${active}" type="button" data-pid="${esc(p.patient_id)}">
+        <div class="patient-item-top">
+          <span class="patient-item-id">${esc(p.patient_id)}</span>
+          <span class="patient-type-tag ${tagCls}">${typeTag}</span>
+        </div>
+        <div class="patient-item-meta">
+          Level ${esc(p.injury_level || "—")} &middot; AIS ${esc(p.ais_grade || "—")} &middot; ${esc(p.age ?? "—")}y
+        </div>
+      </button>
+    `;
+  };
+
+  const mainHtml = filtered.map(renderItem).join("");
+  const demoHtml = demoList.length
+    ? `<div class="sidebar-section-divider">Simulated Demo Patients</div>${demoList.map(renderItem).join("")}`
+    : "";
+
+  listEl.innerHTML = mainHtml + demoHtml;
 
   listEl.querySelectorAll(".patient-item").forEach((el) => {
     el.addEventListener("click", () => selectPatient(el.dataset.pid));
@@ -396,6 +427,9 @@ function clearPatientView(errorMessage = "") {
   const emptyNote = errorMessage
     ? `<div class="muted-state">Patient record unavailable.</div>`
     : `<div class="muted-state">Loading patient record...</div>`;
+  const briefPlaceholder = errorMessage
+    ? `<div class="muted-state">Patient record unavailable.</div>`
+    : `<div class="muted-state">Loading clinical brief for ${esc(state.selectedId || "selected patient")}...</div>`;
   const emptyChart = errorMessage
     ? `<div class="muted-state" style="padding:32px;text-align:center;">Patient record unavailable.</div>`
     : `<div class="muted-state" style="padding:32px;text-align:center;">Loading patient record...</div>`;
@@ -412,6 +446,7 @@ function clearPatientView(errorMessage = "") {
   setHtml("visits-table-wrap", "");
 
   clearDeviceReadings();
+  updateLiveStreamButtonState();
 
   setHtml("safety-alerts-box", emptyNote);
   setHtml("plan-gate-box", "");
@@ -426,7 +461,7 @@ function clearPatientView(errorMessage = "") {
     scorePill.textContent = errorMessage ? "Unavailable" : "Checking";
   }
 
-  setHtml("ai5-report-body", emptyNote);
+  setHtml("ai5-report-body", briefPlaceholder);
   setHtml("ai5-citations-strip", "");
   setHtml("drawer-citations-detail", `<div class="muted-state">No cited studies attached to the current summary yet.</div>`);
   setHtml("signoff-history", emptyNote);
@@ -437,6 +472,7 @@ function clearPatientView(errorMessage = "") {
 async function selectPatient(patientId) {
   stopLiveStream();
   state.selectedId = patientId;
+  const requestPid = patientId;
   clearPatientView();
   renderPatientList();
   try {
@@ -444,6 +480,7 @@ async function selectPatient(patientId) {
       apiJson(`/api/patients/${encodeURIComponent(patientId)}/overview`),
       apiJson(`/api/patients/${encodeURIComponent(patientId)}/diagnosis?k=2`),
     ]);
+    if (state.selectedId !== requestPid) return;
     state.overview = overview;
     state.diagnosis = diagnosis;
 
@@ -463,9 +500,11 @@ async function selectPatient(patientId) {
     } else {
       clearDeviceReadings();
     }
+    updateLiveStreamButtonState();
     updateHeroReadinessScore();
     loadClinicalReport(true);
   } catch (err) {
+    if (state.selectedId !== requestPid) return;
     clearPatientView(err.message);
   }
 }
@@ -1388,6 +1427,8 @@ function renderStructuredAi5Brief(markdown) {
 }
 
 async function loadClinicalReport(useCache = true) {
+  const requestPid = state.selectedId;
+  if (!requestPid) return;
   const body = document.getElementById("ai5-report-body");
   const cachedBtn = document.getElementById("run-cached-report-btn");
   const liveBtn = document.getElementById("run-live-report-btn");
@@ -1403,13 +1444,14 @@ async function loadClinicalReport(useCache = true) {
   });
   if (activeBtn) activeBtn.textContent = useCache ? "Loading..." : "Synthesizing...";
 
-  body.innerHTML = `<div class="muted-state">${useCache ? "Loading structured brief..." : "Synthesizing live Qwen2.5 brief..."}</div>`;
+  body.innerHTML = `<div class="muted-state">${useCache ? `Loading clinical brief for ${esc(requestPid)}...` : `Synthesizing live Qwen2.5 brief for ${esc(requestPid)}...`}</div>`;
   try {
-    const res = await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/report`, {
+    const res = await apiJson(`/api/patients/${encodeURIComponent(requestPid)}/report`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ use_cache: useCache }),
     });
+    if (state.selectedId !== requestPid) return;
     renderStructuredAi5Brief(res.report_markdown);
     state.latestCitations = res.citations || [];
 
@@ -1421,16 +1463,19 @@ async function loadClinicalReport(useCache = true) {
       : "";
     renderCitationsDetail();
   } catch (err) {
+    if (state.selectedId !== requestPid) return;
     body.innerHTML = `<div class="muted-state">Summary unavailable: ${esc(err.message)}</div>`;
   } finally {
-    state.isSynthesizing = false;
-    [cachedBtn, liveBtn].forEach((b) => {
-      if (!b) return;
-      b.disabled = false;
-      if (b.removeAttribute) b.removeAttribute("aria-busy");
-    });
-    if (activeBtn) activeBtn.textContent = origLabel;
-    updateSignalOrbState();
+    if (state.selectedId === requestPid) {
+      state.isSynthesizing = false;
+      [cachedBtn, liveBtn].forEach((b) => {
+        if (!b) return;
+        b.disabled = false;
+        if (b.removeAttribute) b.removeAttribute("aria-busy");
+      });
+      if (activeBtn) activeBtn.textContent = origLabel;
+      updateSignalOrbState();
+    }
   }
 }
 
@@ -1851,6 +1896,7 @@ function stopLiveStream() {
     btn.classList.remove("btn-live-active");
     btn.textContent = "Live Stream";
   }
+  updateLiveStreamButtonState();
   const banner = document.getElementById("live-stream-banner");
   if (banner) banner.classList.add("hidden");
   updateSignalOrbState();
@@ -1867,10 +1913,19 @@ function toggleLiveStream() {
     } else {
       clearDeviceReadings();
     }
+    if (state.overview) {
+      renderHeroAndMetrics();
+      renderPrecautionsAndPlans();
+    }
     return;
   }
   if (typeof EventSource === "undefined") return;
+  if (!isLiveDemoPatient(state.selectedId)) {
+    updateLiveStreamButtonState();
+    return;
+  }
 
+  const streamPid = state.selectedId;
   const btn = document.getElementById("live-stream-btn");
   if (btn) {
     btn.classList.add("btn-live-active");
@@ -1879,7 +1934,7 @@ function toggleLiveStream() {
 
   const banner = document.getElementById("live-stream-banner");
   if (banner) {
-    banner.textContent = "Simulated bench demo (DEMO_LIVE_SIM) — not linked to the selected patient";
+    banner.textContent = `Simulated Live Stream (${streamPid})`;
     banner.classList.remove("hidden");
   }
 
@@ -1889,11 +1944,15 @@ function toggleLiveStream() {
   state.liveSamples.clear();
   state.liveMaxK = -1;
   state.liveHeadK = 0;
-  const es = new EventSource("/api/telemetry/live-stream?patient_id=DEMO_LIVE_SIM");
+  const es = new EventSource(`/api/telemetry/live-stream?patient_id=${encodeURIComponent(streamPid)}`);
   state.liveSource = es;
   updateSignalOrbState();
   es.onmessage = (ev) => {
     try {
+      if (state.selectedId !== streamPid) {
+        stopLiveStream();
+        return;
+      }
       const data = JSON.parse(ev.data);
       state.replayData = data;
       const incoming = data.frames || [];
@@ -1922,6 +1981,32 @@ function toggleLiveStream() {
         startLiveRafLoop();
       }
       renderAi3RingGauges(data.joint_health || {});
+
+      // Update live demo patient's alert banner & clearance from SSE tick (never runs for non-live patients)
+      const liveCl = data.live_clearance;
+      if (banner && liveCl) {
+        banner.textContent = `Simulated Live Stream (${streamPid}) · ${liveCl.label}`;
+      }
+      if (state.overview && state.overview.patient_id === streamPid && isLiveDemoPatient(streamPid)) {
+        state.overview.alerts = data.live_alerts || [];
+        if (data.live_plan_gate) state.overview.plan_gate = data.live_plan_gate;
+        if (liveCl) {
+          state.overview.clearance = liveCl;
+          const clEl = document.getElementById("hero-clearance");
+          if (clEl) clEl.className = `clearance-badge clearance-${liveCl.level}`;
+          const clTxt = document.getElementById("hero-clearance-text");
+          if (clTxt) {
+            clTxt.textContent =
+              liveCl.level === "hold"
+                ? "Exoskeleton on Hold"
+                : liveCl.level === "caution"
+                ? "Proceed with Precautions"
+                : "Ready for Exoskeleton";
+          }
+        }
+        renderPrecautionsAndPlans();
+      }
+
       const drawer = document.getElementById("detail-drawer");
       if (drawer && !drawer.classList.contains("hidden")) {
         renderGaitDrawer(data);

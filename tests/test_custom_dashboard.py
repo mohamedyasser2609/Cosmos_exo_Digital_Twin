@@ -232,3 +232,72 @@ def test_personalized_forecast_endpoint_measured_unavailable_and_simulated_deter
     # Invalid / wildcard / non-SCI IDs are rejected
     assert client.get("/api/patients/EXOSTIM_*/personalized-forecast").status_code == 400
     assert client.get("/api/patients/SIM_P001/personalized-forecast").status_code in (400, 404)
+
+
+def test_four_live_demo_patients_gating_and_no_store_cache_headers() -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    client = TestClient(create_app())
+
+    # (c) Cache-Control: no-store on / and /static/app.js
+    r_root = client.get("/")
+    assert r_root.status_code == 200
+    assert r_root.headers.get("cache-control") == "no-store"
+    r_js = client.get("/static/app.js")
+    assert r_js.status_code == 200
+    assert r_js.headers.get("cache-control") == "no-store"
+
+    # /api/patients exposes all 4 DEMO_LIVE_* patients under demo_patients with supports_live_stream=True
+    pts = client.get("/api/patients").json()
+    demo_by_id = {d["patient_id"]: d for d in pts["demo_patients"]}
+    live_ids = ("DEMO_LIVE_NORMAL", "DEMO_LIVE_THERMAL", "DEMO_LIVE_ASYMMETRY", "DEMO_LIVE_FATIGUE")
+    for pid in live_ids:
+        assert pid in demo_by_id
+        assert demo_by_id[pid]["supports_live_stream"] is True
+
+    # (a) All 4 DEMO_LIVE_* IDs return HTTP 200 on /overview and /api/telemetry/live-stream with distinct profiles
+    profiles_seen: dict[str, dict] = {}
+    for pid in live_ids:
+        r_ov = client.get(f"/api/patients/{pid}/overview")
+        assert r_ov.status_code == 200
+        ov = r_ov.json()
+        assert ov["patient_id"] == pid
+        assert ov["is_demo"] is True
+        assert ov["supports_live_stream"] is True
+
+        r_diag = client.get(f"/api/patients/{pid}/diagnosis?k=2")
+        assert r_diag.status_code == 200
+
+        r_stream = client.get(f"/api/telemetry/live-stream?patient_id={pid}&max_ticks=2&interval_ms=0")
+        assert r_stream.status_code == 200
+        assert "text/event-stream" in r_stream.headers["content-type"]
+        packets = [
+            __import__("json").loads(line[len("data: "):])
+            for line in r_stream.text.splitlines()
+            if line.startswith("data: ")
+        ]
+        assert len(packets) == 2
+        pkt = packets[-1]
+        assert pkt["patient_id"] == pid
+        frames = pkt["frames"]
+        profiles_seen[pid] = {
+            "scenario": pkt["scenario"],
+            "peak_temp": max(f["motor_temp_c"] for f in frames),
+            "symmetry": pkt["gait_summary"]["symmetry_index"],
+            "cadence": pkt["gait_summary"]["cadence_steps_min"],
+            "alert_ids": {a["id"] for a in pkt["live_alerts"]},
+        }
+
+    # Verify distinct telemetry profiles across the 4 live demo patients
+    assert profiles_seen["DEMO_LIVE_THERMAL"]["peak_temp"] > profiles_seen["DEMO_LIVE_NORMAL"]["peak_temp"] + 8.0
+    assert profiles_seen["DEMO_LIVE_ASYMMETRY"]["symmetry"] > 15.0
+    assert {"FLAG_ASYMMETRY", "FLAG_SPASTICITY"}.issubset(profiles_seen["DEMO_LIVE_ASYMMETRY"]["alert_ids"])
+    assert profiles_seen["DEMO_LIVE_NORMAL"]["symmetry"] < 5.0
+    assert profiles_seen["DEMO_LIVE_FATIGUE"]["scenario"] == "fatigue"
+    assert profiles_seen["DEMO_LIVE_FATIGUE"]["cadence"] < profiles_seen["DEMO_LIVE_NORMAL"]["cadence"]
+
+    # (b) EXOSTIM_S01, SIM_P016, and DEMO_BLOCKED return HTTP 400 on /api/telemetry/live-stream
+    for blocked_pid in ("EXOSTIM_S01", "SIM_P016", "DEMO_BLOCKED"):
+        r_blk = client.get(f"/api/telemetry/live-stream?patient_id={blocked_pid}&max_ticks=2&interval_ms=0")
+        assert r_blk.status_code == 400
