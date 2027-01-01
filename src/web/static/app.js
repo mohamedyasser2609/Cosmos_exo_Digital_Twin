@@ -363,7 +363,7 @@ function renderPatientList() {
     let typeTag = isSim ? "Simulated" : "Clinical";
     let tagCls = "";
     if (p.is_demo) {
-      typeTag = isLiveDemo ? "Live Sim" : "Screening Demo";
+      typeTag = isLiveDemo ? "Live" : "Screening";
       tagCls = isLiveDemo ? "tag-live" : "tag-screening";
     }
     return `
@@ -473,6 +473,21 @@ function clearPatientView(errorMessage = "") {
 
   setHtml("ai5-report-body", briefPlaceholder);
   setHtml("ai5-citations-strip", "");
+  const modePill = document.getElementById("ai5-mode-pill");
+  if (modePill) {
+    modePill.textContent = "";
+    modePill.classList.add("hidden");
+  }
+  const cachedBtn = document.getElementById("run-cached-report-btn");
+  const liveBtn = document.getElementById("run-live-report-btn");
+  if (cachedBtn) {
+    cachedBtn.textContent = "Cached";
+    cachedBtn.disabled = false;
+  }
+  if (liveBtn) {
+    liveBtn.textContent = "Refresh AI";
+    liveBtn.disabled = false;
+  }
   setHtml("drawer-citations-detail", `<div class="muted-state">No cited studies attached to the current summary yet.</div>`);
   setHtml("signoff-history", emptyNote);
   setHtml("clinical-findings-box", emptyNote);
@@ -1442,22 +1457,37 @@ function renderStructuredAi5Brief(markdown) {
   container.innerHTML = cardsHtml;
 }
 
+function formatAi5ModeLabel(rawMode) {
+  const m = String(rawMode || "").trim().toLowerCase();
+  if (!m) return "";
+  if (m.includes("cache")) return "Cached Brief";
+  if (m.includes("extractive") || m.includes("fallback")) return "Extractive Fallback";
+  if (m.includes("ollama") || m.includes("qwen") || m.includes("live") || m.includes("llm")) return "Qwen2.5 Live";
+  return rawMode;
+}
+
 async function loadClinicalReport(useCache = true) {
   const requestPid = state.selectedId;
   if (!requestPid) return;
   const body = document.getElementById("ai5-report-body");
   const cachedBtn = document.getElementById("run-cached-report-btn");
   const liveBtn = document.getElementById("run-live-report-btn");
+  const modePill = document.getElementById("ai5-mode-pill");
   const activeBtn = useCache ? cachedBtn : liveBtn;
-  const origLabel = activeBtn ? activeBtn.textContent : "";
 
   state.isSynthesizing = true;
   updateSignalOrbState();
+  if (modePill) {
+    modePill.textContent = "";
+    modePill.classList.add("hidden");
+  }
   [cachedBtn, liveBtn].forEach((b) => {
     if (!b) return;
     b.disabled = true;
     b.setAttribute("aria-busy", "true");
   });
+  if (cachedBtn) cachedBtn.textContent = "Cached";
+  if (liveBtn) liveBtn.textContent = "Refresh AI";
   if (activeBtn) activeBtn.textContent = useCache ? "Loading..." : "Synthesizing...";
 
   body.innerHTML = `<div class="muted-state">${useCache ? `Loading clinical brief for ${esc(requestPid)}...` : `Synthesizing live Qwen2.5 brief for ${esc(requestPid)}...`}</div>`;
@@ -1470,6 +1500,17 @@ async function loadClinicalReport(useCache = true) {
     if (state.selectedId !== requestPid) return;
     renderStructuredAi5Brief(res.report_markdown);
     state.latestCitations = res.citations || [];
+
+    if (modePill) {
+      const label = formatAi5ModeLabel(res.generation_mode);
+      if (label) {
+        modePill.textContent = label;
+        modePill.className = `pill ${label === "Qwen2.5 Live" ? "pill-green" : label === "Extractive Fallback" ? "pill-amber" : "pill-soft"}`;
+      } else {
+        modePill.textContent = "";
+        modePill.classList.add("hidden");
+      }
+    }
 
     const strip = document.getElementById("ai5-citations-strip");
     strip.innerHTML = state.latestCitations.length
@@ -1489,7 +1530,8 @@ async function loadClinicalReport(useCache = true) {
         b.disabled = false;
         if (b.removeAttribute) b.removeAttribute("aria-busy");
       });
-      if (activeBtn) activeBtn.textContent = origLabel;
+      if (cachedBtn) cachedBtn.textContent = "Cached";
+      if (liveBtn) liveBtn.textContent = "Refresh AI";
       updateSignalOrbState();
     }
   }
