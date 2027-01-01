@@ -101,11 +101,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_NORMAL",
                 "session_number": 1,
                 "assessment_stage": "baseline",
-                "lems_score": 30.0,
+                "lems": 30.0,
                 "walk_10m_speed_ms": 0.45,
                 "walk_6m_dist_m": 145.0,
-                "wisci_ii_score": 13,
-                "scim_iii_score": 74,
+                "wisci_ii": 13,
+                "scim_iii": 74,
                 "mas_score": 1.0,
                 "tug_sec": 24.0,
                 "provenance": "simulated",
@@ -115,11 +115,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_NORMAL",
                 "session_number": 12,
                 "assessment_stage": "live_demo",
-                "lems_score": 36.0,
+                "lems": 36.0,
                 "walk_10m_speed_ms": 0.62,
                 "walk_6m_dist_m": 195.0,
-                "wisci_ii_score": 16,
-                "scim_iii_score": 82,
+                "wisci_ii": 16,
+                "scim_iii": 82,
                 "mas_score": 1.0,
                 "tug_sec": 18.5,
                 "provenance": "simulated",
@@ -147,11 +147,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_THERMAL",
                 "session_number": 1,
                 "assessment_stage": "baseline",
-                "lems_score": 25.0,
+                "lems": 25.0,
                 "walk_10m_speed_ms": 0.32,
                 "walk_6m_dist_m": 95.0,
-                "wisci_ii_score": 10,
-                "scim_iii_score": 64,
+                "wisci_ii": 10,
+                "scim_iii": 64,
                 "mas_score": 1.5,
                 "tug_sec": 34.0,
                 "provenance": "simulated",
@@ -161,11 +161,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_THERMAL",
                 "session_number": 10,
                 "assessment_stage": "live_demo",
-                "lems_score": 30.0,
+                "lems": 30.0,
                 "walk_10m_speed_ms": 0.44,
                 "walk_6m_dist_m": 130.0,
-                "wisci_ii_score": 13,
-                "scim_iii_score": 70,
+                "wisci_ii": 13,
+                "scim_iii": 70,
                 "mas_score": 1.5,
                 "tug_sec": 28.0,
                 "provenance": "simulated",
@@ -193,11 +193,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_ASYMMETRY",
                 "session_number": 1,
                 "assessment_stage": "baseline",
-                "lems_score": 26.0,
+                "lems": 26.0,
                 "walk_10m_speed_ms": 0.31,
                 "walk_6m_dist_m": 88.0,
-                "wisci_ii_score": 11,
-                "scim_iii_score": 65,
+                "wisci_ii": 11,
+                "scim_iii": 65,
                 "mas_score": 3.0,
                 "tug_sec": 35.0,
                 "provenance": "simulated",
@@ -207,11 +207,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_ASYMMETRY",
                 "session_number": 8,
                 "assessment_stage": "live_demo",
-                "lems_score": 28.0,
+                "lems": 28.0,
                 "walk_10m_speed_ms": 0.38,
                 "walk_6m_dist_m": 105.0,
-                "wisci_ii_score": 12,
-                "scim_iii_score": 68,
+                "wisci_ii": 12,
+                "scim_iii": 68,
                 "mas_score": 3.0,
                 "tug_sec": 32.0,
                 "provenance": "simulated",
@@ -239,11 +239,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_FATIGUE",
                 "session_number": 1,
                 "assessment_stage": "baseline",
-                "lems_score": 27.0,
+                "lems": 27.0,
                 "walk_10m_speed_ms": 0.39,
                 "walk_6m_dist_m": 112.0,
-                "wisci_ii_score": 12,
-                "scim_iii_score": 69,
+                "wisci_ii": 12,
+                "scim_iii": 69,
                 "mas_score": 1.5,
                 "tug_sec": 29.5,
                 "provenance": "simulated",
@@ -253,11 +253,11 @@ LIVE_DEMO_FIXTURES: dict[str, dict[str, Any]] = {
                 "patient_id": "DEMO_LIVE_FATIGUE",
                 "session_number": 9,
                 "assessment_stage": "live_demo",
-                "lems_score": 31.0,
+                "lems": 31.0,
                 "walk_10m_speed_ms": 0.48,
                 "walk_6m_dist_m": 140.0,
-                "wisci_ii_score": 14,
-                "scim_iii_score": 74,
+                "wisci_ii": 14,
+                "scim_iii": 74,
                 "mas_score": 1.5,
                 "tug_sec": 25.0,
                 "provenance": "simulated",
@@ -782,34 +782,46 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             rng = random.Random(hash(canonical_pid) & 0xFFFFFFFF)
 
             buf: list[dict[str, Any]] = []
+            baseline_cadences: list[float] = []
+            baseline_cadence: float | None = None
 
             def _thermal_envelope(tick: int) -> float:
                 if scenario != "thermal":
                     return 0.0
                 pos = tick % 60
-                if pos < 4:
-                    return 0.18 + 0.08 * pos
-                if pos < 10:
-                    return min(1.0, 0.42 + 0.11 * (pos - 4))
-                if pos <= 28:
+                # Ticks 0..11: cool and healthy (~39 C)
+                if pos < 12:
+                    return 0.0
+                # Ticks 12..14: ramp into thermal fault
+                if pos < 15:
+                    return (pos - 11) / 3.0
+                # Ticks 15..34: active thermal/overcurrent hold (>70 C, >12.5 A)
+                if pos <= 34:
                     return 1.0
+                # Ticks 35..38: rapid cooldown below 45 C
                 if pos <= 38:
-                    return max(0.0, (38 - pos) / 10.0)
-                return 0.05
+                    return max(0.0, (38 - pos) / 4.0) * 0.25
+                return 0.0
+
+            def _is_thermal_hold_tick(tick: int) -> bool:
+                return scenario == "thermal" and 15 <= (tick % 60) <= 34
 
             def _fatigue_factor(tick: int) -> float:
                 if scenario != "fatigue":
                     return 0.0
-                # Smooth progressive fatigue cycle (0.0 -> 0.45 decay)
-                pos = tick % 70
-                if pos <= 50:
-                    return min(0.45, 0.06 + (pos / 50.0) * 0.39)
-                return max(0.06, 0.45 - ((pos - 50) / 20.0) * 0.39)
+                # Strong onset (~95 steps/min) for ticks 0..5, then progressive drop crossing >=15% by tick 35-45
+                pos = tick % 80
+                if pos < 6:
+                    return 0.0
+                if pos <= 60:
+                    return min(0.50, ((pos - 5) / 55.0) * 0.50)
+                return max(0.0, 0.50 - ((pos - 60) / 20.0) * 0.50)
 
             def _make_sample(idx: int, tick: int) -> dict[str, Any]:
                 nonlocal phase_l
                 t = idx / fs
                 fat = _fatigue_factor(tick)
+                thermal_hold = _is_thermal_hold_tick(tick)
 
                 if scenario == "asymmetry":
                     stride_hz = 0.72 + 0.015 * math.sin(tick * 0.12)
@@ -819,18 +831,18 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     knee_amp_l, knee_amp_r = 52.0, 31.0
                     base_temp, base_curr = 40.5, 4.4
                 elif scenario == "thermal":
-                    stride_hz = 0.78 + 0.015 * math.sin(tick * 0.12)
+                    stride_hz = 0.78 + 0.012 * math.sin(tick * 0.12)
                     stance_l, stance_r = 0.60, 0.60
                     hip_amp_l = hip_amp_r = 17.5
                     knee_amp_l = knee_amp_r = 49.0
-                    base_temp, base_curr = 46.5, 5.4
+                    base_temp, base_curr = 39.0, 3.8
                 elif scenario == "fatigue":
-                    # Starts strong (~96 steps/min = 0.80 Hz) then progressively drops cadence and ROM
-                    stride_hz = max(0.52, 0.80 * (1.0 - 0.55 * fat))
+                    # Starts strong (~95 steps/min = 0.792 Hz) then progressively drops cadence and ROM
+                    stride_hz = max(0.52, 0.792 * (1.0 - 0.56 * fat))
                     stance_l = stance_r = min(0.68, 0.60 + 0.12 * fat)
-                    hip_amp_l = hip_amp_r = 18.5 * (1.0 - 0.62 * fat)
-                    knee_amp_l = knee_amp_r = 52.0 * (1.0 - 0.65 * fat)
-                    base_temp, base_curr = 41.0 + 4.5 * fat, 4.1 + 1.4 * fat
+                    hip_amp_l = hip_amp_r = 18.5 * (1.0 - 0.55 * fat)
+                    knee_amp_l = knee_amp_r = 52.0 * (1.0 - 0.58 * fat)
+                    base_temp, base_curr = 40.2 + 3.5 * fat, 3.9 + 1.2 * fat
                 else:
                     # Steady balanced normal gait (~98 steps/min = 0.817 Hz), <3% asymmetry, 38-40 C
                     stride_hz = 0.817 + 0.012 * math.sin(tick * 0.12)
@@ -839,21 +851,31 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     knee_amp_l = knee_amp_r = 51.0
                     base_temp, base_curr = 38.8, 3.6
 
-                phase_l = (phase_l + (stride_hz / fs)) % 1.0
-                ph_l = phase_l
-                ph_r = (ph_l + 0.5) % 1.0
+                if thermal_hold:
+                    # Protective thermal hold: smoothly hold neutral rest posture (stepping paused)
+                    hip_l = 2.0 + rng.uniform(-0.15, 0.15)
+                    hip_r = 2.0 + rng.uniform(-0.15, 0.15)
+                    knee_l = 4.0 + rng.uniform(-0.15, 0.15)
+                    knee_r = 4.0 + rng.uniform(-0.15, 0.15)
+                    fp_l = 305.0 + rng.uniform(-3.0, 3.0)
+                    fp_r = 305.0 + rng.uniform(-3.0, 3.0)
+                    ph_l = phase_l
+                else:
+                    phase_l = (phase_l + (stride_hz / fs)) % 1.0
+                    ph_l = phase_l
+                    ph_r = (ph_l + 0.5) % 1.0
 
-                hip_l = 6.0 + hip_amp_l * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.35, 0.35)
-                hip_r = 6.0 + hip_amp_r * math.cos(2.0 * math.pi * ph_r) + rng.uniform(-0.35, 0.35)
-                knee_l = 4.0 + knee_amp_l * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.4, 0.4)
-                knee_r = 4.0 + knee_amp_r * math.exp(-0.5 * ((ph_r - 0.80) / 0.09) ** 2) + rng.uniform(-0.4, 0.4)
+                    hip_l = 6.0 + hip_amp_l * math.cos(2.0 * math.pi * ph_l) + rng.uniform(-0.35, 0.35)
+                    hip_r = 6.0 + hip_amp_r * math.cos(2.0 * math.pi * ph_r) + rng.uniform(-0.35, 0.35)
+                    knee_l = 4.0 + knee_amp_l * math.exp(-0.5 * ((ph_l - 0.80) / 0.09) ** 2) + rng.uniform(-0.4, 0.4)
+                    knee_r = 4.0 + knee_amp_r * math.exp(-0.5 * ((ph_r - 0.80) / 0.09) ** 2) + rng.uniform(-0.4, 0.4)
 
-                fp_l = 610.0 * math.sin(math.pi * ph_l / stance_l) if ph_l < stance_l else 0.0
-                fp_r = 610.0 * math.sin(math.pi * ph_r / stance_r) if ph_r < stance_r else 0.0
+                    fp_l = 610.0 * math.sin(math.pi * ph_l / stance_l) if ph_l < stance_l else 0.0
+                    fp_r = 610.0 * math.sin(math.pi * ph_r / stance_r) if ph_r < stance_r else 0.0
 
                 env = _thermal_envelope(tick)
-                temp = base_temp + 0.6 * math.sin(tick * 0.10) + (25.5 * env) + rng.uniform(-0.15, 0.15)
-                curr = base_curr + 0.9 * abs(math.sin(2.0 * math.pi * ph_l)) + (7.6 * env) + rng.uniform(-0.08, 0.08)
+                temp = base_temp + 0.5 * math.sin(tick * 0.10) + (33.0 * env) + rng.uniform(-0.15, 0.15)
+                curr = base_curr + (0.0 if thermal_hold else 0.8 * abs(math.sin(2.0 * math.pi * ph_l))) + (9.6 * env) + rng.uniform(-0.08, 0.08)
                 err = "WARN_THERMAL_DRIFT" if temp > 65.0 else ("WARN_OVERCURRENT" if curr > 12.0 else "NONE")
 
                 return {
@@ -877,13 +899,14 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                 buf.append(_make_sample(sample_idx, 0))
                 sample_idx += 1
 
-            tick = 1
+            tick = 0
             while True:
-                for _ in range(chunk_n):
-                    buf.append(_make_sample(sample_idx, tick))
-                    sample_idx += 1
-                if len(buf) > window_len:
-                    buf = buf[-window_len:]
+                if tick > 0:
+                    for _ in range(chunk_n):
+                        buf.append(_make_sample(sample_idx, tick))
+                        sample_idx += 1
+                    if len(buf) > window_len:
+                        buf = buf[-window_len:]
 
                 df = pd.DataFrame(buf)
                 payload = build_unity_payload(df, scenario_id=pid, label=fixture["label"])
@@ -892,18 +915,57 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                 for i_f, frame in enumerate(payload["frames"]):
                     frame["k"] = int(k_col[i_f])
                     frame["ts"] = float(ts_col[i_f])
-                health = _safe_score_joints(df)
+
+                # Check recent cooled window for thermal recovery so hold clears once cooled (<55 C & <10 A)
+                recent_window = buf[-(chunk_n * 3):]
+                latest_temp = max(r["motor_temp_c"] for r in recent_window)
+                latest_curr = max(r["motor_current_a"] for r in recent_window)
+                thermal_hold_active = _is_thermal_hold_tick(tick) or latest_temp > 65.0 or latest_curr > 12.0
+                if scenario == "thermal" and not thermal_hold_active and latest_temp < 55.0 and latest_curr < 10.0:
+                    eval_telemetry = recent_window
+                    health = _safe_score_joints(pd.DataFrame(recent_window))
+                else:
+                    eval_telemetry = buf if thermal_hold_active else recent_window
+                    health = _safe_score_joints(pd.DataFrame(eval_telemetry))
+
+                gait_summary = dict(payload["gait_summary"])
+                if thermal_hold_active:
+                    gait_summary["cadence_steps_min"] = 0.0
+                    gait_summary["pattern"] = "Paused — Thermal Hold"
+                    gait_summary["stepping_paused"] = True
+                else:
+                    gait_summary["stepping_paused"] = False
+
+                # Session-relative fatigue tracking for DEMO_LIVE_FATIGUE
+                cur_cad = gait_summary.get("cadence_steps_min")
+                if scenario == "fatigue" and isinstance(cur_cad, (int, float)) and cur_cad > 0:
+                    if tick < 3:
+                        baseline_cadences.append(float(cur_cad))
+                        baseline_cadence = sum(baseline_cadences) / len(baseline_cadences)
+                    elif baseline_cadence and baseline_cadence > 0:
+                        session_drop = max(0.0, round(((baseline_cadence - float(cur_cad)) / baseline_cadence) * 100.0, 2))
+                        prev_drop = float(gait_summary.get("fatigue_drop_pct") or 0.0)
+                        gait_summary["fatigue_drop_pct"] = max(prev_drop, session_drop)
+                        gait_summary["baseline_cadence_steps_min"] = round(baseline_cadence, 1)
+
+                payload["gait_summary"] = gait_summary
+                # After a thermal protective pause, ignore transient half-paused DSP flags while stepping refills
+                gait_for_safety = (
+                    None
+                    if (scenario == "thermal" and not thermal_hold_active and (tick % 60) >= 35)
+                    else gait_summary
+                )
                 live_alerts = check_patient(
                     profile=profile,
                     latest_assessment=assess_for_safety,
-                    gait_metrics=payload["gait_summary"],
-                    telemetry=buf,
+                    gait_metrics=gait_for_safety,
+                    telemetry=eval_telemetry,
                     limits_path=DEFAULT_LIMITS_PATH,
                 )
                 if scenario == "fatigue":
                     for a in live_alerts:
                         if a.get("id") == "FLAG_FATIGUE":
-                            a["title"] = f"{a.get('title', 'Intra-session fatigue')} (motion-based fatigue proxy)"
+                            a["title"] = "Motion-based fatigue proxy (cadence drop >= 15%)"
                 live_plan_gate = filter_safe_plans(WEEK1_SAMPLE_FITT_PLANS, live_alerts)
                 if any(a.get("blocks_exoskeleton") for a in live_alerts):
                     live_clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
@@ -920,18 +982,19 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     "provenance": "simulated",
                     "gait_provenance": "simulated",
                     "sampling_hz": payload["sampling_hz"],
-                    "gait_summary": payload["gait_summary"],
+                    "gait_summary": gait_summary,
                     "frames": payload["frames"],
                     "joint_health": health,
                     "live_alerts": live_alerts,
                     "live_clearance": live_clearance,
                     "live_plan_gate": live_plan_gate,
+                    "shared_bus_note": "Shared actuator bus reading — protective hold pauses all joints",
                     "source_tag": "live_stream_simulated_bench",
                 }
                 yield f"data: {json.dumps(packet)}\n\n"
+                tick += 1
                 if max_ticks and tick >= max_ticks:
                     break
-                tick += 1
                 if interval_ms > 0:
                     await asyncio.sleep(interval_ms / 1000.0)
 

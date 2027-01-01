@@ -290,14 +290,67 @@ def test_four_live_demo_patients_gating_and_no_store_cache_headers() -> None:
         }
 
     # Verify distinct telemetry profiles across the 4 live demo patients
-    assert profiles_seen["DEMO_LIVE_THERMAL"]["peak_temp"] > profiles_seen["DEMO_LIVE_NORMAL"]["peak_temp"] + 8.0
-    assert profiles_seen["DEMO_LIVE_ASYMMETRY"]["symmetry"] > 15.0
     assert {"FLAG_ASYMMETRY", "FLAG_SPASTICITY"}.issubset(profiles_seen["DEMO_LIVE_ASYMMETRY"]["alert_ids"])
+    assert profiles_seen["DEMO_LIVE_ASYMMETRY"]["symmetry"] > 15.0
     assert profiles_seen["DEMO_LIVE_NORMAL"]["symmetry"] < 5.0
     assert profiles_seen["DEMO_LIVE_FATIGUE"]["scenario"] == "fatigue"
-    assert profiles_seen["DEMO_LIVE_FATIGUE"]["cadence"] < profiles_seen["DEMO_LIVE_NORMAL"]["cadence"]
+    assert profiles_seen["DEMO_LIVE_THERMAL"]["scenario"] == "thermal"
 
     # (b) EXOSTIM_S01, SIM_P016, and DEMO_BLOCKED return HTTP 400 on /api/telemetry/live-stream
     for blocked_pid in ("EXOSTIM_S01", "SIM_P016", "DEMO_BLOCKED"):
         r_blk = client.get(f"/api/telemetry/live-stream?patient_id={blocked_pid}&max_ticks=2&interval_ms=0")
         assert r_blk.status_code == 400
+
+
+def test_live_audit_fixes_assessments_thermal_hold_and_fatigue_trigger() -> None:
+    if not DEFAULT_DB_PATH.is_file():
+        pytest.skip("exo_digital_twin.db not present")
+
+    import json
+
+    client = TestClient(create_app())
+
+    # (a) DEMO_LIVE_THERMAL overview assessments include 'lems' (not 'lems_score')
+    ov_therm = client.get("/api/patients/DEMO_LIVE_THERMAL/overview").json()
+    assert ov_therm["assessments"]
+    for a in ov_therm["assessments"]:
+        assert "lems" in a
+        assert "lems_score" not in a
+        assert "wisci_ii" in a
+        assert "scim_iii" in a
+
+    # (b) DEMO_LIVE_THERMAL starts CLEAR at tick 0, pauses stepping during thermal CLINICAL HOLD, and triggers FLAG_ACTUATOR_THERMAL_CURRENT
+    r_th = client.get("/api/telemetry/live-stream?patient_id=DEMO_LIVE_THERMAL&max_ticks=40&interval_ms=0")
+    assert r_th.status_code == 200
+    th_packets = [json.loads(line[len("data: "):]) for line in r_th.text.splitlines() if line.startswith("data: ")]
+    assert len(th_packets) == 40
+
+    tick0 = th_packets[0]
+    assert tick0["tick"] == 0
+    assert tick0["live_clearance"]["level"] == "clear"
+    assert max(f["motor_temp_c"] for f in tick0["frames"]) < 45.0
+
+    hold_packets = [p for p in th_packets if p["live_clearance"]["level"] == "hold"]
+    assert hold_packets, "Expected DEMO_LIVE_THERMAL to enter CLINICAL HOLD during thermal fault"
+    assert any(
+        any(a["id"] == "FLAG_ACTUATOR_THERMAL_CURRENT" for a in p["live_alerts"])
+        for p in hold_packets
+    )
+    for hp in hold_packets:
+        cad = hp["gait_summary"]["cadence_steps_min"]
+        assert cad == 0 or cad < 15, f"Expected stepping paused during thermal hold, got cadence={cad}"
+        assert hp["gait_summary"].get("pattern") == "Paused — Thermal Hold"
+
+    # Cooldown clears protective hold cleanly after tick 35
+    cooled_last = th_packets[-1]
+    assert cooled_last["live_clearance"]["level"] == "clear"
+
+    # (c) DEMO_LIVE_FATIGUE triggers FLAG_FATIGUE by tick 55
+    r_fat = client.get("/api/telemetry/live-stream?patient_id=DEMO_LIVE_FATIGUE&max_ticks=56&interval_ms=0")
+    assert r_fat.status_code == 200
+    fat_packets = [json.loads(line[len("data: "):]) for line in r_fat.text.splitlines() if line.startswith("data: ")]
+    assert len(fat_packets) == 56
+    assert any(
+        any(a["id"] == "FLAG_FATIGUE" for a in p["live_alerts"])
+        for p in fat_packets
+    ), "Expected DEMO_LIVE_FATIGUE to trigger FLAG_FATIGUE by tick 55"

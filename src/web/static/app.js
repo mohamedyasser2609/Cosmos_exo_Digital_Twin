@@ -440,6 +440,16 @@ function clearPatientView(errorMessage = "") {
   setText("overview-chart-title", "Functional Recovery");
   setHtml("overview-trajectory-chart", emptyChart);
   setHtml("trajectory-chips", "");
+  const lfBadge = document.getElementById("local-forecast-badge");
+  if (lfBadge) {
+    lfBadge.textContent = "";
+    lfBadge.classList.add("hidden");
+  }
+  const ctxBox = document.getElementById("a2-context-summary");
+  if (ctxBox) {
+    ctxBox.innerHTML = "";
+    ctxBox.classList.add("hidden");
+  }
   setHtml("drawer-metric-pills", "");
   setHtml("drawer-trajectory-chart", emptyChart);
   setHtml("all-scales-grid", "");
@@ -487,6 +497,7 @@ async function selectPatient(patientId) {
     renderHeroAndMetrics();
     renderAiInsightCard();
     renderOverviewTrajectoryCard();
+    renderA2ContextSummary();
     renderAssessmentsDrawer();
     renderPrecautionsAndPlans();
     renderClinicalFindingsDrawer();
@@ -502,6 +513,7 @@ async function selectPatient(patientId) {
     }
     updateLiveStreamButtonState();
     updateHeroReadinessScore();
+    loadPersonalizedForecast(requestPid);
     loadClinicalReport(true);
   } catch (err) {
     if (state.selectedId !== requestPid) return;
@@ -1061,7 +1073,11 @@ function renderGaitOverview(data) {
   const cadText = isFiniteNumber(gs.cadence_steps_min) ? `${fmt(gs.cadence_steps_min, 0)} steps/min` : "not available";
   const asymText = hasAsym ? `${fmt(asym, 1)}%` : "not available";
   let stepSub = `${cadText} · Left/Right diff ${asymText}`;
-  if (hasAsym && asym > 15) {
+  if (gs.stepping_paused || gs.pattern === "Paused — Thermal Hold") {
+    stepStatus = "Paused — Thermal Hold";
+    stepCls = "tile-hold";
+    stepSub = "0 steps/min · Stepping paused during actuator protection";
+  } else if (hasAsym && asym > 15) {
     stepCls = "tile-warn";
     stepStatus = "Left / Right Asymmetry";
     stepSub = `${fmt(asym, 1)}% stance difference — check limb loading & cuff fit`;
@@ -1899,7 +1915,74 @@ function stopLiveStream() {
   updateLiveStreamButtonState();
   const banner = document.getElementById("live-stream-banner");
   if (banner) banner.classList.add("hidden");
+  const busNote = document.getElementById("actuator-bus-note");
+  if (busNote) busNote.classList.add("hidden");
   updateSignalOrbState();
+}
+
+function renderA2ContextSummary() {
+  const box = document.getElementById("a2-context-summary");
+  if (!box) return;
+  const ctx = state.overview && state.overview.a2_context;
+  const insights = (ctx && Array.isArray(ctx.insights) && ctx.insights) || [];
+  if (!insights.length) {
+    box.innerHTML = "";
+    box.classList.add("hidden");
+    return;
+  }
+  const lines = [];
+  for (const ins of insights) {
+    const v = ins.values || {};
+    const winLabel = v.window === "interim_vs_last" ? "Interim -> Latest" : v.window === "first_vs_last" ? "Baseline -> Latest" : "";
+    if (ins.domain === "discordance") {
+      if (ins.code === "WALKING_MEASURES_DISAGREE") {
+        lines.push(`${winLabel ? `${winLabel}: ` : ""}Walking measures disagree across speed, endurance, and TUG.`);
+      } else if (ins.code === "STRENGTH_MEETS_THRESHOLD_WALKING_BELOW_OR_UNTHRESHOLDED") {
+        lines.push(`${winLabel ? `${winLabel}: ` : ""}Strength met threshold while walking trend was below or unthresholded.`);
+      }
+    } else if (ins.domain === "motor" && v.label && isFiniteNumber(v.before) && isFiniteNumber(v.after) && v.window === "first_vs_last") {
+      lines.push(`${winLabel}: ${v.label} ${fmt(v.before, 1)} -> ${fmt(v.after, 1)} (${String(v.mcid_status || "").replace(/_/g, " ")}).`);
+    } else if (ins.domain === "data_quality" && ins.code === "INTERPRETATION_UNKNOWN" && v.label) {
+      lines.push(`${v.label} at ${v.checkpoint || "baseline"} recorded 0.0 (non-completion / interpretation unknown).`);
+    }
+    if (lines.length >= 3) break;
+  }
+  if (!lines.length) {
+    box.innerHTML = "";
+    box.classList.add("hidden");
+    return;
+  }
+  box.innerHTML = `<div class="context-summary-title">Clinical Context (Stage 1)</div><ul class="context-summary-list">${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
+  box.classList.remove("hidden");
+}
+
+async function loadPersonalizedForecast(requestPid) {
+  const badge = document.getElementById("local-forecast-badge");
+  if (!badge || !requestPid || (state.overview && state.overview.is_demo)) {
+    if (badge) {
+      badge.textContent = "";
+      badge.classList.add("hidden");
+    }
+    return;
+  }
+  try {
+    const res = await apiJson(`/api/patients/${encodeURIComponent(requestPid)}/personalized-forecast`);
+    if (state.selectedId !== requestPid) return;
+    if (res.status === "unavailable" || res.reason_code === "no_validated_measured_model") {
+      badge.textContent = "Patient-local forecast: withheld (no validated measured model)";
+      badge.classList.remove("hidden");
+    } else if (res.forecast && isFiniteNumber(res.forecast.predicted_mean)) {
+      badge.textContent = `Patient-local experimental speed forecast (simulated only, Qwen-independent): ${fmt(res.forecast.predicted_mean, 3)} m/s`;
+      badge.classList.remove("hidden");
+    } else {
+      badge.textContent = "";
+      badge.classList.add("hidden");
+    }
+  } catch (_err) {
+    if (state.selectedId !== requestPid) return;
+    badge.textContent = "";
+    badge.classList.add("hidden");
+  }
 }
 
 function toggleLiveStream() {
@@ -1937,6 +2020,8 @@ function toggleLiveStream() {
     banner.textContent = `Simulated Live Stream (${streamPid})`;
     banner.classList.remove("hidden");
   }
+  const busNote = document.getElementById("actuator-bus-note");
+  if (busNote) busNote.classList.remove("hidden");
 
   setSourcePill("gait-source-pill", "Simulated", true);
   setSourcePill("motor-source-pill", "Simulated", true);
