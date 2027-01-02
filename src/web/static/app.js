@@ -1892,17 +1892,6 @@ async function loadHardwareDiagnostics() {
   try {
     const hw = await apiJson("/api/hardware/overview");
     state.hwData = hw;
-    const splitA = (hw.cwru_metrics && hw.cwru_metrics.split_a) || hw.cwru_metrics || {};
-    const splitB = (hw.cwru_metrics && hw.cwru_metrics.split_b) || {};
-    const macroF1A = splitA.macro_f1 ?? splitA.Macro_F1 ?? 0.9039;
-    const macroF1B = splitB.macro_f1 ?? 0.5368;
-    const irF1B = (splitB.per_class && splitB.per_class.IR && splitB.per_class.IR.f1) ?? 0.0;
-    document.getElementById("cwru-benchmark-box").innerHTML = `
-      <div class="precaution-card">
-        <div class="precaution-head"><span>Offline industrial bearing benchmark (CWRU) — does not transfer to exoskeleton hardware</span><span class="pill pill-soft">Split (a) ${fmt(macroF1A, 4)} · Split (b) ${fmt(macroF1B, 4)}</span></div>
-        <div class="precaution-body">Split (a) file-split Macro-F1: ${fmt(macroF1A, 4)} · Split (b) unseen fault-size Macro-F1: ${fmt(macroF1B, 4)} (inner-race IR F1: ${fmt(irF1B, 2)}). Separate from clinical patient records.</div>
-      </div>
-    `;
     const evRows = hw.maintenance_events || [];
     document.getElementById("maint-events-table").innerHTML = `
       <table class="data-table">

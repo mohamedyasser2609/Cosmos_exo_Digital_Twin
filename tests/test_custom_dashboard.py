@@ -173,10 +173,16 @@ def test_offline_rag_and_diagnosis_endpoints() -> None:
 
     # Verify automated report endpoint + static JS payload uses valid useCache key & honest CWRU caveats
     js_src = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
+    html_src = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
     assert "{ use_cache: useCache }" in js_src
     assert "{ use_cache }" not in js_src
     assert "Transferable" not in js_src
-    assert "0.5368" in js_src
+    assert "0.5368" not in js_src
+    assert "0.9039" not in js_src
+    assert "cwru-benchmark-box" not in html_src
+    assert "cwru-benchmark-box" not in js_src
+    assert "maint-events-table" in html_src
+    assert "maint-events-table" in js_src
 
     # EXOSTIM_S01 has 0.0 walking baselines (non-completion): must not mark walk_10m_speed_ms or walk_6m_dist_m as meets_mcid=True
     ov_s01 = client.get("/api/patients/EXOSTIM_S01/overview").json()
