@@ -1890,24 +1890,6 @@ async function loadHardwareDiagnostics() {
   try {
     const hw = await apiJson("/api/hardware/overview");
     state.hwData = hw;
-    const cwru = hw.cwru_metrics || {};
-    const splitA = cwru.split_a || {};
-    const splitB = cwru.split_b || {};
-    const macroF1A = isFiniteNumber(splitA.macro_f1) ? fmt(splitA.macro_f1, 4) : "not available";
-    const macroF1B = isFiniteNumber(splitB.macro_f1) ? fmt(splitB.macro_f1, 4) : "not available";
-    const irF1Raw = splitB.per_class && splitB.per_class.IR ? splitB.per_class.IR.f1 : null;
-    const irF1B = isFiniteNumber(irF1Raw) ? fmt(irF1Raw, 4) : "not available";
-    const prevV0 = cwru.previous_v0_baseline || null;
-    const prevNote =
-      prevV0 && isFiniteNumber(prevV0.split_a_macro_f1) && isFiniteNumber(prevV0.split_b_macro_f1)
-        ? ` Previous V0 (12-feature) baseline: Split (a) ${fmt(prevV0.split_a_macro_f1, 4)}, Split (b) ${fmt(prevV0.split_b_macro_f1, 4)}.`
-        : "";
-    document.getElementById("cwru-benchmark-box").innerHTML = `
-      <div class="precaution-card">
-        <div class="precaution-head"><span>Offline industrial bearing benchmark (CWRU) — does not transfer to exoskeleton hardware</span><span class="pill pill-soft">Split (a) ${esc(macroF1A)} · Split (b) ${esc(macroF1B)}</span></div>
-        <div class="precaution-body">Split (a) file-split Macro-F1: ${esc(macroF1A)} · Split (b) unseen fault-size Macro-F1: ${esc(macroF1B)} (inner-race IR F1: ${esc(irF1B)}).${esc(prevNote)} Separate from clinical patient records.</div>
-      </div>
-    `;
     const evRows = hw.maintenance_events || [];
     document.getElementById("maint-events-table").innerHTML = `
       <table class="data-table">
