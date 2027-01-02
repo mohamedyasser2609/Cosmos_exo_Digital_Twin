@@ -166,3 +166,27 @@ def test_verify_generated_brief_catches_unsafe_clearance_and_uncaveated_hornby()
     )
     assert v_hornby_ok["hornby_guard_ok"] is True
     assert v_hornby_ok["critical_failure"] is False
+
+
+def test_verify_generated_brief_handles_negative_clearance_labels() -> None:
+    passages = [{"doi": "10.3389/frobt.2020.00093", "title": "Hong 2020"}]
+
+    neg_label = "Safety & Contraindication Status: Safe for exoskeleton use: False."
+    v_ok = verify_generated_brief(
+        neg_label,
+        is_safe_for_exoskeleton=False,
+        retrieved_passages=passages,
+        safety_alerts=[{"id": "SCREENING_INCOMPLETE", "blocks_exoskeleton": True}],
+    )
+    assert v_ok["safety_alignment_ok"] is True
+    assert v_ok["critical_failure"] is False
+
+    pos_claim = "Patient is cleared and safe for exoskeleton use."
+    v_bad = verify_generated_brief(
+        pos_claim,
+        is_safe_for_exoskeleton=False,
+        retrieved_passages=passages,
+        safety_alerts=[{"id": "SCREENING_INCOMPLETE", "blocks_exoskeleton": True}],
+    )
+    assert v_bad["safety_alignment_ok"] is False
+    assert v_bad["critical_failure"] is True

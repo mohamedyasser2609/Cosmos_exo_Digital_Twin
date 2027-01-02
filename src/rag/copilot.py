@@ -536,9 +536,13 @@ _UNGUARDED_CLEARANCE_RE = re.compile(
     r"|safe\s+to\s+proceed\s+with\s+exoskeleton)\b",
     re.IGNORECASE,
 )
-_NEGATION_OR_HOLD_RE = re.compile(
-    r"\b(?:not|no\s+longer|unsafe|blocked|hold|contraindicated|cannot|do\s+not|must\s+not"
-    r"|incomplete|withheld|prohibited|defer|suspend|avoid)\b",
+_NEGATION_PREFIX_RE = re.compile(
+    r"(?:\b(?:not|no|no\s+longer|never|cannot|unsafe|blocked|hold|contraindicated|do\s+not|must\s+not"
+    r"|incomplete|withheld|prohibited|defer|suspend|avoid)\b|\b(?:un|in)(?=(?:cleared|safe|eligible)\b))",
+    re.IGNORECASE,
+)
+_NEGATIVE_VALUE_SUFFIX_RE = re.compile(
+    r"^\s*[:=\-–—/]?\s*(?:false|no|blocked|not\s+cleared|unsafe|hold|incomplete)\b",
     re.IGNORECASE,
 )
 _HORNBY_SUPPORT_RE = re.compile(
@@ -575,11 +579,17 @@ def verify_generated_brief(
     # 1. Safety clearance alignment check
     if not is_safe_for_exoskeleton:
         for sent in sentences:
-            if _UNGUARDED_CLEARANCE_RE.search(sent) and not _NEGATION_OR_HOLD_RE.search(sent):
+            for match in _UNGUARDED_CLEARANCE_RE.finditer(sent):
+                prefix = sent[: match.start()]
+                suffix = sent[match.end() : match.end() + 25]
+                if _NEGATION_PREFIX_RE.search(prefix) or _NEGATIVE_VALUE_SUFFIX_RE.search(suffix):
+                    continue
                 safety_alignment_ok = False
                 warnings.append(
                     f"Safety contradiction: brief claims exoskeleton clearance while is_safe_for_exoskeleton=False ({sent[:120]})."
                 )
+                break
+            if not safety_alignment_ok:
                 break
 
     # 2. Hornby 2020 applicability guard check
