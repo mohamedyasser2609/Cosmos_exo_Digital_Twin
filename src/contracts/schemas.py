@@ -372,6 +372,12 @@ class CopilotAnswer(Contract):
     decision_support_only: Literal[True]
     requires_clinician_signoff: Literal[True]
     disclaimer: Text
+    lang: Literal["en", "ar"] = "en"
+    synthesis_passes: StrictInt = 1
+    evidence_audit: dict[str, Any] | None = None
+    two_pass_fallback_reason: str | None = None
+    evidence_sufficiency: str = "sufficient"
+    verification: dict[str, Any] | None = None
 
     @model_validator(mode="after")
     def verify_chart(self):

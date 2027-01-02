@@ -223,8 +223,18 @@ def test_same_patient_different_gait_sessions_never_collide_in_cache(
         cache_path=cache_file,
     )
     assert r1["cache_key"] != r2["cache_key"]
-    assert call_counter["n"] == 2
+    assert call_counter["n"] == 4
     assert r1["report_markdown"] != r2["report_markdown"]
+
+    r1_repeat = generate_clinical_report(
+        "EXOSTIM_S15",
+        assessment_stage="interim",
+        gait_metrics={"symmetry_index": 24.0, "knee_rom_l_deg": 30.0},
+        use_cache=True,
+        cache_path=cache_file,
+    )
+    assert call_counter["n"] == 4
+    assert r1_repeat["report_markdown"] == r1["report_markdown"]
 
 
 # ---------------------------------------------------------------------------
