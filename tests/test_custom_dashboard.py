@@ -27,7 +27,8 @@ def test_web_app_serves_html_without_3d_viewer() -> None:
     client = TestClient(create_app())
     r_idx = client.get("/")
     assert r_idx.status_code == 200
-    assert "Cosmos Bionics" in r_idx.text
+    assert "StrideTwin" in r_idx.text
+    assert "Cosmos Bionics" not in r_idx.text
     assert "three.min.js" not in r_idx.text
     assert "THREE" not in (STATIC_DIR / "app.js").read_text(encoding="utf-8")
 

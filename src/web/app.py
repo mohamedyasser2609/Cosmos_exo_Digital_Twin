@@ -398,7 +398,7 @@ def create_app(
             mirror.stop()
 
     app = FastAPI(
-        title="Cosmos Bionics Digital Twin · Clinical Cockpit API",
+        title="StrideTwin · Clinical Decision Support API",
         version="1.0.0",
         docs_url="/api/docs",
         redoc_url=None,

@@ -1,4 +1,4 @@
-/* Cosmos Bionics · Integrated Glassmorphism Cockpit (100% Offline, N=1 Isolated, Honest Device Guardrails) */
+/* StrideTwin · Integrated Glassmorphism Cockpit (100% Offline, N=1 Isolated, Honest Device Guardrails) */
 
 const state = {
   lang: "en",
@@ -30,6 +30,7 @@ const INSUFFICIENT_DATA_MSG = "Not enough data";
 
 const I18N = {
   en: {
+    brand_sub: "Clinical decision support for rehabilitation",
     nav_overview: "Overview",
     nav_scales: "All 6 Scales & Visits",
     nav_gait: "Joint Motors & Gait",
@@ -68,6 +69,7 @@ const I18N = {
     },
   },
   ar: {
+    brand_sub: "دعم القرار السريري لإعادة التأهيل",
     nav_overview: "نظرة عامة",
     nav_scales: "المقاييس والزيارات",
     nav_gait: "محركات المفاصل والمشي",

@@ -1,4 +1,4 @@
-/* Cosmos Bionics · Translucent Glassmorphism Cockpit
+/* StrideTwin · Translucent Glassmorphism Cockpit
  * Crafted on a strict 4px grid, concentric nested radii (outer - inset = inner),
  * tabular numerals, >= 12px legibility floor, and 3 weights (400 / 500 / 600).
  */
@@ -307,19 +307,27 @@ svg text {
 .brand-mark {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-inner);
-  background: var(--brand-mark-bg);
-  border: 1px solid var(--active-nav-border);
-  color: var(--brand-mark-fg);
+  border-radius: 10px;
+  background: #0F1A17;
+  border: 1.5px solid rgba(37, 211, 138, 0.72);
+  color: #25D38A;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .brand-title {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.015em;
+}
+
+.brand-stride {
+  color: #25D38A;
+}
+
+.brand-twin {
+  color: #F59E31;
 }
 
 .brand-sub {
