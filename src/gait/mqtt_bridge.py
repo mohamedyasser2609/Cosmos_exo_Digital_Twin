@@ -39,6 +39,7 @@ from src.gait.telemetry_features import (
     butter_lowpass_filter,
 )
 from src.gait.unity_bridge import DEFAULT_SIM_CSV, build_demo_bundle
+from src.maintenance.motor_health import load_motor_model, score_joint_health
 
 
 def _create_paho_client(client_id: str) -> mqtt.Client:
@@ -287,6 +288,10 @@ class LiveTelemetryBridgeProcessor:
 
         self._buffer: deque[dict[str, Any]] = deque(maxlen=self.window_samples)
         self._sample_count = 0
+        try:
+            self._motor_bundle: dict[str, Any] | None = load_motor_model()
+        except Exception:
+            self._motor_bundle = None
 
     def _extract_value(self, raw: Mapping[str, Any], candidates: tuple[str, ...], default: Any = None) -> Any:
         for key in candidates:
@@ -389,6 +394,20 @@ class LiveTelemetryBridgeProcessor:
         else:
             alert_level = "nominal"
 
+        joint_health_payload: dict[str, Any] | None = None
+        if self._motor_bundle is not None:
+            try:
+                jh = score_joint_health(df.tail(1), model_bundle=self._motor_bundle, limits_path=self.limits_path)
+                joint_health_payload = {
+                    "basis": jh["hip_l"]["basis"],
+                    "hip_l": {"score": jh["hip_l"]["score"], "status": jh["hip_l"]["status"], "basis": jh["hip_l"]["basis"]},
+                    "hip_r": {"score": jh["hip_r"]["score"], "status": jh["hip_r"]["status"], "basis": jh["hip_r"]["basis"]},
+                    "knee_l": {"score": jh["knee_l"]["score"], "status": jh["knee_l"]["status"], "basis": jh["knee_l"]["basis"]},
+                    "knee_r": {"score": jh["knee_r"]["score"], "status": jh["knee_r"]["status"], "basis": jh["knee_r"]["basis"]},
+                }
+            except Exception:
+                joint_health_payload = None
+
         return {
             "t": round(t_sec, 3),
             "patient_id": self.patient_id,
@@ -409,11 +428,92 @@ class LiveTelemetryBridgeProcessor:
             "provenance": row["provenance"],
             "angle_domain": self.angle_domain,
             "requires_clinician_signoff": True,
+            "joint_health": joint_health_payload,
             "alerts": [
                 {"id": a["id"], "severity": a["severity"], "reason": a["reason"]}
                 for a in alerts
             ],
         }
+
+
+def _publish_scenario_frames(
+    client: mqtt.Client,
+    sc: Mapping[str, Any],
+    *,
+    topic: str,
+    dt: float,
+    fatigue_limit: float,
+    on_frame: Callable[[dict[str, Any]], None] | None = None,
+    stop_event: threading.Event | None = None,
+) -> int:
+    gait = sc.get("gait_summary") or {}
+    fatigue_flag = float(gait.get("fatigue_drop_pct", 0.0) or 0.0) > fatigue_limit
+    published = 0
+    for frame in sc["frames"]:
+        if stop_event is not None and stop_event.is_set():
+            break
+        next_tick = time.perf_counter() + dt
+        msg = {
+            **frame,
+            "patient_id": sc["patient_id"],
+            "session_id": sc["session_id"],
+            "scenario_id": sc["scenario_id"],
+            "fatigue_flag": fatigue_flag,
+            "symmetry_index": gait.get("symmetry_index", 0.0),
+            "fatigue_drop_pct": gait.get("fatigue_drop_pct", 0.0),
+            "provenance": sc["provenance"],
+            "angle_domain": sc["angle_domain"],
+            "requires_clinician_signoff": True,
+            "joint_health": sc.get("joint_health"),
+            "alerts": sc.get("alerts", []),
+        }
+        info = client.publish(topic, json.dumps(msg), qos=0)
+        info.wait_for_publish(timeout=1.0)
+        published += 1
+        if on_frame is not None:
+            on_frame(msg)
+        sleep_s = next_tick - time.perf_counter()
+        if sleep_s > 0:
+            time.sleep(sleep_s)
+    return published
+
+
+def stream_payload_over_mqtt(
+    payload: Mapping[str, Any],
+    *,
+    broker_host: str = "127.0.0.1",
+    broker_port: int = 1883,
+    topic: str = "cosmos/exo/telemetry",
+    hz: float = DEFAULT_SAMPLING_HZ,
+    loop: bool = False,
+    limits_path: Path = DEFAULT_LIMITS_PATH,
+    stop_event: threading.Event | None = None,
+) -> int:
+    """Publish one `build_unity_payload()` dict at 50 Hz over MQTT."""
+    client = _create_paho_client("cosmos_dashboard_pub")
+    client.connect(broker_host, broker_port, keepalive=30)
+    client.loop_start()
+    published = 0
+    dt = 1.0 / max(1.0, float(hz))
+    fatigue_limit = float(
+        load_limits(limits_path).get("clinical_thresholds", {}).get("session_fatigue_drop_max_pct", 15.0)
+    )
+    try:
+        while True:
+            published += _publish_scenario_frames(
+                client,
+                payload,
+                topic=topic,
+                dt=dt,
+                fatigue_limit=fatigue_limit,
+                stop_event=stop_event,
+            )
+            if not loop or (stop_event is not None and stop_event.is_set()):
+                break
+    finally:
+        client.loop_stop()
+        client.disconnect()
+    return published
 
 
 def stream_replay_over_mqtt(
@@ -446,37 +546,20 @@ def stream_replay_over_mqtt(
 
     published = 0
     dt = 1.0 / max(1.0, float(hz))
+    fatigue_limit = float(
+        load_limits(limits_path).get("clinical_thresholds", {}).get("session_fatigue_drop_max_pct", 15.0)
+    )
     try:
         while True:
             for sc in scenarios:
-                gait = sc.get("gait_summary") or {}
-                fatigue_limit = float(
-                    load_limits(limits_path).get("clinical_thresholds", {}).get("session_fatigue_drop_max_pct", 15.0)
+                published += _publish_scenario_frames(
+                    client,
+                    sc,
+                    topic=topic,
+                    dt=dt,
+                    fatigue_limit=fatigue_limit,
+                    on_frame=on_frame,
                 )
-                fatigue_flag = float(gait.get("fatigue_drop_pct", 0.0) or 0.0) > fatigue_limit
-
-                for frame in sc["frames"]:
-                    next_tick = time.perf_counter() + dt
-                    msg = {
-                        **frame,
-                        "patient_id": sc["patient_id"],
-                        "session_id": sc["session_id"],
-                        "scenario_id": sc["scenario_id"],
-                        "fatigue_flag": fatigue_flag,
-                        "symmetry_index": gait.get("symmetry_index", 0.0),
-                        "fatigue_drop_pct": gait.get("fatigue_drop_pct", 0.0),
-                        "provenance": sc["provenance"],
-                        "angle_domain": sc["angle_domain"],
-                        "requires_clinician_signoff": True,
-                    }
-                    info = client.publish(topic, json.dumps(msg), qos=0)
-                    info.wait_for_publish(timeout=1.0)
-                    published += 1
-                    if on_frame is not None:
-                        on_frame(msg)
-                    sleep_s = next_tick - time.perf_counter()
-                    if sleep_s > 0:
-                        time.sleep(sleep_s)
             if not loop:
                 break
     finally:

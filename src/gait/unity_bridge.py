@@ -35,9 +35,10 @@ from src.gait.telemetry_features import (
     analyze_session,
     butter_lowpass_filter,
 )
+from src.maintenance.motor_health import score_joint_health
 
 DEFAULT_SIM_CSV = PROJECT_ROOT / "data" / "simulated" / "cosmos_telemetry.csv"
-DEFAULT_UNITY_STREAMING_DIR = Path(r"D:\NTI\Unity\eksoskeleton\Assets\StreamingAssets")
+DEFAULT_UNITY_STREAMING_DIR = Path(r"D:\NTI\eksoskeleton\Assets\StreamingAssets")
 
 
 def _build_asymmetry_demo_df(fs: float = 50.0, duration_sec: float = 6.0) -> pd.DataFrame:
@@ -127,6 +128,19 @@ def build_unity_payload(
         limits_path=limits_path,
     )
 
+    joint_health_payload: dict[str, Any] | None = None
+    try:
+        jh = score_joint_health(df, limits_path=limits_path)
+        joint_health_payload = {
+            "basis": jh["hip_l"]["basis"],
+            "hip_l": {"score": jh["hip_l"]["score"], "status": jh["hip_l"]["status"], "basis": jh["hip_l"]["basis"]},
+            "hip_r": {"score": jh["hip_r"]["score"], "status": jh["hip_r"]["status"], "basis": jh["hip_r"]["basis"]},
+            "knee_l": {"score": jh["knee_l"]["score"], "status": jh["knee_l"]["status"], "basis": jh["knee_l"]["basis"]},
+            "knee_r": {"score": jh["knee_r"]["score"], "status": jh["knee_r"]["status"], "basis": jh["knee_r"]["basis"]},
+        }
+    except Exception:
+        joint_health_payload = None
+
     limits = load_limits(limits_path)
     hw_cfg = limits.get("hardware_limits", {})
     temp_max = float(hw_cfg.get("motor_temp_max_c", 65.0))
@@ -192,6 +206,7 @@ def build_unity_payload(
             "fatigue_drop_pct": gait_summary.get("fatigue_drop_pct") or 0.0,
             "segmentation_method": gait_summary.get("segmentation_method") or "unknown",
         },
+        "joint_health": joint_health_payload,
         "alerts": [
             {
                 "id": a["id"],

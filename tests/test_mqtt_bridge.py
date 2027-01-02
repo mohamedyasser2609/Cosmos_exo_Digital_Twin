@@ -52,6 +52,8 @@ def test_live_processor_applies_ai1_ai4_guardrails_and_thresholds() -> None:
     )
     assert thermal_spike["alert_level"] == "critical"
     assert thermal_spike["thermal_flag"] is True
+    assert thermal_spike["joint_health"] is not None
+    assert thermal_spike["joint_health"]["hip_l"]["status"] == "Critical"
     assert any(a["id"] == "FLAG_ACTUATOR_THERMAL_CURRENT" for a in thermal_spike["alerts"])
 
 

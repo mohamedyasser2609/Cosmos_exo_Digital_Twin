@@ -400,24 +400,65 @@ def _render_tab_gait_3d(bundle: dict[str, Any], proto_telem: dict[str, Any]) -> 
         st.plotly_chart(fig_fp, use_container_width=True)
 
     with col_3d:
-        st.markdown(
-            """
-            <div class="cosmos-card">
-                <h4 style="margin-top:0;">Offline 3D Human+Exo Viewer Slot (<code>M3-2 / M3-5</code>)</h4>
-                <p style="font-size:0.9rem;color:#334155;">
-                    Omar's procedural <code>Three.js</code> articulated lower-limb + exoskeleton rig
-                    (<code>src/ui/components/viewer_3d.py</code> with local <code>three.min.js</code>)
-                    will embed directly here in Week 2–3 with amber/red joint glow alerts.
-                </p>
-                <ul style="font-size:0.85rem;color:#475569;">
-                    <li>Normal: Steel-Cyan</li>
-                    <li>Asymmetry &gt; 15%: <strong>Amber (#F59E0B)</strong></li>
-                    <li>Motor Temp &gt; 65 °C / Fault: <strong>Pulsing Red (#EF4444)</strong></li>
-                </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        try:
+            from src.gait.unity_bridge import build_unity_payload
+            from src.gait.mqtt_bridge import LocalLoopbackBroker, stream_payload_over_mqtt
+            import threading
+
+            unity_payload = build_unity_payload(df_t)
+            jh = unity_payload.get("joint_health") or {}
+            alerts = unity_payload.get("alerts") or []
+            gait_s = unity_payload.get("gait_summary") or {}
+
+            st.markdown("#### Shared Unity 3D Twin Stream (AI 1 + AI 3 + AI 4)")
+            st.caption(
+                f"Session `{unity_payload['session_id']}` · Provenance: `{unity_payload['provenance']}` · "
+                f"Cadence: {gait_s.get('cadence_steps_min', 0):.1f} spm · Symmetry: {gait_s.get('symmetry_index', 0):.1f}%"
+            )
+            if jh:
+                basis = jh.get("basis", "shared_device_telemetry")
+                st.caption(
+                    f"AI 3 Health ({basis}): Hip L {jh['hip_l']['score']:.0f}% | "
+                    f"Hip R {jh['hip_r']['score']:.0f}% | Knee L {jh['knee_l']['score']:.0f}% | Knee R {jh['knee_r']['score']:.0f}%"
+                )
+            if alerts:
+                for a in alerts[:3]:
+                    st.warning(f"AI 4 [{a['severity'].upper()}] {a['id']}: {a['reason']}")
+            else:
+                st.success("AI 4 Safety: All parameters within demo bounds.")
+
+            col_s1, col_s2 = st.columns(2)
+            with col_s1:
+                if st.button("Stream to Unity (50 Hz MQTT)", key="btn_stream_unity_mqtt"):
+                    prev_stop = st.session_state.get("unity_mqtt_stop")
+                    if prev_stop is not None:
+                        prev_stop.set()
+                    broker = st.session_state.get("unity_mqtt_broker")
+                    if broker is None:
+                        broker = LocalLoopbackBroker(host="127.0.0.1", port=1883)
+                        try:
+                            broker.start()
+                        except Exception:
+                            pass
+                        st.session_state["unity_mqtt_broker"] = broker
+                    stop_ev = threading.Event()
+                    st.session_state["unity_mqtt_stop"] = stop_ev
+                    threading.Thread(
+                        target=stream_payload_over_mqtt,
+                        args=(unity_payload,),
+                        kwargs={"loop": True, "stop_event": stop_ev},
+                        daemon=True,
+                    ).start()
+                    st.info(f"Streaming `{unity_payload['session_id']}` at 50 Hz to `127.0.0.1:1883`.")
+            with col_s2:
+                if st.button("Stop Unity Stream", key="btn_stop_unity_mqtt"):
+                    prev_stop = st.session_state.get("unity_mqtt_stop")
+                    if prev_stop is not None:
+                        prev_stop.set()
+                        st.session_state["unity_mqtt_stop"] = None
+                    st.caption("Stream stopped.")
+        except Exception as exc:
+            st.warning(f"Unity shared stream unavailable: {exc}")
 
 
 def _render_tab_forecast_plans(bundle: dict[str, Any], priors: dict[str, Any]) -> None:

@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2205849869996849377
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      propertyPath: m_Name
+      value: MechanicalTwin
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4442992331117913808}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 470024624336955175}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2987566330073133991}
+  m_SourcePrefab: {fileID: 100100000, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+--- !u!1 &1323399772858336688 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 956864866e1b6e64580260688ca9cedb, type: 3}
+  m_PrefabInstance: {fileID: 2205849869996849377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4442992331117913808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323399772858336688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d7a1e4c9f24a8891d0e5b6c7a8f901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CosmosBionics.DigitalTwin.ExoTelemetryPlayer
+  bundleFileName: exo_replay_bundle.json
+  hipL: {fileID: 0}
+  hipR: {fileID: 0}
+  kneeL: {fileID: 0}
+  kneeR: {fileID: 0}
+  footL: {fileID: 0}
+  footR: {fileID: 0}
+  hipRotationAxis: {x: 1, y: 0, z: 0}
+  kneeRotationAxis: {x: 1, y: 0, z: 0}
+  hipAxisSign: -1
+  kneeAxisSign: 1
+  gaitLab: {fileID: 0}
+  enableForwardWalking: 1
+  clickPlacesSevereObstacle: 0
+  balance:
+    g: 9.81
+    comHeightM: 1
+    bodyMassKg: 98
+    maxRecoveryTorqueNm: 140
+    kp: 40
+    kd: 9
+    criticalPitchDeg: 20
+    stepTriggerDeg: 6
+    stepTimeSec: 0.35
+    maxStepLengthM: 0.45
+    simDurationSec: 1.6
+  fallResponse: 0
+  autoPlay: 1
+  loop: 1
+  playbackSpeed: 1
+  targetCamera: {fileID: 0}
+  cameraPreset: 0
+  focusOffset: {x: 0, y: 0.95, z: 0}
+  orbitDistance: 2.65
+  orbitYaw: 142
+  orbitPitch: 14
+  orbitSensitivity: 0.25
+  zoomSensitivity: 0.002
+  nominalColor: {r: 0.024, g: 0.714, b: 0.831, a: 1}
+  warningColor: {r: 0.961, g: 0.62, b: 0.043, a: 1}
+  criticalColor: {r: 0.937, g: 0.267, b: 0.267, a: 1}
+  defaultTempMaxC: 65
+  defaultCurrentMaxA: 12
+  defaultAsymMaxPct: 15
+  defaultFatigueMaxPct: 15
+  hudScale: 1.15
+--- !u!114 &470024624336955175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323399772858336688}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f81c2b9e704a338c12f4a5b6e70812, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CosmosBionics.DigitalTwin.MqttTelemetryClient
+  brokerHost: 127.0.0.1
+  brokerPort: 1883
+  topic: cosmos/exo/telemetry
+  clientIdPrefix: CosmosUnityTwin
+  username: 
+  password: 
+  autoConnectOnStart: 1
+  autoReconnect: 1
+  reconnectDelaySeconds: 3
+  debugSniffAllTopics: 0
+  sniffLogIntervalSeconds: 0.5
+  enableSmoothing: 1
+  smoothingFactor: 0.45
+  hipLKey: hip_l
+  hipRKey: hip_r
+  kneeLKey: knee_l
+  kneeRKey: knee_r
+  tempKey: motor_temp_c
+  currentKey: motor_current_a
+  errorKey: error_code
+  asymFlagKey: asym_flag
+  fatigueFlagKey: fatigue_flag
+  provenanceKey: provenance
+  angleDomainKey: angle_domain
+  defaultLiveProvenance: measured
+  defaultLiveAngleDomain: robot_actuator
+--- !u!114 &2987566330073133991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323399772858336688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95bcca6803fbc9840a9c10a75c80c46b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cosmos.Mechanical.CosmosMechanics

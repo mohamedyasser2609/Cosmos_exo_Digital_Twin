@@ -20,6 +20,9 @@ def test_demo_bundle_contains_all_four_clinical_hardware_scenarios() -> None:
     assert normal["sampling_hz"] == 50.0
     assert normal["angle_domain"] == "robot_actuator"
     assert normal["alerts"] == []
+    assert normal["joint_health"] is not None
+    assert normal["joint_health"]["basis"] == "shared_device_telemetry"
+    assert set(normal["joint_health"].keys()) >= {"basis", "hip_l", "hip_r", "knee_l", "knee_r"}
     assert all(f["alert_level"] == "nominal" for f in normal["frames"])
 
     thermal = by_id["thermal_fault"]
