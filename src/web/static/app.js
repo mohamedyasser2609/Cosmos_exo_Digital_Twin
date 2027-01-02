@@ -1457,12 +1457,15 @@ function renderStructuredAi5Brief(markdown) {
   container.innerHTML = cardsHtml;
 }
 
-function formatAi5ModeLabel(rawMode) {
+function formatAi5ModeLabel(rawMode, synthesisPasses) {
   const m = String(rawMode || "").trim().toLowerCase();
   if (!m) return "";
-  if (m.includes("cache")) return "Cached Brief";
+  const isTwoPass = Number(synthesisPasses) === 2;
+  if (m.includes("cache")) return isTwoPass ? "Cached Brief · 2-Pass" : "Cached Brief";
   if (m.includes("extractive") || m.includes("fallback")) return "Extractive Fallback";
-  if (m.includes("ollama") || m.includes("qwen") || m.includes("live") || m.includes("llm")) return "Qwen2.5 Live";
+  if (m.includes("ollama") || m.includes("qwen") || m.includes("live") || m.includes("llm")) {
+    return isTwoPass ? "Qwen2.5 Live · 2-Pass" : "Qwen2.5 Live";
+  }
   return rawMode;
 }
 
@@ -1502,10 +1505,10 @@ async function loadClinicalReport(useCache = true) {
     state.latestCitations = res.citations || [];
 
     if (modePill) {
-      const label = formatAi5ModeLabel(res.generation_mode);
+      const label = formatAi5ModeLabel(res.generation_mode, res.synthesis_passes);
       if (label) {
         modePill.textContent = label;
-        modePill.className = `pill ${label === "Qwen2.5 Live" ? "pill-green" : label === "Extractive Fallback" ? "pill-amber" : "pill-soft"}`;
+        modePill.className = `pill ${label.startsWith("Qwen2.5 Live") ? "pill-green" : label === "Extractive Fallback" ? "pill-amber" : "pill-soft"}`;
       } else {
         modePill.textContent = "";
         modePill.classList.add("hidden");

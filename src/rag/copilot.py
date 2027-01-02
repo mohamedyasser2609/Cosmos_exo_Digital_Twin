@@ -48,7 +48,27 @@ from src.rag.retriever import (
     search_with_counter_evidence,
 )
 
-RETRIEVAL_VERSION = "rag_v3_counter_evidence_verified"
+RETRIEVAL_VERSION = "rag_v4_twopass_verified"
+
+PASS1_AUDIT_SYSTEM_PROMPT = """You are a strict clinical evidence auditor for spinal cord injury (SCI) rehabilitation.
+Return ONLY valid JSON matching this exact schema (no markdown prose outside JSON):
+{
+  "evidence_audit": [
+    {
+      "doi": "string (must be copied verbatim from the provided passages)",
+      "population_and_device": "string (e.g., subacute non-ambulatory SCI, Lokomat vs overground crutch exo)",
+      "relevance": "supports | challenges | feasibility_only | out_of_scope",
+      "key_limitation": "string"
+    }
+  ],
+  "competing_hypotheses": ["string (clinical vs device/measurement explanations)"],
+  "evidence_gaps": ["string (missing measurements or population/device mismatches)"]
+}
+Rules:
+1. Only audit DOIs present in the provided passages. Never invent DOIs.
+2. Mark 10.1097/npt.0000000000000303 (Hornby 2020) as "out_of_scope" or "challenges" for overground exoskeleton walking plans."""
+
+_VALID_RELEVANCE: frozenset[str] = frozenset({"supports", "challenges", "feasibility_only", "out_of_scope"})
 
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 DEFAULT_MODEL = "qwen2.5:7b"
@@ -594,6 +614,131 @@ def verify_generated_brief(
     }
 
 
+def _build_pass1_audit_prompt(
+    patient_chart: dict[str, Any] | None,
+    passages: list[dict[str, Any]],
+) -> str:
+    """Compact Pass 1 prompt: high-level patient context + retrieved passages for JSON evidence audit."""
+    prof = (patient_chart or {}).get("profile") or {}
+    context_line = (
+        f"PATIENT CONTEXT: Injury={prof.get('injury_level') or 'unknown'} SCI, "
+        f"AIS={prof.get('ais_grade') or 'unknown'}, "
+        f"Days post-injury={prof.get('time_since_onset_days') if prof.get('time_since_onset_days') is not None else 'unknown'}, "
+        "Target device=overground crutch-assisted powered exoskeleton for non-ambulatory / incomplete SCI."
+    )
+    ev_lines: list[str] = []
+    for idx, p in enumerate(passages[:6], start=1):
+        doi = p.get("doi", "")
+        excerpt = _extract_sentence_excerpt(p.get("text", ""), max_chars=700)
+        excerpt = apply_scope_caveat(doi, excerpt)
+        ev_lines.append(
+            f"PASSAGE {idx} | DOI: {doi} | {p.get('year', '')} | Role: {p.get('retrieval_role', 'primary')} | "
+            f"Section: {p.get('section', 'Abstract')} | {p.get('title', '')}\n{excerpt}"
+        )
+    return (
+        f"{context_line}\n\n"
+        "RETRIEVED PASSAGES TO AUDIT (JSON ONLY):\n"
+        + "\n\n".join(ev_lines)
+    )
+
+
+def _validate_evidence_audit(
+    raw_json: str | dict[str, Any],
+    retrieved_passages: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """
+    Parse and deterministically validate Pass 1 JSON evidence audit:
+      - Strips any entry whose DOI is not in `retrieved_passages`.
+      - Deterministically enforces Hornby 2020 (`10.1097/npt.0000000000000303`) as
+        `out_of_scope` (unless already `challenges`) and preserves its scope caveat.
+      - Returns None on unparseable or empty audit so caller falls back cleanly to 1-pass.
+    """
+    if isinstance(raw_json, dict):
+        parsed = raw_json
+    elif isinstance(raw_json, str):
+        cleaned = raw_json.strip()
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+            cleaned = re.sub(r"\s*```$", "", cleaned)
+        try:
+            parsed = json.loads(cleaned)
+        except Exception:
+            # Attempt to extract first top-level JSON object
+            m = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+            if not m:
+                return None
+            try:
+                parsed = json.loads(m.group(0))
+            except Exception:
+                return None
+    else:
+        return None
+
+    if not isinstance(parsed, dict):
+        return None
+
+    allowed_map: dict[str, str] = {}
+    for p in retrieved_passages:
+        d = str(p.get("doi") or "").strip()
+        if d:
+            allowed_map[_normalize_doi(d)] = d
+
+    valid_entries: list[dict[str, str]] = []
+    seen_dois: set[str] = set()
+    raw_entries = parsed.get("evidence_audit")
+    if isinstance(raw_entries, list):
+        for item in raw_entries:
+            if not isinstance(item, dict):
+                continue
+            raw_doi = str(item.get("doi") or "").strip()
+            norm = _normalize_doi(raw_doi)
+            if not norm or norm not in allowed_map or norm in seen_dois:
+                continue
+            seen_dois.add(norm)
+            canonical_doi = allowed_map[norm]
+            rel = str(item.get("relevance") or "").strip().lower()
+            if rel not in _VALID_RELEVANCE:
+                rel = "feasibility_only"
+            pop_dev = str(item.get("population_and_device") or "Not specified").strip()[:220]
+            lim = str(item.get("key_limitation") or "Not specified").strip()[:300]
+
+            # Deterministic Hornby 2020 guard
+            if norm == HORNBY_2020_DOI:
+                if rel != "challenges":
+                    rel = "out_of_scope"
+                if "recommends against" not in lim.lower() and HORNBY_2020_SCOPE_CAVEAT not in lim:
+                    lim = f"{lim} {HORNBY_2020_SCOPE_CAVEAT}".strip()
+
+            valid_entries.append(
+                {
+                    "doi": canonical_doi,
+                    "population_and_device": pop_dev,
+                    "relevance": rel,
+                    "key_limitation": lim,
+                }
+            )
+
+    competing = [
+        str(x).strip()[:220]
+        for x in (parsed.get("competing_hypotheses") or [])
+        if isinstance(x, str) and x.strip()
+    ][:4]
+    gaps = [
+        str(x).strip()[:220]
+        for x in (parsed.get("evidence_gaps") or [])
+        if isinstance(x, str) and x.strip()
+    ][:4]
+
+    if not valid_entries and not competing and not gaps:
+        return None
+
+    return {
+        "evidence_audit": valid_entries,
+        "competing_hypotheses": competing,
+        "evidence_gaps": gaps,
+    }
+
+
 def _build_prompt_payload(
     *,
     patient_chart: dict[str, Any] | None,
@@ -603,6 +748,7 @@ def _build_prompt_payload(
     ranked_plans: list[dict[str, Any]] | None,
     hardware_map: dict[str, Any],
     a2_context: dict[str, Any] | None = None,
+    evidence_audit: dict[str, Any] | None = None,
     evidence_sufficiency: str = "sufficient",
     max_evidence_chars: int = 11000,
     question: str | None = None,
@@ -722,14 +868,28 @@ def _build_prompt_payload(
             + "\n\n".join(ev_lines)
         )
 
+    if evidence_audit:
+        ctx_blocks.append(
+            "VERIFIED EVIDENCE AUDIT (PASS 1):\n"
+            + json.dumps(evidence_audit, indent=2, ensure_ascii=False)
+        )
+
     if question:
         ctx_blocks.append(f"CLINICIAN QUESTION:\n{question.strip()}")
     else:
+        pass2_extra = (
+            " Explicitly distinguish: (a) observed patient metrics, (b) competing clinical vs. device hypotheses, "
+            "(c) study population/device mismatches (e.g., Lokomat vs. overground crutch exo, ambulatory vs. non-ambulatory SCI), "
+            "and (d) missing measurements."
+            if evidence_audit
+            else ""
+        )
         ctx_blocks.append(
             "TASK:\nGenerate the complete 4-section automated clinical report for this exact patient. "
             "Use the exact IMPROVED/WORSENED/UNCHANGED directions and verified [DOI: ...] tags above. "
-            "Do NOT cite 10.1097/npt.0000000000000303 (Hornby 2020) as support for exoskeleton walking plans. "
-            "Do NOT ask any questions."
+            "Do NOT cite 10.1097/npt.0000000000000303 (Hornby 2020) as support for exoskeleton walking plans."
+            + pass2_extra
+            + " Do NOT ask any questions."
         )
 
     return "\n\n---\n\n".join(ctx_blocks)
@@ -748,6 +908,7 @@ def _cache_key(
     is_safe_for_exoskeleton: bool | None = None,
     latest_assessment: dict[str, Any] | None = None,
     hardware_state: dict[str, Any] | None = None,
+    use_two_pass: bool = False,
     retrieval_version: str = RETRIEVAL_VERSION,
 ) -> str:
     payload = json.dumps(
@@ -763,6 +924,7 @@ def _cache_key(
             "fc": has_forecast,
             "hw": has_hardware,
             "hw_state": hardware_state or {},
+            "two_pass": bool(use_two_pass),
             "rev": retrieval_version,
         },
         sort_keys=True,
@@ -807,6 +969,7 @@ def _run_synthesis(
     cache_path: Path,
     allow_extractive_fallback: bool,
     db_path: Path,
+    use_two_pass: bool = False,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     forecast_map = to_mapping(forecast_summary)
@@ -910,6 +1073,7 @@ def _run_synthesis(
         is_safe_for_exoskeleton=is_safe_flag,
         latest_assessment=latest_assess_sig,
         hardware_state=hardware_map,
+        use_two_pass=use_two_pass,
         retrieval_version=RETRIEVAL_VERSION,
     )
 
@@ -926,6 +1090,43 @@ def _run_synthesis(
     raw_answer = ""
     generation_mode = "ollama_llm"
     ollama_error: str | None = None
+    is_loopback = "127.0.0.1" in ollama_url or "localhost" in ollama_url
+    req_proxies = {"http": None, "https": None} if is_loopback else None
+
+    # Pass 1 — Compact JSON Evidence Auditor (when enabled on loopback Ollama)
+    evidence_audit: dict[str, Any] | None = None
+    two_pass_fallback_reason: str | None = None
+    synthesis_passes = 1
+    if use_two_pass and is_loopback and passages:
+        pass1_prompt = _build_pass1_audit_prompt(patient_chart, passages)
+        try:
+            p1_resp = requests.post(
+                ollama_url,
+                json={
+                    "model": model,
+                    "system": PASS1_AUDIT_SYSTEM_PROMPT,
+                    "prompt": pass1_prompt,
+                    "format": "json",
+                    "stream": False,
+                    "options": {
+                        "temperature": 0.0,
+                        "num_ctx": 8192,
+                        "num_predict": 350,
+                    },
+                },
+                timeout=min(timeout_sec, 45.0),
+                proxies=req_proxies,
+            )
+            p1_resp.raise_for_status()
+            p1_raw = str(p1_resp.json().get("response") or "").strip()
+            validated_audit = _validate_evidence_audit(p1_raw, passages)
+            if validated_audit is not None:
+                evidence_audit = validated_audit
+                synthesis_passes = 2
+            else:
+                two_pass_fallback_reason = "Pass 1 returned empty or unparseable JSON evidence audit"
+        except Exception as exc:
+            two_pass_fallback_reason = f"Pass 1 failed ({type(exc).__name__}: {exc})"
 
     sys_prompt = REPORT_SYSTEM_PROMPT if mode == "auto_report" else QA_SYSTEM_PROMPT
     user_prompt = _build_prompt_payload(
@@ -936,10 +1137,10 @@ def _run_synthesis(
         ranked_plans=plans_list,
         hardware_map=hardware_map,
         a2_context=a2_context_data,
+        evidence_audit=evidence_audit,
         evidence_sufficiency=evidence_sufficiency,
         question=question,
     )
-    is_loopback = "127.0.0.1" in ollama_url or "localhost" in ollama_url
 
     try:
         resp = requests.post(
@@ -957,7 +1158,7 @@ def _run_synthesis(
                 },
             },
             timeout=timeout_sec,
-            proxies={"http": None, "https": None} if is_loopback else None,
+            proxies=req_proxies,
         )
         resp.raise_for_status()
         payload = resp.json()
@@ -973,6 +1174,7 @@ def _run_synthesis(
         if not allow_extractive_fallback:
             raise
         generation_mode = "extractive_fallback"
+        synthesis_passes = 0
         raw_answer = _build_extractive_report_fallback(
             patient_chart,
             clinical_report,
@@ -1005,6 +1207,7 @@ def _run_synthesis(
         if not verification["safety_alignment_ok"] and generation_mode == "ollama_llm":
             # Replace unsafe LLM clearance claim with deterministic extractive brief + warning
             generation_mode = "extractive_fallback"
+            synthesis_passes = 0
             fallback_raw = _build_extractive_report_fallback(
                 patient_chart,
                 clinical_report,
@@ -1043,6 +1246,9 @@ def _run_synthesis(
         "question": question.strip() if question else None,
         "model": model if generation_mode == "ollama_llm" else "deterministic_extractive_rag",
         "generation_mode": generation_mode,
+        "synthesis_passes": synthesis_passes,
+        "evidence_audit": evidence_audit,
+        "two_pass_fallback_reason": two_pass_fallback_reason,
         "evidence_sufficiency": evidence_sufficiency,
         "verification": verification,
         "patient_chart": patient_chart,
@@ -1088,6 +1294,7 @@ def generate_clinical_report(
     cache_path: Path = DEFAULT_ANSWER_CACHE_PATH,
     allow_extractive_fallback: bool = True,
     db_path: Path = DEFAULT_DB_PATH,
+    use_two_pass: bool = True,
 ) -> dict[str, Any]:
     """
     PRIMARY AI-5 BACKEND PIPELINE (Zero Doctor Input Required).
@@ -1118,6 +1325,7 @@ def generate_clinical_report(
         cache_path=cache_path,
         allow_extractive_fallback=allow_extractive_fallback,
         db_path=db_path,
+        use_two_pass=use_two_pass,
     )
 
 
@@ -1142,6 +1350,7 @@ def ask_clinical_copilot(
     cache_path: Path = DEFAULT_ANSWER_CACHE_PATH,
     allow_extractive_fallback: bool = True,
     db_path: Path = DEFAULT_DB_PATH,
+    use_two_pass: bool = False,
 ) -> dict[str, Any]:
     """
     OPTIONAL SECONDARY FEATURE: Answer an explicit physiotherapist question
@@ -1171,6 +1380,7 @@ def ask_clinical_copilot(
         cache_path=cache_path,
         allow_extractive_fallback=allow_extractive_fallback,
         db_path=db_path,
+        use_two_pass=use_two_pass,
     )
 
 

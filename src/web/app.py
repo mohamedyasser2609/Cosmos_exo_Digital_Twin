@@ -581,7 +581,8 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.post("/api/patients/{patient_id}/report")
-    def post_patient_report(patient_id: str, body: ReportRequest) -> dict[str, Any]:
+    @app.post("/api/patients/{patient_id}/clinical-report")
+    def post_patient_report(patient_id: str, body: ReportRequest = ReportRequest()) -> dict[str, Any]:
         pid = _require_pid(patient_id)
         demo_bundle = _get_demo_bundle(pid)
         if demo_bundle is not None:
@@ -607,6 +608,7 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                 cache_path=DEFAULT_ANSWER_CACHE_PATH,
                 allow_extractive_fallback=True,
                 db_path=_db(),
+                use_two_pass=True,
             )
         try:
             return generate_clinical_report(
@@ -619,6 +621,17 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/api/patients/{patient_id}/clinical-report")
+    def get_patient_clinical_report(
+        patient_id: str,
+        assessment_stage: str | None = Query(default=None),
+        use_cache: bool = Query(default=True),
+    ) -> dict[str, Any]:
+        return post_patient_report(
+            patient_id,
+            ReportRequest(assessment_stage=assessment_stage, use_cache=use_cache),
+        )
 
     @app.post("/api/patients/{patient_id}/copilot")
     def post_patient_copilot(patient_id: str, body: CopilotQuestionRequest) -> dict[str, Any]:
