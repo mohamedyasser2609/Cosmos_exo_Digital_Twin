@@ -15,6 +15,7 @@ unifying:
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager
 import json
 import math
 import random
@@ -45,6 +46,7 @@ from src.clinical.safety_rules import (
 from src.db import PatientIsolatedRepository, PatientNotFound
 from src.gait.telemetry_features import analyze_session
 from src.gait.unity_bridge import build_demo_bundle, build_unity_payload
+from src.gait.unity_mqtt_mirror import UnityMqttMirror, format_unity_live_frame
 from src.maintenance.motor_health import score_joint_health
 from src.rag.copilot import (
     DEFAULT_ANSWER_CACHE_PATH,
@@ -348,15 +350,30 @@ class SignOffRequest(BaseModel):
     session_id: str | None = None
 
 
-def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
+def create_app(
+    *,
+    db_path: Path = DEFAULT_DB_PATH,
+    unity_mirror: UnityMqttMirror | None = None,
+) -> FastAPI:
     """Create the FastAPI application wired to an explicit SQLite DB path (for safe test isolation)."""
+    mirror = unity_mirror if unity_mirror is not None else UnityMqttMirror()
+
+    @asynccontextmanager
+    async def _lifespan(_app: FastAPI):
+        try:
+            yield
+        finally:
+            mirror.stop()
+
     app = FastAPI(
         title="Cosmos Bionics Digital Twin · Clinical Cockpit API",
         version="1.0.0",
         docs_url="/api/docs",
         redoc_url=None,
+        lifespan=_lifespan,
     )
     app.state.db_path = Path(db_path)
+    app.state.unity_mirror = mirror
 
     if STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -755,11 +772,16 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
         health = _safe_score_joints(df)
         return {**payload, "joint_health": health, "source_tag": "simulated_prototype_bench"}
 
+    @app.get("/api/unity/mirror-status")
+    def get_unity_mirror_status() -> dict[str, Any]:
+        return mirror.status()
+
     @app.get("/api/telemetry/live-stream")
     async def get_live_telemetry_stream(
         patient_id: str = Query(default="DEMO_LIVE_SIM"),
         max_ticks: int = Query(default=0, ge=0, le=200),
         interval_ms: int = Query(default=140, ge=0, le=1000),
+        mirror_unity: bool = Query(default=True),
     ) -> StreamingResponse:
         """
         Stream synthetic 50 Hz exoskeleton demo telemetry over SSE for the 4 DEMO_LIVE_* demo patients
@@ -785,6 +807,8 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
             "screening": dict(fixture["profile"]["screening"]),
         }
         assess_for_safety: dict[str, Any] = dict(fixture["assessments"][-1])
+        if mirror_unity:
+            mirror.ensure_started()
 
         async def _event_generator() -> AsyncIterator[str]:
             fs = 50.0
@@ -1004,6 +1028,16 @@ def create_app(*, db_path: Path = DEFAULT_DB_PATH) -> FastAPI:
                     "shared_bus_note": "Shared actuator bus reading — protective hold pauses all joints",
                     "source_tag": "live_stream_simulated_bench",
                 }
+                if mirror_unity and payload["frames"]:
+                    unity_frame = format_unity_live_frame(
+                        frame=payload["frames"][-1],
+                        patient_id=pid,
+                        session_id=pid,
+                        gait_summary=gait_summary,
+                        joint_health=health,
+                        live_alerts=live_alerts,
+                    )
+                    mirror.publish_frame(unity_frame)
                 yield f"data: {json.dumps(packet)}\n\n"
                 tick += 1
                 if max_ticks and tick >= max_ticks:

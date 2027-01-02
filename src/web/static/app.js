@@ -1962,9 +1962,30 @@ function stopLiveStream() {
   updateLiveStreamButtonState();
   const banner = document.getElementById("live-stream-banner");
   if (banner) banner.classList.add("hidden");
+  const mirrorEl = document.getElementById("unity-mirror-status");
+  if (mirrorEl) {
+    mirrorEl.textContent = "";
+    mirrorEl.classList.add("hidden");
+  }
   const busNote = document.getElementById("actuator-bus-note");
   if (busNote) busNote.classList.add("hidden");
   updateSignalOrbState();
+}
+
+async function refreshUnityMirrorStatus() {
+  const mirrorEl = document.getElementById("unity-mirror-status");
+  if (!mirrorEl || !state.liveSource) return;
+  try {
+    const s = await apiJson("/api/unity/mirror-status");
+    if (!state.liveSource) return;
+    const target = s.connect_hint || `${s.lan_ip || "127.0.0.1"}:${s.broker_port || 1883}`;
+    const count = Number(s.connected_clients || 0);
+    const topic = s.topic || "cosmos/exo/telemetry";
+    mirrorEl.textContent = `Unity MQTT: ${target} · ${count} connected · topic ${topic}`;
+    mirrorEl.classList.remove("hidden");
+  } catch (_err) {
+    // Keep live stream running smoothly even if status poll fails
+  }
 }
 
 function renderA2ContextSummary() {
@@ -2079,6 +2100,7 @@ function toggleLiveStream() {
   const es = new EventSource(`/api/telemetry/live-stream?patient_id=${encodeURIComponent(streamPid)}`);
   state.liveSource = es;
   updateSignalOrbState();
+  refreshUnityMirrorStatus();
   es.onmessage = (ev) => {
     try {
       if (state.selectedId !== streamPid) {
@@ -2086,6 +2108,9 @@ function toggleLiveStream() {
         return;
       }
       const data = JSON.parse(ev.data);
+      if (Number(data.tick || 0) % 15 === 0) {
+        refreshUnityMirrorStatus();
+      }
       state.replayData = data;
       const incoming = data.frames || [];
       const usableEnd = state.liveMaxK < 0 ? incoming.length : Math.max(0, incoming.length - 2);

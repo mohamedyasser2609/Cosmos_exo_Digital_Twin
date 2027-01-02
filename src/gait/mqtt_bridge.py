@@ -29,7 +29,10 @@ from typing import Any, Callable, Mapping
 
 import numpy as np
 import pandas as pd
-import paho.mqtt.client as mqtt
+try:
+    import paho.mqtt.client as mqtt
+except ImportError:  # pragma: no cover - allow pure-Python LocalLoopbackBroker without paho-mqtt
+    mqtt = None  # type: ignore[assignment]
 
 from src.clinical.safety_rules import DEFAULT_LIMITS_PATH, check_patient, load_limits
 from src.gait.telemetry_features import (
@@ -41,8 +44,10 @@ from src.gait.telemetry_features import (
 from src.gait.unity_bridge import DEFAULT_SIM_CSV, build_demo_bundle
 
 
-def _create_paho_client(client_id: str) -> mqtt.Client:
+def _create_paho_client(client_id: str) -> Any:
     """Create a paho-mqtt Client compatible with both v1.x and v2.x APIs."""
+    if mqtt is None:
+        raise ImportError("paho-mqtt is required for CLI paho client modes; install paho-mqtt.")
     callback_api = getattr(mqtt, "CallbackAPIVersion", None)
     if callback_api is not None:
         return mqtt.Client(callback_api_version=callback_api.VERSION2, client_id=client_id)
@@ -101,6 +106,35 @@ class LocalLoopbackBroker:
         self._error: BaseException | None = None
         self._clients: dict[asyncio.StreamWriter, set[str]] = {}
         self._server: asyncio.base_events.Server | None = None
+
+    @property
+    def connected_clients(self) -> int:
+        return len(self._clients)
+
+    @property
+    def is_running(self) -> bool:
+        return self._thread is not None and self._thread.is_alive() and self._loop is not None
+
+    def broadcast_publish(self, topic: str, payload: bytes) -> bool:
+        """Thread-safe non-blocking QoS-0 broadcast to all matching subscribed clients."""
+        loop = self._loop
+        if loop is None or not self.is_running:
+            return False
+        packet = _encode_publish_packet(topic, payload)
+
+        def _dispatch() -> None:
+            for sub_writer, filters in list(self._clients.items()):
+                if any(_topic_matches(topic, flt) for flt in filters):
+                    try:
+                        sub_writer.write(packet)
+                    except Exception:
+                        pass
+
+        try:
+            loop.call_soon_threadsafe(_dispatch)
+            return True
+        except Exception:
+            return False
 
     def start(self, timeout_sec: float = 5.0) -> int:
         if self._thread is not None and self._thread.is_alive():
