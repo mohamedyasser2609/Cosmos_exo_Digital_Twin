@@ -48,7 +48,7 @@ from src.rag.retriever import (
     search_with_counter_evidence,
 )
 
-RETRIEVAL_VERSION = "rag_v4_twopass_verified"
+RETRIEVAL_VERSION = "rag_v4_twopass_verified_v2"
 
 PASS1_AUDIT_SYSTEM_PROMPT = """You are a strict clinical evidence auditor for spinal cord injury (SCI) rehabilitation.
 Return ONLY valid JSON matching this exact schema (no markdown prose outside JSON):
@@ -56,17 +56,18 @@ Return ONLY valid JSON matching this exact schema (no markdown prose outside JSO
   "evidence_audit": [
     {
       "doi": "string (must be copied verbatim from the provided passages)",
-      "population_and_device": "string (e.g., subacute non-ambulatory SCI, Lokomat vs overground crutch exo)",
+      "population_and_device": "string (<= 15 words, e.g., subacute non-ambulatory SCI, Lokomat vs overground crutch exo)",
       "relevance": "supports | challenges | feasibility_only | out_of_scope",
-      "key_limitation": "string"
+      "key_limitation": "string (<= 15 words)"
     }
   ],
-  "competing_hypotheses": ["string (clinical vs device/measurement explanations)"],
-  "evidence_gaps": ["string (missing measurements or population/device mismatches)"]
+  "competing_hypotheses": ["string (<= 2 items total: clinical vs device/measurement explanations)"],
+  "evidence_gaps": ["string (<= 2 items total: missing measurements or population/device mismatches)"]
 }
 Rules:
 1. Only audit DOIs present in the provided passages. Never invent DOIs.
-2. Mark 10.1097/npt.0000000000000303 (Hornby 2020) as "out_of_scope" or "challenges" for overground exoskeleton walking plans."""
+2. Mark 10.1097/npt.0000000000000303 (Hornby 2020) as "out_of_scope" or "challenges" for overground exoskeleton walking plans.
+3. Keep population_and_device and key_limitation to <= 15 words each, competing_hypotheses to <= 2 items, and evidence_gaps to <= 2 items."""
 
 _VALID_RELEVANCE: frozenset[str] = frozenset({"supports", "challenges", "feasibility_only", "out_of_scope"})
 
@@ -82,7 +83,7 @@ BRACKET_DOI_BLOCK_REGEX = re.compile(r"\[[^\]]*\b(?:DOI\s*:\s*|10\.\d{4,9}[/.])[
 REPORT_SYSTEM_PROMPT = """You are the Cosmos Bionics Automated Clinical Report Generator (AI 5 · Phase 1: Spinal Cord Injury).
 You are a backend synthesis engine — NOT a chatbot. Follow these strict rules without exception:
 1. ZERO QUESTIONS TO THE DOCTOR: Do NOT ask questions or prompt the physiotherapist for information. Produce a complete, self-contained clinical assessment report from the data provided.
-2. EXACT PATIENT NUMBERS & SCALE DIRECTIONS ONLY: Explicitly quote the patient's real profile (injury level, AIS grade, age, provenance) and longitudinal assessment trajectory (baseline -> latest values and observed deltas) exactly as given in VALIDATED PATIENT CHART. Never invent, alter, or confuse metric names (10MWT is walking speed in m/s; 6MWT is walking distance in meters). Scale directions: LOWER MAS (spasticity) and LOWER TUG (seconds) are clinical IMPROVEMENTS; HIGHER LEMS, 10MWT speed, 6MWT distance, WISCI-II, and SCIM-III are clinical IMPROVEMENTS.
+2. EXACT PATIENT NUMBERS & SCALE DIRECTIONS ONLY: Explicitly quote the patient's real profile (injury level, AIS grade, age, provenance) and longitudinal assessment trajectory (baseline -> latest values and observed deltas) exactly as given in VALIDATED PATIENT CHART. Never invent, alter, or confuse metric names (10MWT is walking speed in m/s; 6MWT is walking distance in meters). Scale directions: LOWER MAS (spasticity) and LOWER TUG (seconds) are clinical IMPROVEMENTS; HIGHER LEMS, 10MWT speed, 6MWT distance, WISCI-II, and SCIM-III are clinical IMPROVEMENTS. NEVER compute or state percentage (%) changes for any metric whose baseline is 0.0 (non-completion) or TUG >= 150.0 s (non-completion cap). Report raw values only and explicitly note baseline non-completion (e.g., became able to walk 118 m / 0.455 m/s; TUG improved from non-completion cap 152.4 s to 30.0 s).
 3. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from RETRIEVED Q1/Q2 EVIDENCE PASSAGES. NEVER cite any DOI outside that list. NEVER cite [DOI: 10.1097/npt.0000000000000303] (Hornby 2020) as supporting evidence for exoskeleton walking plans — only cite it accurately for its actual scope/caveat if directly relevant.
 4. SAFETY FIRST & DECISION SUPPORT ONLY: State active CONTRA_* / FLAG_* alerts clearly. Never issue autonomous clinical orders or single-point recovery guarantees; frame recommendations as safe options pending physiotherapist Approve / Modify / Reject sign-off.
 5. EXACT 4-SECTION FORMAT (keep Section 1 compact — 2-line profile summary + compact metric deltas — so all 4 sections fit cleanly in ~400 words):
@@ -627,9 +628,9 @@ def _build_pass1_audit_prompt(
         "Target device=overground crutch-assisted powered exoskeleton for non-ambulatory / incomplete SCI."
     )
     ev_lines: list[str] = []
-    for idx, p in enumerate(passages[:6], start=1):
+    for idx, p in enumerate(passages[:5], start=1):
         doi = p.get("doi", "")
-        excerpt = _extract_sentence_excerpt(p.get("text", ""), max_chars=700)
+        excerpt = _extract_sentence_excerpt(p.get("text", ""), max_chars=500)
         excerpt = apply_scope_caveat(doi, excerpt)
         ev_lines.append(
             f"PASSAGE {idx} | DOI: {doi} | {p.get('year', '')} | Role: {p.get('retrieval_role', 'primary')} | "
@@ -880,7 +881,10 @@ def _build_prompt_payload(
         pass2_extra = (
             " Explicitly distinguish: (a) observed patient metrics, (b) competing clinical vs. device hypotheses, "
             "(c) study population/device mismatches (e.g., Lokomat vs. overground crutch exo, ambulatory vs. non-ambulatory SCI), "
-            "and (d) missing measurements."
+            "and (d) missing measurements. "
+            "NEVER compute or state percentage (%) changes for any metric whose baseline is 0.0 (non-completion) "
+            "or TUG >= 150.0 s (non-completion cap). Report raw values only and explicitly note baseline non-completion "
+            "(e.g., became able to walk 118 m / 0.455 m/s; TUG improved from non-completion cap 152.4 s to 30.0 s)."
             if evidence_audit
             else ""
         )
@@ -1111,7 +1115,7 @@ def _run_synthesis(
                     "options": {
                         "temperature": 0.0,
                         "num_ctx": 8192,
-                        "num_predict": 350,
+                        "num_predict": 750,
                     },
                 },
                 timeout=min(timeout_sec, 45.0),

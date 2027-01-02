@@ -1461,7 +1461,9 @@ function formatAi5ModeLabel(rawMode, synthesisPasses) {
   const m = String(rawMode || "").trim().toLowerCase();
   if (!m) return "";
   const isTwoPass = Number(synthesisPasses) === 2;
-  if (m.includes("cache")) return isTwoPass ? "Cached Brief · 2-Pass" : "Cached Brief";
+  if (m === "cache_hit" || m === "cached_llm" || m.includes("cache")) {
+    return isTwoPass ? "Cached Brief · 2-Pass" : "Cached Brief";
+  }
   if (m.includes("extractive") || m.includes("fallback")) return "Extractive Fallback";
   if (m.includes("ollama") || m.includes("qwen") || m.includes("live") || m.includes("llm")) {
     return isTwoPass ? "Qwen2.5 Live · 2-Pass" : "Qwen2.5 Live";
