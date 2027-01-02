@@ -175,7 +175,10 @@ def test_offline_rag_and_diagnosis_endpoints() -> None:
     assert "{ use_cache: useCache }" in js_src
     assert "{ use_cache }" not in js_src
     assert "Transferable" not in js_src
-    assert "0.5368" in js_src
+    assert "0.5368" not in js_src
+    assert "0.9039" not in js_src
+    assert "cwru.split_a" in js_src
+    assert "cwru.split_b" in js_src
 
     # EXOSTIM_S01 has 0.0 walking baselines (non-completion): must not mark walk_10m_speed_ms or walk_6m_dist_m as meets_mcid=True
     ov_s01 = client.get("/api/patients/EXOSTIM_S01/overview").json()

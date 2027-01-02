@@ -73,7 +73,11 @@ render_joint_health_gauges(make_thermal(), source_label="thermal")
 
 
 def test_cwru_card_shows_both_macro_f1_numbers_and_all_three_caveats():
-    # Verify render_cwru_card shows Split (a) & (b) Macro-F1, badge, and all 3 caveats
+    # Verify render_cwru_card shows Split (a) & (b) Macro-F1 read from JSON, badge, and all 3 caveats
+    import json
+    from src.maintenance.bearing_classifier import METRICS_OUT_PATH
+
+    metrics = json.loads(METRICS_OUT_PATH.read_text(encoding="utf-8"))
     script = """
 from src.ui.tab_hardware import render_cwru_card
 
@@ -82,12 +86,12 @@ render_cwru_card()
     at = AppTest.from_string(script, default_timeout=30).run()
     assert not at.exception
     text = _all_rendered_text(at)
-    assert "TRANSFERABLE BENCHMARK - NOT COSMOS OEM VALIDATION" in text
-    assert "0.9039" in text
-    assert "0.5368" in text
+    assert "OFFLINE INDUSTRIAL BENCHMARK - NOT COSMOS OEM VALIDATION" in text
+    assert f"{metrics['split_a']['macro_f1']:.4f}" in text
+    assert f"{metrics['split_b']['macro_f1']:.4f}" in text
     assert "Normal class has only 4 files" in text
     assert "0.014 in" in text
-    assert "0.00" in text
+    assert f"{metrics['split_b']['per_class']['IR']['f1']:.4f}" in text
     assert "public bearing test rig, not COSMOS hardware" in text
 
 

@@ -148,7 +148,7 @@ def build_metrics_markdown(
         "- **Channel selection:** `FE` (fan-end accelerometer) for `12k_Fan_End_Bearing_Fault_Data` files, and `DE` (drive-end accelerometer) for `12k_Drive_End_Bearing_Fault_Data`, `48k_Drive_End_Bearing_Fault_Data`, and `Normal` files (matching each variable key to the file's numeric ID).",
         "- **Sampling rate normalization:** Every `48 kHz` recording (`48k_Drive_End_Bearing_Fault_Data` and `Normal`) is downsampled to `12 kHz` with `scipy.signal.decimate(x, 4)` before windowing so all windows share the same duration and frequency axis.",
         f"- **Windowing:** Non-overlapping `{metrics['window_size']}`-sample windows at `{int(metrics['target_fs_hz']):,}` Hz.",
-        f"- **12 Extracted Features:** {', '.join(f'`{f}`' for f in feature_names)}.",
+        f"- **{len(feature_names)} Extracted Features (`{metrics.get('model_version', 'v0')}`):** {', '.join(f'`{f}`' for f in feature_names)}.",
         "",
         "## 3. CWRU Bearing Classifier Results",
         "",
@@ -157,15 +157,31 @@ def build_metrics_markdown(
     lines.extend(_format_split_section("Split (a) - Stratified 80/20 by File", split_a))
     lines.extend(_format_split_section("Split (b) - Unseen Fault Size 0.014 in (Normal Split by File)", split_b))
 
+    prev_v0 = metrics.get("previous_v0_baseline")
+    if isinstance(prev_v0, dict) and prev_v0.get("split_a_macro_f1") is not None:
+        lines.extend(
+            [
+                "### Previous V0 Baseline (12 Time + FFT Features, Archived Reference)",
+                "",
+                f"- **Split (a) Macro-F1:** `{float(prev_v0['split_a_macro_f1']):.4f}`",
+                f"- **Split (b) Macro-F1:** `{float(prev_v0['split_b_macro_f1']):.4f}` "
+                f"(unseen `0.014 in` inner-race `IR` F1: `{float(prev_v0.get('split_b_ir_f1', 0.0)):.4f}`, `0.00`)",
+                "",
+            ]
+        )
+
+    ir_f1_b = float(split_b["per_class"]["IR"]["f1"])
+    norm_f1_a = float(split_a["per_class"]["Normal"]["f1"])
+    norm_f1_b = float(split_b["per_class"]["Normal"]["f1"])
     lines.extend(
         [
             "## 4. Limitations",
             "",
             "- **Single `Normal` test file:** The `Normal` class has only `4` files total, so it was tested on a **single file** (`59` windows) in both Split (a) and Split (b).",
-            "- **Unseen fault size inner-race failure:** In Split (b) (holding out fault size `0.014 in`), inner-race (`IR`) F1 is `0.00` (`0.0000`).",
-            "- **Fault detection vs. fault naming:** The model separates faulty from healthy bearings well (`Normal` F1 `1.0000` in Split (a) and `0.9833` in Split (b)), but names the exact fault type poorly on an unseen bearing.",
-            "- **Untested mechanism hypothesis:** The likely reason (different physical bearing installations per fault size shifting global time/FFT summary features) is a hypothesis that was not tested.",
-            "- **Narrow margin on a small test set:** The `0.90` Macro-F1 target was reached narrowly (`0.9039`) on a small `33`-file test set.",
+            f"- **Unseen fault size inner-race weakness:** In Split (b) (holding out fault size `0.014 in`), inner-race (`IR`) F1 is `{ir_f1_b:.4f}` (improved from `0.00` in V0, but still very low).",
+            f"- **Fault detection vs. fault naming:** The model separates faulty from healthy bearings well (`Normal` F1 `{norm_f1_a:.4f}` in Split (a) and `{norm_f1_b:.4f}` in Split (b)), but names the exact fault type poorly on an unseen bearing.",
+            "- **Untested mechanism hypothesis:** The likely reason (different physical bearing installations per fault size shifting vibration spectra) is a hypothesis that was not tested.",
+            f"- **Small test set:** The `0.90` Macro-F1 target was reached (`{split_a['macro_f1']:.4f}`) on a small `{split_a['test_files_total']}`-file test set.",
             "- **Rig scope:** The classifier has not been shown to work outside the CWRU rig.",
             "",
             "## 5. Joint Health Score (`M5-3`)",

@@ -12,59 +12,64 @@ This report documents the offline evaluation of Track 5 (`AI 3`) hardware models
 - **Channel selection:** `FE` (fan-end accelerometer) for `12k_Fan_End_Bearing_Fault_Data` files, and `DE` (drive-end accelerometer) for `12k_Drive_End_Bearing_Fault_Data`, `48k_Drive_End_Bearing_Fault_Data`, and `Normal` files (matching each variable key to the file's numeric ID).
 - **Sampling rate normalization:** Every `48 kHz` recording (`48k_Drive_End_Bearing_Fault_Data` and `Normal`) is downsampled to `12 kHz` with `scipy.signal.decimate(x, 4)` before windowing so all windows share the same duration and frequency axis.
 - **Windowing:** Non-overlapping `2048`-sample windows at `12,000` Hz.
-- **12 Extracted Features:** `mean`, `std`, `rms`, `peak_to_peak`, `skewness`, `kurtosis`, `crest_factor`, `shape_factor`, `dominant_freq_hz`, `spectral_centroid_hz`, `spectral_entropy`, `energy_ratio_above_3khz`.
+- **20 Extracted Features (`v1_envelope`):** `mean`, `std`, `rms`, `peak_to_peak`, `skewness`, `kurtosis`, `crest_factor`, `shape_factor`, `dominant_freq_hz`, `spectral_centroid_hz`, `spectral_entropy`, `energy_ratio_above_3khz`, `env_BPFO_1x`, `env_BPFO_2x`, `env_BPFI_1x`, `env_BPFI_2x`, `env_BSF_1x`, `env_BSF_2x`, `env_FTF_1x`, `env_FTF_2x`.
 
 ## 3. CWRU Bearing Classifier Results
 
 ### Split (a) - Stratified 80/20 by File
 
-- **Macro-F1:** `0.9039`
+- **Macro-F1:** `0.9310`
 - **Train / Test Totals:** `128` train files (`7123` windows) | `33` test files (`1859` windows)
 
 | Class | Test Files | Test Windows | Precision | Recall | F1 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `Normal` | 1 | 59 | 1.0000 | 1.0000 | 1.0000 |
-| `IR` | 8 | 473 | 0.9739 | 0.8689 | 0.9184 |
-| `B` | 8 | 442 | 0.6867 | 0.9819 | 0.8082 |
-| `OR` | 16 | 885 | 0.9718 | 0.8192 | 0.8890 |
+| `IR` | 8 | 473 | 1.0000 | 0.9302 | 0.9639 |
+| `B` | 8 | 442 | 0.7351 | 0.9796 | 0.8400 |
+| `OR` | 16 | 885 | 0.9883 | 0.8610 | 0.9203 |
 
 **Confusion Matrix** (rows = true class, columns = predicted class):
 
 | True \ Pred | `Normal` | `IR` | `B` | `OR` |
 | :--- | ---: | ---: | ---: | ---: |
 | `Normal` | 59 | 0 | 0 | 0 |
-| `IR` | 0 | 411 | 47 | 15 |
-| `B` | 0 | 2 | 434 | 6 |
-| `OR` | 0 | 9 | 151 | 725 |
+| `IR` | 0 | 440 | 33 | 0 |
+| `B` | 0 | 0 | 433 | 9 |
+| `OR` | 0 | 0 | 123 | 762 |
 
 ### Split (b) - Unseen Fault Size 0.014 in (Normal Split by File)
 
-- **Macro-F1:** `0.5368`
+- **Macro-F1:** `0.5885`
 - **Train / Test Totals:** `123` train files (`6864` windows) | `38` test files (`2118` windows)
 
 | Class | Test Files | Test Windows | Precision | Recall | F1 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `Normal` | 1 | 59 | 0.9672 | 1.0000 | 0.9833 |
-| `IR` | 12 | 643 | 0.0000 | 0.0000 | 0.0000 |
-| `B` | 12 | 679 | 0.4706 | 0.8719 | 0.6113 |
-| `OR` | 13 | 737 | 0.5786 | 0.5292 | 0.5528 |
+| `IR` | 12 | 643 | 1.0000 | 0.0140 | 0.0276 |
+| `B` | 12 | 679 | 0.4502 | 0.9779 | 0.6165 |
+| `OR` | 13 | 737 | 0.8307 | 0.6459 | 0.7267 |
 
 **Confusion Matrix** (rows = true class, columns = predicted class):
 
 | True \ Pred | `Normal` | `IR` | `B` | `OR` |
 | :--- | ---: | ---: | ---: | ---: |
 | `Normal` | 59 | 0 | 0 | 0 |
-| `IR` | 0 | 0 | 401 | 242 |
-| `B` | 2 | 43 | 592 | 42 |
-| `OR` | 0 | 82 | 265 | 390 |
+| `IR` | 0 | 9 | 550 | 84 |
+| `B` | 2 | 0 | 664 | 13 |
+| `OR` | 0 | 0 | 261 | 476 |
+
+### Previous V0 Baseline (12 Time + FFT Features, Archived Reference)
+
+- **Split (a) Macro-F1:** `0.9039`
+- **Split (b) Macro-F1:** `0.5368` (unseen `0.014 in` inner-race `IR` F1: `0.0000`, `0.00`)
 
 ## 4. Limitations
 
 - **Single `Normal` test file:** The `Normal` class has only `4` files total, so it was tested on a **single file** (`59` windows) in both Split (a) and Split (b).
-- **Unseen fault size inner-race failure:** In Split (b) (holding out fault size `0.014 in`), inner-race (`IR`) F1 is `0.00` (`0.0000`).
+- **Unseen fault size inner-race weakness:** In Split (b) (holding out fault size `0.014 in`), inner-race (`IR`) F1 is `0.0276` (improved from `0.00` in V0, but still very low).
 - **Fault detection vs. fault naming:** The model separates faulty from healthy bearings well (`Normal` F1 `1.0000` in Split (a) and `0.9833` in Split (b)), but names the exact fault type poorly on an unseen bearing.
-- **Untested mechanism hypothesis:** The likely reason (different physical bearing installations per fault size shifting global time/FFT summary features) is a hypothesis that was not tested.
-- **Narrow margin on a small test set:** The `0.90` Macro-F1 target was reached narrowly (`0.9039`) on a small `33`-file test set.
+- **Untested mechanism hypothesis:** The likely reason (different physical bearing installations per fault size shifting vibration spectra) is a hypothesis that was not tested.
+- **Small test set:** The `0.90` Macro-F1 target was reached (`0.9310`) on a small `33`-file test set.
 - **Rig scope:** The classifier has not been shown to work outside the CWRU rig.
 
 ## 5. Joint Health Score (`M5-3`)

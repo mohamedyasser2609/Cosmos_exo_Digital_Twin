@@ -1,5 +1,28 @@
 {
+  "model_version": "v1_envelope",
   "feature_names": [
+    "mean",
+    "std",
+    "rms",
+    "peak_to_peak",
+    "skewness",
+    "kurtosis",
+    "crest_factor",
+    "shape_factor",
+    "dominant_freq_hz",
+    "spectral_centroid_hz",
+    "spectral_entropy",
+    "energy_ratio_above_3khz",
+    "env_BPFO_1x",
+    "env_BPFO_2x",
+    "env_BPFI_1x",
+    "env_BPFI_2x",
+    "env_BSF_1x",
+    "env_BSF_2x",
+    "env_FTF_1x",
+    "env_FTF_2x"
+  ],
+  "baseline_feature_names": [
     "mean",
     "std",
     "rms",
@@ -13,6 +36,16 @@
     "spectral_entropy",
     "energy_ratio_above_3khz"
   ],
+  "envelope_feature_names": [
+    "env_BPFO_1x",
+    "env_BPFO_2x",
+    "env_BPFI_1x",
+    "env_BPFI_2x",
+    "env_BSF_1x",
+    "env_BSF_2x",
+    "env_FTF_1x",
+    "env_FTF_2x"
+  ],
   "class_names": [
     "Normal",
     "IR",
@@ -23,7 +56,7 @@
   "window_size": 2048,
   "split_a": {
     "split_name": "Split (a) - Stratified 80/20 by File",
-    "macro_f1": 0.9039,
+    "macro_f1": 0.931,
     "train_files_total": 128,
     "test_files_total": 33,
     "train_windows_total": 7123,
@@ -45,27 +78,27 @@
         "train_windows": 147
       },
       "IR": {
-        "precision": 0.9739,
-        "recall": 0.8689,
-        "f1": 0.9184,
+        "precision": 1.0,
+        "recall": 0.9302,
+        "f1": 0.9639,
         "test_files": 8,
         "test_windows": 473,
         "train_files": 32,
         "train_windows": 1762
       },
       "B": {
-        "precision": 0.6867,
-        "recall": 0.9819,
-        "f1": 0.8082,
+        "precision": 0.7351,
+        "recall": 0.9796,
+        "f1": 0.84,
         "test_files": 8,
         "test_windows": 442,
         "train_files": 32,
         "train_windows": 1826
       },
       "OR": {
-        "precision": 0.9718,
-        "recall": 0.8192,
-        "f1": 0.889,
+        "precision": 0.9883,
+        "recall": 0.861,
+        "f1": 0.9203,
         "test_files": 16,
         "test_windows": 885,
         "train_files": 61,
@@ -81,27 +114,27 @@
       ],
       [
         0,
-        411,
-        47,
-        15
+        440,
+        33,
+        0
       ],
       [
         0,
-        2,
-        434,
-        6
+        0,
+        433,
+        9
       ],
       [
         0,
-        9,
-        151,
-        725
+        0,
+        123,
+        762
       ]
     ]
   },
   "split_b": {
     "split_name": "Split (b) - Train 007/021/028, Test 014",
-    "macro_f1": 0.5368,
+    "macro_f1": 0.5885,
     "train_files_total": 123,
     "test_files_total": 38,
     "train_windows_total": 6864,
@@ -123,27 +156,27 @@
         "train_windows": 147
       },
       "IR": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
+        "precision": 1.0,
+        "recall": 0.014,
+        "f1": 0.0276,
         "test_files": 12,
         "test_windows": 643,
         "train_files": 28,
         "train_windows": 1592
       },
       "B": {
-        "precision": 0.4706,
-        "recall": 0.8719,
-        "f1": 0.6113,
+        "precision": 0.4502,
+        "recall": 0.9779,
+        "f1": 0.6165,
         "test_files": 12,
         "test_windows": 679,
         "train_files": 28,
         "train_windows": 1589
       },
       "OR": {
-        "precision": 0.5786,
-        "recall": 0.5292,
-        "f1": 0.5528,
+        "precision": 0.8307,
+        "recall": 0.6459,
+        "f1": 0.7267,
         "test_files": 13,
         "test_windows": 737,
         "train_files": 64,
@@ -159,22 +192,42 @@
       ],
       [
         0,
-        0,
-        401,
-        242
+        9,
+        550,
+        84
       ],
       [
         2,
-        43,
-        592,
-        42
+        0,
+        664,
+        13
       ],
       [
         0,
-        82,
-        265,
-        390
+        0,
+        261,
+        476
       ]
     ]
+  },
+  "previous_v0_baseline": {
+    "model_version": "v0_baseline_12_features",
+    "feature_names": [
+      "mean",
+      "std",
+      "rms",
+      "peak_to_peak",
+      "skewness",
+      "kurtosis",
+      "crest_factor",
+      "shape_factor",
+      "dominant_freq_hz",
+      "spectral_centroid_hz",
+      "spectral_entropy",
+      "energy_ratio_above_3khz"
+    ],
+    "split_a_macro_f1": 0.9039,
+    "split_b_macro_f1": 0.5368,
+    "split_b_ir_f1": 0.0
   }
 }

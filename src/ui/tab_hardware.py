@@ -180,7 +180,7 @@ def render_cwru_card(metrics_path: Path | str | None = None) -> None:
 
     st.markdown("#### CWRU Bearing Vibration Benchmark (`M5-2`)")
     st.markdown(
-        provenance_badge_html("measured", "TRANSFERABLE BENCHMARK - NOT COSMOS OEM VALIDATION"),
+        provenance_badge_html("measured", "OFFLINE INDUSTRIAL BENCHMARK - NOT COSMOS OEM VALIDATION"),
         unsafe_allow_html=True,
     )
 
@@ -192,10 +192,11 @@ def render_cwru_card(metrics_path: Path | str | None = None) -> None:
     metrics = json.loads(path.read_text(encoding="utf-8"))
     split_a = metrics.get("split_a", {})
     split_b = metrics.get("split_b", {})
-    f1_a = float(split_a.get("macro_f1", 0.0))
-    f1_b = float(split_b.get("macro_f1", 0.0))
+    f1_a = float(split_a["macro_f1"])
+    f1_b = float(split_b["macro_f1"])
+    ir_f1_b = float(split_b.get("per_class", {}).get("IR", {}).get("f1", 0.0))
 
-    # Show Split (a) and Split (b) Macro-F1 side by side
+    # Show Split (a) and Split (b) Macro-F1 side by side (read directly from JSON)
     col_a, col_b = st.columns(2)
     col_a.metric(
         "Split (a) Macro-F1 (80/20 File Split)",
@@ -208,12 +209,19 @@ def render_cwru_card(metrics_path: Path | str | None = None) -> None:
         f"{split_b.get('test_files_total', '—')} test files / {split_b.get('test_windows_total', '—')} windows",
     )
 
-    # List the three mandatory interpretation caveats explicitly
-    st.markdown(
-        "- **(i)** The Normal class has only 4 files, so it was tested on a single file.\n"
-        "- **(ii)** Split (b) holds out fault size 0.014 in, and inner-race F1 there is 0.00.\n"
-        "- **(iii)** The benchmark is a public bearing test rig, not COSMOS hardware."
-    )
+    # List the three mandatory interpretation caveats explicitly (no typed-in scores)
+    caveat_lines = [
+        "- **(i)** The Normal class has only 4 files, so it was tested on a single file.",
+        f"- **(ii)** Split (b) holds out fault size 0.014 in, and inner-race F1 there is {ir_f1_b:.4f}.",
+        "- **(iii)** The benchmark is a public bearing test rig, not COSMOS hardware.",
+    ]
+    prev_v0 = metrics.get("previous_v0_baseline")
+    if isinstance(prev_v0, Mapping) and prev_v0.get("split_a_macro_f1") is not None and prev_v0.get("split_b_macro_f1") is not None:
+        caveat_lines.append(
+            f"- **(iv)** Previous V0 (12-feature) baseline: Split (a) {float(prev_v0['split_a_macro_f1']):.4f}, "
+            f"Split (b) {float(prev_v0['split_b_macro_f1']):.4f}."
+        )
+    st.markdown("\n".join(caveat_lines))
 
 
 def render_tab_hardware(

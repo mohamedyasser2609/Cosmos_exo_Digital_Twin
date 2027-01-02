@@ -12,10 +12,12 @@ from src.maintenance.bearing_classifier import (
     CLASS_NAMES,
     CWRU_DATASET_DIR,
     FEATURE_NAMES,
+    FEATURE_NAMES_V1,
     METRICS_OUT_PATH,
     MODEL_OUT_PATH,
     WINDOW_SIZE,
     extract_features,
+    extract_features_v1,
     is_48khz_file,
     list_cwru_files,
     load_signal,
@@ -89,18 +91,41 @@ def test_all_four_classes_appear_in_training_set_of_both_splits():
 
 
 def test_saved_model_loads_and_predicts():
-    # Verify models/cwru_rf.joblib exists, contains class & feature names, and predicts valid classes
+    # Verify models/cwru_rf.joblib exists, contains V1 class & feature names, and predicts valid classes
+    from scripts.bearing_improvement_experiment import get_cwru_bearing_factors, resolve_cwru_rpm
+
     assert MODEL_OUT_PATH.exists(), "Run src/maintenance/bearing_classifier.py first"
     bundle = joblib.load(MODEL_OUT_PATH)
     assert bundle["class_names"] == CLASS_NAMES
-    assert bundle["feature_names"] == FEATURE_NAMES
+    assert bundle["feature_names"] == FEATURE_NAMES_V1
 
     records = list_cwru_files(CWRU_DATASET_DIR)
-    windows = make_windows(load_signal(records[0]["path"]))
-    X_sample = np.vstack([extract_features(w) for w in windows[:3]])
+    rec0 = records[0]
+    windows = make_windows(load_signal(rec0["path"]))
+    rpm, _ = resolve_cwru_rpm(rec0["path"])
+    factors = get_cwru_bearing_factors(rec0["top_folder"])
+    X_sample = np.vstack([extract_features_v1(w, shaft_hz=rpm / 60.0, bearing_type=factors) for w in windows[:3]])
     preds = bundle["model"].predict(X_sample)
     assert len(preds) == 3
     assert set(preds).issubset(set(CLASS_NAMES))
+
+
+def test_extract_features_v1_requires_shaft_speed_and_bearing_type():
+    import pytest
+
+    win = np.zeros(2048, dtype=np.float64)
+    with pytest.raises(ValueError, match="shaft_hz"):
+        extract_features_v1(win, shaft_hz=None, bearing_type="6205")
+    with pytest.raises(ValueError, match="shaft_hz"):
+        extract_features_v1(win, shaft_hz=0.0, bearing_type="6205")
+    with pytest.raises(ValueError, match="bearing_type"):
+        extract_features_v1(win, shaft_hz=29.5, bearing_type=None)
+    with pytest.raises(ValueError, match="Unsupported bearing_type"):
+        extract_features_v1(win, shaft_hz=29.5, bearing_type="unknown_bearing")
+    feats = extract_features_v1(win, shaft_hz=29.5, bearing_type="6205")
+    assert feats.shape == (20,)
+    assert len(FEATURE_NAMES) == 12
+    assert len(FEATURE_NAMES_V1) == 20
 
 
 def test_split_a_macro_f1_meets_target():
