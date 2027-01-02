@@ -54,27 +54,41 @@ WEEK1_SAMPLE_FITT_PLANS: tuple[dict[str, Any], ...] = (
         "name": "Overground Exoskeleton Gait (3x/wk, 40 min, Adaptive Assist)",
         "uses_exoskeleton": True,
         "provenance": "published_aggregate",
-        "evidence_note": "Standard incomplete-SCI locomotor exoskeleton protocol (3–5 sessions/wk).",
+        "review_status": "Draft, not reviewed by a physiotherapist",
+        "citations": ["10.3389/frobt.2020.00093", "10.1186/s12984-019-0585-x"],
+        "evidence_note": (
+            "Supports feasibility of walking in an exoskeleton; does not validate this plan's dose. "
+            "Never cite Hornby 2020 as support."
+        ),
     },
     {
         "plan_id": "SCI_EXO_SHORT_BOUT",
         "name": "Short-Bout Interval Exoskeleton + Rest (3x/wk, 3x10 min)",
         "uses_exoskeleton": True,
         "provenance": "published_aggregate",
-        "evidence_note": "Preferred when intra-session fatigue or high spasticity precaution is active.",
+        "review_status": "Draft, not reviewed by a physiotherapist",
+        "citations": ["10.3389/frobt.2020.00093", "10.1186/s12984-019-0585-x"],
+        "evidence_note": (
+            "Supports feasibility of walking in an exoskeleton; does not validate this plan's dose. "
+            "Never cite Hornby 2020 as support."
+        ),
     },
     {
         "plan_id": "SCI_EXO_PLUS_TSCS",
-        "name": "Exoskeleton Gait + Transcutaneous Spinal Stimulation (tSCS)",
+        "name": "Lokomat with body-weight support (EXOSTIM study) + Transcutaneous Spinal Stimulation (tSCS)",
         "uses_exoskeleton": True,
         "provenance": "published_aggregate",
-        "evidence_note": "Matches EXOSTIM RCT active arm (n=14, LEMS mean +7.14 pts at FU).",
+        "review_status": "Draft, not reviewed by a physiotherapist",
+        "citations": ["10.1186/s12984-025-01545-8"],
+        "evidence_note": "Lokomat with body-weight support (EXOSTIM study) active arm protocol reference; does not validate individual 8-week dose.",
     },
     {
         "plan_id": "SCI_CONV_SEATED_NO_EXO",
         "name": "Seated Balance, Stretching & Tone Management (No Exoskeleton)",
         "uses_exoskeleton": False,
         "provenance": "published_aggregate",
+        "review_status": "Draft, not reviewed by a physiotherapist",
+        "citations": [],
         "evidence_note": "Safe non-exoskeleton fallback when CONTRA_01..05 or hardware faults block exo use.",
     },
 )

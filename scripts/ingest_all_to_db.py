@@ -352,7 +352,7 @@ def seed_sample_prediction_and_report(cur: sqlite3.Cursor) -> None:
         """INSERT OR REPLACE INTO model_predictions VALUES
            ('PRED_SIM_P001_W8', 'SIM_P001', ?, 'bayesian_literature_prior_v0',
             'walk_10m_speed_ms', 8, 0.56, 0.49, 0.64,
-            '10.1097/npt.0000000000000303;10.1186/s12984-021-00815-5', 'calculated')""",
+            '10.3389/frobt.2020.00093;10.1186/s12984-019-0585-x;10.1186/s12984-021-00815-5', 'calculated')""",
         (now,),
     )
     cur.execute(

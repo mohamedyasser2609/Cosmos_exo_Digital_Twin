@@ -138,7 +138,11 @@ def analyze_clinical_patterns(
     assess = to_mapping(assessment)
     gait = to_mapping(gait_metrics)
     sess = to_mapping(session_metrics)
-    telem = to_mapping(telemetry_summary)
+    telem = (
+        [to_mapping(row) for row in telemetry_summary]
+        if isinstance(telemetry_summary, (list, tuple))
+        else to_mapping(telemetry_summary)
+    )
 
     patient_id = str(prof.get("patient_id") or assess.get("patient_id") or gait.get("patient_id") or "").strip()
     condition = str(prof.get("condition") or "sci").strip().lower()
@@ -178,6 +182,7 @@ def analyze_clinical_patterns(
     is_safe_for_exo = not any(bool(a.get("blocks_exoskeleton")) for a in safety_alerts)
 
     findings: list[dict[str, Any]] = []
+    used_secondary_dois: set[str] = set()
 
     def add_finding(
         *,
@@ -191,10 +196,10 @@ def analyze_clinical_patterns(
         physiotherapy_focus_options: list[str],
         rag_query: str,
     ) -> None:
-        hits = (
+        raw_hits = (
             rag_search(
                 rag_query,
-                k=k_papers,
+                k=k_papers + 2,
                 condition=rag_condition,
                 require_doi=True,
                 max_per_paper=1,
@@ -202,6 +207,32 @@ def analyze_clinical_patterns(
             if k_papers > 0
             else []
         )
+        # Preserve each finding's primary evidence link (hit[0]); deduplicate secondary DOIs across findings
+        selected_hits: list[dict[str, Any]] = []
+        if raw_hits:
+            selected_hits.append(raw_hits[0])
+            primary_doi = (raw_hits[0].get("doi") or "").strip().lower()
+            if primary_doi:
+                used_secondary_dois.add(primary_doi)
+            for h in raw_hits[1:]:
+                if len(selected_hits) >= k_papers:
+                    break
+                nd = (h.get("doi") or "").strip().lower()
+                if nd and nd in used_secondary_dois:
+                    continue
+                if nd:
+                    used_secondary_dois.add(nd)
+                selected_hits.append(h)
+            # Backfill if deduplication left fewer than k_papers
+            if len(selected_hits) < k_papers:
+                seen_local = {(h.get("doi") or "").strip().lower() for h in selected_hits}
+                for h in raw_hits[1:]:
+                    if len(selected_hits) >= k_papers:
+                        break
+                    nd = (h.get("doi") or "").strip().lower()
+                    if nd not in seen_local:
+                        seen_local.add(nd)
+                        selected_hits.append(h)
         findings.append(
             {
                 "pattern_id": pattern_id,
@@ -212,7 +243,7 @@ def analyze_clinical_patterns(
                 "threshold_reference": threshold_reference,
                 "clinical_hypotheses": clinical_hypotheses,
                 "physiotherapy_focus_options": physiotherapy_focus_options,
-                "supporting_evidence": _format_evidence(hits),
+                "supporting_evidence": _format_evidence(selected_hits),
                 "provenance": "clinical_rule_plus_q1_q2_rag",
                 "decision_support_only": True,
                 "requires_clinician_signoff": True,
@@ -418,6 +449,68 @@ def analyze_clinical_patterns(
                 "Pause immediately and sit patient upright if SBP rises >= 20 mmHg, pounding headache, flushing, or dizziness develops.",
             ],
             rag_query="autonomic dysreflexia orthostatic hypotension blood pressure standing exoskeleton spinal cord injury",
+        )
+
+    # Targeted RAG findings for crutch-exoskeleton screening precautions & live hardware/gait flags
+    alert_ids_present = {str(a.get("id") or "") for a in safety_alerts}
+    screening_map = prof.get("screening") if isinstance(prof.get("screening"), Mapping) else {}
+    screening_alert = next((a for a in safety_alerts if a.get("id") == "SCREENING_INCOMPLETE"), None)
+    missing_screen_items = list(screening_alert.get("missing_items") or []) if screening_alert else []
+    contra_alerts = [a for a in safety_alerts if str(a.get("id") or "").startswith("CONTRA_")]
+    flagged_screen_items = [
+        k for k, v in screening_map.items()
+        if str(v or "").strip().lower() in ("blocked", "precaution", "caution", "positive", "present")
+    ]
+    if contra_alerts or flagged_screen_items or missing_screen_items:
+        screen_terms: list[str] = ["crutch", "overground", "exoskeleton", "spinal cord injury", "safety"]
+        joined_flags = " ".join([*(a.get("id", "") + " " + a.get("reason", "") for a in contra_alerts), *flagged_screen_items, *missing_screen_items]).lower()
+        if any(t in joined_flags for t in ("bone", "fracture", "osteop", "bmd", "contra_02")):
+            screen_terms.append("bmd osteoporosis fracture")
+        if any(t in joined_flags for t in ("dvt", "thromb", "contra_03")):
+            screen_terms.append("dvt venous thromboembolism")
+        if any(t in joined_flags for t in ("skin", "pressure", "ulcer", "cuff", "contra_01")):
+            screen_terms.append("pressure ulcer skin integrity cuff")
+        if any(t in joined_flags for t in ("orthostatic", "bp", "hypotension", "contra_05")):
+            screen_terms.append("oh orthostatic hypotension")
+        if any(t in joined_flags for t in ("shoulder", "wrist", "upper", "crutch")):
+            screen_terms.append("forearm crutches upper extremity shoulder wrist pain")
+        add_finding(
+            pattern_id="PATTERN_CRUTCH_EXO_SCREENING_PRECAUTIONS",
+            title="Crutch-Exoskeleton Pre-Session Medical Screening & Contraindication Review",
+            severity="high" if contra_alerts else "advisory",
+            observed_metric="screening_status",
+            observed_value=(
+                ", ".join(a["id"] for a in contra_alerts)
+                if contra_alerts
+                else (f"{len(missing_screen_items)} screening items missing" if missing_screen_items else ", ".join(flagged_screen_items))
+            ),
+            threshold_reference="10-item fail-closed crutch-exoskeleton screening checklist",
+            clinical_hypotheses=[
+                "Incomplete or positive medical screening flags require physiotherapist verification of bone density, DVT, skin integrity, orthostatic tolerance, and upper-extremity crutch capacity before upright exoskeleton loading.",
+            ],
+            physiotherapy_focus_options=[
+                "Complete and document all 10 crutch-exoskeleton screening items prior to strapping or standing.",
+                "Use non-exoskeleton seated conditioning until any active medical contraindication is medically cleared.",
+            ],
+            rag_query=" ".join(screen_terms),
+        )
+
+    if "FLAG_ACTUATOR_THERMAL_CURRENT" in alert_ids_present:
+        add_finding(
+            pattern_id="PATTERN_ACTUATOR_THERMAL_OVERCURRENT_HOLD",
+            title="Exoskeleton Actuator Thermal / Overcurrent Protective Hold",
+            severity="high",
+            observed_metric="actuator_fault",
+            observed_value="FLAG_ACTUATOR_THERMAL_CURRENT",
+            threshold_reference="Motor temp > 65 C or current > 12 A (simulated prototype limit)",
+            clinical_hypotheses=[
+                "Elevated actuator temperature or motor current may reflect sustained mechanical resistance (e.g., spastic tone, cuff misalignment) or drive overheating.",
+            ],
+            physiotherapy_focus_options=[
+                "Pause stepping immediately, support patient safely to seated rest, and allow actuators to cool before inspection.",
+                "Inspect mechanical alignment, strap tension, and patient lower-limb tone before resuming.",
+            ],
+            rag_query="powered exoskeleton safety adverse events actuator torque monitoring spinal cord injury",
         )
 
     all_dois = sorted(

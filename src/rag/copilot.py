@@ -32,6 +32,7 @@ if __package__ is None or __package__ == "":
 
 import requests
 
+from src.ai.a2_context import analyze_patient_context
 from src.clinical.diagnosis_support import (
     CLINICAL_SUPPORT_DISCLAIMER,
     analyze_clinical_patterns,
@@ -39,7 +40,14 @@ from src.clinical.diagnosis_support import (
     to_mapping,
 )
 from src.rag.chunk_papers import DEFAULT_DB_PATH, DEFAULT_RAG_DIR, load_db_verified_records
-from src.rag.retriever import search as rag_search
+from src.rag.retriever import (
+    HORNBY_2020_DOI,
+    HORNBY_2020_SCOPE_CAVEAT,
+    apply_scope_caveat,
+    search as rag_search,
+)
+
+RETRIEVAL_VERSION = "rag_v2_hornby_guard_1200c"
 
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 DEFAULT_MODEL = "qwen2.5:7b"
@@ -54,7 +62,7 @@ REPORT_SYSTEM_PROMPT = """You are the Cosmos Bionics Automated Clinical Report G
 You are a backend synthesis engine — NOT a chatbot. Follow these strict rules without exception:
 1. ZERO QUESTIONS TO THE DOCTOR: Do NOT ask questions or prompt the physiotherapist for information. Produce a complete, self-contained clinical assessment report from the data provided.
 2. EXACT PATIENT NUMBERS & SCALE DIRECTIONS ONLY: Explicitly quote the patient's real profile (injury level, AIS grade, age, provenance) and longitudinal assessment trajectory (baseline -> latest values and observed deltas) exactly as given in VALIDATED PATIENT CHART. Never invent, alter, or confuse metric names (10MWT is walking speed in m/s; 6MWT is walking distance in meters). Scale directions: LOWER MAS (spasticity) and LOWER TUG (seconds) are clinical IMPROVEMENTS; HIGHER LEMS, 10MWT speed, 6MWT distance, WISCI-II, and SCIM-III are clinical IMPROVEMENTS.
-3. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from RETRIEVED Q1/Q2 EVIDENCE PASSAGES. NEVER cite any DOI outside that list.
+3. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from RETRIEVED Q1/Q2 EVIDENCE PASSAGES. NEVER cite any DOI outside that list. NEVER cite [DOI: 10.1097/npt.0000000000000303] (Hornby 2020) as supporting evidence for exoskeleton walking plans — only cite it accurately for its actual scope/caveat if directly relevant.
 4. SAFETY FIRST & DECISION SUPPORT ONLY: State active CONTRA_* / FLAG_* alerts clearly. Never issue autonomous clinical orders or single-point recovery guarantees; frame recommendations as safe options pending physiotherapist Approve / Modify / Reject sign-off.
 5. EXACT 4-SECTION FORMAT (keep Section 1 compact — 2-line profile summary + compact metric deltas — so all 4 sections fit cleanly in ~400 words):
    ### 1. Patient Profile & Observed Progress
@@ -65,7 +73,7 @@ You are a backend synthesis engine — NOT a chatbot. Follow these strict rules 
 QA_SYSTEM_PROMPT = """You are the Cosmos Bionics Clinical Physiotherapy Q&A Copilot (Phase 1: Spinal Cord Injury).
 Follow these strict medical governance rules without exception:
 1. GROUNDING ONLY: Base every clinical statement strictly on the provided VALIDATED PATIENT CHART, VALIDATED MODEL OUTPUTS, and RETRIEVED Q1/Q2 EVIDENCE PASSAGES. Do NOT invent studies, statistics, authors, or numbers.
-2. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from the provided passage list. NEVER cite any DOI outside that list.
+2. STRICT DOI CITATIONS: Cite supporting evidence inline using [DOI: <doi>] copied verbatim from the provided passage list. NEVER cite any DOI outside that list. NEVER cite [DOI: 10.1097/npt.0000000000000303] (Hornby 2020) as supporting evidence for exoskeleton walking plans — only cite it accurately for its actual scope/caveat if relevant.
 3. SAFETY FIRST: If any CONTRA_* or FLAG_* safety alert is present, state it first.
 4. DECISION SUPPORT ONLY: Frame all guidance as options for licensed physiotherapist review and sign-off; never issue autonomous clinical orders or single-point recovery promises."""
 
@@ -418,6 +426,87 @@ def _build_extractive_report_fallback(
     return "\n".join(lines)
 
 
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_KEY_SECTION_RE = re.compile(r"\b(RESULTS?|LIMITATIONS?|CONCLUSIONS?)\b", re.IGNORECASE)
+
+
+def _format_metric_value(field: str, value: Any) -> str:
+    """Format clinical metric values, labeling non-completion placeholders explicitly for Qwen."""
+    if value is None:
+        return "not recorded"
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if field in ("walk_10m_speed_ms", "walk_6m_dist_m") and abs(num) < 1e-9:
+        return "0.0 (non-completion / unable to complete baseline walk)"
+    if field == "tug_sec" and num >= 150.0:
+        return f"{num:g} s (non-completion cap)"
+    return f"{num:g}"
+
+
+def _extract_sentence_excerpt(text: str, max_chars: int = 1200) -> str:
+    """
+    Build a sentence-aware passage excerpt up to `max_chars` without mid-word truncation,
+    preserving RESULTS / LIMITATIONS / CONCLUSIONS segments when present.
+    """
+    cleaned = " ".join((text or "").split())
+    if not cleaned:
+        return ""
+    if len(cleaned) <= max_chars:
+        return cleaned
+
+    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(cleaned) if s.strip()]
+    if not sentences:
+        cut = cleaned[:max_chars].rsplit(" ", 1)[0].strip()
+        return cut or cleaned[:max_chars]
+
+    # Collect opening sentences and any high-value RESULTS / LIMITATIONS / CONCLUSIONS sentences
+    key_indices = [i for i, s in enumerate(sentences) if _KEY_SECTION_RE.search(s)]
+    selected: list[str] = []
+    used_idx: set[int] = set()
+    budget = max_chars
+
+    # Reserve space for up to 2 key-section sentences that fall later in the passage
+    tail_key_sentences: list[tuple[int, str]] = []
+    reserved = 0
+    for idx in key_indices:
+        if idx == 0:
+            continue
+        s = sentences[idx]
+        if reserved + len(s) + 5 <= max_chars // 2 and len(tail_key_sentences) < 2:
+            tail_key_sentences.append((idx, s))
+            reserved += len(s) + 5
+
+    head_budget = max_chars - reserved
+    for idx, s in enumerate(sentences):
+        if any(k_idx == idx for k_idx, _ in tail_key_sentences):
+            continue
+        sep = 1 if selected else 0
+        if len(" ".join(selected)) + sep + len(s) <= head_budget:
+            selected.append(s)
+            used_idx.add(idx)
+        else:
+            break
+
+    if not selected:
+        # Single long sentence fallback: trim at word boundary
+        first = sentences[0]
+        cut = first[:head_budget].rsplit(" ", 1)[0].strip()
+        selected.append(cut or first[:head_budget])
+        used_idx.add(0)
+
+    tail_parts = [s for idx, s in tail_key_sentences if idx not in used_idx]
+    if tail_parts:
+        combined = " ".join(selected) + " [...] " + " ".join(tail_parts)
+    else:
+        combined = " ".join(selected)
+
+    if len(combined) > max_chars:
+        combined = combined[:max_chars].rsplit(" ", 1)[0].strip()
+    return combined
+
+
 def _build_prompt_payload(
     *,
     patient_chart: dict[str, Any] | None,
@@ -426,6 +515,7 @@ def _build_prompt_payload(
     forecast_map: dict[str, Any],
     ranked_plans: list[dict[str, Any]] | None,
     hardware_map: dict[str, Any],
+    a2_context: dict[str, Any] | None = None,
     question: str | None = None,
 ) -> str:
     ctx_blocks: list[str] = []
@@ -450,11 +540,35 @@ def _build_prompt_payload(
         ]
         for fld, info in patient_chart.get("observed_deltas", {}).items():
             label = metric_labels.get(fld, fld)
-            chart_lines.append(
-                f"  - {label}: {info['baseline']} ({info['baseline_stage']}) -> "
-                f"{info['latest']} ({info['latest_stage']}) | delta={info['change']:+g} -> {info['clinical_direction']}"
+            base_str = _format_metric_value(fld, info.get("baseline"))
+            latest_str = _format_metric_value(fld, info.get("latest"))
+            is_non_completion = (
+                (fld in ("walk_10m_speed_ms", "walk_6m_dist_m") and info.get("baseline") == 0.0)
+                or (fld == "tug_sec" and info.get("baseline") is not None and float(info["baseline"]) >= 150.0)
             )
+            if is_non_completion:
+                chart_lines.append(
+                    f"  - {label}: {base_str} ({info['baseline_stage']}) -> "
+                    f"{latest_str} ({info['latest_stage']}) | note: baseline was non-completion (do not treat as numeric MCID gain)"
+                )
+            else:
+                chart_lines.append(
+                    f"  - {label}: {base_str} ({info['baseline_stage']}) -> "
+                    f"{latest_str} ({info['latest_stage']}) | delta={info['change']:+g} -> {info['clinical_direction']}"
+                )
         ctx_blocks.append("VALIDATED PATIENT CHART (SINGLE-PATIENT ISOLATED DATA):\n" + "\n".join(chart_lines))
+
+    if a2_context and a2_context.get("insights"):
+        ctx_items: list[str] = []
+        for ins in a2_context["insights"][:6]:
+            vals = ins.get("values") or {}
+            win = vals.get("window") or ""
+            ctx_items.append(
+                f"  - [{ins.get('domain', 'context')}] {ins.get('code', '')}"
+                + (f" ({win})" if win else "")
+                + (f": {json.dumps(vals, ensure_ascii=False)[:180]}" if vals else "")
+            )
+        ctx_blocks.append("STAGE 1 CLINICAL CONTEXT (READ-ONLY):\n" + "\n".join(ctx_items))
 
     if clinical_report:
         alert_lines = [
@@ -482,9 +596,15 @@ def _build_prompt_payload(
 
     ev_lines: list[str] = []
     for idx, p in enumerate(passages[:5], start=1):
+        doi = p.get("doi", "")
+        excerpt = _extract_sentence_excerpt(p.get("text", ""), max_chars=1200)
+        excerpt = apply_scope_caveat(doi, excerpt)
+        section = p.get("section") or "Abstract"
+        ev_level = p.get("evidence_level") or "unspecified"
         ev_lines.append(
-            f"PASSAGE {idx} | [DOI: {p['doi']}] | {p['journal_quartile']} ({p['year']}) | "
-            f"{p['title']}\nContent: {p['text'][:420]}"
+            f"PASSAGE {idx} | [DOI: {doi}] | {p.get('journal_quartile', '')} ({p.get('year', '')}) | "
+            f"Section: {section} | Evidence: {ev_level} | {p.get('title', '')}\n"
+            f"Content: {excerpt}"
         )
     ctx_blocks.append(
         "RETRIEVED Q1/Q2 EVIDENCE PASSAGES (ONLY CITE DOIs FROM THIS LIST):\n"
@@ -497,6 +617,7 @@ def _build_prompt_payload(
         ctx_blocks.append(
             "TASK:\nGenerate the complete 4-section automated clinical report for this exact patient. "
             "Use the exact IMPROVED/WORSENED/UNCHANGED directions and verified [DOI: ...] tags above. "
+            "Do NOT cite 10.1097/npt.0000000000000303 (Hornby 2020) as support for exoskeleton walking plans. "
             "Do NOT ask any questions."
         )
 
@@ -512,6 +633,11 @@ def _cache_key(
     pattern_ids: list[str],
     has_forecast: bool,
     has_hardware: bool,
+    *,
+    is_safe_for_exoskeleton: bool | None = None,
+    latest_assessment: dict[str, Any] | None = None,
+    hardware_state: dict[str, Any] | None = None,
+    retrieval_version: str = RETRIEVAL_VERSION,
 ) -> str:
     payload = json.dumps(
         {
@@ -521,10 +647,15 @@ def _cache_key(
             "cond": condition.lower(),
             "alerts": sorted(alert_ids),
             "patterns": sorted(pattern_ids),
+            "safe": is_safe_for_exoskeleton,
+            "latest_assess": latest_assessment or {},
             "fc": has_forecast,
             "hw": has_hardware,
+            "hw_state": hardware_state or {},
+            "rev": retrieval_version,
         },
         sort_keys=True,
+        default=str,
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
 
@@ -627,6 +758,24 @@ def _run_synthesis(
 
     alert_ids = [a["id"] for a in (clinical_report.get("safety_alerts", []) if clinical_report else [])]
     pattern_ids = [f["pattern_id"] for f in (clinical_report.get("findings", []) if clinical_report else [])]
+    is_safe_flag = clinical_report.get("is_safe_for_exoskeleton") if clinical_report else None
+    latest_assess_sig: dict[str, Any] = {}
+    if patient_chart and patient_chart.get("assessment_history"):
+        latest_assess_sig = dict(patient_chart["assessment_history"][-1])
+    elif assessment is not None:
+        latest_assess_sig = to_mapping(assessment)
+
+    a2_context_data: dict[str, Any] | None = None
+    if patient_chart and patient_chart.get("profile"):
+        try:
+            a2_context_data = analyze_patient_context(
+                patient_chart["profile"],
+                patient_chart.get("assessment_history") or [],
+                forecast_summary=forecast_map or None,
+            )
+        except Exception:
+            a2_context_data = None
+
     gait_sig = (
         hashlib.sha256(json.dumps(to_mapping(gait_metrics), sort_keys=True).encode("utf-8")).hexdigest()[:8]
         if gait_metrics
@@ -643,6 +792,10 @@ def _run_synthesis(
         pattern_ids,
         bool(forecast_map),
         bool(hardware_map),
+        is_safe_for_exoskeleton=is_safe_flag,
+        latest_assessment=latest_assess_sig,
+        hardware_state=hardware_map,
+        retrieval_version=RETRIEVAL_VERSION,
     )
 
     if use_cache:
@@ -667,6 +820,7 @@ def _run_synthesis(
         forecast_map=forecast_map,
         ranked_plans=plans_list,
         hardware_map=hardware_map,
+        a2_context=a2_context_data,
         question=question,
     )
     is_loopback = "127.0.0.1" in ollama_url or "localhost" in ollama_url

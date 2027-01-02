@@ -242,6 +242,8 @@ class TherapyPlanOption(Contract):
     uses_exoskeleton: StrictBool
     provenance: Provenance
     evidence_note: str
+    review_status: str | None = None
+    citations: tuple[Text, ...] = ()
     blocked_by: tuple[Text, ...] = ()
     requires_clinician_signoff: Literal[True] = True
 

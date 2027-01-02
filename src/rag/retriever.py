@@ -61,7 +61,26 @@ CLINICAL_QUERY_EXPANSIONS: dict[str, tuple[str, ...]] = {
     "mas": ("modified", "ashworth", "spasticity"),
     "tscs": ("transcutaneous", "spinal", "cord", "stimulation"),
     "rom": ("range", "motion"),
+    "ad": ("autonomic", "dysreflexia"),
+    "oh": ("orthostatic", "hypotension"),
+    "dvt": ("deep", "vein", "thrombosis", "venous", "thromboembolism"),
+    "bmd": ("bone", "mineral", "density", "osteoporosis", "fracture"),
+    "crutch": ("forearm", "crutches", "upper", "extremity", "weight", "bearing"),
+    "overground": ("overground", "powered", "exoskeleton", "wearable"),
+    "mcid": ("minimal", "clinically", "important", "difference"),
+    "mdc": ("minimal", "detectable", "change"),
+    "pressure": ("pressure", "injury", "ulcer", "skin", "integrity", "cuff"),
+    "asymmetry": ("gait", "symmetry", "step", "length", "bilateral"),
+    "fatigue": ("cadence", "decline", "muscle", "fatigue", "endurance"),
 }
+
+HORNBY_2020_DOI = "10.1097/npt.0000000000000303"
+HORNBY_2020_SCOPE_CAVEAT = (
+    "[SCOPE CAVEAT: Hornby 2020 recommends AGAINST robotic-assisted training to improve "
+    "walking speed/distance in ambulatory chronic (>6 mo) incomplete SCI; its LIMITATIONS "
+    "note it may not apply to non-ambulatory patients needing substantial physical assistance. "
+    "Do NOT cite as support for overground exoskeleton walking plans.]"
+)
 
 EVIDENCE_BOOST: dict[str, float] = {
     "guideline": 1.14,
@@ -70,6 +89,31 @@ EVIDENCE_BOOST: dict[str, float] = {
     "clinical_trial": 1.05,
     "observational": 1.00,
 }
+
+_SECTION_HIGH_TERMS = ("result", "conclusion", "safety", "adverse", "limitation")
+_SECTION_MID_TERMS = ("discussion", "abstract")
+_SECTION_LOW_TERMS = ("reference", "acknowledg", "supplement", "funding", "declaration")
+
+
+def _section_relevance_multiplier(section: str) -> float:
+    sec = (section or "").strip().lower()
+    if not sec:
+        return 1.0
+    if any(term in sec for term in _SECTION_LOW_TERMS):
+        return 0.65
+    if any(term in sec for term in _SECTION_HIGH_TERMS):
+        return 1.12
+    if any(term in sec for term in _SECTION_MID_TERMS):
+        return 1.06
+    return 1.0
+
+
+def apply_scope_caveat(doi: str, text: str) -> str:
+    """Append the Hornby 2020 applicability guard whenever that DOI is returned."""
+    if (doi or "").strip().rstrip(".,;:)").lower() == HORNBY_2020_DOI:
+        if HORNBY_2020_SCOPE_CAVEAT not in text:
+            return f"{text.rstrip()}\n{HORNBY_2020_SCOPE_CAVEAT}"
+    return text
 
 
 def tokenize_clinical(text: str, *, expand_abbreviations: bool = False) -> list[str]:
@@ -178,6 +222,7 @@ class ClinicalBM25Retriever:
         quartiles: tuple[str, ...] = ("Q1", "Q2"),
         require_doi: bool = True,
         max_per_paper: int = 1,
+        max_per_doi: int | None = None,
     ) -> list[dict[str, Any]]:
         """
         Retrieve top-k verified Q1/Q2 evidence chunks offline.
@@ -239,6 +284,7 @@ class ClinicalBM25Retriever:
             if chunk.get("journal_quartile") == "Q1":
                 adj_score *= 1.08
             adj_score *= EVIDENCE_BOOST.get(str(chunk.get("evidence_level", "")), 1.0)
+            adj_score *= _section_relevance_multiplier(str(chunk.get("section", "")))
 
             scored_indices.append((adj_score, idx))
 
@@ -246,39 +292,48 @@ class ClinicalBM25Retriever:
 
         results: list[dict[str, Any]] = []
         paper_counts: dict[str, int] = {}
+        doi_counts: dict[str, int] = {}
+        effective_max_per_doi = max_per_doi if max_per_doi is not None else max_per_paper
 
         for score, idx in scored_indices:
             chunk = self.chunks[idx]
             uid = chunk["uid"]
+            doi = chunk.get("doi", "")
+            norm_doi = doi.strip().lower()
             if max_per_paper > 0 and paper_counts.get(uid, 0) >= max_per_paper:
                 continue
+            if effective_max_per_doi > 0 and norm_doi and doi_counts.get(norm_doi, 0) >= effective_max_per_doi:
+                continue
             paper_counts[uid] = paper_counts.get(uid, 0) + 1
+            if norm_doi:
+                doi_counts[norm_doi] = doi_counts.get(norm_doi, 0) + 1
 
-            doi = chunk.get("doi", "")
             quartile = chunk.get("journal_quartile", "")
             year = chunk.get("year", "")
-            results.append(
-                {
-                    "rank": len(results) + 1,
-                    "score": round(score, 4),
-                    "chunk_id": chunk["chunk_id"],
-                    "uid": uid,
-                    "doi": doi,
-                    "pmid": chunk.get("pmid", ""),
-                    "pmcid": chunk.get("pmcid", ""),
-                    "title": chunk["title"],
-                    "journal": chunk.get("journal", ""),
-                    "year": year,
-                    "journal_quartile": quartile,
-                    "evidence_level": chunk.get("evidence_level", ""),
-                    "section": chunk["section"],
-                    "source_type": chunk["source_type"],
-                    "condition_tags": chunk.get("condition_tags", []),
-                    "citation_label": f"[DOI: {doi} | {quartile} | {year}]",
-                    "provenance": "published_aggregate",
-                    "text": chunk["text"],
-                }
-            )
+            passage_text = apply_scope_caveat(doi, chunk["text"])
+            entry: dict[str, Any] = {
+                "rank": len(results) + 1,
+                "score": round(score, 4),
+                "chunk_id": chunk["chunk_id"],
+                "uid": uid,
+                "doi": doi,
+                "pmid": chunk.get("pmid", ""),
+                "pmcid": chunk.get("pmcid", ""),
+                "title": chunk["title"],
+                "journal": chunk.get("journal", ""),
+                "year": year,
+                "journal_quartile": quartile,
+                "evidence_level": chunk.get("evidence_level", ""),
+                "section": chunk["section"],
+                "source_type": chunk["source_type"],
+                "condition_tags": chunk.get("condition_tags", []),
+                "citation_label": f"[DOI: {doi} | {quartile} | {year}]",
+                "provenance": "published_aggregate",
+                "text": passage_text,
+            }
+            if norm_doi == HORNBY_2020_DOI:
+                entry["scope_caveat"] = HORNBY_2020_SCOPE_CAVEAT
+            results.append(entry)
             if len(results) >= k:
                 break
 
