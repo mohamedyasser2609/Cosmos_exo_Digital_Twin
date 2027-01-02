@@ -340,7 +340,15 @@ function renderPatientList() {
   const showcaseOnly = Boolean(toggleEl && toggleEl.checked);
   const q = String((searchEl && searchEl.value) || "").trim().toLowerCase();
 
+  const clinicPatients = state.patients.filter((p) => {
+    if (!p.is_clinic_patient) return false;
+    if (!q) return true;
+    const hay = `${p.patient_id} ${p.injury_level || ""} ${p.ais_grade || ""} clinic`.toLowerCase();
+    return hay.includes(q);
+  });
+
   const filtered = state.patients.filter((p) => {
+    if (p.is_clinic_patient) return false;
     if (showcaseOnly && !p.is_showcase && !q) return false;
     if (!q) return true;
     const hay = `${p.patient_id} ${p.injury_level || ""} ${p.ais_grade || ""} ${p.provenance || ""}`.toLowerCase();
@@ -362,7 +370,10 @@ function renderPatientList() {
     const isLiveDemo = Boolean(p.supports_live_stream || String(p.patient_id || "").startsWith("DEMO_LIVE_"));
     let typeTag = isSim ? "Simulated" : "Clinical";
     let tagCls = "";
-    if (p.is_demo) {
+    if (p.is_clinic_patient) {
+      typeTag = "Clinic";
+      tagCls = "tag-clinic";
+    } else if (p.is_demo) {
       typeTag = isLiveDemo ? "Live" : "Screening";
       tagCls = isLiveDemo ? "tag-live" : "tag-screening";
     }
@@ -379,12 +390,15 @@ function renderPatientList() {
     `;
   };
 
+  const clinicHtml = clinicPatients.length
+    ? `<div class="sidebar-section-divider" style="margin-top:4px;border-top:none;padding-top:0;">Clinic Patients</div>${clinicPatients.map(renderItem).join("")}<div class="sidebar-section-divider">Study &amp; Reference Charts</div>`
+    : "";
   const mainHtml = filtered.map(renderItem).join("");
   const demoHtml = demoList.length
     ? `<div class="sidebar-section-divider">Simulated Demo Patients</div>${demoList.map(renderItem).join("")}`
     : "";
 
-  listEl.innerHTML = mainHtml + demoHtml;
+  listEl.innerHTML = clinicHtml + mainHtml + demoHtml;
 
   listEl.querySelectorAll(".patient-item").forEach((el) => {
     el.addEventListener("click", () => selectPatient(el.dataset.pid));
@@ -457,6 +471,10 @@ function clearPatientView(errorMessage = "") {
 
   clearDeviceReadings();
   updateLiveStreamButtonState();
+  const logAssessBtn = document.getElementById("log-assessment-btn");
+  if (logAssessBtn) logAssessBtn.classList.add("hidden");
+  const editScreenBtn = document.getElementById("edit-screening-btn");
+  if (editScreenBtn) editScreenBtn.classList.add("hidden");
 
   setHtml("safety-alerts-box", emptyNote);
   setHtml("plan-gate-box", "");
@@ -527,6 +545,15 @@ async function selectPatient(patientId) {
       clearDeviceReadings();
     }
     updateLiveStreamButtonState();
+    const isClinic = Boolean(overview.is_clinic_patient);
+    const logAssessBtn = document.getElementById("log-assessment-btn");
+    if (logAssessBtn) logAssessBtn.classList.toggle("hidden", !isClinic);
+    const editScreenBtn = document.getElementById("edit-screening-btn");
+    if (editScreenBtn) {
+      editScreenBtn.classList.toggle("hidden", !isClinic);
+      const clLevel = overview.clearance && overview.clearance.level;
+      editScreenBtn.textContent = clLevel === "screening_incomplete" ? "Complete Screening" : "Edit Screening";
+    }
     updateHeroReadinessScore();
     loadPersonalizedForecast(requestPid);
     loadClinicalReport(true);
@@ -2177,11 +2204,186 @@ function toggleLiveStream() {
   };
 }
 
+function setupClinicModals() {
+  const openModal = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("hidden");
+  };
+  const closeModal = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  };
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+  });
+
+  const newBtn = document.getElementById("new-patient-btn");
+  if (newBtn) {
+    newBtn.addEventListener("click", () => {
+      const errEl = document.getElementById("clinic-patient-error");
+      if (errEl) errEl.classList.add("hidden");
+      openModal("clinic-patient-modal");
+    });
+  }
+
+  const logAssessBtn = document.getElementById("log-assessment-btn");
+  if (logAssessBtn) {
+    logAssessBtn.addEventListener("click", () => {
+      const errEl = document.getElementById("clinic-assessment-error");
+      if (errEl) errEl.classList.add("hidden");
+      openModal("clinic-assessment-modal");
+    });
+  }
+
+  const editScreenBtn = document.getElementById("edit-screening-btn");
+  if (editScreenBtn) {
+    editScreenBtn.addEventListener("click", () => {
+      const rowsBox = document.getElementById("clinic-screening-rows");
+      const errEl = document.getElementById("clinic-screening-error");
+      if (errEl) errEl.classList.add("hidden");
+      const catalog = (state.overview && state.overview.screening_catalog) || [];
+      if (rowsBox) {
+        rowsBox.innerHTML = catalog
+          .map(
+            (item) => `
+            <div class="screening-row">
+              <span>${esc(item.label)}</span>
+              <select class="glass-input" data-screen-key="${esc(item.key)}">
+                <option value="unknown" ${item.state === "unknown" ? "selected" : ""}>Not Assessed</option>
+                <option value="cleared" ${item.state === "cleared" ? "selected" : ""}>Cleared</option>
+                <option value="contraindicated" ${item.state === "contraindicated" ? "selected" : ""}>Contraindication</option>
+              </select>
+            </div>`
+          )
+          .join("");
+      }
+      openModal("clinic-screening-modal");
+    });
+  }
+
+  const markAllBtn = document.getElementById("mark-all-cleared-btn");
+  if (markAllBtn) {
+    markAllBtn.addEventListener("click", () => {
+      document.querySelectorAll("#clinic-screening-rows select[data-screen-key]").forEach((sel) => {
+        sel.value = "cleared";
+      });
+    });
+  }
+
+  const patientForm = document.getElementById("clinic-patient-form");
+  if (patientForm) {
+    patientForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("clinic-patient-error");
+      if (errEl) errEl.classList.add("hidden");
+      const fd = new FormData(patientForm);
+      const numOrNull = (k) => {
+        const v = String(fd.get(k) || "").trim();
+        return v === "" ? null : Number(v);
+      };
+      const baseline = {};
+      ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii", "mas_score"].forEach((k) => {
+        const val = numOrNull(k);
+        if (val !== null && Number.isFinite(val)) baseline[k] = val;
+      });
+      const payload = {
+        age: Number(fd.get("age")),
+        sex: String(fd.get("sex") || "M"),
+        injury_level: String(fd.get("injury_level") || "").trim(),
+        ais_grade: String(fd.get("ais_grade") || "C"),
+        days_post_injury: numOrNull("days_post_injury"),
+        baseline_assessment: Object.keys(baseline).length ? baseline : null,
+      };
+      try {
+        const created = await apiJson("/api/patients", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        closeModal("clinic-patient-modal");
+        patientForm.reset();
+        const pData = await apiJson("/api/patients");
+        state.patients = pData.patients || [];
+        state.demoPatients = pData.demo_patients || [];
+        await selectPatient(created.patient_id);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+        }
+      }
+    });
+  }
+
+  const assessForm = document.getElementById("clinic-assessment-form");
+  if (assessForm) {
+    assessForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.selectedId) return;
+      const errEl = document.getElementById("clinic-assessment-error");
+      if (errEl) errEl.classList.add("hidden");
+      const fd = new FormData(assessForm);
+      const payload = {};
+      const stage = String(fd.get("assessment_stage") || "").trim();
+      if (stage) payload.assessment_stage = stage;
+      ["lems", "walk_10m_speed_ms", "walk_6m_dist_m", "tug_sec", "wisci_ii", "scim_iii", "mas_score"].forEach((k) => {
+        const v = String(fd.get(k) || "").trim();
+        if (v !== "") payload[k] = Number(v);
+      });
+      try {
+        await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/assessments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        closeModal("clinic-assessment-modal");
+        assessForm.reset();
+        await selectPatient(state.selectedId);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+        }
+      }
+    });
+  }
+
+  const screenForm = document.getElementById("clinic-screening-form");
+  if (screenForm) {
+    screenForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.selectedId) return;
+      const errEl = document.getElementById("clinic-screening-error");
+      if (errEl) errEl.classList.add("hidden");
+      const screening = {};
+      document.querySelectorAll("#clinic-screening-rows select[data-screen-key]").forEach((sel) => {
+        screening[sel.getAttribute("data-screen-key")] = sel.value;
+      });
+      try {
+        await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/screening`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ screening }),
+        });
+        closeModal("clinic-screening-modal");
+        await selectPatient(state.selectedId);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+        }
+      }
+    });
+  }
+}
+
 async function boot() {
   setupThemeAndActions();
   setupDrawer();
   setupTooltip();
   setupSignoffSegmented();
+  setupClinicModals();
 
   document.getElementById("showcase-only-toggle").addEventListener("change", renderPatientList);
   document.getElementById("patient-search").addEventListener("input", renderPatientList);

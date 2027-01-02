@@ -33,3 +33,6 @@ __MACOSX/
 
 # Trained model binaries (keep locally; do not commit to git)
 models/*.joblib
+
+# Local clinician-entered overlay store (keeps exo_digital_twin.db read-only)
+data/clinic_local_entries.json

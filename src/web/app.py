@@ -71,6 +71,7 @@ from src.ui.data_access import (
     load_single_sci_patient_bundle,
     validate_single_patient_id,
 )
+from src.web import clinic_store
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -350,10 +351,39 @@ class SignOffRequest(BaseModel):
     session_id: str | None = None
 
 
+class CreateClinicPatientRequest(BaseModel):
+    age: int = Field(..., ge=14, le=105)
+    sex: str = Field(..., min_length=1, max_length=16)
+    injury_level: str = Field(..., min_length=1, max_length=12)
+    ais_grade: str = Field(..., min_length=1, max_length=4)
+    days_post_injury: int | None = Field(default=None, ge=0, le=30000)
+    notes: str = Field(default="", max_length=500)
+    baseline_assessment: dict[str, Any] | None = None
+    screening: dict[str, Any] | None = None
+
+
+class AddClinicAssessmentRequest(BaseModel):
+    assessment_stage: str | None = None
+    lems: float | None = Field(default=None, ge=0.0, le=50.0)
+    walk_10m_speed_ms: float | None = Field(default=None, ge=0.0, le=4.0)
+    walk_6m_dist_m: float | None = Field(default=None, ge=0.0, le=1000.0)
+    tug_sec: float | None = Field(default=None, ge=0.0, le=300.0)
+    wisci_ii: float | None = Field(default=None, ge=0.0, le=20.0)
+    scim_iii: float | None = Field(default=None, ge=0.0, le=100.0)
+    mas_score: float | None = Field(default=None, ge=0.0, le=4.0)
+    assistance_level: str | None = Field(default=None, max_length=120)
+    notes: str | None = Field(default=None, max_length=500)
+
+
+class UpdateClinicScreeningRequest(BaseModel):
+    screening: dict[str, Any]
+
+
 def create_app(
     *,
     db_path: Path = DEFAULT_DB_PATH,
     unity_mirror: UnityMqttMirror | None = None,
+    clinic_store_path: Path | None = None,
 ) -> FastAPI:
     """Create the FastAPI application wired to an explicit SQLite DB path (for safe test isolation)."""
     mirror = unity_mirror if unity_mirror is not None else UnityMqttMirror()
@@ -374,6 +404,7 @@ def create_app(
     )
     app.state.db_path = Path(db_path)
     app.state.unity_mirror = mirror
+    app.state.clinic_store_path = Path(clinic_store_path) if clinic_store_path is not None else None
 
     if STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -388,6 +419,9 @@ def create_app(
 
     def _db() -> Path:
         return Path(app.state.db_path)
+
+    def _cstore() -> Path:
+        return app.state.clinic_store_path if app.state.clinic_store_path is not None else clinic_store.DEFAULT_CLINIC_STORE_PATH
 
     def _require_pid(raw_pid: str) -> str:
         try:
@@ -424,16 +458,76 @@ def create_app(
                     **r,
                     "is_showcase": pid in SHOWCASE_PATIENT_LABELS,
                     "showcase_label": SHOWCASE_PATIENT_LABELS.get(pid),
+                    "is_clinic_patient": False,
                 }
             )
+        clinic_rows = clinic_store.list_clinic_patients(store_path=_cstore())
+        all_patients = [*clinic_rows, *enriched]
         screening_demos = [
             {**d, "supports_live_stream": False, "demo_category": "screening"}
             for d in list_screening_demo_patients()
         ]
         return {
-            "count": len(enriched),
-            "patients": enriched,
+            "count": len(all_patients),
+            "patients": all_patients,
+            "clinic_patients": clinic_rows,
             "demo_patients": [*screening_demos, *_list_live_demo_patients()],
+        }
+
+    @app.post("/api/patients")
+    def post_create_clinic_patient(body: CreateClinicPatientRequest) -> dict[str, Any]:
+        try:
+            pid = clinic_store.create_clinic_patient(
+                profile_data=body.model_dump(exclude={"baseline_assessment", "screening"}),
+                baseline_assessment=body.baseline_assessment,
+                screening=body.screening,
+                store_path=_cstore(),
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return get_patient_overview(pid)
+
+    @app.post("/api/patients/{patient_id}/assessments")
+    def post_clinic_assessment(patient_id: str, body: AddClinicAssessmentRequest) -> dict[str, Any]:
+        pid = _require_pid(patient_id)
+        try:
+            clinic_store.add_clinic_assessment(
+                pid,
+                body.model_dump(exclude_none=True),
+                store_path=_cstore(),
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return get_patient_overview(pid)
+
+    @app.post("/api/patients/{patient_id}/screening")
+    def post_clinic_screening(patient_id: str, body: UpdateClinicScreeningRequest) -> dict[str, Any]:
+        pid = _require_pid(patient_id)
+        try:
+            clinic_store.update_clinic_screening(
+                pid,
+                body.screening,
+                store_path=_cstore(),
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        overview = get_patient_overview(pid)
+        return {
+            "patient_id": pid,
+            "clearance": overview["clearance"],
+            "is_safe_for_exoskeleton": overview["is_safe_for_exoskeleton"],
+            "alerts": overview["alerts"],
+            "plan_gate": overview["plan_gate"],
+            "screening_catalog": overview.get("screening_catalog", []),
+            "overview": overview,
         }
 
     @app.get("/api/patients/{patient_id}/overview")
@@ -442,6 +536,17 @@ def create_app(
         live_bundle = _build_live_demo_bundle(pid)
         if live_bundle is not None:
             bundle = live_bundle
+        elif clinic_store.is_clinic_patient_id(pid):
+            try:
+                bundle = clinic_store.get_clinic_patient_bundle(
+                    pid,
+                    store_path=_cstore(),
+                    limits_path=DEFAULT_LIMITS_PATH,
+                )
+            except KeyError as exc:
+                raise HTTPException(status_code=404, detail=str(exc)) from exc
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
         else:
             try:
                 bundle = load_single_sci_patient_bundle(pid, db_path=_db())
@@ -454,26 +559,28 @@ def create_app(
         patient_device_data = _build_patient_device_payload(bundle)
 
         ai2_forecast: dict[str, Any] = {}
-        if not bundle.get("is_demo"):
+        if not bundle.get("is_demo") and not bundle.get("is_clinic_patient"):
             try:
                 ai2_forecast = A2Service(A2DataLoader(_db())).prototype_prediction_outputs(pid)
             except Exception:
                 ai2_forecast = {}
 
-        a2_context: dict[str, Any] = {}
-        try:
-            a2_context = analyze_patient_context(
-                bundle["profile"],
-                bundle["assessments"],
-                forecast_summary=ai2_forecast or None,
-            )
-        except Exception:
-            a2_context = {}
+        a2_context: dict[str, Any] = bundle.get("a2_context") or {}
+        if not a2_context:
+            try:
+                a2_context = analyze_patient_context(
+                    bundle["profile"],
+                    bundle["assessments"],
+                    forecast_summary=ai2_forecast or None,
+                )
+            except Exception:
+                a2_context = {}
 
         # Overall traffic-light clearance derived strictly from safety_rules.py
         clearance = bundle.get("clearance")
+        alerts = bundle["alerts"]
+        is_safe = not any(bool(a.get("blocks_exoskeleton")) for a in alerts)
         if not clearance:
-            alerts = bundle["alerts"]
             if any(a.get("blocks_exoskeleton") and a.get("id") != "SCREENING_INCOMPLETE" for a in alerts):
                 clearance = {"level": "hold", "label": "CLINICAL HOLD · EXO BLOCKED"}
             elif any(a.get("id") == "SCREENING_INCOMPLETE" for a in alerts):
@@ -486,6 +593,7 @@ def create_app(
         return {
             **bundle,
             "clearance": clearance,
+            "is_safe_for_exoskeleton": is_safe,
             "mcid_deltas": mcid,
             "ai2_forecast": ai2_forecast,
             "a2_context": a2_context,
@@ -500,11 +608,40 @@ def create_app(
     ) -> dict[str, Any]:
         """
         Deterministic, Qwen-independent patient-local speed forecast (Track 6 core).
-        Returns explicit unavailable contract (`no_validated_measured_model`) for measured EXOSTIM_* patients,
-        and an experimental simulated-only local trend projection (`contextual=False`) for SIM_* patients
-        with >= 6 eligible longitudinal visits.
+        Returns explicit unavailable contract (`no_validated_measured_model`) for measured EXOSTIM_*
+        and clinician-entered CLINIC_* patients, and an experimental simulated-only local trend
+        projection (`contextual=False`) for SIM_* patients with >= 6 eligible longitudinal visits.
         """
         pid = _require_pid(patient_id)
+        if clinic_store.is_clinic_patient_id(pid):
+            try:
+                clinic_store.get_clinic_patient_bundle(pid, store_path=_cstore())
+            except KeyError as exc:
+                raise HTTPException(status_code=404, detail=str(exc)) from exc
+            return {
+                "patient_id": pid,
+                "policy": "deterministic_local_trend_only",
+                "contextual": False,
+                "llm_driven": False,
+                "clinically_validated": False,
+                "simulated_only": False,
+                "status": "unavailable",
+                "reason_code": "no_validated_measured_model",
+                "forecast": {
+                    "patient_id": pid,
+                    "target_metric": "mean_speed_ms",
+                    "unit": "m/s",
+                    "horizon_visits": 1,
+                    "status": "unavailable",
+                    "reason_code": "no_validated_measured_model",
+                    "predicted_mean": None,
+                    "ci_lower_80": None,
+                    "ci_upper_80": None,
+                    "input_provenance": "clinician_entered",
+                    "provenance": "calculated",
+                },
+                "requires_clinician_signoff": True,
+            }
         repo = PatientIsolatedRepository(db_path=_db())
         try:
             profile = repo.get_patient(pid)
@@ -543,6 +680,11 @@ def create_app(
         live_bundle = _build_live_demo_bundle(pid)
         if live_bundle is not None:
             return live_bundle
+        if clinic_store.is_clinic_patient_id(pid):
+            try:
+                return clinic_store.get_clinic_patient_bundle(pid, store_path=_cstore(), limits_path=DEFAULT_LIMITS_PATH)
+            except (KeyError, ValueError):
+                return None
         try:
             bundle = load_single_sci_patient_bundle(pid, db_path=_db())
         except (KeyError, ValueError):
@@ -651,6 +793,7 @@ def create_app(
         )
 
     @app.post("/api/patients/{patient_id}/copilot")
+    @app.post("/api/patients/{patient_id}/ask")
     def post_patient_copilot(patient_id: str, body: CopilotQuestionRequest) -> dict[str, Any]:
         pid = _require_pid(patient_id)
         demo_bundle = _get_demo_bundle(pid)
@@ -682,6 +825,31 @@ def create_app(
     @app.post("/api/patients/{patient_id}/signoff")
     def post_patient_signoff(patient_id: str, body: SignOffRequest) -> dict[str, Any]:
         pid = _require_pid(patient_id)
+        if clinic_store.is_clinic_patient_id(pid):
+            report_id = f"REP_{pid}_{uuid.uuid4().hex[:8].upper()}"
+            created_at = datetime.now(timezone.utc).isoformat()
+            row = {
+                "report_id": report_id,
+                "patient_id": pid,
+                "session_id": body.session_id,
+                "created_at": created_at,
+                "summary_text": body.summary_text,
+                "recommended_plan": body.recommended_plan,
+                "clinician_status": body.clinician_status,
+                "clinician_notes": body.clinician_notes,
+            }
+            try:
+                clinic_store.add_clinic_signoff(pid, row, store_path=_cstore())
+            except KeyError as exc:
+                raise HTTPException(status_code=404, detail=str(exc)) from exc
+            return {
+                "report_id": report_id,
+                "patient_id": pid,
+                "created_at": created_at,
+                "recommended_plan": body.recommended_plan,
+                "clinician_status": body.clinician_status,
+                "clinician_notes": body.clinician_notes,
+            }
         db_file = _db()
         con = sqlite3.connect(db_file)
         try:
