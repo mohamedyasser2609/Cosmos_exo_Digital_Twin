@@ -1,6 +1,7 @@
 /* Cosmos Bionics · Integrated Glassmorphism Cockpit (100% Offline, N=1 Isolated, Honest Device Guardrails) */
 
 const state = {
+  lang: "en",
   patients: [],
   demoPatients: [],
   selectedId: null,
@@ -26,6 +27,133 @@ const state = {
 
 const NO_DEVICE_MSG = "No device data recorded for this patient";
 const INSUFFICIENT_DATA_MSG = "Not enough data";
+
+const I18N = {
+  en: {
+    nav_overview: "Overview",
+    nav_scales: "All 6 Scales & Visits",
+    nav_gait: "Joint Motors & Gait",
+    nav_evidence: "Evidence & Q&A",
+    nav_signoff: "Sign-Off Log",
+    patient_charts: "Patient Charts",
+    new_patient: "+ New Patient",
+    featured_cases: "Featured Clinical Cases (4)",
+    clinic_patients: "Clinic Patients",
+    study_charts: "Study & Reference Charts",
+    demo_patients: "Simulated Demo Patients",
+    print_sheet: "Print Sheet",
+    log_assessment: "+ Log Assessment",
+    complete_screening: "Complete Screening",
+    edit_screening: "Edit Screening",
+    mark_all_cleared: "Mark All 10 Cleared",
+    live_stream: "Live Stream",
+    stop_live: "Stop Live",
+    cached_btn: "Cached",
+    refresh_ai: "Refresh AI",
+    clearance_clear: "Ready for Exoskeleton",
+    clearance_hold: "Exoskeleton on Hold",
+    clearance_caution: "Proceed with Precautions",
+    clearance_incomplete: "Screening incomplete, exo not cleared",
+    screening_items: {
+      bone_density_fracture: "Bone density and fracture history",
+      cardiovascular_dvt: "Cardiovascular and DVT status",
+      pressure_sores: "Pressure sores / skin integrity at cuff sites",
+      range_of_motion: "Hip/knee/ankle range of motion",
+      autonomic_dysreflexia: "Autonomic dysreflexia status",
+      blood_pressure_drop_on_standing: "Blood pressure drop on standing (orthostatic)",
+      arm_shoulder_strength: "Arm and shoulder strength for crutch support",
+      shoulder_wrist_pain: "Shoulder or wrist pain",
+      trunk_standing_balance: "Trunk and standing balance",
+      fall_risk: "Fall risk",
+    },
+  },
+  ar: {
+    nav_overview: "نظرة عامة",
+    nav_scales: "المقاييس والزيارات",
+    nav_gait: "محركات المفاصل والمشي",
+    nav_evidence: "الأدلة العلمية والأسئلة",
+    nav_signoff: "سجل الاعتماد",
+    patient_charts: "ملفات المرضى",
+    new_patient: "+ مريض جديد",
+    featured_cases: "الحالات السريرية (4)",
+    clinic_patients: "مرضى العيادة",
+    study_charts: "سجلات الدراسة والمرجع",
+    demo_patients: "حالات المحاكاة التجريبية",
+    print_sheet: "طباعة التقرير",
+    log_assessment: "+ تسجيل تقييم",
+    complete_screening: "إكمال الفحص السريري",
+    edit_screening: "تعديل الفحص السريري",
+    mark_all_cleared: "تحديد الكل سليم (10/10)",
+    live_stream: "بث مباشر",
+    stop_live: "إيقاف البث",
+    cached_btn: "نسخة محفوظة",
+    refresh_ai: "تحديث التحليل",
+    clearance_clear: "مصرح باستخدام الهيكل الخارجي",
+    clearance_hold: "إيقاف سريري — الهيكل الخارجي محظور",
+    clearance_caution: "المتابعة مع احتياطات سريرية",
+    clearance_incomplete: "الفحص السريري غير مكتمل — غير مصرح بالهيكل الخارجي",
+    screening_items: {
+      bone_density_fracture: "كثافة العظام وتاريخ الكسور (BMD)",
+      cardiovascular_dvt: "حالة القلب والأوعية والجلطات الوريدية (DVT)",
+      pressure_sores: "قرح الضغط وسلامة الجلد تحت الأربطة",
+      range_of_motion: "المدى الحركي للورك والركبة والكاحل (ROM)",
+      autonomic_dysreflexia: "حالة خلل المنعكسات اللاإرادي (AD)",
+      blood_pressure_drop_on_standing: "هبوط ضغط الدم الانتصابي عند الوقوف",
+      arm_shoulder_strength: "قوة الذراعين والكتفين لتحمل العكازات",
+      shoulder_wrist_pain: "ألم الكتف أو المعصم",
+      trunk_standing_balance: "توازن الجذع والوقوف",
+      fall_risk: "تقييم خطر السقوط",
+    },
+  },
+};
+
+function t(key) {
+  const dict = I18N[state.lang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+}
+
+function applyLanguage(lang, { reloadReport = false } = {}) {
+  state.lang = lang === "ar" ? "ar" : "en";
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = state.lang;
+  }
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem("cosmos_ui_lang", state.lang);
+    }
+  } catch (_err) {
+    // Ignore storage restriction
+  }
+  const langBtn = document.getElementById("lang-toggle-btn");
+  if (langBtn) langBtn.textContent = state.lang === "ar" ? "EN" : "عربي";
+
+  if (typeof document !== "undefined" && document.querySelectorAll) {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (k) el.textContent = t(k);
+    });
+  }
+  const liveBtn = document.getElementById("live-stream-btn");
+  if (liveBtn) liveBtn.textContent = state.liveSource ? t("stop_live") : t("live_stream");
+  const cachedBtn = document.getElementById("run-cached-report-btn");
+  if (cachedBtn && !state.isSynthesizing) cachedBtn.textContent = t("cached_btn");
+  const refreshBtn = document.getElementById("run-live-report-btn");
+  if (refreshBtn && !state.isSynthesizing) refreshBtn.textContent = t("refresh_ai");
+
+  if (state.patients.length || state.demoPatients.length) renderPatientList();
+  if (state.overview) {
+    renderHeroAndMetrics();
+    const editScreenBtn = document.getElementById("edit-screening-btn");
+    if (editScreenBtn) {
+      const clLevel = state.overview.clearance && state.overview.clearance.level;
+      editScreenBtn.textContent = clLevel === "screening_incomplete" ? t("complete_screening") : t("edit_screening");
+    }
+    if (reloadReport && state.selectedId) {
+      loadClinicalReport(true);
+    }
+  }
+}
 
 function isScenarioPreviewBlocked(patientId) {
   const pid = String(patientId || "").trim().toUpperCase();
@@ -391,11 +519,11 @@ function renderPatientList() {
   };
 
   const clinicHtml = clinicPatients.length
-    ? `<div class="sidebar-section-divider" style="margin-top:4px;border-top:none;padding-top:0;">Clinic Patients</div>${clinicPatients.map(renderItem).join("")}<div class="sidebar-section-divider">Study &amp; Reference Charts</div>`
+    ? `<div class="sidebar-section-divider" style="margin-top:4px;border-top:none;padding-top:0;">${esc(t("clinic_patients"))}</div>${clinicPatients.map(renderItem).join("")}<div class="sidebar-section-divider">${esc(t("study_charts"))}</div>`
     : "";
   const mainHtml = filtered.map(renderItem).join("");
   const demoHtml = demoList.length
-    ? `<div class="sidebar-section-divider">Simulated Demo Patients</div>${demoList.map(renderItem).join("")}`
+    ? `<div class="sidebar-section-divider">${esc(t("demo_patients"))}</div>${demoList.map(renderItem).join("")}`
     : "";
 
   listEl.innerHTML = clinicHtml + mainHtml + demoHtml;
@@ -591,12 +719,12 @@ function renderHeroAndMetrics() {
   clEl.className = `clearance-badge clearance-${cl.level}`;
   document.getElementById("hero-clearance-text").textContent =
     cl.level === "hold"
-      ? "Exoskeleton on Hold"
+      ? t("clearance_hold")
       : cl.level === "screening_incomplete"
-      ? cl.label || "Screening incomplete, exo not cleared"
+      ? (state.lang === "ar" ? t("clearance_incomplete") : cl.label || t("clearance_incomplete"))
       : cl.level === "caution"
-      ? "Proceed with Precautions"
-      : "Ready for Exoskeleton";
+      ? t("clearance_caution")
+      : t("clearance_clear");
 
   const assessments = ov.assessments || [];
   const latest = assessments[assessments.length - 1] || {};
@@ -1524,10 +1652,14 @@ async function loadClinicalReport(useCache = true) {
 
   body.innerHTML = `<div class="muted-state">${useCache ? `Loading clinical brief for ${esc(requestPid)}...` : `Synthesizing live Qwen2.5 brief for ${esc(requestPid)}...`}</div>`;
   try {
-    const res = await apiJson(`/api/patients/${encodeURIComponent(requestPid)}/report`, {
+    const reportUrl =
+      state.lang === "ar"
+        ? `/api/patients/${encodeURIComponent(requestPid)}/report?lang=ar`
+        : `/api/patients/${encodeURIComponent(requestPid)}/report`;
+    const res = await apiJson(reportUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ use_cache: useCache }),
+      body: JSON.stringify(state.lang === "ar" ? { use_cache: useCache, lang: "ar" } : { use_cache: useCache }),
     });
     if (state.selectedId !== requestPid) return;
     renderStructuredAi5Brief(res.report_markdown);
@@ -1562,8 +1694,8 @@ async function loadClinicalReport(useCache = true) {
         b.disabled = false;
         if (b.removeAttribute) b.removeAttribute("aria-busy");
       });
-      if (cachedBtn) cachedBtn.textContent = "Cached";
-      if (liveBtn) liveBtn.textContent = "Refresh AI";
+      if (cachedBtn) cachedBtn.textContent = t("cached_btn");
+      if (liveBtn) liveBtn.textContent = t("refresh_ai");
       updateSignalOrbState();
     }
   }
@@ -1952,7 +2084,7 @@ async function runQaCopilot() {
     const res = await apiJson(`/api/patients/${encodeURIComponent(state.selectedId)}/copilot`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q, use_cache: true }),
+      body: JSON.stringify({ question: q, use_cache: true, lang: state.lang }),
     });
     const txt = String(res.answer_markdown || res.report_markdown || "");
     box.innerHTML = txt.split("\n").map((l) => (l.startsWith("### ") ? `<h4 style="margin:8px 0 4px;color:var(--accent-orange)">${esc(l.slice(4))}</h4>` : `<div>${esc(l)}</div>`)).join("");
@@ -2243,16 +2375,17 @@ function setupClinicModals() {
       const errEl = document.getElementById("clinic-screening-error");
       if (errEl) errEl.classList.add("hidden");
       const catalog = (state.overview && state.overview.screening_catalog) || [];
+      const itemLabels = (I18N[state.lang] && I18N[state.lang].screening_items) || I18N.en.screening_items;
       if (rowsBox) {
         rowsBox.innerHTML = catalog
           .map(
             (item) => `
             <div class="screening-row">
-              <span>${esc(item.label)}</span>
+              <span>${esc(itemLabels[item.key] || item.label)}</span>
               <select class="glass-input" data-screen-key="${esc(item.key)}">
-                <option value="unknown" ${item.state === "unknown" ? "selected" : ""}>Not Assessed</option>
-                <option value="cleared" ${item.state === "cleared" ? "selected" : ""}>Cleared</option>
-                <option value="contraindicated" ${item.state === "contraindicated" ? "selected" : ""}>Contraindication</option>
+                <option value="unknown" ${item.state === "unknown" ? "selected" : ""}>${state.lang === "ar" ? "غير مُقيَّم" : "Not Assessed"}</option>
+                <option value="cleared" ${item.state === "cleared" ? "selected" : ""}>${state.lang === "ar" ? "سليم / مصرح" : "Cleared"}</option>
+                <option value="contraindicated" ${item.state === "contraindicated" ? "selected" : ""}>${state.lang === "ar" ? "مانع استخدام" : "Contraindication"}</option>
               </select>
             </div>`
           )
@@ -2378,12 +2511,31 @@ function setupClinicModals() {
   }
 }
 
+function setupLanguageToggle() {
+  let saved = "en";
+  try {
+    if (typeof localStorage !== "undefined") {
+      saved = localStorage.getItem("cosmos_ui_lang") || "en";
+    }
+  } catch (_err) {
+    saved = "en";
+  }
+  applyLanguage(saved, { reloadReport: false });
+  const btn = document.getElementById("lang-toggle-btn");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      applyLanguage(state.lang === "ar" ? "en" : "ar", { reloadReport: true });
+    });
+  }
+}
+
 async function boot() {
   setupThemeAndActions();
   setupDrawer();
   setupTooltip();
   setupSignoffSegmented();
   setupClinicModals();
+  setupLanguageToggle();
 
   document.getElementById("showcase-only-toggle").addEventListener("change", renderPatientList);
   document.getElementById("patient-search").addEventListener("input", renderPatientList);

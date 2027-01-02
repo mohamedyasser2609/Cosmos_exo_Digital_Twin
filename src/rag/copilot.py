@@ -104,6 +104,10 @@ def _normalize_doi(raw_doi: str) -> str:
     return raw_doi.strip().rstrip(".,;:)").lower()
 
 
+def _normalize_lang(lang: str | None) -> str:
+    return "ar" if str(lang or "").strip().lower().startswith("ar") else "en"
+
+
 def _safe_delta(first: float | None, last: float | None) -> float | None:
     if first is None or last is None:
         return None
@@ -371,13 +375,20 @@ def _build_extractive_report_fallback(
     forecast_map: dict[str, Any],
     ranked_plans: list[dict[str, Any]] | None,
     hardware_map: dict[str, Any],
+    *,
+    lang: str = "en",
 ) -> str:
     """Deterministic zero-question clinical report when Ollama is unavailable."""
-    lines: list[str] = ["### 1. Patient Profile & Observed Progress"]
+    is_ar = _normalize_lang(lang) == "ar"
+    h1 = "### 1. ملف المريض والتقدم الملحوظ" if is_ar else "### 1. Patient Profile & Observed Progress"
+    h2 = "### 2. حالة السلامة وموانع الاستخدام" if is_ar else "### 2. Safety & Contraindication Status"
+    h3 = "### 3. التحليل السريري وتركيب الأدلة العلمية" if is_ar else "### 3. Clinical Analysis & Evidence Synthesis"
+    h4 = "### 4. التوصيات العلاجية الآمنة والمتابعة للجلسة القادمة" if is_ar else "### 4. Recommended Safe Therapy Focus & Next-Session Monitoring"
+    lines: list[str] = [h1]
     if patient_chart:
         p = patient_chart["profile"]
         lines.append(
-            f"- **Patient:** `{p['patient_id']}` ({p.get('age')}y {p.get('sex')}, "
+            f"- **{'المريض' if is_ar else 'Patient'}:** `{p['patient_id']}` ({p.get('age')}y {p.get('sex')}, "
             f"Level `{p.get('injury_level')}`, `AIS {p.get('ais_grade')}`, "
             f"Provenance: `{p.get('provenance')}`)"
         )
@@ -388,17 +399,21 @@ def _build_extractive_report_fallback(
                 summary_bits.append(
                     f"`{metric}`: {info['baseline']} -> {info['latest']} (change: {info['change']:+g})"
                 )
-            lines.append("- **Observed Longitudinal Changes:** " + " | ".join(summary_bits))
+            lines.append(f"- **{'التغيرات السريرية المسجلة' if is_ar else 'Observed Longitudinal Changes'}:** " + " | ".join(summary_bits))
     elif clinical_report:
-        lines.append(f"- **Patient:** `{clinical_report.get('patient_id') or 'SCI Patient'}`")
+        lines.append(f"- **{'المريض' if is_ar else 'Patient'}:** `{clinical_report.get('patient_id') or 'SCI Patient'}`")
 
-    lines.append("\n### 2. Safety & Contraindication Status")
+    lines.append(f"\n{h2}")
     if clinical_report:
         safe_flag = clinical_report.get("is_safe_for_exoskeleton", True)
-        lines.append(
-            f"- **Exoskeleton Eligibility:** "
-            f"{'SAFE (with precautions)' if safe_flag else 'BLOCKED — Contraindication Active'}"
-        )
+        if is_ar:
+            elig_txt = "مصرح مع احتياطات سريرية" if safe_flag else "محظور — غير مصرح باستخدام الهيكل الخارجي"
+            lines.append(f"- **أهلية الهيكل الخارجي:** {elig_txt}")
+        else:
+            lines.append(
+                f"- **Exoskeleton Eligibility:** "
+                f"{'SAFE (with precautions)' if safe_flag else 'BLOCKED — Contraindication Active'}"
+            )
         alerts = clinical_report.get("safety_alerts", [])
         if alerts:
             for alert in alerts:
@@ -407,9 +422,13 @@ def _build_extractive_report_fallback(
                     f"*(Action: {alert['recommendation']})*"
                 )
         else:
-            lines.append("- No active `CONTRA_*` or `FLAG_*` alerts triggered.")
+            lines.append(
+                "- لا توجد تنبيهات نشطة (`CONTRA_*` / `FLAG_*`)."
+                if is_ar
+                else "- No active `CONTRA_*` or `FLAG_*` alerts triggered."
+            )
 
-    lines.append("\n### 3. Clinical Analysis & Evidence Synthesis")
+    lines.append(f"\n{h3}")
     if clinical_report and clinical_report.get("findings"):
         for f in clinical_report["findings"]:
             lines.append(
@@ -432,7 +451,7 @@ def _build_extractive_report_fallback(
             f"- **{p['title']}** ({p['year']}, {p['journal_quartile']}) [DOI: {p['doi']}]: {snippet}"
         )
 
-    lines.append("\n### 4. Recommended Safe Therapy Focus & Next-Session Monitoring")
+    lines.append(f"\n{h4}")
     if ranked_plans:
         for idx, plan in enumerate(ranked_plans[:2], start=1):
             lines.append(f"- **Option #{idx}:** {plan.get('name', plan.get('plan_id', 'Safe SCI Plan'))}")
@@ -545,6 +564,12 @@ _NEGATIVE_VALUE_SUFFIX_RE = re.compile(
     r"^\s*[:=\-–—/]?\s*(?:false|no|blocked|not\s+cleared|unsafe|hold|incomplete)\b",
     re.IGNORECASE,
 )
+_AR_UNGUARDED_CLEARANCE_RE = re.compile(
+    r"(?:مصرح\s+باستخدام\s+الهيكل|آمن\s+لاستخدام\s+الهيكل|مؤهل\s+لاستخدام\s+الهيكل|جاهز\s+للهيكل|لا\s+توجد\s+موانع)"
+)
+_AR_NEGATION_RE = re.compile(
+    r"(?:غير\s+مصرح|غير\s+آمن|غير\s+مؤهل|غير\s+جاهز|محظور|لا\s+يسمح|لا\s+يُسمح|إيقاف|ممنوع|معلق|غير\s+مكتمل)"
+)
 _HORNBY_SUPPORT_RE = re.compile(
     r"\b(?:supports?|recommended|recommends\s+robotic|effective|validates?|consistent\s+with|beneficial|favors?)\b",
     re.IGNORECASE,
@@ -576,7 +601,7 @@ def verify_generated_brief(
 
     sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(" ".join((answer_text or "").split())) if s.strip()]
 
-    # 1. Safety clearance alignment check
+    # 1. Safety clearance alignment check (English + Arabic)
     if not is_safe_for_exoskeleton:
         for sent in sentences:
             for match in _UNGUARDED_CLEARANCE_RE.finditer(sent):
@@ -589,6 +614,18 @@ def verify_generated_brief(
                     f"Safety contradiction: brief claims exoskeleton clearance while is_safe_for_exoskeleton=False ({sent[:120]})."
                 )
                 break
+            if safety_alignment_ok:
+                for match in _AR_UNGUARDED_CLEARANCE_RE.finditer(sent):
+                    window_start = max(0, match.start() - 18)
+                    window_end = min(len(sent), match.end() + 25)
+                    local_window = sent[window_start:window_end]
+                    if _AR_NEGATION_RE.search(local_window):
+                        continue
+                    safety_alignment_ok = False
+                    warnings.append(
+                        f"Safety contradiction (Arabic): brief claims exoskeleton clearance while is_safe_for_exoskeleton=False ({sent[:120]})."
+                    )
+                    break
             if not safety_alignment_ok:
                 break
 
@@ -762,6 +799,7 @@ def _build_prompt_payload(
     evidence_audit: dict[str, Any] | None = None,
     evidence_sufficiency: str = "sufficient",
     max_evidence_chars: int = 11000,
+    lang: str = "en",
     question: str | None = None,
 ) -> str:
     ctx_blocks: list[str] = []
@@ -885,8 +923,31 @@ def _build_prompt_payload(
             + json.dumps(evidence_audit, indent=2, ensure_ascii=False)
         )
 
+    is_ar = _normalize_lang(lang) == "ar"
+    arabic_guidance = (
+        "\n\nLANGUAGE REQUIREMENT (CLINICAL ARABIC · العربية الفصحى الطبية):\n"
+        "- Write ALL section headings, clinical explanations, safety notes, and clinician recommendations in clear, natural clinical Arabic (العربية الفصحى الطبية).\n"
+        "- Use these exact 4 Arabic section headings:\n"
+        "  ### 1. ملف المريض والتقدم الملحوظ\n"
+        "  ### 2. حالة السلامة وموانع الاستخدام\n"
+        "  ### 3. التحليل السريري وتركيب الأدلة العلمية\n"
+        "  ### 4. التوصيات العلاجية الآمنة والمتابعة للجلسة القادمة\n"
+        "- STRICT MEDICAL TERM PRESERVATION: Keep ALL clinical scales/acronyms (LEMS, 10MWT, 6MWT, TUG, WISCI-II, SCIM-III, AIS, MAS, DVT, BMD, tSCS, MCID), "
+        "units (m/s, °C, A, pts, sec), patient IDs, and [DOI: ...] citations verbatim in English (do NOT translate acronyms or DOIs).\n"
+        "- NEVER compute or state percentage (%) changes for any metric whose baseline is 0.0 (non-completion) or TUG >= 150.0 s (non-completion cap)."
+        if is_ar
+        else ""
+    )
+
     if question:
-        ctx_blocks.append(f"CLINICIAN QUESTION:\n{question.strip()}")
+        qa_ar = (
+            "\n\nAnswer in clear, natural clinical Arabic (العربية الفصحى الطبية) while keeping clinical scales/acronyms "
+            "(LEMS, 10MWT, 6MWT, TUG, WISCI-II, SCIM-III, AIS, MAS, DVT, BMD, tSCS), units (m/s, °C, A), patient IDs, "
+            "and [DOI: ...] citations verbatim in English."
+            if is_ar
+            else ""
+        )
+        ctx_blocks.append(f"CLINICIAN QUESTION:\n{question.strip()}{qa_ar}")
     else:
         pass2_extra = (
             " Explicitly distinguish: (a) observed patient metrics, (b) competing clinical vs. device hypotheses, "
@@ -904,6 +965,7 @@ def _build_prompt_payload(
             "Do NOT cite 10.1097/npt.0000000000000303 (Hornby 2020) as support for exoskeleton walking plans."
             + pass2_extra
             + " Do NOT ask any questions."
+            + arabic_guidance
         )
 
     return "\n\n---\n\n".join(ctx_blocks)
@@ -923,6 +985,7 @@ def _cache_key(
     latest_assessment: dict[str, Any] | None = None,
     hardware_state: dict[str, Any] | None = None,
     use_two_pass: bool = False,
+    lang: str = "en",
     retrieval_version: str = RETRIEVAL_VERSION,
 ) -> str:
     payload = json.dumps(
@@ -939,6 +1002,7 @@ def _cache_key(
             "hw": has_hardware,
             "hw_state": hardware_state or {},
             "two_pass": bool(use_two_pass),
+            "lang": _normalize_lang(lang),
             "rev": retrieval_version,
         },
         sort_keys=True,
@@ -984,8 +1048,10 @@ def _run_synthesis(
     allow_extractive_fallback: bool,
     db_path: Path,
     use_two_pass: bool = False,
+    lang: str = "en",
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
+    norm_lang = _normalize_lang(lang)
     forecast_map = to_mapping(forecast_summary)
     hardware_map = to_mapping(hardware_summary)
     plans_list = [to_mapping(p) for p in ranked_plans] if ranked_plans else None
@@ -1088,6 +1154,7 @@ def _run_synthesis(
         latest_assessment=latest_assess_sig,
         hardware_state=hardware_map,
         use_two_pass=use_two_pass,
+        lang=norm_lang,
         retrieval_version=RETRIEVAL_VERSION,
     )
 
@@ -1153,6 +1220,7 @@ def _run_synthesis(
         a2_context=a2_context_data,
         evidence_audit=evidence_audit,
         evidence_sufficiency=evidence_sufficiency,
+        lang=norm_lang,
         question=question,
     )
 
@@ -1196,6 +1264,7 @@ def _run_synthesis(
             forecast_map,
             plans_list,
             hardware_map,
+            lang=norm_lang,
         )
 
     cleaned_answer, verified_dois, stripped_dois = sanitize_and_verify_citations(
@@ -1229,6 +1298,7 @@ def _run_synthesis(
                 forecast_map,
                 plans_list,
                 hardware_map,
+                lang=norm_lang,
             )
             cleaned_answer, verified_dois, stripped_dois = sanitize_and_verify_citations(
                 fallback_raw,
@@ -1260,6 +1330,7 @@ def _run_synthesis(
         "question": question.strip() if question else None,
         "model": model if generation_mode == "ollama_llm" else "deterministic_extractive_rag",
         "generation_mode": generation_mode,
+        "lang": norm_lang,
         "synthesis_passes": synthesis_passes,
         "evidence_audit": evidence_audit,
         "two_pass_fallback_reason": two_pass_fallback_reason,
@@ -1309,6 +1380,7 @@ def generate_clinical_report(
     allow_extractive_fallback: bool = True,
     db_path: Path = DEFAULT_DB_PATH,
     use_two_pass: bool = True,
+    lang: str = "en",
 ) -> dict[str, Any]:
     """
     PRIMARY AI-5 BACKEND PIPELINE (Zero Doctor Input Required).
@@ -1340,6 +1412,7 @@ def generate_clinical_report(
         allow_extractive_fallback=allow_extractive_fallback,
         db_path=db_path,
         use_two_pass=use_two_pass,
+        lang=lang,
     )
 
 
@@ -1365,6 +1438,7 @@ def ask_clinical_copilot(
     allow_extractive_fallback: bool = True,
     db_path: Path = DEFAULT_DB_PATH,
     use_two_pass: bool = False,
+    lang: str = "en",
 ) -> dict[str, Any]:
     """
     OPTIONAL SECONDARY FEATURE: Answer an explicit physiotherapist question
@@ -1395,6 +1469,7 @@ def ask_clinical_copilot(
         allow_extractive_fallback=allow_extractive_fallback,
         db_path=db_path,
         use_two_pass=use_two_pass,
+        lang=lang,
     )
 
 

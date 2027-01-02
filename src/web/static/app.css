@@ -634,6 +634,37 @@ svg text {
   margin-top: 14px;
 }
 
+/* ---------- Clinical Arabic RTL Polish (100% Offline System Fonts) ---------- */
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+[dir="rtl"] .feature-chart-stage,
+[dir="rtl"] canvas,
+[dir="rtl"] svg,
+[dir="rtl"] .ring-gauges-row,
+[dir="rtl"] .metric-val,
+[dir="rtl"] .score-big-num,
+[dir="rtl"] .patient-item-id,
+[dir="rtl"] #hero-patient-id,
+[dir="rtl"] .citation-chip {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .ai5-sec-card,
+[dir="rtl"] .precaution-card,
+[dir="rtl"] .clinic-modal {
+  text-align: right;
+}
+
+[dir="rtl"] .ai5-checklist,
+[dir="rtl"] .context-summary-list {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
 .patient-item-meta {
   font-size: 12px;
   color: var(--text-secondary);

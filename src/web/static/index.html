@@ -34,39 +34,39 @@
 
       <nav class="nura-nav" aria-label="Clinical sections">
         <button type="button" class="nura-nav-item active" id="nav-overview-btn">
-          <span>Overview</span>
+          <span data-i18n="nav_overview">Overview</span>
           <span class="nav-arrow">&bull;</span>
         </button>
         <button type="button" class="nura-nav-item" data-open-drawer="assessments">
-          <span>All 6 Scales &amp; Visits</span>
+          <span data-i18n="nav_scales">All 6 Scales &amp; Visits</span>
           <span class="nav-arrow">&rarr;</span>
         </button>
         <button type="button" class="nura-nav-item" data-open-drawer="gait">
-          <span>Joint Motors &amp; Gait</span>
+          <span data-i18n="nav_gait">Joint Motors &amp; Gait</span>
           <span class="nav-arrow">&rarr;</span>
         </button>
         <button type="button" class="nura-nav-item" data-open-drawer="evidence">
-          <span>Evidence &amp; Q&amp;A</span>
+          <span data-i18n="nav_evidence">Evidence &amp; Q&amp;A</span>
           <span class="nav-arrow">&rarr;</span>
         </button>
         <button type="button" class="nura-nav-item" data-open-drawer="history">
-          <span>Sign-Off Log</span>
+          <span data-i18n="nav_signoff">Sign-Off Log</span>
           <span class="nav-arrow">&rarr;</span>
         </button>
       </nav>
 
       <div class="sidebar-section">
         <div class="section-header-row">
-          <span class="section-label">Patient Charts</span>
+          <span class="section-label" data-i18n="patient_charts">Patient Charts</span>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="count-chip" id="patient-count-chip">42</span>
-            <button type="button" id="new-patient-btn" class="btn btn-glass btn-xs" title="Add a new clinician-entered SCI patient">+ New Patient</button>
+            <button type="button" id="new-patient-btn" class="btn btn-glass btn-xs" data-i18n="new_patient" title="Add a new clinician-entered SCI patient">+ New Patient</button>
           </div>
         </div>
 
         <label class="toggle-row">
           <input type="checkbox" id="showcase-only-toggle" checked />
-          <span>Featured Clinical Cases (4)</span>
+          <span data-i18n="featured_cases">Featured Clinical Cases (4)</span>
         </label>
 
         <input
@@ -110,7 +110,10 @@
             <span class="clearance-dot"></span>
             <span id="hero-clearance-text">Checking Readiness</span>
           </div>
-          <button id="print-sheet-btn" class="icon-pill-btn glass-panel" type="button" title="Print 1-page clinical summary">
+          <button id="lang-toggle-btn" class="icon-pill-btn glass-panel" type="button" title="Switch interface language (English / العربية)">
+            عربي
+          </button>
+          <button id="print-sheet-btn" class="icon-pill-btn glass-panel" type="button" data-i18n="print_sheet" title="Print 1-page clinical summary">
             Print Sheet
           </button>
           <button id="theme-toggle-btn" class="icon-pill-btn glass-panel" type="button" title="Switch glass lighting">
@@ -135,7 +138,7 @@
                 <p class="hero-meta" id="hero-meta">Loading isolated clinical profile...</p>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="log-assessment-btn" class="btn btn-glass btn-sm hidden" title="Log a new clinical assessment visit for this clinic patient">
+                <button type="button" id="log-assessment-btn" class="btn btn-glass btn-sm hidden" data-i18n="log_assessment" title="Log a new clinical assessment visit for this clinic patient">
                   + Log Assessment
                 </button>
                 <button type="button" class="btn-glass-link" data-open-drawer="assessments">
@@ -549,7 +552,7 @@
       <form id="clinic-screening-form" class="clinic-form">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <span class="muted-state" style="font-size:12px;">All 10 items must be Cleared for exoskeleton clearance (fail-closed).</span>
-          <button type="button" id="mark-all-cleared-btn" class="btn btn-glass btn-xs">Mark All 10 Cleared</button>
+          <button type="button" id="mark-all-cleared-btn" class="btn btn-glass btn-xs" data-i18n="mark_all_cleared">Mark All 10 Cleared</button>
         </div>
         <div id="clinic-screening-rows" class="screening-rows-list"></div>
         <div id="clinic-screening-error" class="clinic-form-error hidden"></div>

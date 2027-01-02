@@ -335,12 +335,14 @@ def _build_live_demo_bundle(pid: str) -> dict[str, Any] | None:
 class ReportRequest(BaseModel):
     assessment_stage: str | None = None
     use_cache: bool = True
+    lang: str = Field(default="en", max_length=8)
 
 
 class CopilotQuestionRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=800)
     assessment_stage: str | None = None
     use_cache: bool = True
+    lang: str = Field(default="en", max_length=8)
 
 
 class SignOffRequest(BaseModel):
@@ -741,16 +743,26 @@ def create_app(
 
     @app.post("/api/patients/{patient_id}/report")
     @app.post("/api/patients/{patient_id}/clinical-report")
-    def post_patient_report(patient_id: str, body: ReportRequest = ReportRequest()) -> dict[str, Any]:
+    def post_patient_report(
+        patient_id: str,
+        body: ReportRequest | None = None,
+        lang: str | None = Query(default=None),
+        use_cache: bool | None = Query(default=None),
+        assessment_stage: str | None = Query(default=None),
+    ) -> dict[str, Any]:
+        req = body or ReportRequest()
+        eff_lang = lang if lang is not None else req.lang
+        eff_cache = use_cache if use_cache is not None else req.use_cache
+        eff_stage = assessment_stage if assessment_stage is not None else req.assessment_stage
         pid = _require_pid(patient_id)
         demo_bundle = _get_demo_bundle(pid)
         if demo_bundle is not None:
-            assess, gait = _pick_demo_inputs(demo_bundle, body.assessment_stage)
+            assess, gait = _pick_demo_inputs(demo_bundle, eff_stage)
             return _run_synthesis(
                 mode="auto_report",
                 question=None,
                 patient_id=None,
-                assessment_stage=body.assessment_stage,
+                assessment_stage=eff_stage,
                 profile=demo_bundle["profile"],
                 assessment=assess,
                 gait_metrics=gait,
@@ -763,18 +775,20 @@ def create_app(
                 model=DEFAULT_MODEL,
                 ollama_url=DEFAULT_OLLAMA_URL,
                 timeout_sec=120.0,
-                use_cache=body.use_cache,
+                use_cache=eff_cache,
                 cache_path=DEFAULT_ANSWER_CACHE_PATH,
                 allow_extractive_fallback=True,
                 db_path=_db(),
                 use_two_pass=True,
+                lang=eff_lang,
             )
         try:
             return generate_clinical_report(
                 pid,
-                assessment_stage=body.assessment_stage,
-                use_cache=body.use_cache,
+                assessment_stage=eff_stage,
+                use_cache=eff_cache,
                 db_path=_db(),
+                lang=eff_lang,
             )
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -786,15 +800,21 @@ def create_app(
         patient_id: str,
         assessment_stage: str | None = Query(default=None),
         use_cache: bool = Query(default=True),
+        lang: str = Query(default="en"),
     ) -> dict[str, Any]:
         return post_patient_report(
             patient_id,
-            ReportRequest(assessment_stage=assessment_stage, use_cache=use_cache),
+            ReportRequest(assessment_stage=assessment_stage, use_cache=use_cache, lang=lang),
         )
 
     @app.post("/api/patients/{patient_id}/copilot")
     @app.post("/api/patients/{patient_id}/ask")
-    def post_patient_copilot(patient_id: str, body: CopilotQuestionRequest) -> dict[str, Any]:
+    def post_patient_copilot(
+        patient_id: str,
+        body: CopilotQuestionRequest,
+        lang: str | None = Query(default=None),
+    ) -> dict[str, Any]:
+        eff_lang = lang if lang is not None else body.lang
         pid = _require_pid(patient_id)
         demo_bundle = _get_demo_bundle(pid)
         if demo_bundle is not None:
@@ -808,6 +828,7 @@ def create_app(
                 gait_metrics=gait,
                 use_cache=body.use_cache,
                 db_path=_db(),
+                lang=eff_lang,
             )
         try:
             return ask_clinical_copilot(
@@ -816,6 +837,7 @@ def create_app(
                 assessment_stage=body.assessment_stage,
                 use_cache=body.use_cache,
                 db_path=_db(),
+                lang=eff_lang,
             )
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
