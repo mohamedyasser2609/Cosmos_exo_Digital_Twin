@@ -162,11 +162,21 @@ class ClinicalBM25Retriever:
 
         self.chunks_path = chunks_path
         self.chunks: list[dict[str, Any]] = []
+        self.uid_to_indices: dict[str, list[int]] = {}
+        self.chunk_id_to_index: dict[str, int] = {}
         with chunks_path.open(encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line:
-                    self.chunks.append(json.loads(line))
+                    idx = len(self.chunks)
+                    obj = json.loads(line)
+                    self.chunks.append(obj)
+                    uid = obj.get("uid", "")
+                    if uid:
+                        self.uid_to_indices.setdefault(uid, []).append(idx)
+                    cid = obj.get("chunk_id", "")
+                    if cid:
+                        self.chunk_id_to_index[cid] = idx
 
         stat = chunks_path.stat()
         cache_sig = ("v2_sci_subindex", stat.st_size, int(stat.st_mtime_ns), len(self.chunks))
@@ -339,6 +349,196 @@ class ClinicalBM25Retriever:
 
         return results
 
+    def expand_hit_context(
+        self,
+        hit: dict[str, Any],
+        *,
+        max_extra_chars: int = 900,
+    ) -> dict[str, Any]:
+        """
+        For multi-chunk full-text papers, attach the immediate next sequential chunk (k+1)
+        and/or the paper's limitations/conclusions chunk within `max_extra_chars` so
+        qualifying sentences right after a positive result are preserved.
+        """
+        uid = hit.get("uid", "")
+        cid = hit.get("chunk_id", "")
+        uid_indices = self.uid_to_indices.get(uid) or []
+        if len(uid_indices) <= 1 or cid not in self.chunk_id_to_index:
+            return {**hit, "expanded": False, "expanded_chunk_ids": []}
+
+        hit_idx = self.chunk_id_to_index[cid]
+        try:
+            pos = uid_indices.index(hit_idx)
+        except ValueError:
+            return {**hit, "expanded": False, "expanded_chunk_ids": []}
+
+        companion_indices: list[tuple[str, int]] = []
+        seen_idx = {hit_idx}
+
+        # 1. Immediate next sequential full-text chunk (k + 1)
+        if pos + 1 < len(uid_indices):
+            nxt = uid_indices[pos + 1]
+            if nxt not in seen_idx and self.chunks[nxt].get("source_type") == "fulltext_xml":
+                companion_indices.append(("Next Section Context", nxt))
+                seen_idx.add(nxt)
+
+        # 2. Paper's limitations / conclusions chunk if distinct
+        lim_idx: int | None = None
+        for idx in uid_indices:
+            if idx in seen_idx:
+                continue
+            sec_low = str(self.chunks[idx].get("section") or "").lower()
+            if "limitation" in sec_low:
+                lim_idx = idx
+                break
+        if lim_idx is None:
+            for idx in uid_indices:
+                if idx in seen_idx:
+                    continue
+                sec_low = str(self.chunks[idx].get("section") or "").lower()
+                txt_low = str(self.chunks[idx].get("text") or "").lower()
+                if "conclusion" in sec_low or "limitations" in txt_low:
+                    lim_idx = idx
+                    break
+        if lim_idx is not None:
+            companion_indices.append(("Paper Limitations/Conclusions", lim_idx))
+            seen_idx.add(lim_idx)
+
+        if not companion_indices:
+            return {**hit, "expanded": False, "expanded_chunk_ids": []}
+
+        extra_parts: list[str] = []
+        expanded_cids: list[str] = []
+        remaining = max_extra_chars
+        for label, c_idx in companion_indices:
+            if remaining < 80:
+                break
+            c_obj = self.chunks[c_idx]
+            c_txt = " ".join(str(c_obj.get("text") or "").split())
+            if not c_txt:
+                continue
+            if len(c_txt) > remaining:
+                c_txt = c_txt[:remaining].rsplit(" ", 1)[0].strip()
+            extra_parts.append(f"[{label} · {c_obj.get('section', '')}]: {c_txt}")
+            expanded_cids.append(c_obj.get("chunk_id", ""))
+            remaining -= len(c_txt) + len(label) + 12
+
+        if not extra_parts:
+            return {**hit, "expanded": False, "expanded_chunk_ids": []}
+
+        base_text = hit.get("text", "")
+        # Keep Hornby 2020 caveat cleanly at the end if applicable
+        if HORNBY_2020_SCOPE_CAVEAT in base_text:
+            base_text = base_text.replace(HORNBY_2020_SCOPE_CAVEAT, "").rstrip()
+        combined = f"{base_text}\n" + "\n".join(extra_parts)
+        combined = apply_scope_caveat(hit.get("doi", ""), combined)
+        return {
+            **hit,
+            "text": combined,
+            "expanded": True,
+            "expanded_chunk_ids": expanded_cids,
+        }
+
+    def search_with_counter_evidence(
+        self,
+        query: str,
+        k: int = 5,
+        condition: str = "sci",
+        *,
+        counter_k: int = 2,
+        expand_neighbors: bool = True,
+        weak_score_threshold: float = 3.0,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        """
+        Python-controlled retrieval combining:
+          1. Primary BM25 query
+          2. Bounded corrective retry (at most 1 relaxed retry on empty/weak primary results)
+          3. Fast secondary counter-evidence BM25 query (limitations/adverse events/null results)
+          4. Optional neighbor & limitations chunk expansion for multi-chunk papers
+        """
+        t0 = time.perf_counter()
+        q_tokens = list(dict.fromkeys(tokenize_clinical(query, expand_abbreviations=True)))
+        primary_hits = self.search(query=query, k=k, condition=condition, **kwargs)
+        retry_attempted = False
+        evidence_sufficiency = "sufficient"
+
+        def _is_weak(hits: list[dict[str, Any]]) -> bool:
+            if not hits or hits[0]["score"] < weak_score_threshold:
+                return True
+            if len(q_tokens) >= 3:
+                top_toks = set(
+                    tokenize_clinical(
+                        f"{hits[0].get('title', '')} {hits[0].get('section', '')} {hits[0].get('text', '')}",
+                        expand_abbreviations=False,
+                    )
+                )
+                overlap = sum(1 for t in q_tokens if t in top_toks)
+                if overlap < 2:
+                    return True
+            return False
+
+        if _is_weak(primary_hits):
+            retry_attempted = True
+            # At most 1 bounded relaxed retry: keep broad core tokens & relax strict condition
+            raw_toks = [t for t in tokenize_clinical(query, expand_abbreviations=False) if len(t) >= 3 and t.isalpha()]
+            relaxed_q = " ".join(raw_toks[:4]) if raw_toks else query
+            relaxed_cond = "sci" if condition == "sci_strict" else condition
+            retry_hits = self.search(query=relaxed_q, k=k, condition=relaxed_cond, **kwargs)
+            if retry_hits and (not primary_hits or retry_hits[0]["score"] > primary_hits[0]["score"]):
+                primary_hits = retry_hits
+            if _is_weak(primary_hits):
+                evidence_sufficiency = "insufficient"
+
+        for h in primary_hits:
+            h["retrieval_role"] = "primary"
+
+        counter_hits: list[dict[str, Any]] = []
+        if counter_k > 0 and primary_hits and evidence_sufficiency == "sufficient":
+            seen_dois = {(h.get("doi") or "").strip().lower() for h in primary_hits if h.get("doi")}
+            seen_cids = {h.get("chunk_id") for h in primary_hits}
+            counter_query = (
+                f"{query} limitations adverse events contraindications no significant difference"
+            )
+            candidates = self.search(
+                query=counter_query,
+                k=counter_k + len(primary_hits) + 2,
+                condition=condition,
+                **kwargs,
+            )
+            for cand in candidates:
+                nd = (cand.get("doi") or "").strip().lower()
+                if cand.get("chunk_id") in seen_cids or (nd and nd in seen_dois):
+                    continue
+                cand["retrieval_role"] = "counter_evidence"
+                counter_hits.append(cand)
+                seen_cids.add(cand.get("chunk_id"))
+                if nd:
+                    seen_dois.add(nd)
+                if len(counter_hits) >= counter_k:
+                    break
+
+        combined = [*primary_hits, *counter_hits]
+        if expand_neighbors:
+            expanded_list: list[dict[str, Any]] = []
+            for idx, item in enumerate(combined):
+                # Expand top 3 primary hits and all counter-evidence hits
+                if idx < 3 or item.get("retrieval_role") == "counter_evidence":
+                    expanded_list.append(self.expand_hit_context(item))
+                else:
+                    expanded_list.append({**item, "expanded": False, "expanded_chunk_ids": []})
+            combined = expanded_list
+
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        return {
+            "passages": combined,
+            "primary_count": len(primary_hits),
+            "counter_evidence_count": len(counter_hits),
+            "retry_attempted": retry_attempted,
+            "evidence_sufficiency": evidence_sufficiency,
+            "latency_ms": round(elapsed_ms, 2),
+        }
+
 
 _DEFAULT_RETRIEVER: ClinicalBM25Retriever | None = None
 
@@ -362,6 +562,16 @@ def search(
 ) -> list[dict[str, Any]]:
     """Module-level convenience wrapper for offline Q1/Q2 evidence search."""
     return get_retriever().search(query=query, k=k, condition=condition, **kwargs)
+
+
+def search_with_counter_evidence(
+    query: str,
+    k: int = 5,
+    condition: str = "sci",
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """Module-level wrapper for primary + counter-evidence + bounded retry + neighbor expansion."""
+    return get_retriever().search_with_counter_evidence(query=query, k=k, condition=condition, **kwargs)
 
 
 if __name__ == "__main__":

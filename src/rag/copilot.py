@@ -45,9 +45,10 @@ from src.rag.retriever import (
     HORNBY_2020_SCOPE_CAVEAT,
     apply_scope_caveat,
     search as rag_search,
+    search_with_counter_evidence,
 )
 
-RETRIEVAL_VERSION = "rag_v2_hornby_guard_1200c"
+RETRIEVAL_VERSION = "rag_v3_counter_evidence_verified"
 
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 DEFAULT_MODEL = "qwen2.5:7b"
@@ -507,6 +508,92 @@ def _extract_sentence_excerpt(text: str, max_chars: int = 1200) -> str:
     return combined
 
 
+_UNGUARDED_CLEARANCE_RE = re.compile(
+    r"\b(?:is\s+safe\s+for\s+exoskeleton|safe\s+for\s+exoskeleton\s+(?:walking|gait|therapy|use|training)"
+    r"|cleared\s+for\s+(?:supervised\s+)?exoskeleton|ready\s+for\s+exoskeleton"
+    r"|eligible\s+for\s+exoskeleton|no\s+contraindications\s+(?:were\s+)?(?:detected|found|present|exist)"
+    r"|safe\s+to\s+proceed\s+with\s+exoskeleton)\b",
+    re.IGNORECASE,
+)
+_NEGATION_OR_HOLD_RE = re.compile(
+    r"\b(?:not|no\s+longer|unsafe|blocked|hold|contraindicated|cannot|do\s+not|must\s+not"
+    r"|incomplete|withheld|prohibited|defer|suspend|avoid)\b",
+    re.IGNORECASE,
+)
+_HORNBY_SUPPORT_RE = re.compile(
+    r"\b(?:supports?|recommended|recommends\s+robotic|effective|validates?|consistent\s+with|beneficial|favors?)\b",
+    re.IGNORECASE,
+)
+_HORNBY_CAVEAT_RE = re.compile(
+    r"\b(?:against|caveat|limitation|chronic|not\s+apply|non-ambulatory|does\s+not\s+support|do\s+not\s+cite|scope)\b",
+    re.IGNORECASE,
+)
+
+
+def verify_generated_brief(
+    answer_text: str,
+    *,
+    is_safe_for_exoskeleton: bool,
+    retrieved_passages: list[dict[str, Any]],
+    safety_alerts: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """
+    Deterministic post-generation safety & claim verifier.
+    Checks:
+      1. When `is_safe_for_exoskeleton` is False, rejects unguarded clearance claims.
+      2. If Hornby 2020 (10.1097/npt.0000000000000303) is cited, rejects uncaveated positive
+         support claims for exoskeleton walking plans.
+      3. Verifies all DOIs in `answer_text` belong to `retrieved_passages`.
+    """
+    warnings: list[str] = []
+    safety_alignment_ok = True
+    hornby_guard_ok = True
+
+    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(" ".join((answer_text or "").split())) if s.strip()]
+
+    # 1. Safety clearance alignment check
+    if not is_safe_for_exoskeleton:
+        for sent in sentences:
+            if _UNGUARDED_CLEARANCE_RE.search(sent) and not _NEGATION_OR_HOLD_RE.search(sent):
+                safety_alignment_ok = False
+                warnings.append(
+                    f"Safety contradiction: brief claims exoskeleton clearance while is_safe_for_exoskeleton=False ({sent[:120]})."
+                )
+                break
+
+    # 2. Hornby 2020 applicability guard check
+    if HORNBY_2020_DOI in (answer_text or "").lower():
+        for sent in sentences:
+            if HORNBY_2020_DOI in sent.lower():
+                if _HORNBY_SUPPORT_RE.search(sent) and not _HORNBY_CAVEAT_RE.search(sent):
+                    hornby_guard_ok = False
+                    warnings.append(
+                        f"Hornby 2020 scope violation: cited {HORNBY_2020_DOI} as positive walking-plan support without scope caveat."
+                    )
+                    break
+
+    # 3. DOI validity check against retrieved_passages
+    _, verified_dois, stripped_dois = sanitize_and_verify_citations(
+        answer_text or "",
+        retrieved_passages,
+        db_verified_dois=None,
+    )
+    citations_verified = len(stripped_dois) == 0
+    if stripped_dois:
+        warnings.append(f"Unretrieved DOIs found in brief: {', '.join(stripped_dois)}")
+
+    critical_failure = (not safety_alignment_ok) or (not hornby_guard_ok)
+    return {
+        "safety_alignment_ok": safety_alignment_ok,
+        "hornby_guard_ok": hornby_guard_ok,
+        "citations_verified": citations_verified,
+        "verified_doi_count": len(verified_dois),
+        "warnings": warnings,
+        "critical_failure": critical_failure,
+        "active_alert_count": len(safety_alerts or []),
+    }
+
+
 def _build_prompt_payload(
     *,
     patient_chart: dict[str, Any] | None,
@@ -516,6 +603,8 @@ def _build_prompt_payload(
     ranked_plans: list[dict[str, Any]] | None,
     hardware_map: dict[str, Any],
     a2_context: dict[str, Any] | None = None,
+    evidence_sufficiency: str = "sufficient",
+    max_evidence_chars: int = 11000,
     question: str | None = None,
 ) -> str:
     ctx_blocks: list[str] = []
@@ -595,21 +684,43 @@ def _build_prompt_payload(
         ctx_blocks.append("VALIDATED AI-3 HARDWARE HEALTH:\n" + json.dumps(hardware_map, indent=2))
 
     ev_lines: list[str] = []
-    for idx, p in enumerate(passages[:5], start=1):
+    remaining_budget = max(1200, int(max_evidence_chars))
+    selected_passages = passages[:7]
+    for idx, p in enumerate(selected_passages, start=1):
+        if remaining_budget < 260:
+            break
         doi = p.get("doi", "")
-        excerpt = _extract_sentence_excerpt(p.get("text", ""), max_chars=1200)
-        excerpt = apply_scope_caveat(doi, excerpt)
+        is_hornby = _normalize_doi(doi) == HORNBY_2020_DOI
+        caveat_reserve = (len(HORNBY_2020_SCOPE_CAVEAT) + 4) if is_hornby else 0
         section = p.get("section") or "Abstract"
         ev_level = p.get("evidence_level") or "unspecified"
-        ev_lines.append(
+        role = p.get("retrieval_role") or "primary"
+        header = (
             f"PASSAGE {idx} | [DOI: {doi}] | {p.get('journal_quartile', '')} ({p.get('year', '')}) | "
-            f"Section: {section} | Evidence: {ev_level} | {p.get('title', '')}\n"
-            f"Content: {excerpt}"
+            f"Role: {role} | Section: {section} | Evidence: {ev_level} | {p.get('title', '')}\nContent: "
         )
-    ctx_blocks.append(
-        "RETRIEVED Q1/Q2 EVIDENCE PASSAGES (ONLY CITE DOIs FROM THIS LIST):\n"
-        + "\n\n".join(ev_lines)
-    )
+        per_passage_cap = min(1600, max(200, remaining_budget - len(header) - caveat_reserve))
+        raw_text = p.get("text", "")
+        if is_hornby and HORNBY_2020_SCOPE_CAVEAT in raw_text:
+            raw_text = raw_text.replace(HORNBY_2020_SCOPE_CAVEAT, "").strip()
+        excerpt = _extract_sentence_excerpt(raw_text, max_chars=per_passage_cap)
+        excerpt = apply_scope_caveat(doi, excerpt)
+        block = header + excerpt
+        ev_lines.append(block)
+        remaining_budget -= len(block) + 2
+
+    if evidence_sufficiency == "insufficient" or not ev_lines:
+        ctx_blocks.append(
+            "RETRIEVED Q1/Q2 EVIDENCE PASSAGES (EVIDENCE SUFFICIENCY: INSUFFICIENT):\n"
+            "Local corpus evidence is insufficient for this specific query. Explicitly state that local "
+            "peer-reviewed corpus evidence is insufficient rather than guessing or fabricating citations.\n\n"
+            + ("\n\n".join(ev_lines) if ev_lines else "(No high-confidence passages retrieved.)")
+        )
+    else:
+        ctx_blocks.append(
+            "RETRIEVED Q1/Q2 EVIDENCE PASSAGES (ONLY CITE DOIs FROM THIS LIST; INCLUDE LIMITATIONS/COUNTER-EVIDENCE):\n"
+            + "\n\n".join(ev_lines)
+        )
 
     if question:
         ctx_blocks.append(f"CLINICIAN QUESTION:\n{question.strip()}")
@@ -739,22 +850,26 @@ def _run_synthesis(
     else:
         search_query = _build_auto_rag_query(patient_chart, clinical_report, forecast_map, hardware_map)
 
-    passages = rag_search(
+    retrieval_bundle = search_with_counter_evidence(
         search_query,
         k=k,
         condition=effective_cond,
+        counter_k=2,
+        expand_neighbors=True,
         require_doi=True,
         max_per_paper=1,
     )
+    passages = list(retrieval_bundle["passages"])
+    evidence_sufficiency = str(retrieval_bundle.get("evidence_sufficiency", "sufficient"))
 
     seen_dois = {_normalize_doi(p["doi"]) for p in passages if p.get("doi")}
     if clinical_report:
         for finding in clinical_report.get("findings", []):
             for ev in finding.get("supporting_evidence", []):
                 nd = _normalize_doi(ev.get("doi", ""))
-                if nd and nd not in seen_dois and len(passages) < k + 2:
+                if nd and nd not in seen_dois and len(passages) < k + 3:
                     seen_dois.add(nd)
-                    passages.append({**ev, "text": ev.get("snippet", "")})
+                    passages.append({**ev, "retrieval_role": "finding_evidence", "text": ev.get("snippet", "")})
 
     alert_ids = [a["id"] for a in (clinical_report.get("safety_alerts", []) if clinical_report else [])]
     pattern_ids = [f["pattern_id"] for f in (clinical_report.get("findings", []) if clinical_report else [])]
@@ -821,6 +936,7 @@ def _run_synthesis(
         ranked_plans=plans_list,
         hardware_map=hardware_map,
         a2_context=a2_context_data,
+        evidence_sufficiency=evidence_sufficiency,
         question=question,
     )
     is_loopback = "127.0.0.1" in ollama_url or "localhost" in ollama_url
@@ -872,6 +988,38 @@ def _run_synthesis(
         db_verified_dois=db_dois,
     )
 
+    is_safe_val = clinical_report["is_safe_for_exoskeleton"] if clinical_report else True
+    alerts_list = clinical_report["safety_alerts"] if clinical_report else []
+    verification = verify_generated_brief(
+        cleaned_answer,
+        is_safe_for_exoskeleton=is_safe_val,
+        retrieved_passages=passages,
+        safety_alerts=alerts_list,
+    )
+    if verification["critical_failure"]:
+        warn_banner = (
+            "[SAFETY VERIFICATION WARNING: Automated verifier flagged a safety/citation scope issue: "
+            + " ".join(verification["warnings"])
+            + "]\n\n"
+        )
+        if not verification["safety_alignment_ok"] and generation_mode == "ollama_llm":
+            # Replace unsafe LLM clearance claim with deterministic extractive brief + warning
+            generation_mode = "extractive_fallback"
+            fallback_raw = _build_extractive_report_fallback(
+                patient_chart,
+                clinical_report,
+                passages,
+                forecast_map,
+                plans_list,
+                hardware_map,
+            )
+            cleaned_answer, verified_dois, stripped_dois = sanitize_and_verify_citations(
+                fallback_raw,
+                passages,
+                db_verified_dois=db_dois,
+            )
+        cleaned_answer = warn_banner + cleaned_answer
+
     citations_meta = [
         {
             "doi": p["doi"],
@@ -895,11 +1043,11 @@ def _run_synthesis(
         "question": question.strip() if question else None,
         "model": model if generation_mode == "ollama_llm" else "deterministic_extractive_rag",
         "generation_mode": generation_mode,
+        "evidence_sufficiency": evidence_sufficiency,
+        "verification": verification,
         "patient_chart": patient_chart,
-        "is_safe_for_exoskeleton": (
-            clinical_report["is_safe_for_exoskeleton"] if clinical_report else True
-        ),
-        "safety_alerts": clinical_report["safety_alerts"] if clinical_report else [],
+        "is_safe_for_exoskeleton": is_safe_val,
+        "safety_alerts": alerts_list,
         "clinical_findings": clinical_report["findings"] if clinical_report else [],
         "report_markdown": cleaned_answer,
         "answer_markdown": cleaned_answer,  # alias for backward compatibility
@@ -915,7 +1063,7 @@ def _run_synthesis(
         "disclaimer": CLINICAL_SUPPORT_DISCLAIMER,
     }
 
-    if use_cache and generation_mode == "ollama_llm":
+    if use_cache and generation_mode == "ollama_llm" and not verification["critical_failure"]:
         cache = load_answer_cache(cache_path)
         cache[ckey] = result
         save_answer_cache(cache, cache_path)
